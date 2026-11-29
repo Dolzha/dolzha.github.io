@@ -242,13 +242,13 @@
     width: 100%;
   }
 
-  /* Left: single large glass CTA button */
+  /* Left: single large glass CTA button aligned cleanly with bottom subtitle */
   .hero-left-cta {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 22px;
-    padding-bottom: 6px;
+    justify-content: flex-end;
+    padding-bottom: 2px;
   }
   .btn-hero-glass {
     display: inline-flex;
@@ -274,34 +274,6 @@
     box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.95), 0 28px 64px rgba(10, 14, 9, 0.4);
   }
 
-  /* Slide selector pills */
-  .slide-controls {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 10px;
-    border-radius: 999px;
-    background: rgba(18, 22, 17, 0.36);
-    backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-  }
-  .slide-dot {
-    padding: 6px 14px;
-    border-radius: 999px;
-    border: none;
-    background: transparent;
-    color: rgba(255, 255, 255, 0.78);
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.45s var(--ease), color 0.45s var(--ease);
-  }
-  .slide-dot.active {
-    background: rgba(255, 255, 255, 0.9);
-    color: var(--text);
-  }
-
   /* Right (from center to right edge): bold white typography directly over photo */
   .hero-right-copy {
     color: #FFFFFF;
@@ -310,20 +282,20 @@
   .hero-right-copy h1 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(32px, 3.15vw, 56px);
-    line-height: 1.12;
+    font-size: clamp(36px, 3.85vw, 64px);
+    line-height: 1.09;
     letter-spacing: -0.015em;
     color: #FFFFFF;
     text-shadow: 0 6px 32px rgba(12, 16, 11, 0.48);
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
   .hero-right-copy h1 span.line-city {
     display: block;
-    margin-top: 6px;
+    margin-top: 4px;
   }
   .hero-right-copy p {
     font-size: clamp(18px, 1.4vw, 22px);
-    line-height: 1.5;
+    line-height: 1.48;
     color: rgba(255, 255, 255, 0.94);
     max-width: 660px;
     text-shadow: 0 3px 20px rgba(12, 16, 11, 0.52);
@@ -778,30 +750,103 @@
 
   .wed-bottom-strip {
     display: grid;
-    grid-template-columns: 0.48fr 0.52fr;
-    gap: 20px;
-    align-items: center;
+    grid-template-columns: 0.52fr 0.48fr;
+    gap: clamp(22px, 2.6vw, 36px);
+    align-items: end;
+    margin-top: auto;
   }
-  .wed-mini-photo {
+  /* Interactive stacked deck of bridal bouquets */
+  .wed-stack-wrap {
+    position: relative;
+    padding-right: 34px;
+    padding-top: 12px;
+  }
+  .wed-deck {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    user-select: none;
+  }
+  .wed-deck-card {
+    position: absolute;
+    inset: 0;
     border-radius: 24px;
     overflow: hidden;
-    aspect-ratio: 4 / 3;
-    box-shadow: 0 14px 34px rgba(39, 48, 36, 0.1);
+    box-shadow: 0 16px 36px rgba(39, 48, 36, 0.16);
+    border: 2px solid rgba(255, 255, 255, 0.78);
+    transition: transform 0.65s var(--ease), opacity 0.55s var(--ease), box-shadow 0.55s var(--ease);
+    transform-origin: center right;
   }
-  .wed-mini-photo img {
+  .wed-deck-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 35%;
+    object-position: center 32%;
+  }
+  .wed-deck-card[data-pos="0"] {
+    z-index: 4;
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  .wed-deck-card[data-pos="1"] {
+    z-index: 3;
+    transform: translate3d(16px, -6px, 0) scale(0.95);
+    opacity: 0.9;
+  }
+  .wed-deck-card[data-pos="2"] {
+    z-index: 2;
+    transform: translate3d(30px, -12px, 0) scale(0.9);
+    opacity: 0.72;
+  }
+  .wed-deck-card[data-pos="3"] {
+    z-index: 1;
+    transform: translate3d(40px, -16px, 0) scale(0.85);
+    opacity: 0.45;
+  }
+  .wed-deck:hover .wed-deck-card[data-pos="1"] {
+    transform: translate3d(22px, -8px, 0) scale(0.96);
+  }
+  .wed-deck-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    white-space: nowrap;
+  }
+  .wed-deck-label {
+    font-size: 13.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .wed-deck-btn {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+    border: 1px solid rgba(39, 48, 36, 0.14);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.55s var(--ease), background 0.4s var(--ease);
+  }
+  .wed-deck-btn:hover {
+    background: #FFFFFF;
+    transform: translateY(-1px);
   }
   .wed-cta-box {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: flex-end;
     gap: 16px;
+    padding-bottom: 0;
   }
   .wed-cta-box p {
-    font-size: 15px;
+    font-size: 15.5px;
     color: var(--muted);
     line-height: 1.5;
   }
@@ -1144,18 +1189,12 @@
   <div class="hero-inner">
     <div class="hero-left-cta">
       <a class="btn-hero-glass" href="#bukety">Подобрать букет</a>
-      <div class="slide-controls" aria-label="Выбор фотографии главного экрана">
-        <button class="slide-dot active" data-slide="0" type="button">01</button>
-        <button class="slide-dot" data-slide="1" type="button">02</button>
-        <button class="slide-dot" data-slide="2" type="button">03</button>
-        <button class="slide-dot" data-slide="3" type="button">04</button>
-      </div>
     </div>
 
     <div class="hero-right-copy">
       <h1>
-        Авторские букеты и доставка цветов
-        <span class="line-city">в Казани</span>
+        Авторские букеты и доставка
+        <span class="line-city">цветов в Казани</span>
       </h1>
       <p>Собираем свежий букет за 30 минут, присылаем фото готовой работы и бережно доставляем к нужному часу.</p>
     </div>
@@ -1188,12 +1227,8 @@
         <h2>Букеты</h2>
         <p>Собираем под ваш бюджет из свежей поставки: от нежных монобукетов до охапок из 51 и 101 розы.</p>
       </div>
-      <div class="style-switch" aria-label="Вариант оформления карточек букетов">
-        <button class="sw-btn active" data-bstyle="v1" type="button">Вариант 1</button>
-        <button class="sw-btn" data-bstyle="v2" type="button">Вариант 2</button>
-      </div>
     </div>
-    <div class="bouquets-grid" id="bouquetsGrid" data-style="v1">
+    <div class="bouquets-grid" id="bouquetsGrid" data-style="v2">
       <article class="b-card">
         <div class="b-photo-wrap">
           <img src="img/card_powder.jpg" alt="Нежный авторский букет с пионовидными розами в пудровых тонах" loading="lazy">
@@ -1389,8 +1424,17 @@
         </div>
 
         <div class="wed-bottom-strip">
-          <div class="wed-mini-photo">
-            <img src="img/wed_pink.jpg" alt="Нежный розовый букет невесты Lotus Flowers" loading="lazy">
+          <div class="wed-stack-wrap">
+            <div class="wed-deck" id="wedDeck" title="Нажмите, чтобы посмотреть следующий свадебный букет">
+              <div class="wed-deck-card" data-pos="0"><img src="img/wed_pink.jpg" alt="Нежно-розовый свадебный букет Lotus Flowers" loading="lazy"></div>
+              <div class="wed-deck-card" data-pos="1"><img src="img/card_white.jpg" alt="Свадебный букет из белых пионовидных роз" loading="lazy"></div>
+              <div class="wed-deck-card" data-pos="2"><img src="img/card_pastel.jpg" alt="Светлый пастельный букет невесты" loading="lazy"></div>
+              <div class="wed-deck-card" data-pos="3"><img src="img/card_powder.jpg" alt="Воздушная пудровая свадебная композиция" loading="lazy"></div>
+            </div>
+            <div class="wed-deck-nav">
+              <span class="wed-deck-label" id="wedCounter">1 / 4</span>
+              <button class="wed-deck-btn" id="wedNextBtn" type="button">Ещё букет</button>
+            </div>
           </div>
           <div class="wed-cta-box">
             <p>Запишитесь на подбор букета заранее, чтобы мы заказали нужные сорта напрямую со свежей поставки.</p>
@@ -1608,38 +1652,28 @@
     hdr.classList.toggle('scrolled', window.scrollY > 40);
   }, { passive: true });
 
-  // Hero 4-photo smooth crossfade slideshow + manual switch
+  // Hero 4-photo smooth automatic crossfade slideshow (all 4 real Lotus Flowers photos)
   const slides = [...document.querySelectorAll('.hero-slide')];
-  const dots = [...document.querySelectorAll('.slide-dot')];
   let cur = 0;
-  let timer = null;
-
-  function setSlide(idx) {
-    cur = idx % slides.length;
+  setInterval(() => {
+    cur = (cur + 1) % slides.length;
     slides.forEach((s, i) => s.classList.toggle('active', i === cur));
-    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
-  }
-  function startAuto() {
-    clearInterval(timer);
-    timer = setInterval(() => setSlide(cur + 1), 5500);
-  }
-  dots.forEach(d => {
-    d.addEventListener('click', () => {
-      setSlide(Number(d.dataset.slide));
-      startAuto();
-    });
-  });
-  startAuto();
+  }, 5500);
 
-  // Bouquets 2 card design variants toggle
-  const bGrid = document.getElementById('bouquetsGrid');
-  document.querySelectorAll('.sw-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      bGrid.dataset.style = btn.dataset.bstyle;
+  // Wedding stacked bouquet deck switcher (click stack or button)
+  const wedCards = [...document.querySelectorAll('.wed-deck-card')];
+  const wedCounter = document.getElementById('wedCounter');
+  let wedIdx = 0;
+  function nextWed() {
+    wedIdx = (wedIdx + 1) % wedCards.length;
+    wedCards.forEach((c, i) => {
+      const pos = (i - wedIdx + wedCards.length) % wedCards.length;
+      c.dataset.pos = String(pos);
     });
-  });
+    if (wedCounter) wedCounter.textContent = (wedIdx + 1) + ' / ' + wedCards.length;
+  }
+  document.getElementById('wedDeck').addEventListener('click', nextWed);
+  document.getElementById('wedNextBtn').addEventListener('click', nextWed);
 
   // OSM Leaflet Map
   (function initMap() {
