@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Hovira Smart Home Dashboard (1:1 Video + GSAP) - Должа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="vendor/gsap.min.js"></script>
+  <style>
+    :root {
+      --accent: #2c7a47;
+      --accent-ink: #ffffff;
+      --win-radius: 24px;
+      --card-radius: 18px;
+      --grid-gap: 14px;
+      --card-pad: 18px;
+
+      --glass-shell: rgba(38, 37, 33, 0.75);
+      --glass-header: rgba(56, 54, 48, 0.62);
+      --glass-card: rgba(72, 70, 63, 0.54);
+      --glass-sub: rgba(26, 25, 22, 0.56);
+      --glass-dock: rgba(33, 32, 28, 0.8);
+      --glass-safari: rgba(44, 40, 34, 0.8);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-strong: rgba(255, 255, 255, 0.25);
+      --ink: #f6f5f2;
+      --muted: rgba(246, 245, 242, 0.64);
+      --dim: rgba(246, 245, 242, 0.42);
+
+      --mint-card: #7ae296;
+      --mint-ink: #0f2916;
+      --coral-card: #ec9780;
+      --coral-ink: #2c130c;
+      --solar-card: #ebd06e;
+      --solar-ink: #2b2309;
+      --deep-green: #2d8646;
+      --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    body[data-theme="light"] {
+      --glass-shell: rgba(244, 241, 235, 0.8);
+      --glass-header: rgba(255, 255, 255, 0.68);
+      --glass-card: rgba(255, 255, 255, 0.65);
+      --glass-sub: rgba(34, 33, 29, 0.09);
+      --glass-dock: rgba(245, 243, 238, 0.84);
+      --glass-safari: rgba(245, 242, 236, 0.86);
+      --glass-border: rgba(20, 20, 18, 0.1);
+      --glass-border-strong: rgba(20, 20, 18, 0.24);
+      --ink: #1b1b18;
+      --muted: rgba(27, 27, 24, 0.64);
+      --dim: rgba(27, 27, 24, 0.44);
+    }
+    body[data-tint="cool"]:not([data-theme="light"]) {
+      --glass-shell: rgba(30, 38, 44, 0.78);
+      --glass-header: rgba(44, 55, 63, 0.62);
+      --glass-card: rgba(58, 70, 79, 0.54);
+    }
+    body[data-tint="warm"]:not([data-theme="light"]) {
+      --glass-shell: rgba(49, 39, 31, 0.78);
+      --glass-header: rgba(68, 56, 45, 0.62);
+      --glass-card: rgba(85, 70, 57, 0.54);
+    }
+    body[data-density="compact"] { --grid-gap: 10px; --card-pad: 14px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; overflow-x: hidden; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 16px 38px;
+      background: #2b241d;
+    }
+
+    /* Real Photograph Interior Backdrop from 07.mp4 */
+    .room-backdrop {
+      position: fixed;
+      inset: -30px;
+      z-index: 0;
+      background: url("assets/hovira/room_bg.webp") center / cover no-repeat;
+      filter: blur(8px) saturate(1.06);
+      transform: scale(1.06);
+      pointer-events: none;
+      transition: transform 0.9s var(--ease-soft), filter 0.6s ease;
+    }
+    body[data-room="kitchen"] .room-backdrop { transform: scale(1.09) translateX(-12px); }
+    body[data-room="bedroom"] .room-backdrop { transform: scale(1.09) translateX(12px); filter: blur(10px) brightness(0.86); }
+
+    /* Top Chrome + Showreel Button */
+    .top-stage {
+      position: relative;
+      z-index: 8;
+      width: 100%;
+      max-width: 1220px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .pill-action {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--glass-safari);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.26);
+      transition: transform 0.25s var(--ease-soft), border-color 0.2s ease, background-color 0.25s ease;
+    }
+    .pill-action:hover { transform: translateY(-1px); border-color: var(--glass-border-strong); }
+    .pill-action.play-demo {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.22);
+    }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Spatial Safari Capsule Trio */
+    .safari-bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .saf-pill {
+      height: 38px;
+      border-radius: 999px;
+      background: var(--glass-safari);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.08);
+      display: inline-flex;
+      align-items: center;
+      padding: 0 6px;
+      gap: 2px;
+    }
+    .saf-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .saf-btn:hover { background: rgba(255,255,255,0.1); color: var(--ink); }
+    .saf-url { min-width: 280px; padding: 0 12px; justify-content: space-between; font-size: 12px; }
+    .saf-aa { font-weight: 600; color: var(--muted); font-size: 11px; }
+    .saf-domain { display: inline-flex; align-items: center; gap: 5px; }
+    .saf-domain b { font-weight: 600; color: var(--ink); }
+    .saf-domain span { color: var(--muted); }
+
+    /* Camera Rig for Smooth Video Zooms + Left Dock + Glass Window */
+    .camera-rig {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 1220px;
+      transform-origin: 50% 45%;
+      will-change: transform;
+    }
+    .spatial-wrap {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    /* Left Floating Pill Dock (ALL 8 BUTTONS WORK!) */
+    .left-dock { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .dock-pill {
+      width: 52px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--glass-dock);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .dock-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.25s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .dock-btn:hover { color: var(--ink); background: rgba(255,255,255,0.09); transform: scale(1.05); }
+    .dock-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+    }
+    .dock-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f05248;
+      box-shadow: 0 0 0 2px rgba(34,33,29,0.9);
+    }
+    .dock-btn[data-tip]::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(20,20,18,0.94);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 30;
+    }
+    .dock-btn[data-tip]:hover::after { opacity: 1; transform: translateX(0); }
+
+    /* Main Smoked Glass Window */
+    .hovira-win {
+      background: var(--glass-shell);
+      backdrop-filter: blur(28px) saturate(1.15);
+      -webkit-backdrop-filter: blur(28px) saturate(1.15);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--win-radius);
+      box-shadow: 0 34px 80px -20px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.14);
+      padding: 14px 16px 76px;
+      position: relative;
+      min-height: 678px;
+      overflow: hidden;
+      transition: background-color 0.35s ease, border-radius 0.25s ease;
+    }
+
+    /* Window Header with Real Photos */
+    .win-header {
+      background: var(--glass-header);
+      border: 1px solid var(--glass-border);
+      border-radius: calc(var(--card-radius) + 2px);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: var(--grid-gap);
+      flex-wrap: wrap;
+    }
+    .house-id { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+    .house-photo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .house-meta h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .house-meta p { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+    .pin-dot { width: 7px; height: 7px; border-radius: 50%; background: #e35d52; display: inline-block; }
+
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ask-box {
+      width: 244px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--glass-sub);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      padding: 0 11px 0 7px;
+      gap: 8px;
+    }
+    .ask-orb {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #76eba0, var(--accent) 72%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #092010;
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 0 12px rgba(44,122,71,0.45);
+    }
+    .ask-box input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .ask-box input::placeholder { color: var(--muted); }
+    .kw-pill {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--glass-border);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 8px 2px 2px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .user-photo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Views */
+    .view-pane { display: none; }
+    .view-pane.active { display: block; }
+
+    /* HOME ROOMS GRID */
+    .home-grid { display: grid; grid-template-columns: 1.05fr 1.48fr; gap: var(--grid-gap); }
+    .right-stack { display: flex; flex-direction: column; gap: var(--grid-gap); }
+    .mid-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--grid-gap); }
+    .bottom-row { margin-top: var(--grid-gap); display: grid; grid-template-columns: 1.05fr 0.74fr 0.74fr; gap: var(--grid-gap); }
+
+    .g-card {
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--card-radius);
+      padding: var(--card-pad);
+      position: relative;
+      transition: transform 0.25s var(--ease-soft), border-color 0.25s ease, background-color 0.3s ease, border-radius 0.25s ease, box-shadow 0.25s ease;
+    }
+    .g-card.clickable-card { cursor: pointer; }
+    .g-card:hover {
+      border-color: var(--glass-border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -12px rgba(0,0,0,0.38);
+    }
+
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-title { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Pill Toggle */
+    .h-toggle {
+      width: 48px;
+      height: 26px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(20,20,18,0.56);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.25s ease;
+    }
+    .h-toggle::before {
+      content: "|";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-52%);
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.86);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .h-toggle i {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      transition: transform 0.28s var(--ease-soft);
+    }
+    .h-toggle.on { background: var(--accent); }
+    .h-toggle.on::before { opacity: 1; }
+    .h-toggle.on i { transform: translateX(22px); }
+    .h-toggle.dark-on { background: #191b18; }
+    .h-toggle.dark-on.on { background: #151714; }
+
+    /* Kitchen Lights Vertical Tank */
+    .lights-body {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: 16px;
+      align-items: end;
+    }
+    .light-tank {
+      height: 274px;
+      border-radius: 20px;
+      background: #23221e;
+      position: relative;
+      overflow: hidden;
+      cursor: ns-resize;
+      user-select: none;
+      touch-action: none;
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: inset 0 6px 18px rgba(0,0,0,0.45);
+    }
+    .light-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 90%;
+      background: #ece0c8;
+      transition: background-color 0.3s ease;
+    }
+    .light-pct {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 25px;
+      font-weight: 600;
+      color: #181714;
+      z-index: 2;
+      font-variant-numeric: tabular-nums;
+    }
+    .light-tank.low .light-pct { color: #f5f3ee; }
+    .light-bulb {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #2c2923;
+      z-index: 2;
+      opacity: 0.8;
+    }
+    .tone-list { display: flex; flex-direction: column; gap: 8px; padding-bottom: 42px; }
+    .tone-btn {
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(24,23,20,0.44);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 13px;
+      cursor: pointer;
+    }
+    .tone-btn.active { border-color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.12); }
+    .tone-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    /* Living Room AC Dial */
+    .ac-dial-wrap { display: flex; flex-direction: column; align-items: center; margin: 10px 0 14px; }
+    .ac-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .ac-mode-btn {
+      height: 64px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: rgba(24,24,21,0.44);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .ac-mode-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
+
+    /* Media Player with Real Harbour Lights Art */
+    .player-card { display: grid; grid-template-columns: 124px minmax(0, 1fr) 26px; gap: 18px; align-items: center; }
+    .album-img { width: 124px; height: 124px; border-radius: 14px; object-fit: cover; box-shadow: 0 10px 24px rgba(0,0,0,0.42); }
+    .album-tag { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; letter-spacing: 0.04em; }
+    .album-badge { width: 16px; height: 16px; border-radius: 50%; background: #48c774; color: #092211; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; }
+    .track-title { font-size: 16.5px; font-weight: 600; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-artist { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .transport-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 12px; }
+    .tr-btn { border: 0; background: transparent; color: var(--muted); cursor: pointer; padding: 5px; }
+    .tr-btn:hover { color: var(--ink); }
+    .tr-play { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #ffffff; color: #161614; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+    .scrub-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .scrub-bar { flex: 1; height: 4px; border-radius: 99px; background: rgba(255,255,255,0.16); cursor: pointer; }
+    .scrub-fill { height: 100%; width: 39%; border-radius: 99px; background: #ffffff; }
+    .vol-col { height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+    .eq-bars i { width: 2.5px; background: #5cd685; border-radius: 2px; display: block; animation: eqB 0.8s ease-in-out infinite alternate; }
+    .eq-bars i:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars i:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bars.paused i { animation-play-state: paused; height: 4px; }
+    @keyframes eqB { from { height: 4px; } to { height: 12px; } }
+    .vol-track { width: 4px; height: 84px; border-radius: 99px; background: rgba(255,255,255,0.18); position: relative; cursor: pointer; }
+    .vol-fill { position: absolute; bottom: 0; left: 0; right: 0; height: 68%; border-radius: 99px; background: #fff; }
+    .vol-knob { position: absolute; left: 50%; bottom: 68%; transform: translate(-50%, 50%); width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+
+    /* Pastel Device Cards with 4K 3D Renders (Orba Mini & Breeze Purifier 4!) */
+    .mint-card { background: var(--mint-card); color: var(--mint-ink); border-color: rgba(255,255,255,0.28); display: flex; flex-direction: column; justify-content: space-between; min-height: 208px; }
+    .mint-card .card-sub { color: rgba(15,41,22,0.65); }
+    .coral-card { background: var(--coral-card); color: var(--coral-ink); border-color: rgba(255,255,255,0.28); display: flex; flex-direction: column; justify-content: space-between; min-height: 208px; }
+    .coral-card .card-sub { color: rgba(44,19,12,0.65); }
+
+    .device-3d-center {
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .device-3d-center img {
+      max-height: 108px;
+      max-width: 148px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 16px rgba(0,0,0,0.24));
+      transition: transform 0.35s var(--ease-soft);
+    }
+    .g-card:hover .device-3d-center img { transform: scale(1.06) translateY(-2px); }
+
+    .pastel-foot {
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.3);
+      padding: 0 6px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .round-mini-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(15,25,18,0.14);
+      color: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fridge-temp { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .fridge-note { font-size: 12px; opacity: 0.75; margin: 4px 0 8px; }
+
+    /* Bottom Weather + Appliances + Real Photo CCTV */
+    .weather-card { display: flex; align-items: center; gap: 14px; min-height: 108px; cursor: pointer; }
+    .weather-3d-img { width: 78px; height: 58px; object-fit: contain; }
+    .weather-temp { font-size: 38px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .weather-temp small { font-size: 16px; font-weight: 500; color: var(--muted); }
+    .weather-loc { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+
+    .mini-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .plug-card {
+      border-radius: var(--card-radius);
+      padding: 13px;
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 108px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .plug-card:hover { transform: translateY(-2px); }
+    .plug-card.active-plug { background: var(--accent); color: #fff; border-color: rgba(255,255,255,0.22); }
+    .plug-top { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; }
+    .plug-name { font-size: 12px; opacity: 0.88; margin-top: 18px; }
+
+    .cctv-card { padding: 0; overflow: hidden; min-height: 108px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+    .cctv-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .cctv-card:hover .cctv-photo { transform: scale(1.06); }
+    .cctv-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,15,0.45), rgba(10,12,15,0.18) 50%, rgba(10,12,15,0.68)); }
+    .cctv-top, .cctv-bot { position: relative; z-index: 2; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 600; color: #f4f4f2; }
+    .cctv-pill { padding: 3px 8px; border-radius: 999px; background: rgba(12,14,16,0.72); backdrop-filter: blur(8px); display: inline-flex; align-items: center; gap: 6px; }
+    .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: #f05248; animation: blinkR 1.3s ease-in-out infinite; }
+    @keyframes blinkR { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    /* ENERGY VIEW + SUB-TABS (Overview / By device / Bills) */
+    .sec-head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 4px 2px 14px; flex-wrap: wrap; }
+    .sec-head-row h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+    .sec-head-row p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .csv-btn { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--glass-border); background: var(--glass-card); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .energy-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--grid-gap); margin-bottom: var(--grid-gap); }
+    .kpi-card { border-radius: var(--card-radius); padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; min-height: 108px; border: 1px solid rgba(255,255,255,0.18); cursor: pointer; transition: transform 0.22s ease; }
+    .kpi-card:hover { transform: translateY(-2px); }
+    .kpi-top { font-size: 12px; font-weight: 600; opacity: 0.86; }
+    .kpi-val { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 10px; font-variant-numeric: tabular-nums; }
+    .kpi-foot { font-size: 11.5px; opacity: 0.82; display: flex; align-items: center; gap: 6px; }
+
+    .energy-main { display: grid; grid-template-columns: 1.65fr 1fr; gap: var(--grid-gap); margin-bottom: var(--grid-gap); }
+    .seg-pills { display: inline-flex; background: var(--glass-sub); border: 1px solid var(--glass-border); border-radius: 999px; padding: 3px; gap: 2px; }
+    .seg-btn { height: 28px; padding: 0 12px; border-radius: 999px; border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .seg-btn.active { background: rgba(255,255,255,0.15); color: var(--ink); }
+    .chart-legend { display: flex; align-items: center; gap: 14px; font-size: 11.5px; color: var(--muted); margin: 10px 0 14px; flex-wrap: wrap; }
+    .leg-sq { width: 9px; height: 9px; border-radius: 2px; background: #2d9d53; display: inline-block; margin-right: 5px; }
+    .leg-ci { width: 9px; height: 9px; border-radius: 50%; background: #ebd06e; display: inline-block; margin-right: 5px; }
+    .bars-stage { height: 186px; position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; }
+    .y-axis { display: flex; flex-direction: column; justify-content: space-between; font-size: 10.5px; color: var(--dim); padding-bottom: 20px; }
+    .bars-plot { display: flex; flex-direction: column; justify-content: flex-end; position: relative; }
+    .bars-row { height: 162px; display: grid; grid-template-columns: repeat(22, 1fr); gap: 4px; align-items: end; border-bottom: 1px solid var(--glass-border); padding-bottom: 2px; }
+    .hr-pair { height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; cursor: pointer; border-radius: 4px; }
+    .hr-pair:hover, .hr-pair.hi-bar { background: rgba(255,255,255,0.09); }
+    .b-used { width: 6px; border-radius: 3px 3px 0 0; background: #2e9a52; transform-origin: bottom; }
+    .b-solar { width: 6px; border-radius: 3px 3px 0 0; background: #ebd06e; transform-origin: bottom; }
+    .x-axis { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--dim); padding: 5px 14px 0 4px; }
+    .chart-tip { position: absolute; top: -6px; right: 52px; background: rgba(20,20,18,0.94); border: 1px solid var(--glass-border-strong); border-radius: 10px; padding: 7px 10px; font-size: 11.5px; line-height: 1.4; color: #f6f5f2; z-index: 5; }
+    .solar-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; font-size: 12px; margin-top: 8px; }
+    .solar-stats div { display: flex; justify-content: space-between; color: var(--muted); }
+    .solar-stats b { color: var(--ink); }
+    .where-rows { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .where-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 68px 58px; gap: 12px; align-items: center; font-size: 12.5px; }
+    .where-track { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.09); overflow: hidden; }
+    .where-fill { height: 100%; border-radius: 99px; background: var(--accent); transform-origin: left; }
+
+    /* SETTINGS / APPEARANCE / MEMBERS / DATA */
+    .settings-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--grid-gap); align-items: start; }
+    .set-row { padding: 14px 0; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .set-row:first-child { padding-top: 2px; }
+    .set-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .set-lbl h4 { font-size: 14px; font-weight: 600; }
+    .set-lbl p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .palette-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; width: 100%; }
+    .pal-pill { height: 36px; padding: 0 13px 0 9px; border-radius: 999px; border: 1.5px solid var(--glass-border); background: rgba(255,255,255,0.06); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .pal-pill.active { border-color: var(--accent); background: rgba(255,255,255,0.13); }
+    .pal-dots { display: inline-flex; }
+    .pal-dots i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.25); }
+    .pal-dots i:last-child { margin-left: -4px; }
+    .accent-picker-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+    .accent-swatch { width: 38px; height: 38px; border-radius: 50%; background: var(--accent); border: 2px solid rgba(255,255,255,0.22); }
+    .accent-hex { width: 180px; height: 38px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass-sub); color: var(--ink); font-family: ui-monospace, Consolas, monospace; font-size: 13px; padding: 0 12px; }
+    .preview-btns { display: flex; gap: 10px; margin-top: 14px; }
+    .prev-primary { height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .prev-ghost { height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.08); color: var(--ink); font-family: inherit; font-size: 12.5px; cursor: pointer; }
+    .preview-badges { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+    .p-chip { padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.08); font-size: 11.5px; font-weight: 600; color: var(--accent); }
+    .prev-input { width: 100%; height: 38px; margin-top: 14px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass-sub); color: var(--ink); padding: 0 12px; font-family: inherit; font-size: 13px; }
+    .prev-bar { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.1); margin-top: 14px; overflow: hidden; }
+    .prev-bar i { display: block; width: 68%; height: 100%; background: var(--accent); }
+    .prev-mini-bars { margin-top: 16px; height: 66px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; }
+    .prev-mini-bars span { display: block; border-radius: 6px; background: rgba(255,255,255,0.1); }
+    .prev-mini-bars span.hi { background: var(--accent); }
+
+    /* Bottom Floating Navigation Pill */
+    .bottom-float-pill {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 48px;
+      padding: 5px 6px 5px 10px;
+      border-radius: 999px;
+      background: rgba(24,24,21,0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.48);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      z-index: 12;
+      max-width: calc(100% - 24px);
+    }
+    .bf-tab { height: 36px; padding: 0 15px; border-radius: 999px; border: 0; background: transparent; color: rgba(246,245,242,0.68); font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+    .bf-tab.active { background: rgba(255,255,255,0.14); color: #fff; font-weight: 600; }
+    .bf-dot { width: 5px; height: 5px; border-radius: 50%; background: #ec7b57; }
+    .bf-plus { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 18px; cursor: pointer; margin-left: 4px; }
+
+    /* Universal Glass Inspector Modal (Makes EVERY card & dock icon interactive!) */
+    .glass-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(12,12,10,0.52);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .glass-modal-bg.open { display: flex; }
+    .glass-modal {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(38, 37, 33, 0.92);
+      backdrop-filter: blur(28px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 22px;
+      padding: 22px;
+      color: #f6f5f2;
+      box-shadow: 0 28px 64px rgba(0,0,0,0.55);
+    }
+    .gm-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .gm-head h3 { font-size: 18px; font-weight: 700; }
+    .gm-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; }
+    .gm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gm-tile {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .gm-tile:hover { background: rgba(255,255,255,0.12); border-color: var(--accent); }
+    .gm-tile b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+    .gm-tile span { font-size: 11.5px; color: rgba(246,245,242,0.65); }
+
+    @media (max-width: 980px) {
+      .spatial-wrap { grid-template-columns: 1fr; }
+      .left-dock { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+      .dock-pill { flex-direction: row; width: auto; }
+      .home-grid, .energy-main, .settings-grid { grid-template-columns: 1fr; }
+      .energy-kpis { grid-template-columns: 1fr 1fr; }
+      .bottom-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      body { padding: 10px 10px 32px; }
+      .saf-url { min-width: 0; width: 100%; }
+      .safari-bar { width: 100%; }
+      .hovira-win { padding: 12px 12px 84px; }
+      .ask-box { width: 100%; }
+      .ask-box input, .accent-hex, .prev-input { font-size: 16px; }
+      .mid-pair, .energy-kpis, .gm-grid { grid-template-columns: 1fr; }
+      .player-card { grid-template-columns: 88px minmax(0, 1fr); }
+      .album-img { width: 88px; height: 88px; }
+      .vol-col { display: none; }
+      .lights-body { grid-template-columns: 1fr 94px; gap: 10px; }
+      .where-row { grid-template-columns: 86px minmax(0, 1fr) 62px; }
+      .where-row span:last-child { display: none; }
+      .bf-tab { padding: 0 10px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body data-theme="dark" data-tint="neutral" data-room="living">
+  <div class="room-backdrop" aria-hidden="true"></div>
+
+  <div class="top-stage">
+    <a class="pill-action" href="vitrina.html">← К витрине визуала</a>
+
+    <div class="safari-bar" role="toolbar" aria-label="hovira.home spatial bar">
+      <div class="saf-pill">
+        <button class="saf-btn" type="button" id="safSidebarBtn" aria-label="Toggle compact density" title="Compact / Roomy">◫</button>
+        <button class="saf-btn" type="button" id="safPrevBtn" aria-label="Previous screen">‹</button>
+        <button class="saf-btn" type="button" id="safNextBtn" aria-label="Next screen">›</button>
+      </div>
+      <div class="saf-pill saf-url">
+        <span class="saf-aa">AA</span>
+        <span class="saf-domain"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.72"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> <b>hovira.home</b> <span id="routePath">/home/living</span></span>
+        <button class="saf-btn" type="button" id="safReloadBtn" aria-label="Replay current view animation">↻</button>
+      </div>
+      <div class="saf-pill">
+        <button class="saf-btn" type="button" id="safShareBtn" aria-label="Scenes"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></button>
+        <button class="saf-btn" type="button" id="safPlusBtn" aria-label="All devices">+</button>
+        <button class="saf-btn" type="button" id="safThemeBtn" aria-label="Toggle Light or Dark glass">☀</button>
+      </div>
+    </div>
+
+    <button class="pill-action play-demo" type="button" id="playHoviraReelBtn">▶ Проиграть анимации из видео</button>
+  </div>
+
+  <div class="camera-rig" id="hoviraRig">
+    <div class="spatial-wrap">
+      <!-- Left Vertical Spatial Dock (Every single button works!) -->
+      <aside class="left-dock" aria-label="Primary navigation">
+        <div class="dock-pill">
+          <button class="dock-btn active" type="button" data-dock="home" data-tip="Home" aria-label="Home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></button>
+          <button class="dock-btn" type="button" data-dock="energy" data-tip="Energy" aria-label="Energy"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></button>
+          <button class="dock-btn" type="button" data-dock="alerts" data-tip="Alerts (3)" aria-label="Alerts"><span class="dock-dot"></span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+          <button class="dock-btn" type="button" data-dock="scenes" data-tip="Scenes" aria-label="Scenes"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></button>
+        </div>
+        <div class="dock-pill">
+          <button class="dock-btn" type="button" data-dock="devices" data-tip="14 Devices" aria-label="All Devices"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a6 6 0 0 1-12 0V8z"/></svg></button>
+          <button class="dock-btn" type="button" data-dock="climate" data-tip="Climate" aria-label="Climate"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></button>
+          <button class="dock-btn" type="button" data-dock="security" data-tip="CCTV Wall" aria-label="Security"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></button>
+          <button class="dock-btn" type="button" data-dock="appearance" data-tip="Appearance" aria-label="Appearance settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+        </div>
+      </aside>
+
+      <!-- Main Glass Window -->
+      <main class="hovira-win" id="hoviraWin">
+        <header class="win-header">
+          <div class="house-id" id="houseProfileBtn" title="Home details">
+            <img class="house-photo" src="assets/hovira/house_thumb.webp" alt="My House" />
+            <div class="house-meta">
+              <h1>My House</h1>
+              <p><span class="pin-dot"></span> Fremantle, WA</p>
+            </div>
+          </div>
+
+          <div class="header-right">
+            <form class="ask-box" id="askForm">
+              <span class="ask-orb">◎</span>
+              <input type="text" id="askInput" placeholder="Ask Hovira..." aria-label="Ask Hovira" />
+              <span style="color:var(--muted);display:inline-flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span>
+            </form>
+
+            <button class="kw-pill" type="button" id="kwHeaderBtn" title="Open Energy Overview">
+              <span style="color:#ebd06e;display:inline-flex"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span id="liveKwText">3.82 kW</span>
+            </button>
+
+            <button class="saf-btn" type="button" id="quickAppearanceBtn" aria-label="Open Appearance">☰</button>
+
+            <button class="user-chip" type="button" id="userChipBtn">
+              <img class="user-photo" src="assets/hovira/avatar_elias.webp" alt="Elias" />
+              <span>Hi, <b>Elias</b> ⌄</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- VIEW 1: HOME (Living Room / Kitchen / Bed Room) -->
+        <section class="view-pane active" id="paneHome">
+          <div class="home-grid">
+            <!-- Left Primary Card -->
+            <div class="g-card anim-card" id="roomPrimaryCard">
+              <!-- Living Room AC Dial (1:1 Frame #06, animates 16° -> 21°!) -->
+              <div id="subLivingPrimary">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">Air Conditioner</div>
+                    <div class="card-sub">Living Room</div>
+                  </div>
+                  <button class="h-toggle on" type="button" id="acToggle" aria-label="Toggle AC"><i></i></button>
+                </div>
+
+                <div class="ac-dial-wrap">
+                  <svg id="acDialSvg" width="224" height="198" viewBox="0 0 220 196" style="cursor:pointer">
+                    <defs>
+                      <linearGradient id="acArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="52%" stop-color="#93a89c"/>
+                        <stop offset="100%" stop-color="#b68a52"/>
+                      </linearGradient>
+                    </defs>
+                    <text x="110" y="20" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11">23°</text>
+                    <circle cx="110" cy="108" r="64" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+                    <path d="M 55 156 A 74 74 0 1 1 165 156" fill="none" stroke="url(#acArcGrad)" stroke-width="8" stroke-linecap="round"/>
+                    <circle id="acKnob" cx="68" cy="54" r="7" fill="#ffffff" stroke="#38bdf8" stroke-width="3.5"/>
+                    <text x="110" y="84" text-anchor="middle" fill="currentColor" opacity="0.55" font-size="9.5" letter-spacing="1.2">ROOM TEMP</text>
+                    <text id="acTempText" x="110" y="120" text-anchor="middle" fill="currentColor" font-size="42" font-weight="700">21°</text>
+                    <text x="110" y="142" text-anchor="middle" fill="currentColor" opacity="0.55" font-size="11">Now 23.5°</text>
+                    <text x="48" y="176" text-anchor="middle" fill="currentColor" opacity="0.55" font-size="11">16°</text>
+                    <text x="172" y="176" text-anchor="middle" fill="currentColor" opacity="0.55" font-size="11">30°</text>
+                  </svg>
+                </div>
+
+                <div class="ac-modes">
+                  <button class="ac-mode-btn active" type="button" data-acmode="cooling"><span>❄</span><span>Cooling</span></button>
+                  <button class="ac-mode-btn" type="button" data-acmode="heating"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg><span>Heating</span></button>
+                  <button class="ac-mode-btn" type="button" data-acmode="airflow"><span>≈</span><span>Airflow</span></button>
+                </div>
+              </div>
+
+              <!-- Kitchen / Bedroom Vertical Light Tank (1:1 Frame #11) -->
+              <div id="subKitchenPrimary" style="display:none">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title" id="primaryLightTitle">Kitchen Lights</div>
+                    <div class="card-sub" id="primaryLightRoom">Kitchen</div>
+                  </div>
+                  <button class="h-toggle on" type="button" id="lightMasterToggle" aria-label="Toggle lights"><i></i></button>
+                </div>
+
+                <div class="lights-body">
+                  <div class="light-tank" id="lightTank" role="slider" aria-label="Light brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" tabindex="0">
+                    <div class="light-fill" id="lightFill"></div>
+                    <div class="light-pct" id="lightPct">90%</div>
+                    <div class="light-bulb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></div>
+                  </div>
+
+                  <div class="tone-list">
+                    <button class="tone-btn" type="button" data-tone="warm"><span class="tone-dot" style="background:#ebaa49"></span> Warm</button>
+                    <button class="tone-btn active" type="button" data-tone="soft"><span class="tone-dot" style="background:#f3e3c6"></span> Soft</button>
+                    <button class="tone-btn" type="button" data-tone="cool"><span class="tone-dot" style="background:#dcecff"></span> Cool</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Stack: Media Player + 2 Pastel Device Cards -->
+            <div class="right-stack">
+              <div class="g-card player-card anim-card">
+                <img class="album-img" src="assets/hovira/album_harbour.webp" alt="Harbour Lights album cover" />
+                <div style="min-width:0">
+                  <div class="album-tag"><span>Album</span><span class="album-badge">◎</span><b style="color:var(--ink)">HARBOUR LIGHTS</b></div>
+                  <div class="track-title" id="trackTitle">Tidewater (feat. Ines Calder)</div>
+                  <div class="track-artist" id="trackArtist">Kofi Mensah · on Orba Mini</div>
+                  <div class="transport-row">
+                    <button class="tr-btn" type="button" id="trRepeat" aria-label="Repeat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+                    <button class="tr-btn" type="button" id="trPrev" aria-label="Previous"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><rect x="5" y="4" width="2.4" height="16" rx="1"/></svg></button>
+                    <button class="tr-play" type="button" id="trPlay" aria-label="Play or pause"><span id="playGlyph" style="display:inline-flex"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></span></button>
+                    <button class="tr-btn" type="button" id="trNext" aria-label="Next"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="16.6" y="4" width="2.4" height="16" rx="1"/></svg></button>
+                    <button class="tr-btn" type="button" id="trShuffle" aria-label="Shuffle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></button>
+                  </div>
+                  <div class="scrub-row">
+                    <span id="trackElapsed">1:21</span>
+                    <div class="scrub-bar" id="scrubBar"><div class="scrub-fill" id="scrubFill"></div></div>
+                    <span id="trackRemain">-2:12</span>
+                  </div>
+                </div>
+                <div class="vol-col">
+                  <span class="eq-bars" id="eqBars"><i></i><i></i><i></i></span>
+                  <div class="vol-track" id="volTrack"><div class="vol-fill" id="volFill"></div><div class="vol-knob" id="volKnob"></div></div>
+                </div>
+              </div>
+
+              <div class="mid-pair">
+                <!-- Mint Device Card (4K Orba Mini in Living Room / Dishwasher Ring in Kitchen!) -->
+                <div class="g-card mint-card anim-card clickable-card" id="mintDeviceCard">
+                  <div class="card-head">
+                    <div>
+                      <div class="card-title" id="mintTitle">Orba Mini</div>
+                      <div class="card-sub" id="mintSub">Living Room</div>
+                    </div>
+                    <button class="h-toggle dark-on on" type="button" id="mintToggle" aria-label="Toggle device"><i></i></button>
+                  </div>
+
+                  <div class="device-3d-center" id="mintVisualSlot"></div>
+
+                  <div class="pastel-foot">
+                    <span id="mintFootLabel" style="display:inline-flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>85%</span>
+                    <button class="round-mini-btn" type="button" id="mintActionBtn" aria-label="Device mode" style="display:inline-flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg></button>
+                  </div>
+                </div>
+
+                <!-- Coral Device Card (4K Breeze Purifier 4 in Living Room / Fridge 3° in Kitchen!) -->
+                <div class="g-card coral-card anim-card clickable-card" id="coralDeviceCard">
+                  <div class="card-head">
+                    <div>
+                      <div class="card-title" id="coralTitle">Breeze Purifier 4</div>
+                      <div class="card-sub" id="coralSub">Living Room</div>
+                    </div>
+                    <button class="h-toggle dark-on on" type="button" id="coralToggle" aria-label="Toggle purifier or fridge"><i></i></button>
+                  </div>
+
+                  <div id="coralVisualSlot"></div>
+
+                  <div class="pastel-foot" id="coralFootBar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: 3D Weather + Toggles + Real Photo CCTV -->
+          <div class="bottom-row">
+            <div class="g-card weather-card anim-card" id="weatherCardBtn">
+              <img class="weather-3d-img" src="assets/hovira/weather_3d.webp" alt="Sun and cloud" />
+              <div style="flex:1">
+                <div class="weather-temp"><span id="weatherDegVal">27</span>° <small>/ 18°</small></div>
+                <div class="weather-loc">Temperature outside · Fremantle</div>
+              </div>
+              <span style="color:var(--muted);font-size:14px">ⓘ</span>
+            </div>
+
+            <div class="mini-toggles anim-card">
+              <div class="plug-card active-plug" id="plugCardA">
+                <div class="plug-top">
+                  <span id="plugStateA">On</span>
+                  <button class="h-toggle dark-on on" type="button" id="plugBtnA" aria-label="Toggle plug A"><i></i></button>
+                </div>
+                <div class="plug-name" id="plugNameA">Home Wi-Fi</div>
+              </div>
+              <div class="plug-card" id="plugCardB">
+                <div class="plug-top">
+                  <span id="plugStateB">Off</span>
+                  <button class="h-toggle" type="button" id="plugBtnB" aria-label="Toggle plug B"><i></i></button>
+                </div>
+                <div class="plug-name" id="plugNameB">Television</div>
+              </div>
+            </div>
+
+            <div class="g-card cctv-card anim-card" id="cctvCardBtn">
+              <img class="cctv-photo" id="cctvImg" src="assets/hovira/cctv_01.webp" alt="CCTV feed" />
+              <div class="cctv-shade"></div>
+              <div class="cctv-top">
+                <span class="cctv-pill"><i class="rec-dot"></i> <span id="cctvName">CCTV 01</span></span>
+              </div>
+              <div class="cctv-bot">
+                <span id="cctvClock">18:20:19</span>
+                <span id="cctvLoc">Courtyard</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ENERGY (/energy + By device + Bills!) -->
+        <section class="view-pane" id="paneEnergy">
+          <div class="sec-head-row">
+            <div>
+              <h2>Energy</h2>
+              <p>Drawing <span id="energySubKw">3.82 kW</span> right now · tariff $0.31/kWh</p>
+            </div>
+            <button class="csv-btn" type="button" id="exportCsvBtn">↓ Export CSV</button>
+          </div>
+
+          <div class="energy-kpis">
+            <div class="kpi-card anim-card" style="background:var(--deep-green);color:#fff" data-modal-kind="energy-live">
+              <div class="kpi-top">⚡ Using now</div>
+              <div class="kpi-val"><span id="kpiUsingNum">3.82</span> kW</div>
+              <div class="kpi-foot"><span class="rec-dot"></span> live · 14 devices drawing</div>
+            </div>
+            <div class="kpi-card anim-card" style="background:var(--mint-card);color:var(--mint-ink)" data-modal-kind="energy-used">
+              <div class="kpi-top">◎ Used today</div>
+              <div class="kpi-val"><span id="kpiUsedNum">14.3</span> kWh</div>
+              <div class="kpi-foot">↓ 2.0 kWh vs yesterday by now</div>
+            </div>
+            <div class="kpi-card anim-card" style="background:var(--solar-card);color:var(--solar-ink)" data-modal-kind="energy-solar">
+              <div class="kpi-top">☀ Solar today</div>
+              <div class="kpi-val"><span id="kpiSolarNum">20.8</span> kWh</div>
+              <div class="kpi-foot">100% of what the home used</div>
+            </div>
+            <div class="kpi-card anim-card" style="background:var(--coral-card);color:var(--coral-ink)" data-modal-kind="energy-bill">
+              <div class="kpi-top">$ November so far</div>
+              <div class="kpi-val">$<span id="kpiBillNum">81</span></div>
+              <div class="kpi-foot">On track for $101 of $190</div>
+            </div>
+          </div>
+
+          <div id="energyOverviewSub">
+            <div class="energy-main">
+              <div class="g-card anim-card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">Used and made</div>
+                    <div class="card-sub" id="chartPeriodSub">Each hour today, kWh</div>
+                  </div>
+                  <div class="seg-pills">
+                    <button class="seg-btn active" type="button" data-erange="day">Day</button>
+                    <button class="seg-btn" type="button" data-erange="week">Week</button>
+                    <button class="seg-btn" type="button" data-erange="month">Month</button>
+                  </div>
+                </div>
+                <div class="chart-legend">
+                  <span><i class="leg-sq"></i>Used</span>
+                  <span><i class="leg-ci"></i>Solar</span>
+                  <span>Tariff $0.31/kWh · peak 17:00-21:00</span>
+                </div>
+                <div class="bars-stage">
+                  <div class="y-axis"><span>2.7</span><span>1.3</span><span>0.0</span></div>
+                  <div class="bars-plot">
+                    <div class="chart-tip" id="chartTip">
+                      <b id="tipHour">18:00</b><br/>Used <span id="tipUsed">2.1</span><br/>Solar <span id="tipSolar">0.7</span>
+                    </div>
+                    <div class="bars-row" id="energyBarsRow"></div>
+                    <div class="x-axis"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="g-card anim-card" style="display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                  <div class="card-title">Solar</div>
+                  <div class="card-sub">Today</div>
+                </div>
+                <div style="display:flex;justify-content:center;margin:8px 0">
+                  <svg width="136" height="136" viewBox="0 0 136 136">
+                    <circle cx="68" cy="68" r="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="11"/>
+                    <circle id="solarDonutArc" cx="68" cy="68" r="50" fill="none" stroke="#ebd06e" stroke-width="11" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="163.36" transform="rotate(-90 68 68)"/>
+                    <text x="68" y="66" text-anchor="middle" fill="currentColor" font-size="20" font-weight="700">48%</text>
+                    <text x="68" y="83" text-anchor="middle" fill="currentColor" opacity="0.58" font-size="10.5">used at home</text>
+                  </svg>
+                </div>
+                <div class="solar-stats">
+                  <div><span>Made</span><b>20.8 kWh</b></div>
+                  <div><span>Sold back</span><b>10.9 kWh</b></div>
+                  <div><span>Bought</span><b>4.4 kWh</b></div>
+                  <div><span>Peak hour</span><b>18:00</b></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="g-card anim-card">
+              <div class="card-title">Where it went</div>
+              <div class="card-sub">November so far, by room</div>
+              <div class="where-rows" id="energyWhereRows"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: SETTINGS (/settings/appearance + Members + Data!) -->
+        <section class="view-pane" id="paneAppearance">
+          <div class="sec-head-row">
+            <div>
+              <h2 id="settingsHeadTitle">Settings</h2>
+              <p id="settingsHeadSub">Your home, its people, and how Hovira looks</p>
+            </div>
+          </div>
+
+          <div class="settings-grid" id="appearanceSubView">
+            <div class="g-card anim-card">
+              <div class="set-row">
+                <div class="set-lbl"><h4>Theme</h4><p>Light glass by day, dark glass by night</p></div>
+                <div class="seg-pills" id="themeSeg">
+                  <button class="seg-btn" type="button" data-theme-val="light">☀ Light</button>
+                  <button class="seg-btn active" type="button" data-theme-val="dark">☾ Dark</button>
+                  <button class="seg-btn" type="button" data-theme-val="system">◫ System</button>
+                </div>
+              </div>
+
+              <div class="set-row" style="flex-direction:column;align-items:flex-start">
+                <div class="set-lbl"><h4>Palette</h4></div>
+                <div class="palette-row">
+                  <button class="pal-pill" type="button" data-pal="hovira" data-hex="#2d6cdf"><span class="pal-dots"><i style="background:#2d6cdf"></i><i style="background:#5eead4"></i></span> Hovira</button>
+                  <button class="pal-pill" type="button" data-pal="harbour" data-hex="#0f7f86"><span class="pal-dots"><i style="background:#0f7f86"></i><i style="background:#8be9ee"></i></span> Harbour</button>
+                  <button class="pal-pill" type="button" data-pal="ember" data-hex="#c4501f"><span class="pal-dots"><i style="background:#c4501f"></i><i style="background:#f4c152"></i></span> Ember</button>
+                  <button class="pal-pill active" type="button" data-pal="grove" data-hex="#2c7a47"><span class="pal-dots"><i style="background:#2c7a47"></i><i style="background:#b8e986"></i></span> Grove</button>
+                  <button class="pal-pill" type="button" data-pal="slate" data-hex="#5c6f84"><span class="pal-dots"><i style="background:#5c6f84"></i><i style="background:#ec9780"></i></span> Slate</button>
+                </div>
+              </div>
+
+              <div class="set-row" style="flex-direction:column;align-items:flex-start">
+                <div class="set-lbl"><h4>Accent</h4></div>
+                <div class="accent-picker-row">
+                  <span class="accent-swatch" id="accentSwatch"></span>
+                  <input class="accent-hex" type="text" id="accentHexInput" value="#2c7a47" aria-label="Accent HEX" />
+                </div>
+                <p style="font-size:11.5px;color:var(--muted);margin-top:6px">Buttons, the active pill and links use it</p>
+              </div>
+
+              <div class="set-row">
+                <div class="set-lbl"><h4>Glass tint</h4><p>The colour of the window and its cards</p></div>
+                <div class="seg-pills" id="tintSeg">
+                  <button class="seg-btn active" type="button" data-tint-val="neutral">Neutral</button>
+                  <button class="seg-btn" type="button" data-tint-val="cool">Cool</button>
+                  <button class="seg-btn" type="button" data-tint-val="warm">Warm</button>
+                </div>
+              </div>
+
+              <div class="set-row">
+                <div class="set-lbl"><h4>Roundness</h4><p>Cards, buttons and fields</p></div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <input type="range" id="roundRange" min="10" max="30" value="18" style="accent-color:var(--accent);width:140px" aria-label="Roundness" />
+                  <span id="roundLabel" style="font-size:12px;color:var(--muted)">18px</span>
+                </div>
+              </div>
+
+              <div class="set-row">
+                <div class="set-lbl"><h4>Density</h4><p>Roomy, like the default</p></div>
+                <div class="seg-pills" id="densitySeg">
+                  <button class="seg-btn active" type="button" data-density-val="comfortable">Comfortable</button>
+                  <button class="seg-btn" type="button" data-density-val="compact">Compact</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="g-card anim-card">
+              <div class="card-title">Preview</div>
+              <div class="card-sub">Built from the live tokens</div>
+              <div class="preview-btns">
+                <button class="prev-primary" type="button">Primary</button>
+                <button class="prev-ghost" type="button">Button</button>
+              </div>
+              <div class="preview-badges">
+                <span class="p-chip">• Active</span>
+                <span class="p-chip">• Online</span>
+                <button class="h-toggle on" type="button" id="previewToggle" aria-label="Preview toggle"><i></i></button>
+              </div>
+              <input class="prev-input" type="text" value="A text field" aria-label="Sample text" />
+              <div class="prev-bar"><i></i></div>
+              <div class="prev-mini-bars">
+                <span style="height:34%"></span><span style="height:56%"></span><span style="height:44%"></span>
+                <span class="hi" style="height:78%"></span><span style="height:50%"></span><span style="height:60%"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="settingsAltSubView" style="display:none"></div>
+        </section>
+
+        <nav class="bottom-float-pill" id="bottomFloatPill" aria-label="Sub-navigation"></nav>
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Glass Modal for Every Dock & Card Detail -->
+  <div class="glass-modal-bg" id="glassModalBg" role="dialog" aria-modal="true">
+    <div class="glass-modal" id="glassModalCard">
+      <div class="gm-head">
+        <h3 id="gmTitle">Smart Scene</h3>
+        <button class="gm-close" type="button" id="gmCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div id="gmBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const state = {
+        section: "home",
+        room: "kitchen", // Default on Kitchen (matches Robert's screenshot), Living Room & Bed Room 1 click / auto-reel!
+        energyTab: "overview",
+        settingsTab: "appearance",
+        brightness: 90,
+        lightOn: true,
+        tone: "soft",
+        acTemp: 21,
+        playing: true,
+        elapsedSec: 81,
+        totalSec: 213,
+        dishPaused: false,
+        fridgeTemp: 3,
+        plugAOn: false,
+        plugBOn: true,
+        palette: "grove",
+        accent: "#2c7a47",
+        theme: "dark",
+        tint: "neutral"
+      };
+
+      let reelTl = null;
+
+      const energySeries = {
+        day: {
+          sub: "Each hour today, kWh",
+          used:  [0.4,0.35,0.3,0.35,0.4,0.5,0.9,1.45,1.3,1.0,0.65,0.85,0.95,0.8,0.75,0.9,1.15,1.85,2.1,0.3,0.0,0.0],
+          solar: [0.0,0.0,0.0,0.0,0.0,0.0,0.3,0.95,1.65,1.85,2.55,2.7,2.75,2.95,2.7,2.35,2.0,1.55,0.7,0.0,0.0,0.0]
+        },
+        week: {
+          sub: "Last 7 days average, kWh",
+          used:  [0.5,0.4,0.4,0.45,0.55,0.7,1.1,1.6,1.4,1.1,0.8,0.9,1.0,0.95,0.9,1.1,1.4,1.95,2.25,1.5,0.9,0.6],
+          solar: [0.0,0.0,0.0,0.0,0.0,0.1,0.45,1.1,1.8,2.1,2.6,2.85,2.9,2.8,2.5,2.1,1.7,1.2,0.5,0.05,0.0,0.0]
+        },
+        month: {
+          sub: "November hourly profile, kWh",
+          used:  [0.45,0.4,0.35,0.35,0.45,0.65,1.0,1.5,1.25,0.95,0.75,0.8,0.9,0.85,0.8,1.05,1.3,1.8,2.05,1.35,0.85,0.55],
+          solar: [0.0,0.0,0.0,0.0,0.0,0.15,0.5,1.2,1.9,2.25,2.7,2.9,3.0,2.85,2.6,2.2,1.8,1.3,0.6,0.1,0.0,0.0]
+        }
+      };
+
+      const whereByTab = {
+        overview: [
+          ["Kitchen", 84, "205 kWh", "$63.62"],
+          ["Living Room", 72, "176 kWh", "$54.64"],
+          ["Bed Room", 32, "73.9 kWh", "$22.91"]
+        ],
+        device: [
+          ["Air Conditioner", 78, "148 kWh", "$45.88"],
+          ["Dishwasher Eco", 56, "94 kWh", "$29.14"],
+          ["Fridge + Freezer", 48, "82 kWh", "$25.42"],
+          ["Kitchen Lights", 24, "38 kWh", "$11.78"]
+        ],
+        bills: [
+          ["November (est.)", 53, "$81 so far", "$190 cap"],
+          ["October Paid", 68, "412 kWh", "$127.72"],
+          ["September Paid", 61, "370 kWh", "$114.70"]
+        ]
+      };
+
+      function animateViewCards(paneSelector) {
+        if (!window.gsap) return;
+        const cards = document.querySelectorAll(`${paneSelector} .anim-card`);
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 12, filter: "blur(8px)", scale: 0.985 },
+          { opacity: 1, y: 0, filter: "blur(0px)", scale: 1, duration: 0.42, stagger: 0.04, ease: "power2.out", clearProps: "filter,transform" }
+        );
+      }
+
+      function animateCounter(elId, fromVal, toVal, decimals = 0, suffix = "") {
+        const el = document.getElementById(elId);
+        if (!el || !window.gsap) return;
+        const obj = { v: fromVal };
+        gsap.to(obj, {
+          v: toVal,
+          duration: 0.75,
+          ease: "power2.out",
+          onUpdate: () => { el.textContent = obj.v.toFixed(decimals) + suffix; }
+        });
+      }
+
+      function renderAcDial(tempVal) {
+        document.getElementById("acTempText").textContent = Math.round(tempVal) + "°";
+        const t = (tempVal - 16) / 14;
+        const deg = -215 + t * 250;
+        const rad = (deg * Math.PI) / 180;
+        const cx = 110 + 74 * Math.cos(rad);
+        const cy = 108 + 74 * Math.sin(rad);
+        const knob = document.getElementById("acKnob");
+        knob.setAttribute("cx", cx.toFixed(1));
+        knob.setAttribute("cy", cy.toFixed(1));
+      }
+
+      function renderLightTank(animate = false) {
+        const tank = document.getElementById("lightTank");
+        const fill = document.getElementById("lightFill");
+        const pct = document.getElementById("lightPct");
+        const shown = state.lightOn ? state.brightness : 0;
+        const toneColors = { warm: "#f2d39e", soft: "#ece0c8", cool: "#ddebf8" };
+        fill.style.background = toneColors[state.tone] || "#ece0c8";
+        tank.classList.toggle("low", shown < 72);
+        document.getElementById("lightMasterToggle").classList.toggle("on", state.lightOn);
+
+        if (animate && window.gsap) {
+          gsap.fromTo(fill, { height: "35%" }, { height: shown + "%", duration: 0.65, ease: "power3.out" });
+          animateCounter("lightPct", 35, shown, 0, "%");
+        } else {
+          fill.style.height = shown + "%";
+          pct.textContent = shown + "%";
+        }
+      }
+
+      function applyRoomView(room, animate = true) {
+        state.room = room;
+        document.body.setAttribute("data-room", room);
+        document.getElementById("routePath").textContent = `/home/${room}`;
+
+        const isLiving = room === "living";
+        document.getElementById("subLivingPrimary").style.display = isLiving ? "block" : "none";
+        document.getElementById("subKitchenPrimary").style.display = isLiving ? "none" : "block";
+
+        const mintSlot = document.getElementById("mintVisualSlot");
+        const coralSlot = document.getElementById("coralVisualSlot");
+        const coralFoot = document.getElementById("coralFootBar");
+
+        if (room === "living") {
+          document.getElementById("mintTitle").textContent = "Orba Mini";
+          document.getElementById("mintSub").textContent = "Living Room";
+          mintSlot.innerHTML = `<img src="assets/hovira/orba_mini.webp" alt="Orba Mini 3D smart speaker" />`;
+          document.getElementById("mintFootLabel").innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>85%`;
+          document.getElementById("mintActionBtn").innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>`;
+
+          document.getElementById("coralTitle").textContent = "Breeze Purifier 4";
+          document.getElementById("coralSub").textContent = "Living Room";
+          coralSlot.innerHTML = `<div class="device-3d-center"><img src="assets/hovira/breeze_purifier.webp" alt="Breeze Purifier 4" /></div>`;
+          coralFoot.innerHTML = `<span>≈ 150 m³/h</span><button class="round-mini-btn" type="button"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></button>`;
+
+          document.getElementById("plugNameA").textContent = "Home Wi-Fi";
+          document.getElementById("plugNameB").textContent = "Television";
+          document.getElementById("cctvImg").src = "assets/hovira/cctv_01.webp";
+          document.getElementById("cctvName").textContent = "CCTV 01";
+          document.getElementById("cctvLoc").textContent = "Courtyard";
+
+          if (animate && window.gsap) {
+            const o = { t: 16 };
+            gsap.to(o, { t: state.acTemp, duration: 0.85, ease: "power2.out", onUpdate: () => renderAcDial(o.t) });
+            animateCounter("weatherDegVal", 19, 27, 0);
+          } else {
+            renderAcDial(state.acTemp);
+          }
+        } else {
+          const isBed = room === "bedroom";
+          document.getElementById("primaryLightTitle").textContent = isBed ? "Bedside Lights" : "Kitchen Lights";
+          document.getElementById("primaryLightRoom").textContent = isBed ? "Bed Room" : "Kitchen";
+
+          document.getElementById("mintTitle").textContent = isBed ? "Humidifier" : "Dishwasher";
+          document.getElementById("mintSub").textContent = isBed ? "Bed Room" : "Kitchen";
+          const pctVal = isBed ? 54 : 62;
+          const offset = ((1 - pctVal / 100) * 238.76).toFixed(1);
+          mintSlot.innerHTML = `
+            <svg width="98" height="98" viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(12,41,21,0.16)" stroke-width="7"/>
+              <circle id="dishRingArc" cx="48" cy="48" r="38" fill="none" stroke="#102b17" stroke-width="7" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="${offset}" transform="rotate(-90 48 48)"/>
+              <text x="48" y="47" text-anchor="middle" fill="#0f2916" font-size="18" font-weight="700">${pctVal}%</text>
+              <text x="48" y="62" text-anchor="middle" fill="#0f2916" opacity="0.72" font-size="10.5" font-weight="600">${isBed ? "Quiet" : "Eco 50°"}</text>
+            </svg>
+          `;
+          document.getElementById("mintFootLabel").innerHTML = isBed ? `<span>◎ Target 55%</span>` : `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg><span>38 min left</span>`;
+          document.getElementById("mintActionBtn").textContent = state.dishPaused ? "▶" : "||";
+
+          document.getElementById("coralTitle").textContent = isBed ? "Heated Floor" : "Fridge";
+          document.getElementById("coralSub").textContent = isBed ? "Bed Room" : "Kitchen";
+          coralSlot.innerHTML = `
+            <div class="fridge-temp" id="fridgeTempVal">${isBed ? "24°" : state.fridgeTemp + "°"}</div>
+            <div class="fridge-note">${isBed ? "Warm floor · until 07:00" : "Fresh food · door closed"}</div>
+          `;
+          coralFoot.innerHTML = `
+            <button class="round-mini-btn" type="button" id="frMinusBtn">-</button>
+            <span>${isBed ? "◷ Night 22°" : "❄ Freezer -18°"}</span>
+            <button class="round-mini-btn" type="button" id="frPlusBtn">+</button>
+          `;
+
+          document.getElementById("plugNameA").textContent = isBed ? "Reading Lamp" : "Kettle";
+          document.getElementById("plugNameB").textContent = isBed ? "Air Diffuser" : "Coffee Machine";
+          document.getElementById("cctvImg").src = "assets/hovira/cctv_03.webp";
+          document.getElementById("cctvName").textContent = "CCTV 03";
+          document.getElementById("cctvLoc").textContent = "Back Door";
+
+          renderLightTank(animate);
+          if (animate && window.gsap) {
+            gsap.fromTo("#dishRingArc", { strokeDashoffset: 238.76 }, { strokeDashoffset: Number(offset), duration: 0.85, ease: "power2.out" });
+          }
+        }
+
+        renderBottomPill();
+        if (animate) animateViewCards("#paneHome");
+      }
+
+      function renderEnergyWhere() {
+        const rows = whereByTab[state.energyTab] || whereByTab.overview;
+        const wrap = document.getElementById("energyWhereRows");
+        wrap.innerHTML = rows.map(([name, w, kwh, cost]) => `
+          <div class="where-row">
+            <span>${name}</span>
+            <div class="where-track"><div class="where-fill" style="width:${w}%"></div></div>
+            <b>${kwh}</b>
+            <span style="color:var(--muted)">${cost}</span>
+          </div>
+        `).join("");
+        if (window.gsap) {
+          gsap.fromTo("#energyWhereRows .where-fill", { scaleX: 0 }, { scaleX: 1, duration: 0.65, stagger: 0.08, ease: "power2.out" });
+        }
+      }
+
+      function renderEnergyBars(rangeKey, animate = true) {
+        const d = energySeries[rangeKey] || energySeries.day;
+        document.getElementById("chartPeriodSub").textContent = d.sub;
+        const row = document.getElementById("energyBarsRow");
+        row.innerHTML = d.used.map((u, hr) => {
+          const s = d.solar[hr] || 0;
+          const uh = Math.max(3, Math.round((u / 3.0) * 154));
+          const sh = s > 0 ? Math.max(3, Math.round((s / 3.0) * 154)) : 0;
+          return `
+            <div class="hr-pair ${hr === 18 ? "hi-bar" : ""}" data-hr="${hr}" data-u="${u.toFixed(1)}" data-s="${s.toFixed(1)}">
+              <div class="b-used" style="height:${uh}px"></div>
+              ${sh > 0 ? `<div class="b-solar" style="height:${sh}px"></div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        row.querySelectorAll(".hr-pair").forEach(el => {
+          el.addEventListener("mouseenter", () => {
+            row.querySelectorAll(".hr-pair").forEach(x => x.classList.remove("hi-bar"));
+            el.classList.add("hi-bar");
+            document.getElementById("tipHour").textContent = String(el.dataset.hr).padStart(2, "0") + ":00";
+            document.getElementById("tipUsed").textContent = el.dataset.u;
+            document.getElementById("tipSolar").textContent = el.dataset.s;
+          });
+        });
+
+        if (animate && window.gsap) {
+          gsap.fromTo("#energyBarsRow .b-used, #energyBarsRow .b-solar", { scaleY: 0 }, { scaleY: 1, duration: 0.55, stagger: 0.014, ease: "back.out(1.2)" });
+          gsap.fromTo("#solarDonutArc", { strokeDashoffset: 314.16 }, { strokeDashoffset: 163.36, duration: 0.9, ease: "power2.out" });
+          animateCounter("kpiUsingNum", 3.12, 3.82, 2);
+          animateCounter("kpiUsedNum", 9.8, 14.3, 1);
+          animateCounter("kpiSolarNum", 14.2, 20.8, 1);
+          animateCounter("kpiBillNum", 59, 81, 0);
+        }
+      }
+
+      function renderSettingsSubView() {
+        const isApp = state.settingsTab === "appearance";
+        document.getElementById("appearanceSubView").style.display = isApp ? "grid" : "none";
+        const alt = document.getElementById("settingsAltSubView");
+        alt.style.display = isApp ? "none" : "block";
+        if (!isApp) {
+          if (state.settingsTab === "members") {
+            alt.innerHTML = `
+              <div class="gm-grid">
+                <div class="g-card"><b>Elias Mercer (Owner)</b><p class="card-sub">Full control · iPhone 16 Pro at home</p></div>
+                <div class="g-card"><b>Clara Mercer (Admin)</b><p class="card-sub">Full control · Arrived 17:40</p></div>
+                <div class="g-card"><b>Leo Mercer (Member)</b><p class="card-sub">Bed Room &amp; Media access</p></div>
+                <div class="g-card"><b>Guest Pass</b><p class="card-sub">Living Room Wi-Fi &amp; Lights only</p></div>
+              </div>`;
+          } else {
+            alt.innerHTML = `
+              <div class="gm-grid">
+                <div class="g-card"><b>Local HomeHub NVMe</b><p class="card-sub">18.4 GB of 256 GB · 100% offline Matter bridge</p></div>
+                <div class="g-card"><b>Encrypted Snapshots</b><p class="card-sub">Last backup today 04:00 · 30 days retained</p></div>
+              </div>`;
+          }
+        }
+      }
+
+      function renderBottomPill() {
+        const nav = document.getElementById("bottomFloatPill");
+        if (state.section === "home") {
+          const rooms = [["living", "Living Room"], ["bedroom", "Bed Room"], ["kitchen", "Kitchen"]];
+          nav.innerHTML = rooms.map(([id, lbl]) => `
+            <button class="bf-tab ${state.room === id ? "active" : ""}" type="button" data-room-btn="${id}">
+              ${lbl}${state.room === id ? '<i class="bf-dot"></i>' : ""}
+            </button>
+          `).join("") + `<button class="bf-plus" type="button" data-open-modal="devices" aria-label="Add or view devices">+</button>`;
+        } else if (state.section === "energy") {
+          const tabs = [["overview", "Overview"], ["device", "By device"], ["bills", "Bills"]];
+          nav.innerHTML = tabs.map(([id, lbl]) => `
+            <button class="bf-tab ${state.energyTab === id ? "active" : ""}" type="button" data-etab-btn="${id}">
+              ${lbl}${state.energyTab === id ? '<i class="bf-dot"></i>' : ""}
+            </button>
+          `).join("") + `<button class="bf-plus" type="button" data-open-modal="csv" aria-label="Export">↓</button>`;
+        } else {
+          const tabs = [["home-back", "Home"], ["members", "Members"], ["appearance", "Appearance"], ["data", "Data"]];
+          nav.innerHTML = tabs.map(([id, lbl]) => `
+            <button class="bf-tab ${state.settingsTab === id ? "active" : ""}" type="button" data-stab-btn="${id}">
+              ${lbl}${state.settingsTab === id ? '<i class="bf-dot"></i>' : ""}
+            </button>
+          `).join("") + `<button class="bf-plus" type="button" data-open-modal="scenes" aria-label="Add">+</button>`;
+        }
+      }
+
+      function setSection(sec, animate = true) {
+        state.section = sec;
+        document.getElementById("paneHome").classList.toggle("active", sec === "home");
+        document.getElementById("paneEnergy").classList.toggle("active", sec === "energy");
+        document.getElementById("paneAppearance").classList.toggle("active", sec === "appearance");
+
+        document.querySelectorAll(".dock-btn[data-dock]").forEach(b => {
+          b.classList.toggle("active", b.dataset.dock === sec);
+        });
+
+        if (sec === "home") {
+          applyRoomView(state.room, animate);
+        } else if (sec === "energy") {
+          document.getElementById("routePath").textContent = "/energy";
+          renderBottomPill();
+          renderEnergyBars("day", animate);
+          renderEnergyWhere();
+          if (animate) animateViewCards("#paneEnergy");
+        } else {
+          document.getElementById("routePath").textContent = "/settings/appearance";
+          renderBottomPill();
+          renderSettingsSubView();
+          if (animate) animateViewCards("#paneAppearance");
+        }
+      }
+
+      // Modal Inspector for Every Card & Dock Button!
+      const modalBg = document.getElementById("glassModalBg");
+      function openGlassModal(kind) {
+        const title = document.getElementById("gmTitle");
+        const body = document.getElementById("gmBody");
+        if (kind === "alerts") {
+          title.textContent = "Notifications & Live Events";
+          body.innerHTML = `<div class="gm-grid">
+            <div class="gm-tile"><b>Dishwasher 62%</b><span>Eco 50° · 38 min remaining</span></div>
+            <div class="gm-tile"><b>Solar Surplus</b><span>Exporting 1.9 kW to Fremantle grid</span></div>
+            <div class="gm-tile"><b>Back Door Locked</b><span>Auto-locked at 18:00</span></div>
+            <div class="gm-tile"><b>Breeze Purifier 4</b><span>Filter life 88% · PM2.5 = 4 µg/m³</span></div>
+          </div>`;
+        } else if (kind === "scenes") {
+          title.textContent = "Smart Home Scenes (Click to Activate)";
+          body.innerHTML = `<div class="gm-grid">
+            <div class="gm-tile" data-run-scene="warm"><b>● Evening Warmth</b><span>Kitchen 75% Warm · Harbour Lights playing</span></div>
+            <div class="gm-tile" data-run-scene="cool"><b>☀ Crisp Daylight</b><span>Lights 100% Cool · AC 20° Cooling</span></div>
+            <div class="gm-tile" data-run-scene="cinema"><b>▶ Cinema Night</b><span>Lights 15% · Television On · Blinds closed</span></div>
+            <div class="gm-tile" data-run-scene="eco"><b>⚡ Solar Eco</b><span>AC 24° · Kettle Off · Export priority</span></div>
+          </div>`;
+        } else if (kind === "devices") {
+          title.textContent = "All 14 Connected Matter Devices";
+          body.innerHTML = `<div class="gm-grid">
+            <div class="gm-tile" data-go-room="living"><b>Air Conditioner · 21°</b><span>Living Room · Cooling 1.15 kW</span></div>
+            <div class="gm-tile" data-go-room="living"><b>Orba Mini · 85%</b><span>Living Room · Playing Tidewater</span></div>
+            <div class="gm-tile" data-go-room="kitchen"><b>Kitchen Lights · ${state.brightness}%</b><span>Kitchen · ${state.tone} white</span></div>
+            <div class="gm-tile" data-go-room="kitchen"><b>Dishwasher · 62%</b><span>Kitchen · Eco 50°</span></div>
+            <div class="gm-tile" data-go-room="kitchen"><b>Fridge · ${state.fridgeTemp}° / -18°</b><span>Kitchen · Door closed</span></div>
+            <div class="gm-tile" data-go-room="bedroom"><b>Bedside &amp; Floor · 24°</b><span>Bed Room · Quiet schedule</span></div>
+          </div>`;
+        } else if (kind === "security") {
+          title.textContent = "Perimeter Security · 2 Live Feeds";
+          body.innerHTML = `<div class="gm-grid">
+            <div class="gm-tile"><img src="assets/hovira/cctv_01.webp" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:6px"/><b>CCTV 01 · Courtyard</b><span>Motion clear · HD 60fps</span></div>
+            <div class="gm-tile"><img src="assets/hovira/cctv_03.webp" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px;margin-bottom:6px"/><b>CCTV 03 · Back Door</b><span>Locked · IR Night Vision</span></div>
+          </div>`;
+        } else if (kind === "climate") {
+          title.textContent = "Fremantle WA · Microclimate";
+          body.innerHTML = `<div class="gm-grid">
+            <div class="gm-tile"><b>Outside · 27° / 18°</b><span>Sea breeze 14 km/h WSW · Humidity 48%</span></div>
+            <div class="gm-tile"><b>Indoor Air · AQI 14</b><span>Living 21.0° · Kitchen 22.0° · Bed 21.5°</span></div>
+          </div>`;
+        } else {
+          title.textContent = "Device Telemetry";
+          body.innerHTML = `<div class="gm-tile"><b>Matter Over Thread · Online</b><span>Latency 8 ms · Firmware 2.4.1 up to date</span></div>`;
+        }
+        modalBg.classList.add("open");
+        if (window.gsap) gsap.fromTo("#glassModalCard", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "power2.out" });
+      }
+      document.getElementById("gmCloseBtn").addEventListener("click", () => modalBg.classList.remove("open"));
+      modalBg.addEventListener("click", e => {
+        if (e.target === modalBg) modalBg.classList.remove("open");
+        const sc = e.target.closest("[data-run-scene]");
+        if (sc) {
+          const v = sc.dataset.runScene;
+          if (v === "warm") { state.brightness = 75; state.tone = "warm"; setSection("home"); applyRoomView("kitchen"); }
+          if (v === "cool") { state.brightness = 100; state.tone = "cool"; state.acTemp = 20; setSection("home"); applyRoomView("living"); }
+          if (v === "cinema") { state.brightness = 15; state.plugBOn = true; setSection("home"); applyRoomView("living"); }
+          if (v === "eco") { state.acTemp = 24; setSection("energy"); }
+          modalBg.classList.remove("open");
+        }
+        const gr = e.target.closest("[data-go-room]");
+        if (gr) { setSection("home"); applyRoomView(gr.dataset.goRoom); modalBg.classList.remove("open"); }
+      });
+
+      // Palette & Theme Live Setters
+      function applyPalette(palKey, hexVal) {
+        state.palette = palKey;
+        state.accent = hexVal;
+        document.documentElement.style.setProperty("--accent", hexVal);
+        document.getElementById("accentSwatch").style.background = hexVal;
+        document.getElementById("accentHexInput").value = hexVal;
+        document.querySelectorAll(".pal-pill").forEach(p => p.classList.toggle("active", p.dataset.pal === palKey));
+      }
+      function applyTheme(tVal) {
+        state.theme = tVal;
+        document.body.setAttribute("data-theme", tVal === "light" ? "light" : "dark");
+        document.querySelectorAll("#themeSeg .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.themeVal === tVal));
+      }
+
+      // FULL 07.MP4 GUIDED SHOWREEL WITH CAMERA ZOOMS & LIVE TRANSITIONS!
+      function playFullVideoReel() {
+        if (reelTl) { reelTl.kill(); reelTl = null; }
+        const rig = document.getElementById("hoviraRig");
+        gsap.set(rig, { scale: 1, x: 0, y: 0 });
+        applyPalette("grove", "#2c7a47");
+        setSection("home", true);
+        applyRoomView("living", true);
+
+        const tl = gsap.timeline({ onComplete: () => { reelTl = null; } });
+        reelTl = tl;
+
+        tl.to({}, { duration: 1.4 })
+          // Switch to Kitchen (blur reveal + 90% tank fill)
+          .call(() => applyRoomView("kitchen", true))
+          .to({}, { duration: 0.9 })
+          // Camera zooms into Kitchen Lights Warm / Soft / Cool (just like 3.0s..4.5s in 07.mp4!)
+          .to(rig, { scale: 1.28, x: 160, y: 40, duration: 0.7, ease: "power2.inOut" })
+          .call(() => { state.tone = "warm"; renderLightTank(false); })
+          .to({}, { duration: 0.55 })
+          .call(() => { state.tone = "soft"; renderLightTank(false); })
+          .to(rig, { scale: 1, x: 0, y: 0, duration: 0.65, ease: "power2.inOut" })
+          // Switch to Energy (staggered bar wave + counters!)
+          .call(() => setSection("energy", true))
+          .to({}, { duration: 1.3 })
+          .to(rig, { scale: 1.22, x: 110, y: -30, duration: 0.65, ease: "power2.inOut" })
+          .to({}, { duration: 0.9 })
+          .to(rig, { scale: 1, x: 0, y: 0, duration: 0.6, ease: "power2.inOut" })
+          // Switch to Appearance & cycle Harbour -> Ember -> Grove!
+          .call(() => setSection("appearance", true))
+          .to(rig, { scale: 1.18, x: 90, y: 10, duration: 0.65, ease: "power2.inOut" })
+          .call(() => applyPalette("harbour", "#0f7f86"))
+          .to({}, { duration: 0.75 })
+          .call(() => applyPalette("ember", "#c4501f"))
+          .to({}, { duration: 0.75 })
+          .call(() => applyPalette("grove", "#2c7a47"))
+          .to(rig, { scale: 1, x: 0, y: 0, duration: 0.65, ease: "power2.inOut" })
+          .to({}, { duration: 0.5 })
+          .call(() => { setSection("home", true); applyRoomView("kitchen", true); });
+      }
+
+      document.getElementById("playHoviraReelBtn").addEventListener("click", playFullVideoReel);
+      document.getElementById("safReloadBtn").addEventListener("click", () => setSection(state.section, true));
+
+      // Dock Clicks (ALL 8 WORK!)
+      document.querySelectorAll(".dock-btn[data-dock]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const d = btn.dataset.dock;
+          if (d === "home" || d === "energy" || d === "appearance") setSection(d, true);
+          else openGlassModal(d);
+        });
+      });
+
+      // Card Clicks & Controls
+      document.getElementById("weatherCardBtn").addEventListener("click", () => openGlassModal("climate"));
+      document.getElementById("cctvCardBtn").addEventListener("click", () => openGlassModal("security"));
+      document.getElementById("houseProfileBtn").addEventListener("click", () => openGlassModal("devices"));
+      document.getElementById("userChipBtn").addEventListener("click", () => { state.settingsTab = "members"; setSection("appearance", true); });
+      document.getElementById("kwHeaderBtn").addEventListener("click", () => setSection("energy", true));
+      document.getElementById("quickAppearanceBtn").addEventListener("click", () => { state.settingsTab = "appearance"; setSection("appearance", true); });
+      document.getElementById("safShareBtn").addEventListener("click", () => openGlassModal("scenes"));
+      document.getElementById("safPlusBtn").addEventListener("click", () => openGlassModal("devices"));
+      document.getElementById("safThemeBtn").addEventListener("click", () => applyTheme(state.theme === "light" ? "dark" : "light"));
+
+      document.querySelectorAll("[data-modal-kind]").forEach(c => c.addEventListener("click", () => openGlassModal("devices")));
+
+      // Light Tank Drag
+      const lightTank = document.getElementById("lightTank");
+      let dragL = false;
+      function setLightY(clientY) {
+        const r = lightTank.getBoundingClientRect();
+        state.brightness = Math.max(5, Math.min(100, Math.round((1 - (clientY - r.top) / r.height) * 100)));
+        state.lightOn = true;
+        renderLightTank(false);
+      }
+      lightTank.addEventListener("pointerdown", e => { dragL = true; lightTank.setPointerCapture(e.pointerId); setLightY(e.clientY); });
+      lightTank.addEventListener("pointermove", e => { if (dragL) setLightY(e.clientY); });
+      lightTank.addEventListener("pointerup", () => { dragL = false; });
+      document.getElementById("lightMasterToggle").addEventListener("click", () => { state.lightOn = !state.lightOn; renderLightTank(false); });
+      document.querySelectorAll(".tone-btn").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll(".tone-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        state.tone = b.dataset.tone;
+        renderLightTank(false);
+      }));
+
+      // AC Dial
+      document.getElementById("acDialSvg").addEventListener("click", e => {
+        const r = e.currentTarget.getBoundingClientRect();
+        state.acTemp = (e.clientX - r.left < r.width / 2) ? Math.max(16, state.acTemp - 1) : Math.min(30, state.acTemp + 1);
+        renderAcDial(state.acTemp);
+      });
+      document.querySelectorAll(".ac-mode-btn").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll(".ac-mode-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+      }));
+      document.getElementById("acToggle").addEventListener("click", e => e.currentTarget.classList.toggle("on"));
+
+      // Coral / Mint Delegated Buttons
+      document.getElementById("mintToggle").addEventListener("click", e => { e.stopPropagation(); e.currentTarget.classList.toggle("on"); });
+      document.getElementById("coralToggle").addEventListener("click", e => { e.stopPropagation(); e.currentTarget.classList.toggle("on"); });
+      document.getElementById("mintActionBtn").addEventListener("click", e => {
+        e.stopPropagation();
+        state.dishPaused = !state.dishPaused;
+        e.currentTarget.textContent = state.dishPaused ? "▶" : "||";
+      });
+      document.getElementById("coralDeviceCard").addEventListener("click", e => {
+        if (e.target.closest("#frMinusBtn")) { e.stopPropagation(); state.fridgeTemp = Math.max(1, state.fridgeTemp - 1); const el = document.getElementById("fridgeTempVal"); if (el) el.textContent = state.fridgeTemp + "°"; return; }
+        if (e.target.closest("#frPlusBtn")) { e.stopPropagation(); state.fridgeTemp = Math.min(7, state.fridgeTemp + 1); const el = document.getElementById("fridgeTempVal"); if (el) el.textContent = state.fridgeTemp + "°"; return; }
+      });
+
+      // Plugs
+      ["A", "B"].forEach(k => {
+        document.getElementById("plugCard" + k).addEventListener("click", () => {
+          const key = "plug" + k + "On";
+          state[key] = !state[key];
+          document.getElementById("plugCard" + k).classList.toggle("active-plug", state[key]);
+          document.getElementById("plugBtn" + k).classList.toggle("on", state[key]);
+          document.getElementById("plugBtn" + k).classList.toggle("dark-on", state[key]);
+          document.getElementById("plugState" + k).textContent = state[key] ? "On" : "Off";
+        });
+      });
+
+      // Player
+      const SVG_PAUSE = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
+      const SVG_PLAY = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+      document.getElementById("trPlay").addEventListener("click", () => {
+        state.playing = !state.playing;
+        document.getElementById("playGlyph").innerHTML = state.playing ? SVG_PAUSE : SVG_PLAY;
+        document.getElementById("eqBars").classList.toggle("paused", !state.playing);
+      });
+
+      // Bottom Pill Clicks
+      document.getElementById("bottomFloatPill").addEventListener("click", e => {
+        const rb = e.target.closest("[data-room-btn]");
+        if (rb) { applyRoomView(rb.dataset.roomBtn, true); return; }
+        const eb = e.target.closest("[data-etab-btn]");
+        if (eb) { state.energyTab = eb.dataset.etabBtn; renderBottomPill(); renderEnergyWhere(); return; }
+        const sb = e.target.closest("[data-stab-btn]");
+        if (sb) {
+          if (sb.dataset.stabBtn === "home-back") { setSection("home", true); return; }
+          state.settingsTab = sb.dataset.stabBtn; renderBottomPill(); renderSettingsSubView(); return;
+        }
+        const om = e.target.closest("[data-open-modal]");
+        if (om) openGlassModal(om.dataset.openModal);
+      });
+
+      // Energy Range & Settings Controls
+      document.querySelectorAll("[data-erange]").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-erange]").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderEnergyBars(b.dataset.erange, true);
+      }));
+      document.querySelectorAll(".pal-pill").forEach(b => b.addEventListener("click", () => applyPalette(b.dataset.pal, b.dataset.hex)));
+      document.querySelectorAll("#themeSeg .seg-btn").forEach(b => b.addEventListener("click", () => applyTheme(b.dataset.themeVal)));
+      document.querySelectorAll("#tintSeg .seg-btn").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll("#tintSeg .seg-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        state.tint = b.dataset.tintVal;
+        document.body.setAttribute("data-tint", state.tint);
+      }));
+      document.getElementById("roundRange").addEventListener("input", e => {
+        const px = Number(e.target.value);
+        document.documentElement.style.setProperty("--card-radius", px + "px");
+        document.documentElement.style.setProperty("--win-radius", (px + 6) + "px");
+        document.getElementById("roundLabel").textContent = px + "px";
+      });
+      document.querySelectorAll("#densitySeg .seg-btn").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll("#densitySeg .seg-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        document.body.setAttribute("data-density", b.dataset.densityVal);
+      }));
+      document.getElementById("previewToggle").addEventListener("click", e => e.currentTarget.classList.toggle("on"));
+
+      // Safari History Cycle
+      const pages = ["living", "kitchen", "energy", "appearance"];
+      let pIdx = 0;
+      document.getElementById("safNextBtn").addEventListener("click", () => {
+        pIdx = (pIdx + 1) % pages.length;
+        const p = pages[pIdx];
+        if (p === "living" || p === "kitchen") { setSection("home", true); applyRoomView(p, true); }
+        else setSection(p, true);
+      });
+      document.getElementById("safPrevBtn").addEventListener("click", () => {
+        pIdx = (pIdx + pages.length - 1) % pages.length;
+        const p = pages[pIdx];
+        if (p === "living" || p === "kitchen") { setSection("home", true); applyRoomView(p, true); }
+        else setSection(p, true);
+      });
+
+      setInterval(() => {
+        const now = new Date();
+        const clk = document.getElementById("cctvClock");
+        if (clk) clk.textContent = `18:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+      }, 1000);
+
+      window.__setHoviraRoute = (route, opts = {}) => {
+        if (reelTl) { reelTl.kill(); gsap.set("#hoviraRig", { scale: 1, x: 0, y: 0 }); }
+        if (route === "living" || route === "kitchen" || route === "bedroom") {
+          state.room = route;
+          setSection("home", false);
+          applyRoomView(route, false);
+        } else {
+          setSection(route, false);
+        }
+        if (opts.palette && opts.hex) applyPalette(opts.palette, opts.hex);
+      };
+
+      // Boot on Living Room (exact frame #01-#07 of 07.mp4 with 4K Orba Mini & Purifier + AC sweep!)
+      setSection("home", true);
+      applyRoomView("living", true);
+    })();
+  </script>
+</body>
+</html>

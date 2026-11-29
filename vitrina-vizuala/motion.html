@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Движение без ИИ-шности - Должа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0B0D;
+  --card:#13151C;
+  --line:rgba(255,255,255,.08);
+  --muted:#8b8b93;
+  --acc:#3d7bff;
+  --ease-soft:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#f2f2f4;font-family:Inter,system-ui,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:56px 28px 96px}
+h1{font-size:clamp(34px,5vw,64px);font-weight:800;letter-spacing:-.025em;line-height:1.02}
+.lead{color:var(--muted);max-width:800px;margin-top:16px;font-size:17px}
+nav.jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+nav.jump a{color:#f2f2f4;text-decoration:none;border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-size:14px;transition:background-color .35s var(--ease-soft),border-color .35s var(--ease-soft),transform .35s var(--ease-soft)}
+nav.jump a:hover{background:#1a1c24;border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+section{margin-top:92px}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+.sec-h h2{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.02em}
+.sec-h .src{color:var(--muted);font-size:14px}
+.how{margin-top:18px;color:#c9c9cf;font-size:15px;max-width:940px}
+.how code{background:#171922;padding:2px 6px;border-radius:6px;font-size:13px;color:#e6e8f0}
+
+/* 6 карточек правил с мягким hover */
+.rules{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rules div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;color:#d2d4dc;transition:transform .45s var(--ease-soft),border-color .4s ease,box-shadow .45s var(--ease-soft)}
+.rules div:hover{transform:translateY(-3px);border-color:rgba(61,123,255,.38);box-shadow:0 16px 32px -16px rgba(0,0,0,.65)}
+.rules b{display:block;color:#fff;font-size:13.5px;margin-bottom:4px}
+
+/* Панель управления проигрыванием */
+.ctrl{margin-top:24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{background:#fff;color:#111;border:0;border-radius:999px;padding:11px 22px;font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .35s var(--ease-soft),box-shadow .35s var(--ease-soft)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,255,255,.16)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:#171922;color:#e4e6ee;border:1px solid rgba(255,255,255,.12)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.28);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.btn.ghost.active{background:rgba(61,123,255,.18);border-color:rgba(61,123,255,.55);color:#fff}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.lbl{font-size:13.5px;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.lbl b{color:#fff}
+.lbl em{font-style:normal;font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:#b9bcc8}
+
+/* Сцена «Неделя» */
+.stage{position:relative;aspect-ratio:1/1;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.stage.def{background:linear-gradient(140deg,#6d4dff,#a35cff 55%,#ff7bd0)}
+.stage.ae{background:radial-gradient(80% 60% at 50% 25%,rgba(61,123,255,.14),transparent 70%),#0c0e14}
+.stage .ttl{position:absolute;left:8%;top:7.5%;font-weight:800;font-size:clamp(20px,2.8vw,34px);letter-spacing:-.025em;color:#fff}
+.stage .sub{position:absolute;left:8%;top:calc(7.5% + clamp(28px,3.6vw,42px));font-size:clamp(12px,1.25vw,15px);color:rgba(255,255,255,.65)}
+.stage .cnt{position:absolute;right:8%;top:7.5%;font-weight:900;font-size:clamp(24px,3.2vw,40px);letter-spacing:-.03em;color:#68a0ff;font-variant-numeric:tabular-nums}
+.stage.def .cnt{color:#fff}
+.stage .cnt small{font-size:13px;font-weight:600;color:rgba(255,255,255,.7);margin-left:5px}
+.chart{position:absolute;left:8%;right:8%;bottom:25%;height:42%;display:flex;align-items:flex-end;gap:3.4%}
+.chart i{flex:1;border-radius:11px 11px 4px 4px;transform-origin:50% 100%;background:rgba(255,255,255,.86);position:relative}
+.stage.ae .chart i{background:linear-gradient(180deg,#2d3344,#1f2432);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.stage.ae .chart i.lead{background:linear-gradient(180deg,#6aa6ff,#3d7bff 55%,#2454d8);box-shadow:0 12px 28px -6px rgba(61,123,255,.55),inset 0 1.5px 0 rgba(255,255,255,.45)}
+.days{position:absolute;left:8%;right:8%;bottom:19%;display:flex;gap:3.4%}
+.days span{flex:1;text-align:center;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.58)}
+.ball{position:absolute;width:5.4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff4b8,#ffd34d 55%,#f59e0b);box-shadow:0 6px 16px rgba(255,211,77,.45);left:8%;bottom:71%;z-index:4}
+.stage.def .ball{background:#fff;box-shadow:none}
+.ring{position:absolute;width:7%;aspect-ratio:1;border-radius:50%;border:2px solid #ffd34d;opacity:0;pointer-events:none;z-index:3}
+.rb{position:absolute;left:50%;bottom:5.8%;transform:translateX(-50%);height:10.8%;min-width:36%;border-radius:999px;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:clamp(12px,1.35vw,15.5px);overflow:hidden;white-space:nowrap}
+.stage.ae .rb{background:#1a1e2a;color:#fff;border:1.5px solid #2f3648;box-shadow:0 12px 26px -8px rgba(0,0,0,.6)}
+.rb svg{width:18px;height:18px;flex:none}
+
+/* Сцена Nexo */
+.nx-layout{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:28px;align-items:center;margin-top:24px}
+.nx{position:relative;width:100%;aspect-ratio:1/1;border-radius:26px;overflow:hidden;background:#E8E7ED;box-shadow:0 24px 48px -20px rgba(0,0,0,.65)}
+.nx .ico{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:28px;background:#bdbcc4;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 28px -10px rgba(0,0,0,.2)}
+.nx .ico svg{width:46px;height:46px}
+.nx .up{position:absolute;left:50%;top:50%;height:58px;width:244px;margin:-29px 0 0 -122px;border-radius:999px;background:#FF0033;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:18px;opacity:0;box-shadow:0 16px 32px -10px rgba(255,0,51,.48)}
+.nx .up svg{width:22px;height:22px}
+.nx .cur{position:absolute;width:30px;height:30px;left:72%;top:78%;opacity:0;z-index:6;filter:drop-shadow(0 4px 8px rgba(0,0,0,.28))}
+.nx .click-wave{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:2px solid rgba(255,0,51,.65);opacity:0;z-index:5;pointer-events:none}
+.nx .card{position:absolute;left:12%;right:12%;top:16%;border-radius:20px;background:#fff;box-shadow:0 22px 44px -18px rgba(0,0,0,.32);padding:14px;opacity:0}
+.nx .thumb{height:152px;border-radius:13px;background:linear-gradient(135deg,#2563eb,#60a5fa 55%,#a78bfa);position:relative;overflow:hidden}
+.nx .thumb::after{content:"ДОЛЖА · REELS";position:absolute;left:14px;bottom:12px;font-size:11px;font-weight:800;letter-spacing:.12em;color:#fff;background:rgba(11,11,13,.45);padding:4px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.nx .row{display:flex;gap:12px;margin-top:14px;align-items:center}
+.nx .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#3d7bff,#1d4ed8);flex:none}
+.nx .ln{height:10px;border-radius:6px;background:#dcdbe3}
+.nx .ch{position:absolute;left:14%;right:14%;top:20%;border-radius:24px;background:#202127;color:#fff;padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;box-shadow:0 26px 50px -18px rgba(0,0,0,.55)}
+.nx .ch > *{opacity:0}
+.nx .ch .big{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#3d7bff,#a78bfa);box-shadow:0 12px 26px -8px rgba(61,123,255,.55)}
+.nx .ch h4{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.nx .ch small{color:#9ca0ae;font-size:13px}
+.nx .ch .sub2{background:#fff;color:#111;border-radius:999px;padding:10px 24px;font-weight:700;font-size:14px}
+
+.steps-side{display:flex;flex-direction:column;gap:10px}
+.step-pill{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:14px;transition:border-color .35s ease,background-color .35s ease,transform .35s var(--ease-soft)}
+.step-pill i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.07);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#c9cbd4;flex:none}
+.step-pill b{display:block;font-size:14px;color:#fff}
+.step-pill span{font-size:13px;color:var(--muted)}
+.step-pill.on{border-color:rgba(61,123,255,.6);background:rgba(61,123,255,.11);transform:translateX(4px)}
+.step-pill.on i{background:var(--acc);color:#fff}
+
+.sig{margin-top:72px;font-size:12px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.55);text-align:center}
+.sig::after{content:"";display:block;width:40px;height:1px;background:rgba(255,255,255,.35);margin:8px auto 0}
+
+@media (max-width:920px){
+  .nx-layout{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:36px 16px 80px}
+  .pair{grid-template-columns:1fr}
+  section{margin-top:64px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Движение<br>без «ИИ-шности»</h1>
+  <p class="lead">Интерактивный стенд Должа: сравнение шаблонного пресета с живой анимацией по шести правилам физического веса и разбор многошаговой UI-сцены в духе Nexo на чистом HTML и Web Animations API (с режимом замедленного разбора 0.5x).</p>
+  <nav class="jump">
+    <a href="vitrina.html">← Вся витрина</a>
+    <a href="#rules">Шесть правил</a>
+    <a href="#nexo">Сцена Nexo</a>
+    <a href="palitry.html">Цвета и палитры</a>
+  </nav>
+
+  <section id="rules">
+    <div class="sec-h"><h2>Как у всех и по шести правилам</h2><div class="src">Живое сравнение двух подходов бок о бок</div></div>
+    <p class="how">Слева стандартный пресет генераторов: всё длится <code>0.6 с</code> на одной кривой <code>power3.out</code>, каждый элемент едет снизу на 24px с равным шагом <code>0.08 с</code>. Справа та же самая сцена по шести правилам аниматора - с весом, вторичным откликом столбика при ударе мяча, ударным кольцом и живой паузой:</p>
+    <div class="rules">
+      <div><b>1. Без общего пресета</b>у каждого элемента и действия свой характер, общей гребёнки нет</div>
+      <div><b>2. Своя кривая на свойство</b>прозрачность идёт линейно и быстро, а сдвиг - с мягким приземлением</div>
+      <div><b>3. Длительность от пути и веса</b>высокий столбик набирает высоту дольше короткого</div>
+      <div><b>4. Уход быстрее появления</b>появление длится 0.5-0.9 с, а финальный уход - стремительно за 0.22 с</div>
+      <div><b>5. Ведущий и ответы</b>четверг выстреливает первым, соседи откликаются асимметричной волной</div>
+      <div><b>6. Живые паузы и отклик</b>при ударе мяча столбик пружинит, расходится кольцо, а в паузе свет дышит</div>
+    </div>
+    <div class="ctrl">
+      <button class="btn" id="play8">Проиграть с начала</button>
+      <button class="btn ghost active" id="spd8-1">Скорость 1x</button>
+      <button class="btn ghost" id="spd8-half">Разбор 0.5x (замедленно)</button>
+    </div>
+    <div class="pair">
+      <div><div class="lbl"><b>Как у всех</b><em>один пресет 0.6 с</em></div><div class="stage def" id="s-def"></div></div>
+      <div><div class="lbl"><b>По шести правилам Должа</b><em>land + heavy + whip + отклик</em></div><div class="stage ae" id="s-ae"></div></div>
+    </div>
+  </section>
+
+  <section id="nexo">
+    <div class="sec-h"><h2>Сцена в духе Nexo на чистом HTML</h2><div class="src">Пошаговая сборка UI-ролика кодом вместо After Effects</div></div>
+    <p class="how">Светлый холст <code>#E8E7ED</code>: иконка плеера наливается красным и растягивается в кнопку <code>Upload Video</code>, подъезжает курсор, даёт тактильный клик с круговой волной, выезжает карточка ролика с плавным наездом камеры, следует клик по аватару и каскадная сборка карточки студии.</p>
+    <div class="ctrl">
+      <button class="btn" id="playNx">Проиграть сцену</button>
+      <button class="btn ghost active" id="spdNx-1">Скорость 1x</button>
+      <button class="btn ghost" id="spdNx-half">Разбор 0.5x</button>
+    </div>
+    <div class="nx-layout">
+      <div class="nx" id="nx">
+        <div class="ico" id="nx-ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 7.5v9l7.5-4.5z"/></svg></div>
+        <div class="up" id="nx-up"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5"/></svg>Upload Video</div>
+        <div class="card" id="nx-card"><div class="thumb"></div><div class="row"><div class="av" id="nx-av"></div><div style="flex:1"><div class="ln" style="width:82%"></div><div class="ln" style="width:54%;margin-top:8px"></div></div></div></div>
+        <div class="ch" id="nx-ch"><div class="big"></div><h4>Должа Studio</h4><small>сайты и моушн для бизнеса</small><div class="sub2" id="nx-sub">Подписаться</div></div>
+        <div class="click-wave" id="nx-wave"></div>
+        <svg class="cur" id="nx-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="steps-side" id="nx-steps">
+        <div class="step-pill on" data-step="0"><i>1</i><div><b>Появление и заряд значка</b><span>Упругий вход и смена цвета в красный акцент</span></div></div>
+        <div class="step-pill" data-step="1"><i>2</i><div><b>Морфинг в кнопку Upload Video</b><span>Значок растягивается по ширине в капсулу действия</span></div></div>
+        <div class="step-pill" data-step="2"><i>3</i><div><b>Подвод курсора и тактильный клик</b><span>Сжатие кнопки 0.93 + волна от точки нажатия</span></div></div>
+        <div class="step-pill" data-step="3"><i>4</i><div><b>Карточка ролика с наездом камеры</b><span>Плавный масштаб 1.0 -> 1.12 и переход курсора к аватару</span></div></div>
+        <div class="step-pill" data-step="4"><i>5</i><div><b>Каскадная сборка карточки студии</b><span>Поочерёдный вход аватара, заголовка, описания и кнопки</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sig">ДОЛЖА</div>
+</div>
+
+<script>
+const DAYS=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],H=[.46,.62,.38,1,.71,.55,.30],LEAD=3;
+function buildStage(st,withRing){
+  st.innerHTML=`<div class="ttl">Неделя заявок</div><div class="sub">с сайта за 7 дней</div>
+  <div class="cnt"><span class="n">38</span><small>заявок</small></div>
+  <div class="chart">${H.map((h,i)=>`<i class="${i===LEAD?'lead':''}" style="height:${h*100}%"></i>`).join("")}</div>
+  <div class="days">${DAYS.map(d=>`<span>${d}</span>`).join("")}</div>
+  ${withRing?'<div class="ring"></div>':''}
+  <div class="ball"></div>
+  <div class="rb"><span class="t">Отправить отчёт</span></div>`;
+}
+const sDef=document.getElementById("s-def"),sAe=document.getElementById("s-ae");
+const P3="cubic-bezier(.25,1,.5,1)";
+const LAND="cubic-bezier(.2,.9,.3,1.0)",HEAVY="cubic-bezier(.75,0,.2,1)",WHIP="cubic-bezier(.9,0,.1,1)",OUT="cubic-bezier(.4,0,1,1)";
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+let rate8=1,anims8=[],timers8=[],loop8=0;
+function A8(el,kf,o){const a=el.animate(kf,Object.assign({fill:"both"},o));a.playbackRate=rate8;anims8.push(a);return a}
+function T8(fn,ms){timers8.push(setTimeout(fn,ms/rate8))}
+
+function playDefault(st){
+  const els=[st.querySelector(".ttl"),st.querySelector(".sub"),st.querySelector(".cnt"),...st.querySelectorAll(".chart i"),...st.querySelectorAll(".days span"),st.querySelector(".ball"),st.querySelector(".rb")];
+  els.forEach((el,i)=>A8(el,[{opacity:0,translate:"0 24px"},{opacity:1,translate:"0 0"}],{duration:600,delay:i*80,easing:P3}));
+  const rb=st.querySelector(".rb");
+  T8(()=>{rb.querySelector(".t").textContent="Отчёт готов"},3000);
+  const end=4700;
+  els.forEach((el,i)=>A8(el,[{opacity:1,translate:"0 0"},{opacity:0,translate:"0 24px"}],{duration:600,delay:end+i*80,easing:P3,fill:"forwards"}));
+}
+
+function playAE(st){
+  const ttl=st.querySelector(".ttl"),sub=st.querySelector(".sub"),cnt=st.querySelector(".cnt"),numEl=cnt.querySelector(".n"),
+        bars=[...st.querySelectorAll(".chart i")],days=[...st.querySelectorAll(".days span")],
+        ball=st.querySelector(".ball"),ring=st.querySelector(".ring"),rb=st.querySelector(".rb");
+
+  const stRect=st.getBoundingClientRect(),lb=bars[LEAD].getBoundingClientRect(),bb=ball.getBoundingClientRect();
+  const dx=lb.left+lb.width/2-(bb.left+bb.width/2),dy=lb.top-(bb.top+bb.height)-2;
+  ring.style.left=((lb.left+lb.width/2-stRect.left)-ring.offsetWidth/2)+"px";
+  ring.style.top=((lb.top-stRect.top)-ring.offsetHeight/2)+"px";
+
+  A8(ttl,[{opacity:0},{opacity:1}],{duration:220,easing:"linear"});
+  A8(ttl,[{translate:"-18px 0"},{translate:"0 0"}],{duration:700,easing:LAND});
+  A8(sub,[{opacity:0},{opacity:1}],{duration:260,delay:170,easing:"linear"});
+
+  A8(cnt,[{opacity:0},{opacity:1}],{duration:200,delay:520,easing:"linear"});
+  const t0=performance.now();
+  function tickNum(now){
+    const p=Math.min(1,Math.max(0,(now-t0-(520/rate8))/(1100/rate8)));
+    const eased=1-Math.pow(1-p,3);
+    numEl.textContent=String(Math.round(38*eased));
+    if(p<1)requestAnimationFrame(tickNum);
+  }
+  requestAnimationFrame(tickNum);
+
+  const off=[.31,.19,.11,0,.13,.23,.37];
+  bars.forEach((b,i)=>{
+    const h=H[i],dur=480+h*520,d=380+off[i]*1000;
+    A8(b,[{opacity:0},{opacity:1}],{duration:120,delay:d,easing:"linear"});
+    A8(b,[{transform:"scaleY(0)"},{transform:"scaleY(1.06)",offset:.72},{transform:"scaleY(.985)",offset:.88},{transform:"scaleY(1)"}],{duration:dur,delay:d,easing:i===LEAD?HEAVY:LAND});
+  });
+  days.forEach((s,i)=>A8(s,[{opacity:0},{opacity:1}],{duration:200,delay:700+off[i]*900,easing:"linear"}));
+
+  A8(ball,[{opacity:0},{opacity:1}],{duration:150,delay:1200,easing:"linear"});
+  A8(ball,[
+    {transform:"translate(0,0) scale(1)"},
+    {transform:"translate(-10px,-5px) scale(1.08,.92)",offset:.22},
+    {transform:`translate(${dx*.55}px,${dy-64}px) scale(.94,1.06)`,offset:.62},
+    {transform:`translate(${dx}px,${dy}px) scale(1.3,.7)`,offset:.86},
+    {transform:`translate(${dx}px,${dy}px) scale(1,1)`}
+  ],{duration:950,delay:1250,easing:WHIP});
+
+  /* Вторичный отклик столбика + ударное кольцо */
+  A8(ring,[{opacity:.95,transform:"scale(.3)"},{opacity:0,transform:"scale(2.3)"}],{duration:520,delay:2060,easing:"ease-out",fill:"forwards"});
+  A8(bars[LEAD],[{filter:"brightness(1)"},{filter:"brightness(1.32)",offset:.3},{filter:"brightness(1)"}],{duration:360,delay:2060,easing:"ease-out",fill:"none"});
+
+  A8(rb,[{opacity:0},{opacity:1}],{duration:180,delay:1520,easing:"linear"});
+  A8(rb,[{translate:"-50% 14px"},{translate:"-50% 0"}],{duration:620,delay:1520,easing:LAND});
+  A8(rb,[{scale:"1"},{scale:".93",offset:.4},{scale:"1"}],{duration:260,delay:2520,easing:"ease-out"});
+  T8(()=>{rb.innerHTML=CHECK;rb.style.minWidth="10.8%";rb.style.borderColor="#22c55e"},2670);
+  T8(()=>{rb.innerHTML=CHECK+'<span>Отчёт готов</span>';rb.style.minWidth="38%";rb.style.background="#0f2a1a";rb.style.color="#86efac"},3170);
+  A8(rb,[{scale:"1"},{scale:"1.04",offset:.5},{scale:"1"}],{duration:420,delay:3170,easing:LAND});
+
+  A8(bars[LEAD],[{filter:"brightness(1)"},{filter:"brightness(1.24)"},{filter:"brightness(1)"}],{duration:1400,delay:2500,iterations:2,easing:"ease-in-out",fill:"none"});
+
+  const end=5050;
+  [bars[LEAD],ball,ttl,cnt,sub,...bars.filter((_,i)=>i!==LEAD),...days,rb].forEach((el,i)=>A8(el,[{opacity:1},{opacity:0}],{duration:220,delay:end+(i?40+(i*29)%70:0),easing:OUT,fill:"forwards"}));
+}
+
+function run8(){
+  anims8.forEach(a=>a.cancel());anims8=[];
+  timers8.forEach(clearTimeout);timers8=[];
+  clearInterval(loop8);
+  buildStage(sDef,false);buildStage(sAe,true);
+  requestAnimationFrame(()=>{playDefault(sDef);playAE(sAe)});
+  loop8=setInterval(run8,6300/rate8);
+}
+document.getElementById("play8").onclick=run8;
+document.getElementById("spd8-1").onclick=()=>{rate8=1;document.getElementById("spd8-1").classList.add("active");document.getElementById("spd8-half").classList.remove("active");run8()};
+document.getElementById("spd8-half").onclick=()=>{rate8=0.5;document.getElementById("spd8-half").classList.add("active");document.getElementById("spd8-1").classList.remove("active");run8()};
+run8();
+
+/* Сцена Nexo с подсветкой активной фазы и разбором 0.5x */
+const nx={ico:document.getElementById("nx-ico"),up:document.getElementById("nx-up"),cur:document.getElementById("nx-cur"),wave:document.getElementById("nx-wave"),card:document.getElementById("nx-card"),av:document.getElementById("nx-av"),ch:document.getElementById("nx-ch"),sub:document.getElementById("nx-sub")};
+const stepEls=[...document.querySelectorAll("#nx-steps .step-pill")];
+let rateNx=1,nA=[],nT=[],loopNx=0;
+function AN(el,kf,o){const a=el.animate(kf,Object.assign({fill:"both"},o));a.playbackRate=rateNx;nA.push(a);return a}
+function TN(fn,ms){nT.push(setTimeout(fn,ms/rateNx))}
+function setStep(idx){stepEls.forEach((s,i)=>s.classList.toggle("on",i===idx))}
+const SPR="cubic-bezier(.34,1.45,.64,1)";
+
+function runNx(){
+  nA.forEach(a=>a.cancel());nA=[];
+  nT.forEach(clearTimeout);nT=[];
+  clearInterval(loopNx);
+  nx.sub.textContent="Подписаться";nx.sub.style.background="#fff";nx.sub.style.color="#111";
+  setStep(0);
+
+  const {ico,up,cur,wave,card,av,ch,sub}=nx;
+  AN(ico,[{transform:"scale(0)"},{transform:"scale(1)"}],{duration:500,easing:SPR});
+  AN(ico,[{background:"#bdbcc4",borderRadius:"28px"},{background:"#FF0033",borderRadius:"30px"}],{duration:300,delay:700,fill:"forwards",easing:"ease-out"});
+
+  TN(()=>setStep(1),1180);
+  AN(ico,[{opacity:1,width:"110px",marginLeft:"-55px",height:"110px",marginTop:"-55px"},{opacity:0,width:"244px",marginLeft:"-122px",height:"58px",marginTop:"-29px"}],{duration:420,delay:1200,fill:"forwards",easing:"cubic-bezier(.7,0,.2,1)"});
+  AN(up,[{opacity:0},{opacity:1}],{duration:200,delay:1450,easing:"linear"});
+
+  TN(()=>setStep(2),1800);
+  AN(cur,[{opacity:0,left:"78%",top:"82%"},{opacity:1,left:"72%",top:"78%",offset:.2},{opacity:1,left:"55%",top:"51%"}],{duration:700,delay:1800,easing:"cubic-bezier(.5,0,.2,1)"});
+  AN(up,[{scale:"1"},{scale:".93",offset:.4},{scale:"1"}],{duration:280,delay:2550,fill:"forwards",easing:"ease-out"});
+  AN(cur,[{scale:"1"},{scale:".85",offset:.4},{scale:"1"}],{duration:280,delay:2550,fill:"forwards",easing:"ease-out"});
+  TN(()=>{wave.style.left="55%";wave.style.top="51%"},2540);
+  AN(wave,[{opacity:.9,transform:"scale(.4)"},{opacity:0,transform:"scale(2.4)"}],{duration:460,delay:2560,easing:"ease-out",fill:"forwards"});
+
+  TN(()=>setStep(3),2950);
+  AN(up,[{opacity:1,scale:"1"},{opacity:0,scale:".82"}],{duration:220,delay:2900,fill:"forwards",easing:"ease-in"});
+  AN(card,[{opacity:0,transform:"scale(.9)"},{opacity:1,transform:"scale(1)",offset:.35},{opacity:1,transform:"scale(1.12)"}],{duration:1300,delay:3000,easing:"cubic-bezier(.3,0,.2,1)"});
+  AN(cur,[{left:"55%",top:"51%"},{left:"19%",top:"63%"}],{duration:600,delay:3400,fill:"forwards",easing:"cubic-bezier(.5,0,.2,1)"});
+  AN(av,[{scale:"1"},{scale:".85",offset:.4},{scale:"1"}],{duration:260,delay:4050,fill:"forwards",easing:"ease-out"});
+  AN(cur,[{scale:"1"},{scale:".85",offset:.4},{scale:"1"}],{duration:260,delay:4050,fill:"forwards",easing:"ease-out"});
+
+  TN(()=>setStep(4),4400);
+  AN(card,[{opacity:1},{opacity:0}],{duration:200,delay:4350,fill:"forwards",easing:"ease-in"});
+  AN(cur,[{opacity:1},{opacity:0}],{duration:200,delay:4400,fill:"forwards",easing:"ease-in"});
+  AN(ch,[{opacity:0,transform:"scale(.86)"},{opacity:1,transform:"scale(1)"}],{duration:520,delay:4450,easing:SPR});
+  [...ch.children].forEach((el,i)=>AN(el,[{opacity:0,transform:"translateY(14px) scale(.84)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:520,delay:4600+[0,90,160,250][i],easing:SPR}));
+  TN(()=>{sub.textContent="Вы подписаны ✓";sub.style.background="#0f2a1a";sub.style.color="#86efac"},5650);
+
+  AN(ch,[{opacity:1},{opacity:0}],{duration:240,delay:6650,fill:"forwards",easing:"ease-in"});
+  loopNx=setInterval(runNx,7200/rateNx);
+}
+document.getElementById("playNx").onclick=runNx;
+document.getElementById("spdNx-1").onclick=()=>{rateNx=1;document.getElementById("spdNx-1").classList.add("active");document.getElementById("spdNx-half").classList.remove("active");runNx()};
+document.getElementById("spdNx-half").onclick=()=>{rateNx=0.5;document.getElementById("spdNx-half").classList.add("active");document.getElementById("spdNx-1").classList.remove("active");runNx()};
+runNx();
+</script>
+</body>
+</html>

@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>MOTION REEL '26. - Повтор 1:1 (60 FPS) - Должа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surf: #141418;
+      --surf2: #1c1c22;
+      --line: rgba(255, 255, 255, 0.09);
+      --ink: #f3f2ee;
+      --muted: #8e8e98;
+      --acc: #eb3a1e;
+      --cobalt: #1f2ded;
+      --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(900px 500px at 50% 0%, rgba(31, 45, 237, 0.12), transparent 70%), var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      padding: 36px 20px 80px;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.35s var(--ease-soft), border-color 0.3s ease, background-color 0.3s ease;
+    }
+    .back-link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.25);
+      background: var(--surf);
+    }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surf);
+      color: #d4d4dc;
+    }
+    h1 {
+      font-size: clamp(28px, 4.2vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .lead {
+      color: var(--muted);
+      max-width: 780px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    .stage-card {
+      margin-top: 24px;
+      background: var(--surf);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.78);
+    }
+    .stage-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0e0e10;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    canvas#reelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controls-bar {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button.ctrl-btn, a.dl-btn {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--surf2);
+      color: var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.35s var(--ease-soft), border-color 0.3s ease, background-color 0.3s ease;
+    }
+    button.ctrl-btn:hover, a.dl-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    button.ctrl-btn:focus-visible, a.dl-btn:focus-visible, button.scene-btn:focus-visible {
+      outline: 2px solid var(--acc);
+      outline-offset: 2px;
+    }
+    button.ctrl-btn.primary {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #fff;
+    }
+    button.ctrl-btn[aria-pressed="true"] {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #fff;
+    }
+    .scrubber-wrap {
+      flex: 1 1 240px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 200px;
+    }
+    input[type="range"]#timeScrubber {
+      flex: 1;
+      accent-color: var(--acc);
+      height: 6px;
+      cursor: pointer;
+    }
+    .time-readout {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+      min-width: 142px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .scenes-row {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button.scene-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-soft), border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+    }
+    button.scene-btn:hover {
+      transform: translateY(-2px);
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    button.scene-btn.active {
+      background: rgba(235, 58, 30, 0.16);
+      color: #ff7a63;
+      border-color: rgba(235, 58, 30, 0.55);
+    }
+    .mp4-panel {
+      margin-top: 28px;
+      background: var(--surf);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .mp4-panel video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      background: #0e0e10;
+      border: 1px solid var(--line);
+      display: block;
+    }
+    .mp4-info h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .mp4-info p { color: var(--muted); font-size: 14.5px; margin-top: 8px; }
+    .mp4-info ul {
+      list-style: none;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: #d2d2da;
+    }
+    .mp4-info li::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--acc);
+      margin: 0 9px 2px 0;
+    }
+    .sig {
+      margin-top: 56px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.55);
+      text-align: center;
+    }
+    .sig::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.35);
+      margin: 8px auto 0;
+    }
+    @media (max-width: 780px) {
+      body { padding: 24px 14px 60px; }
+      .stage-card { padding: 12px; }
+      .mp4-panel { grid-template-columns: 1fr; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="vitrina.html#dvizhenie">← Назад в Витрину визуала</a>
+      <div class="badge-row">
+        <span class="pill-tag">1920x1080 (16:9)</span>
+        <span class="pill-tag">15.00 SEC / 900 FRAMES</span>
+        <span class="pill-tag">60 FPS 1:1 REBUILD</span>
+      </div>
+    </div>
+
+    <h1>MOTION REEL '26. - Повтор 1:1</h1>
+    <p class="lead">Покадровое воспроизведение всех 9 глав и 16 визуальных сцен эталонного рендера (@danialgobell): от отскока шарика и типографики MAKE IT MOVE. до изометрического кубика 2x2x2 на кобальте, неоновых лент, переключателя 100%, 7-кадрового монтажа и финала '26.</p>
+
+    <div class="stage-card">
+      <div class="stage-wrap">
+        <canvas id="reelCanvas" width="1920" height="1080"></canvas>
+      </div>
+
+      <div class="controls-bar">
+        <div class="btn-group">
+          <button id="playPauseBtn" class="ctrl-btn primary" type="button">Пауза</button>
+          <button id="restartBtn" class="ctrl-btn" type="button">Сначала</button>
+          <button id="slowBtn" class="ctrl-btn" type="button" aria-pressed="false">0.5x Разбор</button>
+          <a class="dl-btn" href="vitrina/motion_reel_26.mp4" download>Скачать MP4</a>
+        </div>
+
+        <div class="scrubber-wrap">
+          <input id="timeScrubber" type="range" min="0" max="15" step="0.01" value="0" aria-label="Перемотка по кадрам" />
+          <div id="timeReadout" class="time-readout">00:00:00 / 15.0s</div>
+        </div>
+      </div>
+
+      <div class="scenes-row" id="scenesRow">
+        <button class="scene-btn active" data-t="0.00" type="button">01 Timing</button>
+        <button class="scene-btn" data-t="1.52" type="button">02 Type</button>
+        <button class="scene-btn" data-t="3.00" type="button">03 Form</button>
+        <button class="scene-btn" data-t="4.42" type="button">04 Depth (Cube)</button>
+        <button class="scene-btn" data-t="6.05" type="button">05 Systems</button>
+        <button class="scene-btn" data-t="7.45" type="button">06 Flow</button>
+        <button class="scene-btn" data-t="9.02" type="button">07 Interface</button>
+        <button class="scene-btn" data-t="10.50" type="button">08 Rhythm</button>
+        <button class="scene-btn" data-t="12.10" type="button">09 Fin</button>
+      </div>
+    </div>
+
+    <div class="mp4-panel">
+      <video src="vitrina/motion_reel_26.mp4" poster="vitrina/motion_reel_26_poster.jpg" controls loop muted playsinline preload="metadata"></video>
+      <div class="mp4-info">
+        <h2>Готовый видеофайл MP4 (1920x1080, 60 кадров/с)</h2>
+        <p>Собран покадровым захватом из Canvas в H.264 без ступенчатого бандинга на размытиях и со всеми исходными сценами.</p>
+        <ul>
+          <li>01 Timing + 02 Type: прогиб линии пола с брызгами и шторка MAKE IT MOVE. с наездом в точку</li>
+          <li>03 Form + 04 Depth: морфинг 7 фигур со смещением слоёв и 3D-кубик 2x2x2 с поворотом граней и разлётом</li>
+          <li>05 Systems + 06 Flow: наклонное полутоновое кольцо и 3 переплетённые полосатые ленты</li>
+          <li>07 Interface + 08 Rhythm + 09 Fin: клик по тумблеру, бенто 100%, 7 быстрых сцен по центру, GO и финал '26.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sig">ДОЛЖА</div>
+  </div>
+
+  <script>
+    (() => {
+      const DURATION = 15.0;
+      const W = 1920;
+      const H = 1080;
+
+      const C = {
+        black: "#0E0E10",
+        red: "#EB3A1E",
+        cream: "#ECEADD",
+        cobalt: "#1F2DED",
+        yellow: "#F8CE2E",
+        pink: "#F5A3C7",
+        inkDark: "#161514"
+      };
+
+      const canvas = document.getElementById("reelCanvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      const playPauseBtn = document.getElementById("playPauseBtn");
+      const restartBtn = document.getElementById("restartBtn");
+      const slowBtn = document.getElementById("slowBtn");
+      const timeScrubber = document.getElementById("timeScrubber");
+      const timeReadout = document.getElementById("timeReadout");
+      const sceneButtons = Array.from(document.querySelectorAll(".scene-btn"));
+
+      let externalControl = false;
+      let dpr = 1;
+      function setCanvasScale(scale) {
+        dpr = scale || 1;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+      setCanvasScale(1);
+
+      // Subtle dithering noise pattern to prevent 8-bit banding on soft orb blurs
+      const grainCanvas = document.createElement("canvas");
+      grainCanvas.width = 192;
+      grainCanvas.height = 192;
+      const gctx = grainCanvas.getContext("2d");
+      const gImg = gctx.createImageData(192, 192);
+      let seed = 4242;
+      function sRand() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      }
+      for (let i = 0; i < gImg.data.length; i += 4) {
+        const v = Math.floor(128 + (sRand() - 0.5) * 26);
+        gImg.data[i] = v;
+        gImg.data[i + 1] = v;
+        gImg.data[i + 2] = v;
+        gImg.data[i + 3] = 8;
+      }
+      gctx.putImageData(gImg, 0, 0);
+      const grainPattern = ctx.createPattern(grainCanvas, "repeat");
+
+      // Math & Easing helpers
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+      const easeInCubic = (t) => Math.pow(clamp(t, 0, 1), 3);
+      const easeInOutCubic = (t) => {
+        t = clamp(t, 0, 1);
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      };
+      const easeOutExpo = (t) => (clamp(t, 0, 1) >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t, 0, 1)));
+      const easeOutBack = (t, s = 1.45) => {
+        t = clamp(t, 0, 1);
+        const c3 = s + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
+      };
+      const springOut = (t) => {
+        t = clamp(t, 0, 1);
+        if (t === 0 || t === 1) return t;
+        return Math.pow(2, -9 * t) * Math.sin((t * 9.5 - 0.75) * ((2 * Math.PI) / 3)) + 1;
+      };
+
+      const CHAPTERS = [
+        { id: 0, start: 0.00, end: 1.50, label: "01   TIMING" },
+        { id: 1, start: 1.50, end: 2.98, label: "02   TYPE" },
+        { id: 2, start: 2.98, end: 4.40, label: "03   FORM" },
+        { id: 3, start: 4.40, end: 6.00, label: "04   DEPTH" },
+        { id: 4, start: 6.00, end: 7.42, label: "05   SYSTEMS" },
+        { id: 5, start: 7.42, end: 8.98, label: "06   FLOW" },
+        { id: 6, start: 8.98, end: 10.48, label: "07   INTERFACE" },
+        { id: 7, start: 10.48, end: 12.08, label: "08   RHYTHM" },
+        { id: 8, start: 12.08, end: 15.01, label: "09   FIN" }
+      ];
+
+      function getChapter(t) {
+        for (const ch of CHAPTERS) {
+          if (t < ch.end) return ch;
+        }
+        return CHAPTERS[CHAPTERS.length - 1];
+      }
+
+      function isDarkHudAt(t) {
+        if (t >= 2.98 && t < 4.40) return true;
+        if (t >= 8.98 && t < 10.48) return true;
+        if (t >= 10.48 && t < 11.08) return true; // target (cream), sun (yellow), eye (pink)
+        if (t >= 11.80) return true; // GO and FIN (cream)
+        return false;
+      }
+
+      // -----------------------------------------------------------
+      // 01 TIMING (0.00s - 1.50s)
+      // -----------------------------------------------------------
+      function drawTiming(t) {
+        ctx.fillStyle = C.black;
+        ctx.fillRect(0, 0, W, H);
+
+        const floorY = 815;
+        const rBall = 38;
+
+        // Trajectory segments matching Claude frames (#003 drop -> #005 hit 0.40s -> #011 hit 1.00s -> #014 hit 1.32s)
+        function ballState(sec) {
+          if (sec < 0.40) {
+            const u = clamp((sec - 0.06) / 0.34, 0, 1);
+            const x = lerp(260, 420, u);
+            const yDrop = (1 - u * u) * 620;
+            const stretch = clamp(u * 0.22, 0, 0.22);
+            let sx = 1 - stretch * 0.5, sy = 1 + stretch;
+            if (u > 0.90) {
+              const sq = (u - 0.90) / 0.10;
+              sx = lerp(sx, 1.36, sq);
+              sy = lerp(sy, 0.68, sq);
+            }
+            return { x, y: floorY - rBall * sy - yDrop, sx, sy };
+          } else if (sec < 1.00) {
+            const u = (sec - 0.40) / 0.60;
+            const x = lerp(420, 960, u);
+            const arc = 4 * u * (1 - u);
+            const yOff = 380 * arc;
+            const vNorm = Math.abs(1 - 2 * u);
+            let sx = 1 - vNorm * 0.08, sy = 1 + vNorm * 0.15;
+            if (u < 0.08) {
+              const sq = 1 - u / 0.08;
+              sx = 1 + 0.34 * sq; sy = 1 - 0.30 * sq;
+            } else if (u > 0.92) {
+              const sq = (u - 0.92) / 0.08;
+              sx = 1 + 0.28 * sq; sy = 1 - 0.25 * sq;
+            }
+            return { x, y: floorY - rBall * sy - yOff, sx, sy };
+          } else if (sec < 1.34) {
+            const u = (sec - 1.00) / 0.34;
+            const x = lerp(960, 1290, u);
+            const arc = 4 * u * (1 - u);
+            const yOff = 155 * arc;
+            let sx = 1, sy = 1;
+            if (u < 0.12) {
+              const sq = 1 - u / 0.12;
+              sx = 1 + 0.24 * sq; sy = 1 - 0.20 * sq;
+            } else if (u > 0.88) {
+              const sq = (u - 0.88) / 0.12;
+              sx = 1 + 0.16 * sq; sy = 1 - 0.14 * sq;
+            }
+            return { x, y: floorY - rBall * sy - yOff, sx, sy };
+          } else {
+            const u = easeOutCubic((sec - 1.34) / 0.18);
+            const arc = Math.sin(clamp((sec - 1.34) / 0.14, 0, 1) * Math.PI) * 34;
+            return { x: lerp(1290, 1410, u), y: floorY - rBall - arc, sx: 1, sy: 1 };
+          }
+        }
+
+        // Elastic floor dent wave at impact points
+        const hits = [
+          { th: 0.40, xh: 420, amp: 20 },
+          { th: 1.00, xh: 960, amp: 14 },
+          { th: 1.34, xh: 1290, amp: 8 }
+        ];
+
+        ctx.strokeStyle = "rgba(236, 234, 221, 0.82)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let px = 148; px <= W - 148; px += 6) {
+          let dy = 0;
+          for (const h of hits) {
+            const dt = t - h.th;
+            if (dt >= -0.02 && dt < 0.36) {
+              const decay = Math.exp(-Math.max(0, dt) * 11) * Math.cos(Math.max(0, dt) * 32);
+              const spatial = Math.exp(-Math.pow((px - h.xh) / 92, 2));
+              dy += h.amp * decay * spatial;
+            }
+          }
+          if (px === 148) ctx.moveTo(px, floorY + dy);
+          else ctx.lineTo(px, floorY + dy);
+        }
+        ctx.stroke();
+
+        // Dotted arc trail behind ball
+        if (t > 0.08) {
+          ctx.fillStyle = "rgba(236, 234, 221, 0.48)";
+          for (let st = 0.08; st < t - 0.02; st += 0.036) {
+            const p = ballState(st);
+            const age = clamp(1 - (t - st) / 0.85, 0.12, 1);
+            ctx.globalAlpha = age * 0.65;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        // Crisp white radial splash lines at impact (exact match to Claude frame #005!)
+        for (const h of hits) {
+          const dt = t - h.th;
+          if (dt >= -0.02 && dt < 0.26) {
+            const p = clamp((dt + 0.02) / 0.28, 0, 1);
+            const r0 = lerp(18, 52, easeOutCubic(p));
+            const r1 = lerp(64, 152, easeOutCubic(p)) * (h.amp / 20);
+            ctx.strokeStyle = `rgba(236, 234, 221, ${(1 - p * 0.85).toFixed(3)})`;
+            ctx.lineWidth = 3.0;
+            const angles = [-2.85, -2.44, -1.98, -1.57, -1.16, -0.70, -0.29];
+            for (const ang of angles) {
+              ctx.beginPath();
+              ctx.moveTo(h.xh + Math.cos(ang) * r0, floorY - 4 + Math.sin(ang) * r0 * 0.78);
+              ctx.lineTo(h.xh + Math.cos(ang) * r1, floorY - 4 + Math.sin(ang) * r1 * 0.78);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Ball
+        const cur = ballState(t);
+        ctx.save();
+        ctx.translate(cur.x, cur.y);
+        ctx.scale(cur.sx, cur.sy);
+        ctx.fillStyle = C.red;
+        ctx.beginPath();
+        ctx.arc(0, 0, rBall, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // -----------------------------------------------------------
+      // 02 TYPE - MAKE IT MOVE. (1.50s - 2.98s)
+      // -----------------------------------------------------------
+      function drawTypeScene(t) {
+        const lt = t - 1.50;
+        // Background wipe from bottom over black
+        ctx.fillStyle = C.black;
+        ctx.fillRect(0, 0, W, H);
+
+        const wipeP = easeOutExpo(clamp(lt / 0.16, 0, 1));
+        const wipeY = lerp(H, 0, wipeP);
+        ctx.fillStyle = C.red;
+        ctx.fillRect(0, wipeY, W, H - wipeY);
+
+        // Camera punch-zoom into the cream dot at the end (lt: 1.26 -> 1.48, i.e. t: 2.76 -> 2.98)
+        const dotX = 1805;
+        const dotY = 824;
+        const zoomP = easeInCubic(clamp((lt - 1.25) / 0.23, 0, 1));
+        const camScale = lerp(1, 34, zoomP);
+
+        ctx.save();
+        if (zoomP > 0) {
+          ctx.translate(dotX, dotY);
+          ctx.scale(camScale, camScale);
+          ctx.translate(-dotX, -dotY);
+        }
+
+        ctx.font = '900 374px "Archivo Black", "Inter", sans-serif';
+        ctx.textBaseline = "alphabetic";
+
+        // Row 1: MAKE (black) + IT (cream) spanning full width
+        const pMake = easeOutExpo(clamp((lt - 0.06) / 0.22, 0, 1));
+        if (pMake > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(48, 110, 1420, 390);
+          ctx.clip();
+          ctx.translate(62, 474 + (1 - pMake) * 355);
+          ctx.scale(1.12, 1.0);
+          ctx.fillStyle = C.black;
+          ctx.textAlign = "left";
+          ctx.fillText("MAKE", 0, 0);
+          ctx.restore();
+        }
+
+        const pIt = easeOutExpo(clamp((lt - 0.28) / 0.22, 0, 1));
+        if (pIt > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(1440, 110, 440, 390);
+          ctx.clip();
+          ctx.translate(1476 + (1 - pIt) * 260, 474);
+          ctx.scale(1.06, 1.0);
+          ctx.fillStyle = C.cream;
+          ctx.textAlign = "left";
+          ctx.fillText("IT", 0, 0);
+          ctx.restore();
+        }
+
+        // Row 2: MOVE (black) + . (cream circle right next to MOVE!)
+        const pMove = easeOutExpo(clamp((lt - 0.66) / 0.26, 0, 1));
+        if (pMove > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(48, 500, 1740, 405);
+          ctx.clip();
+          ctx.translate(62, 874 + (1 - pMove) * 365);
+          ctx.scale(1.30, 1.0);
+          ctx.fillStyle = C.black;
+          ctx.textAlign = "left";
+          ctx.fillText("MOVE", 0, 0);
+          ctx.restore();
+        }
+
+        const pDot = springOut(clamp((lt - 1.02) / 0.22, 0, 1));
+        if (pDot > 0) {
+          ctx.fillStyle = C.cream;
+          ctx.beginPath();
+          ctx.arc(dotX, dotY, 44 * pDot, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      // -----------------------------------------------------------
+      // 03 FORM - 7-shape vector morphing on cream (2.98s - 4.40s)
+      // -----------------------------------------------------------
+      function sampleShapeRadius(kind, theta) {
+        // Polar radius function r(theta) normalized around 1.0 for clean continuous morphing!
+        const a = theta;
+        switch (kind) {
+          case 0: // Circle
+            return 0.92;
+          case 1: { // Square
+            const ca = Math.abs(Math.cos(a)), sa = Math.abs(Math.sin(a));
+            return 0.86 / Math.max(ca, sa);
+          }
+          case 2: { // Equilateral Triangle
+            const n = 3;
+            const sector = (2 * Math.PI) / n;
+            const phi = ((((a + Math.PI / 2) % sector) + sector) % sector) - sector / 2;
+            return 0.56 / Math.cos(phi);
+          }
+          case 3: { // Thick Swiss Cross (exact sharp/chamfered cross)
+            const ca = Math.abs(Math.cos(a)), sa = Math.abs(Math.sin(a));
+            const armW = 0.36;
+            const armL = 0.98;
+            // Ray-intersection with union of [-armL,armL]x[-armW,armW] and [-armW,armW]x[-armL,armL]
+            const rHoriz = Math.min(armL / (ca || 1e-4), armW / (sa || 1e-4));
+            const rVert  = Math.min(armW / (ca || 1e-4), armL / (sa || 1e-4));
+            return Math.max(rHoriz, rVert);
+          }
+          case 4: { // 12-Pointed Starburst
+            const spikes = 12;
+            const wave = Math.abs(((a * spikes) / Math.PI) % 2 - 1); // triangle wave 0..1
+            return lerp(0.68, 1.04, wave);
+          }
+          case 5: { // Smooth 4-Lobed Clover / Quatrefoil
+            return 0.68 + 0.34 * Math.cos(4 * a);
+          }
+          case 6: { // Octagon
+            const n = 8;
+            const sector = (2 * Math.PI) / n;
+            const phi = (((a % sector) + sector) % sector) - sector / 2;
+            return 0.90 / Math.cos(phi);
+          }
+          default:
+            return 0.90;
+        }
+      }
+
+      function drawFormScene(t) {
+        const lt = t - 2.98;
+        const dur = 1.42;
+        ctx.fillStyle = C.cream;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle technical dot grid
+        ctx.fillStyle = "rgba(22, 21, 20, 0.14)";
+        for (let gx = 120; gx < W; gx += 96) {
+          for (let gy = 108; gy < H; gy += 96) {
+            ctx.fillRect(gx - 1.5, gy - 1.5, 3, 3);
+          }
+        }
+
+        const stages = [
+          { name: "CIRCLE", rot: 0 },
+          { name: "RECTANGLE", rot: 6 },
+          { name: "TRIANGLE", rot: 38 },
+          { name: "CROSS", rot: 8 },
+          { name: "STAR / 12", rot: 15 },
+          { name: "POLYGON / 4", rot: 0 },
+          { name: "OCTAGON", rot: 22 }
+        ];
+
+        const posF = clamp((lt / dur) * 6.5, 0, 6);
+        const idxA = Math.min(6, Math.floor(posF));
+        const idxB = Math.min(6, idxA + 1);
+        const blend = easeInOutCubic(posF - idxA);
+
+        const enterScale = idxA === 0 && lt < 0.22 ? easeOutBack(lt / 0.22, 1.2) : 1;
+        const cx = W / 2;
+        const cy = H / 2;
+        const baseR = 258 * enterScale;
+        const rotDeg = lerp(stages[idxA].rot, stages[idxB].rot, blend);
+        const rotRad = (rotDeg * Math.PI) / 180;
+
+        // Technical bounding box + 8 handles (visible until octagon transition)
+        const boxAlpha = clamp(1 - (lt - 1.22) / 0.16, 0, 1);
+        if (boxAlpha > 0.01) {
+          const bHalf = 278;
+          ctx.save();
+          ctx.globalAlpha = boxAlpha;
+          ctx.strokeStyle = "rgba(22, 21, 20, 0.42)";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(cx - bHalf, cy - bHalf, bHalf * 2, bHalf * 2);
+
+          const hPts = [
+            [cx - bHalf, cy - bHalf], [cx, cy - bHalf], [cx + bHalf, cy - bHalf],
+            [cx - bHalf, cy], [cx + bHalf, cy],
+            [cx - bHalf, cy + bHalf], [cx, cy + bHalf], [cx + bHalf, cy + bHalf]
+          ];
+          for (const [hx, hy] of hPts) {
+            ctx.fillStyle = C.cream;
+            ctx.fillRect(hx - 5, hy - 5, 10, 10);
+            ctx.strokeStyle = "rgba(22, 21, 20, 0.65)";
+            ctx.strokeRect(hx - 5, hy - 5, 10, 10);
+          }
+
+          ctx.fillStyle = "rgba(22, 21, 20, 0.65)";
+          ctx.font = '600 13px "JetBrains Mono", monospace';
+          ctx.textAlign = "left";
+          ctx.fillText(stages[Math.round(posF)].name, cx - bHalf, cy - bHalf - 14);
+          ctx.textAlign = "right";
+          ctx.fillText(`W 556   H 556   R ${Math.round((rotDeg + 360) % 360)}°`, cx + bHalf, cy + bHalf + 24);
+          ctx.restore();
+        }
+
+        function traceMorphedPoly(ox, oy, extraRot, scaleMul) {
+          const N = 192;
+          ctx.beginPath();
+          for (let i = 0; i <= N; i++) {
+            const th = (i / N) * Math.PI * 2;
+            const rA = sampleShapeRadius(idxA, th);
+            const rB = sampleShapeRadius(idxB, th);
+            const rr = lerp(rA, rB, blend) * baseR * scaleMul;
+            const px = ox + Math.cos(th + rotRad + extraRot) * rr;
+            const py = oy + Math.sin(th + rotRad + extraRot) * rr;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        }
+
+        // Yellow blurred ambient offset layer
+        ctx.save();
+        ctx.filter = "blur(10px)";
+        ctx.fillStyle = C.yellow;
+        traceMorphedPoly(cx + 22, cy + 26, -0.11, 0.98);
+        ctx.fill();
+        ctx.restore();
+
+        // Sharp Cobalt Blue offset shadow layer
+        ctx.fillStyle = C.cobalt;
+        traceMorphedPoly(cx + 18, cy + 16, 0.085, 0.99);
+        ctx.fill();
+
+        // Primary Vermilion Red hero shape
+        ctx.fillStyle = C.red;
+        traceMorphedPoly(cx, cy, 0, 1.0);
+        ctx.fill();
+
+        // Crisp vector node anchors on vertices during middle morphs
+        if (boxAlpha > 0.25 && idxA >= 1 && idxA <= 5) {
+          const vCount = idxA === 2 ? 3 : idxA === 4 ? 12 : 4;
+          ctx.save();
+          ctx.globalAlpha = boxAlpha * 0.85;
+          for (let k = 0; k < vCount; k++) {
+            const th = (k / vCount) * Math.PI * 2 + (idxA === 1 ? Math.PI / 4 : 0);
+            const rr = lerp(sampleShapeRadius(idxA, th), sampleShapeRadius(idxB, th), blend) * baseR;
+            const vx = cx + Math.cos(th + rotRad) * rr;
+            const vy = cy + Math.sin(th + rotRad) * rr;
+            ctx.fillStyle = C.cream;
+            ctx.fillRect(vx - 4, vy - 4, 8, 8);
+            ctx.strokeStyle = C.inkDark;
+            ctx.lineWidth = 1.4;
+            ctx.strokeRect(vx - 4, vy - 4, 8, 8);
+          }
+          ctx.restore();
+        }
+      }
+
+      // -----------------------------------------------------------
+      // 04 DEPTH - True 3D Isometric 2x2x2 Rubik's Cube on Cobalt (4.40s - 6.00s)
+      // -----------------------------------------------------------
+      function rotX3(p, a) {
+        const c = Math.cos(a), s = Math.sin(a);
+        return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c];
+      }
+      function rotY3(p, a) {
+        const c = Math.cos(a), s = Math.sin(a);
+        return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
+      }
+      function rotZ3(p, a) {
+        const c = Math.cos(a), s = Math.sin(a);
+        return [p[0] * c - p[1] * s, p[0] * s + p[1] * c, p[2]];
+      }
+
+      function drawDepthCubeScene(t) {
+        const lt = t - 4.40;
+        ctx.fillStyle = C.cobalt;
+        ctx.fillRect(0, 0, W, H);
+
+        const cx = W / 2;
+        const cy = H / 2 + 8;
+
+        // Phase 0 (0.00 - 0.22): flat red square tilts into isometric 3D cube
+        const isoBuild = easeOutCubic(clamp(lt / 0.26, 0, 1));
+        const camYaw = lerp(0, -Math.PI / 4, isoBuild);
+        const camPitch = lerp(0, Math.atan(1 / Math.sqrt(2)), isoBuild); // true isometric 35.264 deg!
+
+        // Seam split (0.36 - 0.48): gap widens from 0 to seamGap
+        const splitP = easeOutCubic(clamp((lt - 0.36) / 0.12, 0, 1));
+        // Move 1 (0.50 - 0.76): Top layer (iy === 1) rotates +90 deg around Y
+        const rotTopP = easeInOutCubic(clamp((lt - 0.50) / 0.26, 0, 1));
+        // Move 2 (0.78 - 1.04): Front-left slice (curZ === 1) rotates +90 deg around Z? Wait: around Z or X!
+        // Rotating curX === 1 around X by +90 deg brings -Y (Yellow) up onto +Z (Front-Left) or -Z!
+        // Let's check: rotX3([x, y, z], -PI/2) -> [x, z, -y]:
+        //   -Y (n=[0,-1,0], Yellow) -> n=[0,0,+1] (+Z, Front-Left visible face!)
+        //   +Z (n=[0,0,+1], Red)    -> n=[0,+1,0] (+Y, Top visible face!)
+        const rotRightP = easeInOutCubic(clamp((lt - 0.78) / 0.26, 0, 1));
+        // Holds crisp isometric Rubik's pose from lt=1.04..1.24 (t=5.44s..5.64s, including t=5.40s!)
+        // Explode + Zoom into black core (1.24 - 1.60)
+        const explodeP = easeInCubic(clamp((lt - 1.24) / 0.36, 0, 1));
+
+        const halfSize = 84;
+        const gap = lerp(0, 12.5, splitP) + explodeP * 270;
+        const offset = halfSize + gap;
+        const zoomScale = lerp(1, 3.6, easeInCubic(clamp((lt - 1.33) / 0.27, 0, 1)));
+
+        if (explodeP > 0.02) {
+          ctx.save();
+          ctx.fillStyle = C.black;
+          const coreR = lerp(90, 1420, easeInCubic(explodeP));
+          ctx.beginPath();
+          ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        const cubiesToDraw = [];
+
+        const unitFaces = [
+          { n: [0, 1, 0],  v: [[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]], tag: "+Y" },
+          { n: [0, -1, 0], v: [[-1,-1,1],[1,-1,1],[1,-1,-1],[-1,-1,-1]], tag: "-Y" },
+          { n: [0, 0, 1],  v: [[-1,-1,1],[-1,1,1],[1,1,1],[1,-1,1]], tag: "+Z" },
+          { n: [0, 0, -1], v: [[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,-1]], tag: "-Z" },
+          { n: [1, 0, 0],  v: [[1,-1,1],[1,1,1],[1,1,-1],[1,-1,-1]], tag: "+X" },
+          { n: [-1, 0, 0], v: [[-1,-1,-1],[-1,1,-1],[-1,1,1],[-1,-1,1]], tag: "-X" }
+        ];
+
+        for (const ix of [-1, 1]) {
+          for (const iy of [-1, 1]) {
+            for (const iz of [-1, 1]) {
+              const colorMap = {
+                "+Y": iy === 1 ? C.cream : C.black,
+                "-Y": iy === -1 ? C.yellow : C.black,
+                "+Z": iz === 1 ? C.red : C.black,
+                "-Z": iz === -1 ? C.yellow : C.black,
+                "+X": ix === 1 ? C.pink : C.black,
+                "-X": ix === -1 ? C.red : C.black
+              };
+              const zSquash = lerp(0.12, 1.0, isoBuild);
+
+              // Track cubie center in 3D for exact convex-cubie depth sorting!
+              let center3 = [ix * offset, iy * offset, iz * offset * zSquash];
+              let curX = ix;
+              if (iy === 1 && rotTopP > 0) {
+                center3 = rotY3(center3, rotTopP * (Math.PI / 2));
+              }
+              if (iy === 1 && rotTopP >= 0.999) {
+                curX = iz;
+              }
+              if (rotTopP >= 0.999 && curX === 1 && rotRightP > 0) {
+                center3 = rotX3(center3, -rotRightP * (Math.PI / 2));
+              }
+
+              const tumble = explodeP * 0.65 * (ix * 0.7 + iy * 0.5 - iz * 0.4);
+              const visFaces = [];
+
+              for (const uf of unitFaces) {
+                let pts = uf.v.map(([vx, vy, vz]) => [
+                  ix * offset + vx * halfSize,
+                  iy * offset + vy * halfSize,
+                  (iz * offset + vz * halfSize) * zSquash
+                ]);
+                let norm = [uf.n[0], uf.n[1], uf.n[2]];
+
+                if (iy === 1 && rotTopP > 0) {
+                  const ang1 = rotTopP * (Math.PI / 2);
+                  pts = pts.map((p) => rotY3(p, ang1));
+                  norm = rotY3(norm, ang1);
+                }
+                if (rotTopP >= 0.999 && curX === 1 && rotRightP > 0) {
+                  const ang2 = -rotRightP * (Math.PI / 2);
+                  pts = pts.map((p) => rotX3(p, ang2));
+                  norm = rotX3(norm, ang2);
+                }
+                if (explodeP > 0) {
+                  // Rotate locally around cubie center during explosion
+                  pts = pts.map((p) => {
+                    const rel = [p[0] - center3[0], p[1] - center3[1], p[2] - center3[2]];
+                    const r = rotZ3(rotY3(rel, tumble), tumble * 0.6);
+                    return [center3[0] + r[0], center3[1] + r[1], center3[2] + r[2]];
+                  });
+                  norm = rotZ3(rotY3(norm, tumble), tumble * 0.6);
+                }
+
+                const camPts = pts.map((p) => rotX3(rotY3(p, camYaw), camPitch));
+                const camNorm = rotX3(rotY3(norm, camYaw), camPitch);
+                if (camNorm[2] <= 0.01) continue;
+
+                let fColor = colorMap[uf.tag];
+                if (splitP < 0.05 && fColor === C.black) continue;
+
+                const screenPts = camPts.map((p) => [
+                  cx + p[0] * zoomScale,
+                  cy - p[1] * zoomScale
+                ]);
+                const fAvgZ = (camPts[0][2] + camPts[1][2] + camPts[2][2] + camPts[3][2]) / 4;
+                visFaces.push({ fAvgZ, screenPts, color: fColor });
+              }
+
+              visFaces.sort((a, b) => a.fAvgZ - b.fAvgZ);
+              const camCenter = rotX3(rotY3(center3, camYaw), camPitch);
+              cubiesToDraw.push({ cz: camCenter[2], visFaces });
+            }
+          }
+        }
+
+        cubiesToDraw.sort((a, b) => a.cz - b.cz);
+
+        if (splitP > 0.02 && explodeP === 0) {
+          ctx.fillStyle = C.black;
+          ctx.beginPath();
+          ctx.arc(cx, cy, halfSize * 1.92, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (const cb of cubiesToDraw) {
+          for (const f of cb.visFaces) {
+            ctx.fillStyle = f.color;
+            ctx.strokeStyle = C.black;
+            ctx.lineWidth = f.color === C.black ? 1.5 : 2.2;
+            ctx.lineJoin = "round";
+            ctx.beginPath();
+            ctx.moveTo(f.screenPts[0][0], f.screenPts[0][1]);
+            ctx.lineTo(f.screenPts[1][0], f.screenPts[1][1]);
+            ctx.lineTo(f.screenPts[2][0], f.screenPts[2][1]);
+            ctx.lineTo(f.screenPts[3][0], f.screenPts[3][1]);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+      }
+
+      // -----------------------------------------------------------
+      // 05 SYSTEMS - Halftone Matrix Torus & 3D Tilt (6.00s - 7.42s)
+      // -----------------------------------------------------------
+      function drawSystemsScene(t) {
+        const lt = t - 6.00;
+        ctx.fillStyle = C.black;
+        ctx.fillRect(0, 0, W, H);
+
+        const cx = W / 2;
+        const cy = H / 2;
+        const enter = easeOutBack(clamp(lt / 0.28, 0, 1), 1.15);
+
+        // At lt ~ 0.45..0.68 (t=6.45..6.68), the torus squeezes & tilts diagonally like Claude frame #066!
+        const tiltPulse = Math.sin(clamp((lt - 0.36) / 0.36, 0, 1) * Math.PI);
+        const tiltAngle = -0.35;
+        const squashX = lerp(1.0, 0.38, easeInOutCubic(tiltPulse));
+
+        const redRippleR = lerp(180, 490, ((lt * 0.95) % 1));
+        const cols = 45;
+        const rows = 25;
+        const step = 40;
+        const x0 = cx - ((cols - 1) * step) / 2;
+        const y0 = cy - ((rows - 1) * step) / 2;
+
+        const torusR = 232 * enter;
+        const bandW = 112;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const gx = x0 + c * step;
+            const gy = y0 + r * step;
+            const dx = gx - cx;
+            const dy = gy - cy;
+
+            // Rotate into tilted ellipse coords for torus distance
+            const rx = (dx * Math.cos(tiltAngle) + dy * Math.sin(tiltAngle)) / squashX;
+            const ry = -dx * Math.sin(tiltAngle) + dy * Math.cos(tiltAngle);
+            const eDist = Math.hypot(rx, ry);
+            const rawDist = Math.hypot(dx, dy);
+
+            // Base crisp grid dot
+            let dotR = 2.0;
+            let dotColor = "rgba(236, 234, 221, 0.28)";
+
+            // Outer red ripple wave
+            const dRed = Math.abs(rawDist - redRippleR);
+            if (lt > 0.32 && dRed < 68) {
+              const rw = 0.5 + 0.5 * Math.cos((dRed / 68) * Math.PI);
+              dotR = Math.max(dotR, rw * 6.8);
+              dotColor = C.red;
+            }
+
+            // Main cream halftone torus
+            const dTorus = Math.abs(eDist - torusR);
+            if (dTorus < bandW && enter > 0.05) {
+              const w = 0.5 + 0.5 * Math.cos((dTorus / bandW) * Math.PI);
+              const wr = w * 15.6 * clamp(enter, 0, 1.1);
+              if (wr > dotR) {
+                dotR = wr;
+                dotColor = C.cream;
+              }
+            }
+
+            ctx.fillStyle = dotColor;
+            ctx.beginPath();
+            ctx.arc(gx, gy, dotR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // -----------------------------------------------------------
+      // 06 FLOW - 3 Striped Neon Ribbons + Zero-Banding Orb Wipe (7.42s - 8.98s)
+      // -----------------------------------------------------------
+      function evalCubicChain(segs, u) {
+        const total = segs.length;
+        const scaled = clamp(u, 0, 0.999999) * total;
+        const idx = Math.floor(scaled);
+        const t = scaled - idx;
+        const [p0, p1, p2, p3] = segs[idx];
+        const mt = 1 - t;
+        const x = mt*mt*mt*p0[0] + 3*mt*mt*t*p1[0] + 3*mt*t*t*p2[0] + t*t*t*p3[0];
+        const y = mt*mt*mt*p0[1] + 3*mt*mt*t*p1[1] + 3*mt*t*t*p2[1] + t*t*t*p3[1];
+        return [x, y];
+      }
+
+      const RED_SEGS = [
+        [[-120, 760], [340, 730], [560, 320], [920, 420]],
+        [[920, 420], [1280, 520], [1360, 880], [980, 840]],
+        [[980, 840], [600, 800], [820, 220], [2060, 160]]
+      ];
+      const BLUE_SEGS = [
+        [[210, 1160], [240, 520], [580, 460], [780, 740]],
+        [[780, 740], [980, 1020], [1640, 920], [1480, 360]],
+        [[1480, 360], [1380, 80], [1160, -80], [1080, -160]]
+      ];
+      const YELLOW_SEGS = [
+        [[360, 180], [740, 140], [920, 560], [1380, 620]],
+        [[1380, 620], [1720, 660], [1920, 520], [2120, 460]]
+      ];
+
+      function strokeRibbonSegment(segs, uStart, uEnd, outerColor, innerColor, glowColor, doubleDark) {
+        if (uEnd - uStart < 0.005) return;
+        const steps = 140;
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          const u = lerp(uStart, uEnd, i / steps);
+          pts.push(evalCubicChain(segs, u));
+        }
+        function tracePts() {
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        }
+
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        // Outer neon bloom + body
+        ctx.shadowColor = glowColor;
+        ctx.shadowBlur = 32;
+        ctx.strokeStyle = outerColor;
+        ctx.lineWidth = 58;
+        tracePts();
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+        if (doubleDark) {
+          // Yellow ribbon has dark outline & dark center stripe (exact match to 04_claude_native_2.png!)
+          ctx.strokeStyle = C.black;
+          ctx.lineWidth = 34;
+          tracePts();
+          ctx.stroke();
+
+          ctx.strokeStyle = outerColor;
+          ctx.lineWidth = 18;
+          tracePts();
+          ctx.stroke();
+
+          ctx.strokeStyle = C.black;
+          ctx.lineWidth = 5;
+          tracePts();
+          ctx.stroke();
+        } else {
+          // Red & Blue ribbons have crisp cream-white center stripe!
+          ctx.strokeStyle = innerColor;
+          ctx.lineWidth = 18;
+          tracePts();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawFlowScene(t) {
+        const lt = t - 7.42; // 0 .. 1.56s
+        ctx.fillStyle = C.black;
+        ctx.fillRect(0, 0, W, H);
+
+        // Red ribbon: enters 0.00..0.58, exits tail 0.72..1.38
+        const rHead = easeInOutCubic(clamp(lt / 0.62, 0, 1));
+        const rTail = easeInOutCubic(clamp((lt - 0.68) / 0.70, 0, 1));
+        strokeRibbonSegment(RED_SEGS, rTail, rHead, C.red, C.cream, "rgba(235,58,30,0.75)", false);
+
+        // Blue ribbon: enters 0.30..0.85, exits tail 0.85..1.35
+        const bHead = easeInOutCubic(clamp((lt - 0.28) / 0.56, 0, 1));
+        const bTail = easeInOutCubic(clamp((lt - 0.80) / 0.54, 0, 1));
+        strokeRibbonSegment(BLUE_SEGS, bTail, bHead, C.cobalt, C.cream, "rgba(31,45,237,0.75)", false);
+
+        // Yellow ribbon: enters 0.34..0.82, exits tail 0.92..1.40
+        const yHead = easeInOutCubic(clamp((lt - 0.34) / 0.48, 0, 1));
+        const yTail = easeInOutCubic(clamp((lt - 0.92) / 0.48, 0, 1));
+        strokeRibbonSegment(YELLOW_SEGS, yTail, yHead, C.yellow, C.black, "rgba(248,206,46,0.55)", true);
+
+        // Smooth zero-banding cream sphere wipe from bottom-left (lt: 1.30 -> 1.56, i.e. t: 8.72 -> 8.98)
+        if (lt > 1.28) {
+          const wp = easeInCubic(clamp((lt - 1.28) / 0.28, 0, 1));
+          const ox = lerp(180, W * 0.48, wp);
+          const oy = lerp(H - 120, H * 0.52, wp);
+          const rad = lerp(60, 1850, wp);
+
+          ctx.save();
+          ctx.filter = "blur(26px)";
+          const g = ctx.createRadialGradient(ox, oy, rad * 0.55, ox, oy, rad);
+          g.addColorStop(0.0, "rgba(236, 234, 221, 1)");
+          g.addColorStop(0.75, "rgba(236, 234, 221, 0.98)");
+          g.addColorStop(0.90, "rgba(236, 234, 221, 0.55)");
+          g.addColorStop(1.0, "rgba(236, 234, 221, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(ox, oy, rad, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          if (grainPattern) {
+            ctx.fillStyle = grainPattern;
+            ctx.fillRect(0, 0, W, H);
+          }
+        }
+      }
+
+      // -----------------------------------------------------------
+      // 07 INTERFACE - Toggle Switch -> 4-Card Bento Dashboard 100% (8.98s - 10.48s)
+      // -----------------------------------------------------------
+      function drawCursorArrow(x, y, scale = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = C.black;
+        ctx.strokeStyle = C.cream;
+        ctx.lineWidth = 3.5;
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, 44);
+        ctx.lineTo(12, 34);
+        ctx.lineTo(20, 52);
+        ctx.lineTo(28, 48);
+        ctx.lineTo(20, 30);
+        ctx.lineTo(34, 30);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawInterfaceScene(t) {
+        const lt = t - 8.98; // 0 .. 1.50s
+        ctx.fillStyle = C.cream;
+        ctx.fillRect(0, 0, W, H);
+
+        // Phase A (0.00 - 0.80): Centered toggle + cursor click + flip
+        // Phase B (0.80 - 1.50): Toggle docks into top-left black card + 3 bento cards spring open
+        const bentoP = easeOutExpo(clamp((lt - 0.80) / 0.36, 0, 1));
+        const flipP = easeOutBack(clamp((lt - 0.38) / 0.22, 0, 1), 1.25);
+        const popIn = easeOutBack(clamp(lt / 0.18, 0, 1), 1.3);
+
+        // Bento layout geometry (exact match to 04_hud_and_fin.png frame 4!)
+        // Top row: y=142, h=376 -> Card 1 (x=88, w=564), Card 2 (x=678, w=1154)
+        // Bot row: y=544, h=394 -> Card 3 (x=88, w=1148), Card 4 (x=1262, w=570)
+        if (bentoP > 0.01) {
+          // Card 1: Dark container behind toggle
+          ctx.save();
+          ctx.globalAlpha = bentoP;
+          ctx.fillStyle = C.black;
+          ctx.beginPath();
+          ctx.roundRect(88, 142, 564 * bentoP, 376, 34);
+          ctx.fill();
+
+          if (bentoP > 0.45) {
+            ctx.font = '600 15px "JetBrains Mono", monospace';
+            ctx.fillStyle = C.cream;
+            ctx.textAlign = "left";
+            ctx.fillText("MOTION BLUR", 132, 194);
+            ctx.fillStyle = C.red;
+            ctx.textAlign = "right";
+            ctx.fillText("ON", 608, 194);
+          }
+          ctx.restore();
+
+          // Card 2: Wide Red 100% Render card
+          const c2P = easeOutBack(clamp((lt - 0.84) / 0.34, 0, 1), 1.12);
+          if (c2P > 0) {
+            ctx.save();
+            const cx2 = 678 + 1154 / 2, cy2 = 142 + 376 / 2;
+            ctx.translate(cx2, cy2);
+            ctx.scale(c2P, c2P);
+            ctx.translate(-cx2, -cy2);
+
+            ctx.fillStyle = C.red;
+            ctx.beginPath();
+            ctx.roundRect(678, 142, 1154, 376, 34);
+            ctx.fill();
+
+            ctx.font = '600 15px "JetBrains Mono", monospace';
+            ctx.fillStyle = "rgba(14,14,16,0.65)";
+            ctx.textAlign = "left";
+            ctx.fillText("RENDER", 726, 194);
+            ctx.textAlign = "right";
+            ctx.fillText("DONE", 1784, 194);
+
+            const countProg = easeOutCubic(clamp((lt - 0.86) / 0.44, 0, 1));
+            const pctVal = Math.round(lerp(24, 100, countProg));
+            ctx.font = '900 248px "Archivo Black", "Inter", sans-serif';
+            ctx.fillStyle = C.cream;
+            ctx.textAlign = "left";
+            const numStr = String(pctVal);
+            ctx.fillText(numStr, 722, 444);
+            const numW = ctx.measureText(numStr).width;
+
+            ctx.font = '900 108px "Archivo Black", "Inter", sans-serif';
+            ctx.fillStyle = C.black;
+            ctx.fillText("%", 722 + numW + 14, 444);
+
+            // Bottom black progress line
+            ctx.fillStyle = "rgba(14,14,16,0.22)";
+            ctx.fillRect(726, 474, 1058, 6);
+            ctx.fillStyle = C.black;
+            ctx.fillRect(726, 474, 1058 * (pctVal / 100), 6);
+            ctx.restore();
+          }
+
+          // Card 3: Bottom-left Cobalt Blue Bar Chart + Sparkline
+          const c3P = easeOutBack(clamp((lt - 0.88) / 0.36, 0, 1), 1.12);
+          if (c3P > 0) {
+            ctx.save();
+            const cx3 = 88 + 1148 / 2, cy3 = 544 + 394 / 2;
+            ctx.translate(cx3, cy3);
+            ctx.scale(c3P, c3P);
+            ctx.translate(-cx3, -cy3);
+
+            ctx.fillStyle = C.cobalt;
+            ctx.beginPath();
+            ctx.roundRect(88, 544, 1148, 394, 34);
+            ctx.fill();
+
+            ctx.font = '600 15px "JetBrains Mono", monospace';
+            ctx.fillStyle = "rgba(236,234,221,0.85)";
+            ctx.textAlign = "left";
+            ctx.fillText("OUTPUT / WEEK", 136, 598);
+            ctx.fillStyle = C.yellow;
+            ctx.textAlign = "right";
+            ctx.fillText("+240%", 1188, 598);
+
+            const barHeights = [0.24, 0.36, 0.30, 0.46, 0.42, 0.56, 0.52, 0.68, 0.72, 0.86];
+            const bx0 = 140;
+            const bw = 62;
+            const bgap = 42;
+            const baseBarY = 898;
+            const maxBarH = 264;
+            const linePts = [];
+
+            for (let i = 0; i < 10; i++) {
+              const bp = easeOutCubic(clamp((lt - 0.92 - i * 0.025) / 0.32, 0, 1));
+              const bh = barHeights[i] * maxBarH * bp;
+              const bx = bx0 + i * (bw + bgap);
+              ctx.fillStyle = i === 9 ? C.yellow : C.cream;
+              ctx.beginPath();
+              ctx.roundRect(bx, baseBarY - bh, bw, Math.max(8, bh), [12, 12, 4, 4]);
+              ctx.fill();
+              linePts.push([bx + bw / 2, baseBarY - bh - 26]);
+            }
+
+            // Polyline above bars
+            const sparkP = clamp((lt - 0.96) / 0.42, 0, 1);
+            const visCount = Math.max(2, Math.floor(sparkP * linePts.length));
+            ctx.strokeStyle = "rgba(236,234,221,0.85)";
+            ctx.lineWidth = 3.5;
+            ctx.lineJoin = "round";
+            ctx.beginPath();
+            for (let i = 0; i < visCount; i++) {
+              if (i === 0) ctx.moveTo(linePts[i][0], linePts[i][1]);
+              else ctx.lineTo(linePts[i][0], linePts[i][1]);
+            }
+            ctx.stroke();
+            const tip = linePts[visCount - 1];
+            ctx.fillStyle = C.pink;
+            ctx.beginPath();
+            ctx.arc(tip[0], tip[1], 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Card 4: Bottom-right Pink Cubic-Bezier Curve Inspector
+          const c4P = easeOutBack(clamp((lt - 0.92) / 0.36, 0, 1), 1.12);
+          if (c4P > 0) {
+            ctx.save();
+            const cx4 = 1262 + 570 / 2, cy4 = 544 + 394 / 2;
+            ctx.translate(cx4, cy4);
+            ctx.scale(c4P, c4P);
+            ctx.translate(-cx4, -cy4);
+
+            ctx.fillStyle = C.pink;
+            ctx.beginPath();
+            ctx.roundRect(1262, 544, 570, 394, 34);
+            ctx.fill();
+
+            ctx.font = '600 15px "JetBrains Mono", monospace';
+            ctx.fillStyle = "rgba(14,14,16,0.75)";
+            ctx.textAlign = "left";
+            ctx.fillText("EASE", 1308, 598);
+            ctx.textAlign = "right";
+            ctx.fillText("0.17, 0.84, 0.44, 1.00", 1786, 598);
+
+            const gx = 1326, gy = 634, gw = 442, gh = 256;
+            ctx.strokeStyle = "rgba(14,14,16,0.12)";
+            ctx.lineWidth = 1.4;
+            for (let k = 0; k <= 4; k++) {
+              ctx.beginPath();
+              ctx.moveTo(gx + (gw * k) / 4, gy);
+              ctx.lineTo(gx + (gw * k) / 4, gy + gh);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.moveTo(gx, gy + (gh * k) / 4);
+              ctx.lineTo(gx + gw, gy + (gh * k) / 4);
+              ctx.stroke();
+            }
+
+            const p0 = [gx, gy + gh];
+            const p1 = [gx + gw * 0.17, gy + gh * (1 - 0.84)];
+            const p2 = [gx + gw * 0.44, gy];
+            const p3 = [gx + gw, gy];
+
+            // Handle lines
+            ctx.strokeStyle = "rgba(14,14,16,0.45)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+            ctx.moveTo(p3[0], p3[1]); ctx.lineTo(p2[0], p2[1]);
+            ctx.stroke();
+
+            // Bezier curve
+            ctx.strokeStyle = C.black;
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.moveTo(p0[0], p0[1]);
+            ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+            ctx.stroke();
+
+            // Control point rings & endpoints
+            for (const cp of [p1, p2]) {
+              ctx.fillStyle = C.pink;
+              ctx.beginPath(); ctx.arc(cp[0], cp[1], 6, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = C.black; ctx.lineWidth = 2.5; ctx.stroke();
+            }
+            ctx.fillStyle = C.black;
+            ctx.fillRect(p0[0] - 5, p0[1] - 5, 10, 10);
+            ctx.fillRect(p3[0] - 5, p3[1] - 5, 10, 10);
+
+            // Moving red indicator dot along bezier curve
+            const bu = clamp((lt - 0.96) / 0.44, 0, 1);
+            const mt = 1 - bu;
+            const dx = mt*mt*mt*p0[0] + 3*mt*mt*bu*p1[0] + 3*mt*bu*bu*p2[0] + bu*bu*bu*p3[0];
+            const dy = mt*mt*mt*p0[1] + 3*mt*mt*bu*p1[1] + 3*mt*bu*bu*p2[1] + bu*bu*bu*p3[1];
+            ctx.fillStyle = C.red;
+            ctx.beginPath();
+            ctx.arc(dx, dy, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // Toggle switch itself (interpolates smoothly from screen center to Card 1 center!)
+        const togX = lerp(W / 2, 88 + 564 / 2, bentoP);
+        const togY = lerp(H / 2, 142 + 216, bentoP);
+        const togW = lerp(420, 356, bentoP) * popIn;
+        const togH = lerp(204, 172, bentoP) * popIn;
+        const knobR = (togH - 30) / 2;
+
+        ctx.save();
+        ctx.translate(togX, togY);
+
+        // Track fill transitions from black -> red on click
+        ctx.fillStyle = flipP > 0.05 ? C.red : C.black;
+        ctx.beginPath();
+        ctx.roundRect(-togW / 2, -togH / 2, togW, togH, togH / 2);
+        ctx.fill();
+
+        // Subtle ghost outline of old knob during fast flip (matches Claude frame #095!)
+        if (flipP > 0.08 && flipP < 0.88 && bentoP < 0.1) {
+          ctx.strokeStyle = "rgba(22,21,20,0.35)";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(-togW / 2 + 15 + knobR, 0, knobR, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        const knobX = lerp(-togW / 2 + 15 + knobR, togW / 2 - 15 - knobR, clamp(flipP, 0, 1.06));
+        ctx.fillStyle = C.cream;
+        ctx.beginPath();
+        ctx.arc(knobX, 0, Math.max(4, knobR), 0, Math.PI * 2);
+        ctx.fill();
+
+        // Click burst ticks around right end at lt 0.40..0.68
+        if (lt > 0.40 && lt < 0.72) {
+          const bp = (lt - 0.40) / 0.32;
+          ctx.strokeStyle = `rgba(22, 21, 20, ${(1 - bp).toFixed(3)})`;
+          ctx.lineWidth = 2.5;
+          for (let k = -4; k <= 4; k++) {
+            const ang = k * 0.34;
+            const r0 = togH * 0.56 + bp * 18;
+            const r1 = togH * 0.68 + bp * 32;
+            ctx.beginPath();
+            ctx.moveTo(togW * 0.25 + Math.cos(ang) * r0, Math.sin(ang) * r0);
+            ctx.lineTo(togW * 0.25 + Math.cos(ang) * r1, Math.sin(ang) * r1);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // Cursor arrow glides in, clicks at lt=0.36, glides down & fades out by lt=0.78
+        if (lt < 0.78) {
+          let curX, curY, curScale = 1;
+          if (lt < 0.32) {
+            const p = easeOutCubic(lt / 0.32);
+            curX = lerp(W / 2 + 220, W / 2 - 115, p);
+            curY = lerp(H / 2 + 260, H / 2 + 18, p);
+          } else if (lt < 0.44) {
+            curX = W / 2 - 115;
+            curY = H / 2 + 18;
+            curScale = 1 - Math.sin(((lt - 0.32) / 0.12) * Math.PI) * 0.18;
+          } else {
+            const p = easeInCubic((lt - 0.44) / 0.34);
+            curX = lerp(W / 2 - 115, W / 2 + 40, p);
+            curY = lerp(H / 2 + 18, H + 80, p);
+          }
+          drawCursorArrow(curX, curY, curScale);
+        }
+      }
+
+      // -----------------------------------------------------------
+      // 08 RHYTHM - 7-Cut Center-Circle Match Montage + GO (10.48s - 12.08s)
+      // -----------------------------------------------------------
+      function drawRhythmMontage(t) {
+        const cx = W / 2;
+        const cy = H / 2;
+
+        if (t < 10.68) {
+          // Cut A: Concentric black optical target rings on cream
+          const u = (t - 10.48) / 0.20;
+          ctx.fillStyle = C.cream;
+          ctx.fillRect(0, 0, W, H);
+          ctx.strokeStyle = C.black;
+          ctx.lineWidth = 18;
+          for (let k = 1; k <= 7; k++) {
+            const rr = k * 112 + u * 36;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.fillStyle = C.red;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 88, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (t < 10.88) {
+          // Cut B: Yellow background + 18 sharp spinning black sunburst spikes + red core
+          const u = (t - 10.68) / 0.20;
+          ctx.fillStyle = C.yellow;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(u * 0.42);
+          const rays = 18;
+          ctx.fillStyle = C.black;
+          for (let i = 0; i < rays; i++) {
+            const a = (i / rays) * Math.PI * 2;
+            const len = i % 2 === 0 ? 410 : 320;
+            ctx.save();
+            ctx.rotate(a);
+            ctx.beginPath();
+            ctx.moveTo(112, -18);
+            ctx.lineTo(len, 0);
+            ctx.lineTo(112, 18);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.fillStyle = C.yellow;
+          ctx.beginPath(); ctx.arc(0, 0, 118, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = C.black; ctx.lineWidth = 4; ctx.stroke();
+
+          ctx.fillStyle = C.red;
+          ctx.beginPath(); ctx.arc(0, 0, 92, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        } else if (t < 11.08) {
+          // Cut C: Pink graphic eye blinking open
+          const u = (t - 10.88) / 0.20;
+          const openP = easeOutBack(clamp(u / 0.55, 0.25, 1), 1.15);
+          ctx.fillStyle = C.pink;
+          ctx.fillRect(0, 0, W, H);
+
+          const ew = 470, eh = 235 * openP;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(cx - ew, cy);
+          ctx.quadraticCurveTo(cx, cy - eh * 1.85, cx + ew, cy);
+          ctx.quadraticCurveTo(cx, cy + eh * 1.85, cx - ew, cy);
+          ctx.closePath();
+          ctx.fillStyle = C.cream;
+          ctx.fill();
+          ctx.save();
+          ctx.clip();
+
+          // Cobalt iris + black pupil + glint
+          ctx.fillStyle = C.cobalt;
+          ctx.beginPath(); ctx.arc(cx, cy, 162, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = C.black;
+          ctx.beginPath(); ctx.arc(cx, cy, 86, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = C.cream;
+          ctx.beginPath(); ctx.arc(cx - 34, cy - 34, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          // Crisp black eye outline + white specular glint
+          ctx.beginPath();
+          ctx.moveTo(cx - ew, cy);
+          ctx.quadraticCurveTo(cx, cy - eh * 1.85, cx + ew, cy);
+          ctx.quadraticCurveTo(cx, cy + eh * 1.85, cx - ew, cy);
+          ctx.closePath();
+          ctx.strokeStyle = C.black;
+          ctx.lineWidth = 10;
+          ctx.stroke();
+          ctx.restore();
+        } else if (t < 11.28) {
+          // Cut D: Red background + black halftone field + cream center circle
+          const u = (t - 11.08) / 0.20;
+          ctx.fillStyle = C.red;
+          ctx.fillRect(0, 0, W, H);
+
+          const step = 128;
+          for (let gx = cx - 6 * step; gx <= cx + 6 * step; gx += step) {
+            for (let gy = cy - 4 * step; gy <= cy + 4 * step; gy += step) {
+              const dist = Math.hypot(gx - cx, gy - cy);
+              if (dist < 60) continue;
+              const sizeFactor = clamp(1 - (dist - 120) / 680, 0.08, 1);
+              const r = sizeFactor * 52 * (0.92 + 0.12 * Math.sin(u * Math.PI * 2 + dist * 0.01));
+              ctx.fillStyle = C.black;
+              ctx.beginPath();
+              ctx.arc(gx, gy, r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.fillStyle = C.cream;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 92, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (t < 11.48) {
+          // Cut E: Cobalt blue orbital system
+          const u = (t - 11.28) / 0.20;
+          ctx.fillStyle = C.cobalt;
+          ctx.fillRect(0, 0, W, H);
+
+          const tilt = -0.30;
+          const orbits = [
+            { rx: 590, ry: 168 },
+            { rx: 380, ry: 108 }
+          ];
+          for (const o of orbits) {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(tilt);
+            ctx.strokeStyle = "rgba(236, 234, 221, 0.65)";
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.fillStyle = C.cream;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 92, 0, Math.PI * 2);
+          ctx.fill();
+
+          const planets = [
+            { rx: 590, ry: 168, a0: -0.9, da: 1.5, r: 22, col: C.pink },
+            { rx: 590, ry: 168, a0: 2.3, da: 1.5, r: 16, col: C.yellow },
+            { rx: 380, ry: 108, a0: 1.1, da: -2.1, r: 18, col: C.pink }
+          ];
+          for (const pl of planets) {
+            for (let tr = 4; tr >= 0; tr--) {
+              const ang = pl.a0 + (u - tr * 0.04) * pl.da;
+              const lx = Math.cos(ang) * pl.rx;
+              const ly = Math.sin(ang) * pl.ry;
+              const px = cx + lx * Math.cos(tilt) - ly * Math.sin(tilt);
+              const py = cy + lx * Math.sin(tilt) + ly * Math.cos(tilt);
+              ctx.globalAlpha = tr === 0 ? 1 : (5 - tr) * 0.12;
+              ctx.fillStyle = pl.col;
+              ctx.beginPath();
+              ctx.arc(px, py, pl.r * (1 - tr * 0.1), 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+        } else if (t < 11.60) {
+          // Cut F: Spinning Vinyl LP on black
+          const u = (t - 11.48) / 0.12;
+          ctx.fillStyle = C.black;
+          ctx.fillRect(0, 0, W, H);
+
+          const rLP = 376;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(u * 1.4);
+
+          // Vinyl disc + diagonal specular sheen
+          const sheen = ctx.createConicGradient(0.4, 0, 0);
+          sheen.addColorStop(0.00, "#161618");
+          sheen.addColorStop(0.12, "#35353B");
+          sheen.addColorStop(0.24, "#161618");
+          sheen.addColorStop(0.50, "#161618");
+          sheen.addColorStop(0.62, "#35353B");
+          sheen.addColorStop(0.74, "#161618");
+          sheen.addColorStop(1.00, "#161618");
+          ctx.fillStyle = sheen;
+          ctx.beginPath();
+          ctx.arc(0, 0, rLP, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Concentric vinyl grooves
+          ctx.strokeStyle = "rgba(255,255,255,0.05)";
+          ctx.lineWidth = 1.5;
+          for (let gr = 115; gr < rLP - 10; gr += 14) {
+            ctx.beginPath();
+            ctx.arc(0, 0, gr, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Red label + spindle hole
+          ctx.fillStyle = C.red;
+          ctx.beginPath();
+          ctx.arc(0, 0, 92, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = C.cream;
+          ctx.beginPath();
+          ctx.arc(0, 0, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (t < 11.80) {
+          // Cut G: Cobalt blue hyperspace speed lines + stretched cream oval
+          const u = (t - 11.60) / 0.20;
+          ctx.fillStyle = C.cobalt;
+          ctx.fillRect(0, 0, W, H);
+
+          const streaks = [
+            { y: 210, len: 560, x0: 700, sp: -1600, col: C.yellow, w: 7 },
+            { y: 265, len: 480, x0: 620, sp: -1900, col: C.cream, w: 8 },
+            { y: 415, len: 640, x0: 1850, sp: -2200, col: C.pink, w: 9 },
+            { y: 495, len: 360, x0: 660, sp: -1500, col: C.cream, w: 6 },
+            { y: 545, len: 310, x0: 620, sp: -1700, col: C.cream, w: 6 },
+            { y: 595, len: 290, x0: 640, sp: -1400, col: C.cream, w: 5 },
+            { y: 810, len: 520, x0: 1900, sp: -2100, col: C.cream, w: 8 },
+            { y: 880, len: 460, x0: 520, sp: -1600, col: C.pink, w: 7 },
+            { y: 970, len: 720, x0: 1650, sp: -2400, col: C.yellow, w: 8 }
+          ];
+          ctx.lineCap = "round";
+          for (const s of streaks) {
+            const sx = ((s.x0 + u * s.sp) % (W + 600) + (W + 600)) % (W + 600) - 300;
+            ctx.strokeStyle = s.col;
+            ctx.lineWidth = s.w;
+            ctx.beginPath();
+            ctx.moveTo(sx, s.y);
+            ctx.lineTo(sx + s.len, s.y);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = C.cream;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + 28, 134, 70, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Cut H (11.80s - 12.08s): GO on cream with shockwave ring!
+          const u = (t - 11.80) / 0.28;
+          ctx.fillStyle = C.cream;
+          ctx.fillRect(0, 0, W, H);
+
+          // Expanding subtle grey shockwave ring from center at u > 0.35
+          if (u > 0.32) {
+            const rp = (u - 0.32) / 0.68;
+            ctx.strokeStyle = `rgba(22, 21, 20, ${(0.18 * (1 - rp)).toFixed(3)})`;
+            ctx.lineWidth = 24 * (1 - rp * 0.5);
+            ctx.beginPath();
+            ctx.arc(cx, cy, lerp(90, 580, easeOutCubic(rp)), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          const gSlide = easeOutExpo(clamp(u / 0.42, 0, 1));
+          ctx.save();
+          ctx.globalAlpha = clamp(u / 0.16, 0, 1);
+          ctx.font = '900 245px "Archivo Black", "Inter", sans-serif';
+          ctx.fillStyle = C.black;
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText("G", cx - 12 - (1 - gSlide) * 160, cy + 10);
+          ctx.restore();
+
+          ctx.fillStyle = C.red;
+          ctx.beginPath();
+          ctx.arc(cx + 88, cy, 92, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // -----------------------------------------------------------
+      // 09 FIN - MOTION REEL '26. Editorial Lockup (12.08s - 15.00s)
+      // -----------------------------------------------------------
+      function drawFinScene(t) {
+        const lt = t - 12.08; // 0 .. 2.92s
+        ctx.fillStyle = C.cream;
+        ctx.fillRect(0, 0, W, H);
+
+        const cx = W / 2;
+        const cy = H / 2;
+
+        // Expanding shockwave continues fading out in first 0.22s
+        if (lt < 0.24) {
+          const rp = lt / 0.24;
+          ctx.strokeStyle = `rgba(22, 21, 20, ${(0.12 * (1 - rp)).toFixed(3)})`;
+          ctx.lineWidth = 14;
+          ctx.beginPath();
+          ctx.arc(cx, cy, lerp(580, 960, rp), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Row 1: MOTION (masked slide-up reveal, full editorial width)
+        const pMotion = easeOutExpo(clamp((lt - 0.04) / 0.44, 0, 1));
+        if (pMotion > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(50, 145, W - 100, 345);
+          ctx.clip();
+          ctx.translate(72, 468 + (1 - pMotion) * 340);
+          ctx.scale(1.135, 1.0);
+          ctx.font = '900 340px "Archivo Black", "Inter", sans-serif';
+          ctx.fillStyle = C.black;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          ctx.fillText("MOTION", 0, 0);
+          ctx.restore();
+        }
+
+        // Row 2 left: REEL (masked slide-up reveal)
+        const pReel = easeOutExpo(clamp((lt - 0.16) / 0.46, 0, 1));
+        if (pReel > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(50, 495, 1240, 355);
+          ctx.clip();
+          ctx.translate(72, 822 + (1 - pReel) * 350);
+          ctx.scale(1.12, 1.0);
+          ctx.font = '900 340px "Archivo Black", "Inter", sans-serif';
+          ctx.fillStyle = C.black;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          ctx.fillText("REEL", 0, 0);
+          ctx.restore();
+        }
+
+        // Row 2 right: Red high-contrast italic serif ’26 + round dot .
+        const pYear = easeOutExpo(clamp((lt - 0.36) / 0.46, 0, 1));
+        if (pYear > 0) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(1220, 480, 660 * pYear, 385);
+          ctx.clip();
+          ctx.font = 'italic 700 346px "Playfair Display", Georgia, serif';
+          ctx.fillStyle = C.red;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          ctx.fillText("’26", 1258, 820 + (1 - pYear) * 65);
+          ctx.restore();
+        }
+
+        const pPeriod = springOut(clamp((lt - 0.54) / 0.34, 0, 1));
+        if (pPeriod > 0) {
+          ctx.fillStyle = C.red;
+          ctx.beginPath();
+          ctx.arc(1826, 788, 36 * pPeriod, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Tumbling G & orange-red ball dropping off bottom during first 0.42s (exact match to 04_claude_native_2.png bottom-left!)
+        if (lt < 0.42) {
+          const dp = easeInCubic(lt / 0.42);
+          ctx.save();
+          ctx.translate(cx - 190 - dp * 90, cy + 20 + dp * 640);
+          ctx.rotate(-dp * 1.45);
+          ctx.font = '900 185px "Archivo Black", "Inter", sans-serif';
+          ctx.fillStyle = C.black;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("G", 0, 0);
+          ctx.restore();
+
+          ctx.save();
+          ctx.translate(cx + 40 - dp * 120, cy + dp * 720);
+          ctx.rotate(0.35);
+          ctx.scale(0.75, 1.18);
+          ctx.fillStyle = C.red;
+          ctx.beginPath();
+          ctx.arc(0, 0, 68, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Editorial horizontal divider + 3 micro-columns below REEL '26.
+        const pRule = easeOutCubic(clamp((lt - 0.62) / 0.42, 0, 1));
+        if (pRule > 0) {
+          const rx0 = 78, rx1 = W - 78;
+          ctx.strokeStyle = "rgba(22, 21, 20, 0.55)";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(rx0, 916);
+          ctx.lineTo(lerp(rx0, rx1, pRule), 916);
+          ctx.stroke();
+        }
+
+        const pSub = easeOutCubic(clamp((lt - 0.74) / 0.36, 0, 1));
+        if (pSub > 0) {
+          ctx.save();
+          ctx.globalAlpha = pSub;
+          ctx.fillStyle = C.inkDark;
+          ctx.font = '600 16px "JetBrains Mono", monospace';
+          ctx.textBaseline = "alphabetic";
+
+          ctx.textAlign = "left";
+          ctx.fillText("DESIGN - ANIMATION - DIRECTION", 78, 952);
+
+          ctx.textAlign = "center";
+          ctx.fillText("15 SEC / 900 FRAMES / 60 FPS", W / 2, 952);
+
+          ctx.textAlign = "right";
+          ctx.fillText("AVAILABLE FOR NEW PROJECTS", W - 78, 952);
+          ctx.restore();
+        }
+      }
+
+      // -----------------------------------------------------------
+      // 4-Corner Persistent HUD
+      // -----------------------------------------------------------
+      function drawHud(t) {
+        const ch = getChapter(t);
+        const dark = isDarkHudAt(t);
+        const col = dark ? "rgba(22, 21, 20, 0.85)" : "rgba(236, 234, 221, 0.86)";
+
+        const totalFrames = Math.min(899, Math.floor(t * 60 + 1e-4));
+        const sec = Math.floor(totalFrames / 60);
+        const ff = totalFrames % 60;
+        const tc = `00:${String(sec).padStart(2, "0")}:${String(ff).padStart(2, "0")}`;
+
+        ctx.save();
+        ctx.fillStyle = col;
+        ctx.font = '600 15px "JetBrains Mono", monospace';
+        ctx.textBaseline = "alphabetic";
+
+        const padX = 52;
+        ctx.textAlign = "left";
+        ctx.fillText("MOTION DESIGN REEL", padX, 50);
+        ctx.fillText(ch.label, padX, H - 38);
+
+        ctx.textAlign = "right";
+        ctx.fillText("©2026", W - padX, 50);
+        ctx.fillText(tc, W - padX, H - 38);
+        ctx.restore();
+      }
+
+      // -----------------------------------------------------------
+      // Master Render Frame
+      // -----------------------------------------------------------
+      function renderAt(rawT) {
+        const t = clamp(rawT, 0, DURATION);
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        if (t < 1.50) drawTiming(t);
+        else if (t < 2.98) drawTypeScene(t);
+        else if (t < 4.40) drawFormScene(t);
+        else if (t < 6.00) drawDepthCubeScene(t);
+        else if (t < 7.42) drawSystemsScene(t);
+        else if (t < 8.98) drawFlowScene(t);
+        else if (t < 10.48) drawInterfaceScene(t);
+        else if (t < 12.08) drawRhythmMontage(t);
+        else drawFinScene(t);
+
+        drawHud(t);
+        ctx.restore();
+      }
+
+      // UI state & playback loop
+      let currentTime = 0;
+      let playing = true;
+      let speed = 1.0;
+      let lastRaf = performance.now();
+
+      function syncUi(t) {
+        timeScrubber.value = t.toFixed(2);
+        const tf = Math.min(899, Math.floor(t * 60 + 1e-4));
+        const ss = String(Math.floor(tf / 60)).padStart(2, "0");
+        const ff = String(tf % 60).padStart(2, "0");
+        timeReadout.textContent = `00:${ss}:${ff} / 15.0s`;
+
+        const ch = getChapter(t);
+        sceneButtons.forEach((btn, idx) => {
+          btn.classList.toggle("active", idx === ch.id);
+        });
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastRaf) / 1000);
+        lastRaf = now;
+        if (!externalControl && playing) {
+          currentTime += dt * speed;
+          if (currentTime >= DURATION) currentTime = currentTime % DURATION;
+          renderAt(currentTime);
+          syncUi(currentTime);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      playPauseBtn.addEventListener("click", () => {
+        externalControl = false;
+        playing = !playing;
+        playPauseBtn.textContent = playing ? "Пауза" : "Играть";
+      });
+
+      restartBtn.addEventListener("click", () => {
+        externalControl = false;
+        currentTime = 0;
+        playing = true;
+        playPauseBtn.textContent = "Пауза";
+        renderAt(0);
+        syncUi(0);
+      });
+
+      slowBtn.addEventListener("click", () => {
+        const isSlow = speed < 0.9;
+        speed = isSlow ? 1.0 : 0.5;
+        slowBtn.setAttribute("aria-pressed", String(!isSlow));
+      });
+
+      timeScrubber.addEventListener("input", () => {
+        playing = false;
+        playPauseBtn.textContent = "Играть";
+        currentTime = parseFloat(timeScrubber.value) || 0;
+        renderAt(currentTime);
+        syncUi(currentTime);
+      });
+
+      sceneButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentTime = parseFloat(btn.dataset.t) || 0;
+          renderAt(currentTime);
+          syncUi(currentTime);
+        });
+      });
+
+      // Deterministic hooks for 60 FPS headless MP4 frame capture
+      window.__fontsLoadedPromise = document.fonts.ready.then(() => true);
+      window.__setCanvasScale = (s) => {
+        externalControl = true;
+        setCanvasScale(s);
+        renderAt(currentTime);
+      };
+      window.__setReelTime = (sec) => {
+        externalControl = true;
+        playing = false;
+        currentTime = clamp(sec, 0, DURATION);
+        renderAt(currentTime);
+        syncUi(currentTime);
+      };
+
+      document.fonts.ready.then(() => {
+        renderAt(0);
+        syncUi(0);
+        lastRaf = performance.now();
+        requestAnimationFrame(tick);
+      });
+    })();
+  </script>
+</body>
+</html>

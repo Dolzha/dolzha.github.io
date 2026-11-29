@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>15 GitHub Repos - 3D Pegboard Wall (1:1 4K Renders + GSAP) - Должа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="vendor/gsap.min.js"></script>
+  <style>
+    :root {
+      --wall-top: #f2e6d1;
+      --wall-bot: #e3d3b8;
+      --ink: #241d17;
+      --tag-orange: #ee7242;
+      --board-bg: #cfd2bc;
+      --board-hole: #3a3f30;
+      --sh-x: 13px;
+      --sh-y: 17px;
+      --sh-blur: 9px;
+      --sh-alpha: 0.34;
+      --lamp-x: 82%;
+      --lamp-y: 14%;
+      --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    body[data-lamp="off"] {
+      --wall-top: #ddd4c3;
+      --wall-bot: #cbc0ac;
+      --board-bg: #bec2ad;
+      --sh-x: 5px;
+      --sh-y: 9px;
+      --sh-blur: 6px;
+      --sh-alpha: 0.18;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; overflow-x: hidden; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--wall-top) 0%, var(--wall-bot) 88%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: background 0.45s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Warm Directional Studio Lamp Cone */
+    .lamp-beam {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(760px 680px at var(--lamp-x) var(--lamp-y), rgba(255, 224, 180, 0.52) 0%, rgba(255, 208, 148, 0.18) 42%, transparent 74%);
+      transition: opacity 0.45s ease;
+    }
+    body[data-lamp="off"] .lamp-beam { opacity: 0.06; }
+
+    /* Top Studio Controls */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 960px;
+      padding: 14px 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-right-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ctrl-pill {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(36, 29, 23, 0.14);
+      background: rgba(255, 250, 242, 0.8);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(58, 42, 24, 0.08);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .ctrl-pill:hover { transform: translateY(-1px); background: #fffdf9; }
+    .ctrl-pill.dark-act { background: #241d17; color: #fffaf3; border-color: #241d17; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--tag-orange);
+      outline-offset: 2px;
+    }
+
+    /* Poster Stage (1:1 Proportions of 09_img1.jpg) */
+    .poster-stage {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 900px;
+      padding: 8px 18px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 1200px;
+    }
+
+    .poster-head {
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 5;
+    }
+    .poster-head h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.04;
+      color: #231c16;
+    }
+    .poster-sub {
+      font-size: clamp(17px, 2.4vw, 24px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #2a221b;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .coral-star { color: #da7152; font-size: 1.2em; line-height: 1; }
+    .bookmark-pill {
+      margin-top: 13px;
+      height: 38px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(180deg, #df7d5e 0%, #cf6b4d 100%);
+      color: #fffaf5;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -6px rgba(176, 78, 48, 0.48), inset 0 1px 0 rgba(255,255,255,0.3);
+      transition: transform 0.25s var(--ease-soft), box-shadow 0.25s ease;
+    }
+    .bookmark-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px -6px rgba(176, 78, 48, 0.58);
+    }
+
+    /* Articulated Studio Lamp Fixture on Right */
+    .studio-lamp-fixture {
+      position: absolute;
+      top: 36px;
+      right: -6px;
+      width: 136px;
+      height: 340px;
+      pointer-events: none;
+      z-index: 8;
+      filter: drop-shadow(-6px 10px 10px rgba(45, 32, 18, 0.18));
+    }
+
+    /* White Wooden Pegboard Cabinet Frame */
+    .pegboard-frame {
+      width: 100%;
+      background: linear-gradient(145deg, #f6f0e6 0%, #e6dcc9 100%);
+      border-radius: 10px;
+      padding: 20px;
+      position: relative;
+      transform-style: preserve-3d;
+      box-shadow:
+        -12px 26px 46px rgba(52, 38, 22, 0.24),
+        0 4px 12px rgba(52, 38, 22, 0.12),
+        inset 0 2px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -3px 0 #cfc3ae;
+      border: 1px solid #d5cab6;
+    }
+
+    .frame-screw {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #69635b, #282420);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.75);
+      z-index: 6;
+    }
+    .sc-tl { top: 7px; left: 24px; }
+    .sc-tc { top: 7px; left: 50%; transform: translateX(-50%); }
+    .sc-tr { top: 7px; right: 24px; }
+    .sc-bl { bottom: 7px; left: 24px; }
+    .sc-bc { bottom: 7px; left: 50%; transform: translateX(-50%); }
+    .sc-br { bottom: 7px; right: 24px; }
+
+    /* Perforated Olive-Sage Pegboard Surface */
+    .pegboard-surface {
+      width: 100%;
+      background-color: var(--board-bg);
+      background-image:
+        radial-gradient(circle at 50% 60%, rgba(255,255,255,0.52) 2.2px, transparent 2.7px),
+        radial-gradient(circle at 50% 46%, var(--board-hole) 2.4px, transparent 2.9px);
+      background-size: 22px 22px;
+      background-position: 11px 11px;
+      border-radius: 4px;
+      padding: 22px 16px 20px;
+      box-shadow:
+        inset 5px 7px 18px rgba(34, 38, 26, 0.26),
+        inset -2px -2px 8px rgba(255, 255, 255, 0.36);
+      border: 1px solid #acb198;
+      transition: background-color 0.45s ease;
+    }
+
+    .peg-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px 10px;
+    }
+
+    .peg-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 204px;
+      padding: 6px 4px 4px;
+      border-radius: 14px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      position: relative;
+      perspective: 600px;
+      transition: background-color 0.25s ease;
+    }
+    .peg-slot:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Genuine 4K Studio 3D Object Wrapper + Real Dynamic Directional Cast Shadow */
+    .tool-3d-wrap {
+      width: 162px;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: 50% 8px;
+      will-change: transform, filter;
+      filter: drop-shadow(var(--sh-x) var(--sh-y) var(--sh-blur) rgba(32, 36, 22, var(--sh-alpha)));
+    }
+    .tool-3d-img {
+      max-width: 150px;
+      max-height: 144px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Orange Number Badge + Stencil Label */
+    .peg-label-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 6px;
+      min-height: 30px;
+    }
+    .num-badge {
+      min-width: 28px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #f57c4b 0%, #df6130 100%);
+      color: #ffffff;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 3px 5px rgba(40, 35, 25, 0.26);
+      flex-shrink: 0;
+    }
+    .tool-name {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.05;
+      color: #20211a;
+      text-transform: uppercase;
+      background: rgba(207, 210, 188, 0.88);
+      padding: 2px 5px;
+      border-radius: 4px;
+      text-align: left;
+    }
+    .tool-name.two-line { font-size: 11px; line-height: 1.06; }
+
+    .pin-indicator {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--tag-orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.28);
+      z-index: 4;
+    }
+    .peg-slot.bookmarked .pin-indicator { display: inline-flex; }
+
+    /* Clipboard Live Counter Pill */
+    .clip-saved-pill {
+      position: absolute;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(238, 114, 66, 0.92);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Bottom Oak Desk Ledge */
+    .desk-ledge {
+      width: 100%;
+      margin-top: 28px;
+      height: 68px;
+      background:
+        repeating-linear-gradient(90deg, rgba(138, 92, 42, 0.06) 0 42px, rgba(255, 232, 196, 0.09) 42px 84px),
+        linear-gradient(180deg, #d2ab74 0%, #b88d54 100%);
+      border-top: 2px solid #e1c08e;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+    }
+    .desk-inner { width: 100%; max-width: 900px; position: relative; }
+    .pencil-cup {
+      position: absolute;
+      left: 52px;
+      bottom: 8px;
+      width: 68px;
+      height: 92px;
+      pointer-events: none;
+      filter: drop-shadow(6px 8px 8px rgba(45,30,12,0.25));
+    }
+    .desk-gadget {
+      position: absolute;
+      right: 46px;
+      bottom: 0;
+      width: 64px;
+      height: 36px;
+      pointer-events: none;
+    }
+
+    /* Interactive 3D Tool Showcase Modal */
+    .tool-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(26, 20, 14, 0.48);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .tool-drawer-backdrop.open { display: flex; }
+    .tool-modal {
+      width: 100%;
+      max-width: 620px;
+      background: #fbf6ec;
+      border: 1px solid #d9ccb6;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 30px 68px rgba(28, 18, 10, 0.38);
+      color: var(--ink);
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+    }
+    .tm-stage {
+      height: 190px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,0.65), transparent 70%),
+        #cfd2bc;
+      border: 1px solid #b8bca4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      box-shadow: inset 0 3px 10px rgba(0,0,0,0.12);
+    }
+    .tm-stage img {
+      max-width: 146px;
+      max-height: 156px;
+      object-fit: contain;
+      filter: drop-shadow(10px 14px 10px rgba(32,36,22,0.32));
+    }
+    .tm-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .tm-title-wrap { display: flex; align-items: center; gap: 9px; }
+    .tm-title-wrap h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .tm-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(36,29,23,0.14);
+      background: #f1e8d8;
+      color: var(--ink);
+      font-size: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .tm-cat {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #efe3ce;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #5c4938;
+    }
+    .tm-desc { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: #3a3027; }
+    .tm-vska {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f2eadb;
+      border-left: 3px solid var(--tag-orange);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .tm-actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .tm-btn-primary {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--tag-orange);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .tm-btn-sec {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(36,29,23,0.18);
+      background: #fffdf9;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .clip-list {
+      margin-top: 10px;
+      max-height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .clip-item {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #f2eadb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .clip-item a { color: #c75328; font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 820px) {
+      .studio-lamp-fixture { display: none; }
+      .peg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+      .pegboard-frame { padding: 14px; }
+      .tool-modal { grid-template-columns: 1fr; }
+      .tm-stage { height: 150px; }
+    }
+    @media (max-width: 440px) {
+      .poster-stage { padding: 8px 10px 0; }
+      .pegboard-frame { padding: 10px; }
+      .pegboard-surface { padding: 14px 8px; }
+      .tool-3d-wrap { width: 128px; height: 124px; }
+      .tool-3d-img { max-width: 118px; max-height: 116px; }
+      .peg-slot { min-height: 170px; }
+      .bookmark-pill { font-size: 13px; padding: 0 16px; height: 42px; }
+    }
+  </style>
+</head>
+<body data-lamp="on">
+  <div class="lamp-beam" aria-hidden="true"></div>
+
+  <div class="top-bar">
+    <a class="ctrl-pill" href="vitrina.html">← К витрине визуала</a>
+    <div class="top-right-btns">
+      <button class="ctrl-pill dark-act" type="button" id="waveSwingBtn">▶ Качнуть все 3D-предметы</button>
+      <button class="ctrl-pill" type="button" id="lampSwitchBtn">💡 Тёплая лампа: Вкл</button>
+    </div>
+  </div>
+
+  <main class="poster-stage" id="posterStage">
+    <!-- Articulated Studio Lamp on Right -->
+    <svg class="studio-lamp-fixture" viewBox="0 0 140 350" aria-hidden="true">
+      <defs>
+        <linearGradient id="shadeG" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f8dac7"/>
+          <stop offset="100%" stop-color="#e3b196"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 44 L86 8 L98 78 Z" fill="url(#shadeG)" stroke="#cfa188" stroke-width="1.5"/>
+      <line x1="88" y1="36" x2="140" y2="42" stroke="#c3bcb0" stroke-width="4.5"/>
+      <line x1="88" y1="48" x2="140" y2="54" stroke="#9e968a" stroke-width="3"/>
+      <line x1="136" y1="150" x2="104" y2="296" stroke="#383632" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="86" y="286" width="32" height="30" rx="5" fill="#464540" stroke="#262522" stroke-width="2"/>
+      <circle cx="102" cy="301" r="5" fill="#23221f"/>
+    </svg>
+
+    <header class="poster-head">
+      <h1>15 GitHub repos</h1>
+      <div class="poster-sub">
+        <span>every tool</span>
+        <span class="coral-star" aria-hidden="true">✳</span>
+        <span>Fable 5.2 needs on its wall</span>
+      </div>
+      <button class="bookmark-pill" type="button" id="openDirectoryBtn">
+        all 15 links are in the post · bookmark it
+      </button>
+    </header>
+
+    <section class="pegboard-frame" id="pegFrame" aria-label="Interactive 3D pegboard of 15 GitHub repositories">
+      <i class="frame-screw sc-tl"></i>
+      <i class="frame-screw sc-tc"></i>
+      <i class="frame-screw sc-tr"></i>
+      <i class="frame-screw sc-bl"></i>
+      <i class="frame-screw sc-bc"></i>
+      <i class="frame-screw sc-br"></i>
+
+      <div class="pegboard-surface">
+        <div class="peg-grid" id="pegGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="desk-ledge" aria-hidden="true">
+    <div class="desk-inner">
+      <svg class="pencil-cup" viewBox="0 0 68 92">
+        <line x1="25" y1="44" x2="31" y2="6" stroke="#d8825c" stroke-width="4" stroke-linecap="round"/>
+        <line x1="34" y1="44" x2="35" y2="2" stroke="#e9dcc4" stroke-width="4" stroke-linecap="round"/>
+        <line x1="42" y1="44" x2="39" y2="10" stroke="#66a792" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="34" cy="40" rx="22" ry="5" fill="#c7b056"/>
+        <path d="M12 40 L15 88 Q34 93 53 88 L56 40 Z" fill="#ebd678"/>
+        <ellipse cx="34" cy="40" rx="20" ry="4" fill="#9c883d"/>
+      </svg>
+      <svg class="desk-gadget" viewBox="0 0 64 36">
+        <path d="M10 36 L22 10 L62 18 L56 36 Z" fill="#8f959c"/>
+        <circle cx="30" cy="21" r="7" fill="#9a6445"/>
+        <circle cx="28" cy="19" r="2" fill="#d9a689"/>
+      </svg>
+    </div>
+  </footer>
+
+  <!-- 3D Showcase Modal -->
+  <div class="tool-drawer-backdrop" id="drawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="tool-modal" id="toolModal">
+      <div class="tm-stage">
+        <img id="modal3dImg" src="assets/pegboard/t01.webp" alt="" />
+      </div>
+      <div>
+        <div class="tm-head">
+          <div class="tm-title-wrap">
+            <span class="num-badge" id="modalBadge">01</span>
+            <h2 id="modalTitle">REANIMATE</h2>
+          </div>
+          <button class="tm-close" type="button" id="closeModalBtn" aria-label="Close">✕</button>
+        </div>
+        <span class="tm-cat" id="modalCat">Declarative Animation</span>
+        <p class="tm-desc" id="modalDesc"></p>
+        <div class="tm-vska" id="modalVska"></div>
+        <div id="clipboardExtra"></div>
+        <div class="tm-actions">
+          <a class="tm-btn-primary" id="modalRepoLink" href="https://github.com" target="_blank" rel="noopener noreferrer">Открыть GitHub ↗</a>
+          <button class="tm-btn-sec" type="button" id="modalBookmarkBtn">Закрепить на планшете</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // Exact 4x4 grid order matching 09_img1.jpg (boustrophedon snake numbering!)
+      const gridItems = [
+        // Row 1: 01 -> 02 -> 03 -> 04
+        { id: "01", num: "01", label: "REANIMATE", img: "assets/pegboard/t01.webp", cat: "Code-Driven 2D/SVG Video", repo: "https://github.com/reanimate/reanimate", desc: "Declarative library for building frame-accurate programmatic animations and explainer scenes from timelines.", vska: "В VSKA эту задачу закрывает связка HTML + GSAP + HyperFrames (рендер 60 FPS MP4 прямо из браузера)." },
+        { id: "02", num: "02", label: "MOTION-<br>DESIGN-SKILL", rawName: "MOTION-DESIGN-SKILL", twoLine: true, img: "assets/pegboard/t02.webp", cat: "Easing, Springs & Choreography", repo: "https://github.com/ibelick/ui-skills", desc: "Agent skill pack for natural motion curves, spring physics, staggered reveals, and secondary follow-through.", vska: "Проверен по правилу 7а и лежит в D:\\AntiGravity\\tools\\skills-pack\\motion-design-skill вместе с нашими кривыми 07.11." },
+        { id: "03", num: "03", label: "TWEAKPANE", img: "assets/pegboard/t03.webp", cat: "Live Parameter Tuning UI", repo: "https://github.com/cocopon/tweakpane", desc: "Compact floating control panel with sliders, color pickers, bezier curves, and FPS monitors for live shader/motion tuning.", vska: "Удобный мини-пульт для живой подкрутки зерна, света 3D-стендов и скорости анимаций." },
+        { id: "04", num: "04", label: "CINETIC", img: "assets/pegboard/t04.webp", cat: "Kinetic Typography & Cuts", repo: "https://github.com/topics/kinetic-typography", desc: "Scene-cut choreography and kinetic typography patterns for snappy product reels and match cuts.", vska: "Прямой приём из нашего 60 FPS повтора MOTION REEL '26. (Пачка А, №4)." },
+
+        // Row 2: 08 <- 07 <- 06 <- 05
+        { id: "08", num: "08", label: "LIBROSA", img: "assets/pegboard/t08.webp", cat: "Python Audio & Beat Analysis", repo: "https://github.com/librosa/librosa", desc: "Python package for music and audio analysis: tempo detection, exact beat timestamps, and spectral envelopes.", vska: "Автоматически снимает доли бита в секундах из трека, чтобы склейки в Reels попадали ровно в удар." },
+        { id: "07", num: "07", label: "OPENVERSE", img: "assets/pegboard/t07.webp", cat: "Open-Licensed Media Search", repo: "https://github.com/WordPress/openverse", desc: "Search engine for 800M+ openly licensed Creative Commons photos, textures, and audio tracks.", vska: "Честный источник легальных фоновых текстур и звуков для промо-роликов." },
+        { id: "06", num: "06", label: "EFFECTCRAFT", img: "assets/pegboard/t06.webp", cat: "Shaders, Dithering & Post-FX", repo: "https://github.com/pmndrs/postprocessing", desc: "Optical post-processing filters, bloom hierarchy, glass refraction, and ordered Bayer dithering.", vska: "Показано живьём на наших страницах shemy_dither.html и priemy.html." },
+        { id: "05", num: "05", label: "BLENDER-SKILLS", img: "assets/pegboard/t05.webp", cat: "3D Modeling & Clay Renders", repo: "https://github.com/ahujasid/blender-mcp", desc: "Structured Blender Python & MCP workflows for sculpting tactile 3D objects, studio lighting, and clay renders.", vska: "Даёт тот самый студийный матовый 3D-стиль дерева, глины и металла для первого экрана." },
+
+        // Row 3: 09 -> 10 -> 11 -> 12
+        { id: "09", num: "09", label: "WHISPERX", img: "assets/pegboard/t09.webp", cat: "Word-Level Speech Timestamps", repo: "https://github.com/m-bain/whisperX", desc: "Fast speech recognition on top of Whisper with phoneme-aligned word timestamps and speaker diarization.", vska: "Быстрая расшифровка длинных голосовых от клиентов и пословная синхронизация субтитров." },
+        { id: "10", num: "10", label: "FIGMA<br>CONTEXT MCP", rawName: "FIGMA CONTEXT MCP", twoLine: true, img: "assets/pegboard/t10.webp", cat: "Design-to-Code Token Bridge", repo: "https://github.com/GLips/Figma-Context-MCP", desc: "MCP server exposing exact Figma auto-layout frames, typography, spacing variables, and SVG vectors.", vska: "В Antigravity у нас подключён официальный Figma MCP для точного снятия токенов и сеток." },
+        { id: "11", num: "11", label: "LEONARDO", img: "assets/pegboard/t11.webp", cat: "Contrast-Based Color Palettes", repo: "https://github.com/adobe/leonardo", desc: "Adobe's algorithmic color generator building accessible UI palettes guaranteed to hit WCAG / APCA contrast targets.", vska: "Контроль читаемости цветных карточек и палитр клиентов (palitry.html)." },
+        { id: "12", num: "12", label: "LUCIDE", img: "assets/pegboard/t12.webp", cat: "Crisp 24px Vector Icon System", repo: "https://github.com/lucide-icons/lucide", desc: "Consistent 2px-stroke vector icons with optical corner rounding and clean geometry.", vska: "Базовый чистый контурный набор иконок для клиентских сайтов VSKA наравне с Tabler и Solar." },
+
+        // Row 4: Clipboard -> 15 -> 14 -> 13
+        { id: "clipboard", num: "", label: "", isClipboard: true, img: "assets/pegboard/clipboard.webp", cat: "Saved Wall Checklist", repo: "https://github.com", desc: "Деревянный планшет в левом нижнем углу доски. Отмечай нужные репозитории в карточках - они сохраняются здесь списком.", vska: "8 из 15 инструментов со стены уже активно работают внутри нашей связки VSKA Studio." },
+        { id: "15", num: "15", label: "FFMPEG", img: "assets/pegboard/t15.webp", cat: "Universal Video & Audio Pipeline", repo: "https://github.com/FFmpeg/FFmpeg", desc: "The backbone multimedia engine for frame extraction, 60 FPS H.264/ProRes encoding, and stream muxing.", vska: "Наш главный рабочий мотор для раскадровок и сборки всех 60 FPS роликов." },
+        { id: "14", num: "14", label: "REMOTION SKILLS", img: "assets/pegboard/t14.webp", cat: "Programmatic Video Rendering", repo: "https://github.com/remotion-dev/remotion", desc: "Deterministic frame-by-frame video rendering from web layouts, SVG, Three.js, and GSAP timelines.", vska: "Тот же принцип покадрового рендера без просадок FPS, что и в нашем HyperFrames." },
+        { id: "13", num: "13", label: "REMBG", img: "assets/pegboard/t13.webp", cat: "Local AI Background Cutout", repo: "https://github.com/danielgatis/rembg", desc: "Offline U2Net / BiRefNet Python tool that removes backgrounds from 3D renders, portraits, and products.", vska: "Прямо сейчас именно через наш установленный rembg + Real-ESRGAN x4 вырезаны эти 4K 3D-объекты!" }
+      ];
+
+      const bookmarked = new Set();
+      let userPinnedAny = false;
+      let activeId = null;
+
+      const pegGrid = document.getElementById("pegGrid");
+      function renderPegboard() {
+        pegGrid.innerHTML = gridItems.map(item => {
+          const isClip = Boolean(item.isClipboard);
+          const pinned = userPinnedAny && bookmarked.has(item.id);
+          return `
+            <button class="peg-slot ${pinned ? "bookmarked" : ""}" type="button" data-tool-id="${item.id}" aria-label="${isClip ? "Saved clipboard" : item.num + " " + (item.rawName || item.label)}">
+              <span class="pin-indicator">✓</span>
+              <div class="tool-3d-wrap">
+                <img class="tool-3d-img" src="${item.img}" alt="${isClip ? "3D Wooden Clipboard" : (item.rawName || item.label)}" />
+              </div>
+              ${isClip && bookmarked.size > 0 ? `<span class="clip-saved-pill">${bookmarked.size} SAVED</span>` : ""}
+              ${isClip ? `<div class="peg-label-row"><span class="tool-name" style="opacity:0">CLIP</span></div>` : `
+                <div class="peg-label-row">
+                  <span class="num-badge">${item.num}</span>
+                  <span class="tool-name ${item.twoLine ? "two-line" : ""}">${item.label}</span>
+                </div>
+              `}
+            </button>
+          `;
+        }).join("");
+
+        bindSlotHoverPhysics();
+      }
+
+      // Real GSAP Pendulum Swing & 3D Lift on Every Peg Hook!
+      function bindSlotHoverPhysics() {
+        if (!window.gsap) return;
+        document.querySelectorAll(".peg-slot").forEach((slot, idx) => {
+          const wrap = slot.querySelector(".tool-3d-wrap");
+          slot.addEventListener("mouseenter", () => {
+            const dir = idx % 2 === 0 ? -1 : 1;
+            gsap.killTweensOf(wrap);
+            gsap.timeline()
+              .to(wrap, { rotation: dir * 7.5, y: -7, scale: 1.06, duration: 0.2, ease: "power2.out" })
+              .to(wrap, { rotation: 0, duration: 0.95, ease: "elastic.out(1.15, 0.32)" });
+          });
+          slot.addEventListener("mouseleave", () => {
+            gsap.to(wrap, { rotation: 0, y: 0, scale: 1, duration: 0.45, ease: "power2.out" });
+          });
+        });
+      }
+
+      // Staggered Wave Swing Across All 16 3D Objects!
+      function triggerBoardWave() {
+        if (!window.gsap) return;
+        const wraps = document.querySelectorAll(".tool-3d-wrap");
+        gsap.killTweensOf(wraps);
+        wraps.forEach((w, i) => {
+          const dir = i % 2 === 0 ? -9 : 9;
+          gsap.timeline({ delay: (i % 4) * 0.06 + Math.floor(i / 4) * 0.07 })
+            .to(w, { rotation: dir, y: -8, scale: 1.05, duration: 0.22, ease: "power2.out" })
+            .to(w, { rotation: 0, y: 0, scale: 1, duration: 1.15, ease: "elastic.out(1.2, 0.28)" });
+        });
+      }
+
+      // Dynamic Studio Lamp Light & Cast Shadow Parallax on Pointer Move
+      window.addEventListener("pointermove", e => {
+        if (document.body.getAttribute("data-lamp") === "off") return;
+        const nx = e.clientX / window.innerWidth;
+        const ny = e.clientY / window.innerHeight;
+        // Shadow casts away from light source
+        const shX = Math.round((0.82 - nx) * 20 + 6);
+        const shY = Math.round((0.5 - ny) * 10 + 15);
+        document.documentElement.style.setProperty("--sh-x", shX + "px");
+        document.documentElement.style.setProperty("--sh-y", shY + "px");
+      });
+
+      const backdrop = document.getElementById("drawerBackdrop");
+      function openToolModal(id) {
+        const item = gridItems.find(x => x.id === id);
+        if (!item) return;
+        activeId = id;
+
+        const mImg = document.getElementById("modal3dImg");
+        mImg.src = item.img;
+        if (window.gsap) {
+          gsap.fromTo(mImg, { y: -14, rotation: -8, scale: 0.88 }, { y: 0, rotation: 0, scale: 1, duration: 0.65, ease: "elastic.out(1.1, 0.4)" });
+          gsap.fromTo("#toolModal", { y: 14, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.28, ease: "power2.out" });
+        }
+
+        const badge = document.getElementById("modalBadge");
+        const title = document.getElementById("modalTitle");
+        const cat = document.getElementById("modalCat");
+        const desc = document.getElementById("modalDesc");
+        const vska = document.getElementById("modalVska");
+        const extra = document.getElementById("clipboardExtra");
+        const repoLink = document.getElementById("modalRepoLink");
+        const bmBtn = document.getElementById("modalBookmarkBtn");
+
+        if (item.isClipboard) {
+          badge.textContent = "📋";
+          title.textContent = `Планшет (${bookmarked.size || 15} репо)`;
+          cat.textContent = "Fable 5.2 Wall Directory";
+          desc.textContent = item.desc;
+          vska.textContent = item.vska;
+          repoLink.style.display = "none";
+          bmBtn.textContent = bookmarked.size === 15 ? "Сбросить отметки" : "Отметить все 15 репо";
+
+          const listItems = gridItems.filter(g => !g.isClipboard && (bookmarked.size === 0 || bookmarked.has(g.id)));
+          extra.innerHTML = `<div class="clip-list">` + listItems.map(g => `
+            <div class="clip-item">
+              <span><b>#${g.num} ${g.rawName || g.label}</b> · ${g.cat}</span>
+              <a href="${g.repo}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          `).join("") + `</div>`;
+        } else {
+          badge.textContent = item.num;
+          title.textContent = item.rawName || item.label;
+          cat.textContent = item.cat;
+          desc.textContent = item.desc;
+          vska.textContent = "В VSKA: " + item.vska;
+          extra.innerHTML = "";
+          repoLink.style.display = "inline-flex";
+          repoLink.href = item.repo;
+          bmBtn.textContent = bookmarked.has(item.id) ? "✓ На планшете" : "Закрепить на планшете";
+        }
+
+        backdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        backdrop.classList.remove("open");
+        activeId = null;
+      }
+
+      pegGrid.addEventListener("click", e => {
+        const slot = e.target.closest("[data-tool-id]");
+        if (slot) openToolModal(slot.getAttribute("data-tool-id"));
+      });
+
+      document.getElementById("waveSwingBtn").addEventListener("click", triggerBoardWave);
+      document.getElementById("openDirectoryBtn").addEventListener("click", () => {
+        userPinnedAny = true;
+        gridItems.forEach(g => { if (!g.isClipboard) bookmarked.add(g.id); });
+        renderPegboard();
+        openToolModal("clipboard");
+      });
+
+      document.getElementById("modalBookmarkBtn").addEventListener("click", () => {
+        userPinnedAny = true;
+        if (activeId === "clipboard") {
+          if (bookmarked.size === 15) { bookmarked.clear(); userPinnedAny = false; }
+          else gridItems.forEach(g => { if (!g.isClipboard) bookmarked.add(g.id); });
+          renderPegboard();
+          openToolModal("clipboard");
+          return;
+        }
+        if (bookmarked.has(activeId)) bookmarked.delete(activeId);
+        else bookmarked.add(activeId);
+        renderPegboard();
+        openToolModal(activeId);
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+      document.getElementById("lampSwitchBtn").addEventListener("click", e => {
+        const next = document.body.getAttribute("data-lamp") === "on" ? "off" : "on";
+        document.body.setAttribute("data-lamp", next);
+        e.currentTarget.textContent = next === "on" ? "💡 Тёплая лампа: Вкл" : "💡 Тёплая лампа: Выкл";
+      });
+
+      window.__openPegTool = id => openToolModal(id);
+
+      renderPegboard();
+      // Subtle entrance settle on page load
+      if (window.gsap) {
+        gsap.from(".tool-3d-wrap", {
+          y: -14,
+          rotation: i => (i % 2 === 0 ? -6 : 6),
+          duration: 0.9,
+          stagger: 0.03,
+          ease: "elastic.out(1.1, 0.38)"
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Один магазин, три направления - Должа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ui:#0B0B0D;--uitxt:#ECECF1;--uimut:#9a9aa6;--ease-soft:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ui);color:var(--uitxt);font:16px/1.5 Inter,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.switch{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid #26262d;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.back-btn{color:#ECECF1;text-decoration:none;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid #30303a;transition:background-color .3s var(--ease-soft),transform .3s var(--ease-soft)}
+.back-btn:hover{background:#1c1c24;transform:translateY(-1px)}
+.switch b{margin-right:auto;font-size:15px;padding-left:4px}
+.switch button{font:600 14px Inter,system-ui,sans-serif;padding:9px 15px;border-radius:10px;border:1px solid #33333c;background:#16161b;color:#cfcfda;cursor:pointer;transition:transform .3s var(--ease-soft),background-color .3s ease,border-color .3s ease}
+.switch button:hover{transform:translateY(-2px);border-color:#525260}
+.switch button[aria-pressed="true"]{background:#ECECF1;color:#0B0B0D;border-color:#ECECF1}
+
+.note{max-width:1120px;margin:16px auto 0;padding:0 16px;color:var(--uimut);font-size:13.5px}
+.v{max-width:1120px;margin:16px auto 44px;overflow:hidden;border-radius:20px;box-shadow:0 24px 54px -22px rgba(0,0,0,.7),0 0 0 1px #26262d;animation:fadeView .45s var(--ease-soft)}
+@keyframes fadeView{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+svg{display:block}
+.wave{display:block;width:100%;height:56px}
+.badge{position:relative;display:grid;place-items:center;aspect-ratio:1/1;transition:transform .45s var(--ease-soft);cursor:pointer}
+.badge:hover{transform:translateY(-4px) scale(1.02)}
+.badge svg{width:76%}
+.row{display:grid;gap:14px}
+.nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-size:14px}
+.logo{font-size:20px;letter-spacing:.22em;font-weight:700}
+.cart{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;transition:transform .3s var(--ease-soft)}
+.cart:hover{transform:translateY(-2px) scale(1.06)}
+.cart svg{width:16px}
+
+/* A. Тёплая редакция */
+.a{background:#F3EADF;color:#3b2418;font-family:Georgia,"Times New Roman",serif}
+.a .top{display:flex;justify-content:space-between;align-items:center;padding:22px 34px}
+.a .logo{font-family:Georgia,serif;font-size:18px}
+.a .nav a{color:#3b2418;text-decoration:none;font-family:Inter,system-ui,sans-serif;transition:opacity .25s}
+.a .nav a:hover{opacity:.65}
+.a .hero{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;padding:20px 34px 40px}
+.a h1{font-size:clamp(34px,6vw,60px);line-height:1.04;margin:0 0 14px;font-weight:500}
+.a h1 em,.a h2 em{font-style:italic;color:#8c2f4b}
+.a .lead{font-family:Inter,system-ui,sans-serif;font-size:15px;color:#6b4e40;max-width:34ch;margin:0 0 22px}
+.a .btns{display:flex;gap:10px;flex-wrap:wrap}
+.a .btn{font:600 14px Inter,system-ui,sans-serif;padding:12px 22px;border-radius:999px;border:1.5px solid #6b1f35;cursor:pointer;transition:transform .35s var(--ease-soft),box-shadow .35s var(--ease-soft)}
+.a .btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(107,31,53,.18)}
+.a .btn.f{background:#6b1f35;color:#fff}
+.a .btn.o{background:transparent;color:#6b1f35}
+.a .arch{border-radius:999px 999px 0 0;aspect-ratio:4/5;background:linear-gradient(#f9d3b0,#efa6a9 58%,#c9788c);display:grid;place-items:end center;overflow:hidden}
+.a .arch svg{width:92%;transition:transform .6s var(--ease-soft)}
+.a .arch:hover svg{transform:scale(1.03)}
+.a .sec{background:#fff;padding:6px 34px 34px}
+.a h2{text-align:center;font-size:clamp(26px,4vw,38px);font-weight:500;margin:10px 0 20px}
+.a .cats{grid-template-columns:repeat(4,1fr)}
+.a .cats .badge{background:#f6ece1}
+.a .lab{display:block;text-align:center;font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.14em;margin-top:8px;color:#6b4e40}
+.a .best{background:#f3eadf;padding:6px 34px 34px}
+.a .best h2{display:flex;justify-content:center;align-items:center;gap:14px}
+.a .arrow{width:30px;height:30px;border-radius:50%;border:1px solid #b9a290;display:inline-grid;place-items:center;font:14px Inter,sans-serif;cursor:pointer;transition:transform .3s var(--ease-soft),background-color .3s ease}
+.a .arrow:hover{background:#6b1f35;color:#fff;border-color:#6b1f35;transform:scale(1.08)}
+.a .cards{grid-template-columns:repeat(3,1fr)}
+.a .card{background:#fff;border-radius:16px;padding:16px;text-align:center;transition:transform .45s var(--ease-soft),box-shadow .45s var(--ease-soft)}
+.a .card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(59,36,24,.10)}
+.a .card .ill{aspect-ratio:1/1;background:#f6ece1;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
+.a .card .ill svg{width:70%}
+.a .card .n{font-size:16px}
+.a .card .d{font:12px Inter,system-ui,sans-serif;color:#8a6f60;margin:2px 0 6px}
+.a .card .p{font:700 17px Inter,system-ui,sans-serif}
+.a .card .add{margin-top:10px;font:600 12px Inter,system-ui,sans-serif;padding:9px 20px;border-radius:999px;background:#6b1f35;color:#fff;border:0;cursor:pointer;transition:transform .3s var(--ease-soft),opacity .3s}
+.a .card .add:hover{transform:translateY(-2px);opacity:.92}
+.a .foot{background:#1f3a2e;color:#e9e2d3;padding:0 34px 26px;font-family:Inter,system-ui,sans-serif}
+.a .foot .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:6px;font-size:13px}
+.a .foot .logo{color:#f3eadf}
+
+/* B. Чистая */
+.b{background:#fff;color:#14141a;font-family:Georgia,"Times New Roman",serif}
+.b .top{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;border-bottom:1px solid #ececf0}
+.b .logo{font-size:17px;letter-spacing:.08em}
+.b .nav a{color:#14141a;font-style:italic;text-decoration:none;font-size:14px}
+.b .banner{margin:18px 30px 0;border-radius:22px;background:linear-gradient(120deg,#cfe0ff,#e9e4ff 55%,#ffe2d5);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;padding:34px 30px 0}
+.b h1{font-size:clamp(32px,5.5vw,54px);line-height:1.05;margin:0 0 12px;font-weight:400}
+.b .lead{font:14px/1.5 Inter,system-ui,sans-serif;color:#4b4b57;max-width:32ch;margin:0 0 20px}
+.b .btn{font:600 14px Inter,system-ui,sans-serif;padding:11px 20px;border-radius:999px;background:#fff;border:0;cursor:pointer;margin-bottom:34px;box-shadow:0 6px 16px rgba(20,20,30,.08);transition:transform .35s var(--ease-soft),box-shadow .35s var(--ease-soft)}
+.b .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,20,30,.14)}
+.b .banner svg{width:100%;max-width:380px;margin-left:auto}
+.b h2{text-align:center;font-size:clamp(24px,3.6vw,34px);font-weight:400;margin:38px 0 18px}
+.b .cats{grid-template-columns:repeat(4,1fr);padding:0 30px}
+.b .cats .badge{background:#cfcfd8}
+.b .cats .badge::before{content:"";position:absolute;inset:1.5px;background:#fafafc;clip-path:var(--sc)}
+.b .cats .badge svg{position:relative}
+.b .lab{display:block;text-align:center;font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.12em;margin-top:8px;color:#5b5b66}
+.b .cards{grid-template-columns:repeat(3,1fr);padding:0 30px}
+.b .card{background:#f6f6f8;border-radius:14px;padding:14px;position:relative;transition:transform .45s var(--ease-soft),box-shadow .45s var(--ease-soft)}
+.b .card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(20,20,30,.08)}
+.b .card .ill{aspect-ratio:1/1;display:grid;place-items:center}
+.b .card .ill svg{width:62%}
+.b .card .n{font-size:15px}
+.b .card .d{font:12px Inter,system-ui,sans-serif;color:#707080}
+.b .card .p{font:600 16px Inter,system-ui,sans-serif;margin-top:6px}
+.b .card .cart{position:absolute;right:12px;bottom:12px;background:#14141a;color:#fff}
+.b .foot{margin:34px 30px 0;border-top:1px solid #ececf0;padding:22px 0 26px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:13px Inter,system-ui,sans-serif;color:#5b5b66}
+
+/* C. Громкая */
+.c{background:#fff;color:#0a0a0a;font-family:Inter,system-ui,sans-serif}
+.c .top{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;z-index:3}
+.c .logo{color:#fff;font:400 22px Impact,"Arial Black",sans-serif;letter-spacing:.06em;text-shadow:0 2px 0 #0003}
+.c .nav a{color:#fff;font-weight:700;text-decoration:none;font-size:13px}
+.c .hero{position:relative;background:linear-gradient(180deg,#ff5a8a 0%,#ff8a4c 55%,#ffd24d 100%);padding:92px 20px 0;text-align:center;overflow:hidden}
+.c .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 20% 30%,#ffffff55,transparent 70%),radial-gradient(35% 28% at 80% 22%,#ffffff44,transparent 70%)}
+.c h1{position:relative;margin:0;font:400 clamp(40px,9vw,86px)/.95 Impact,"Arial Black",sans-serif;color:#fff;-webkit-text-stroke:3px #0a0a0a;paint-order:stroke fill;letter-spacing:.01em;text-shadow:0 6px 0 #0a0a0a}
+.c .lead{position:relative;font-size:14px;color:#fff;font-weight:600;margin:10px 0 14px;text-shadow:0 1px 0 #0006}
+.c .btn{position:relative;font:800 13px Inter,system-ui,sans-serif;padding:12px 24px;border-radius:999px;background:#0a0a0a;color:#fff;border:0;cursor:pointer;letter-spacing:.08em;transition:transform .35s var(--ease-soft)}
+.c .btn:hover{transform:translateY(-2px) scale(1.03)}
+.c .trio{position:relative;display:flex;justify-content:center;align-items:flex-end;margin:12px auto -6px;max-width:760px}
+.c .trio svg{width:34%;transition:transform .45s var(--ease-soft)}
+.c .trio svg:nth-child(1){transform:rotate(-9deg) translateX(8%)}
+.c .trio svg:nth-child(2){transform:translateY(-6%);z-index:2}
+.c .trio svg:nth-child(3){transform:rotate(9deg) translateX(-8%)}
+.c h2{display:flex;justify-content:center;align-items:center;gap:12px;text-align:center;font:400 clamp(26px,5vw,44px) Impact,"Arial Black",sans-serif;letter-spacing:.02em;margin:26px 0 16px}
+.c h2 i{width:34px;height:34px;border-radius:50%;background:#0a0a0a;color:#fff;display:inline-grid;place-items:center;font:700 15px Inter,sans-serif;font-style:normal}
+.c .cats{grid-template-columns:repeat(4,1fr);padding:0 24px}
+.c .cats .badge{background:#ffe7ef}
+.c .lab{display:block;text-align:center;font:400 16px/1.2 Impact,"Arial Black",sans-serif;letter-spacing:.1em;margin-top:8px}
+.c .cards{grid-template-columns:repeat(3,1fr);padding:0 24px}
+.c .card{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:10px;background:#f0f0f2;border-radius:16px;padding:12px;transition:transform .4s var(--ease-soft)}
+.c .card:hover{transform:translateY(-3px)}
+.c .card .ill{display:grid;place-items:center}
+.c .card .ill svg{width:100%}
+.c .card .n{font:400 16px/1.15 Impact,"Arial Black",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.c .card .d{font-size:12px;color:#666}
+.c .card .p{font:400 22px Impact,"Arial Black",sans-serif;letter-spacing:.04em;margin:6px 0}
+.c .card .cart{background:#0a0a0a;color:#fff}
+.c .foot{position:relative;background:#050505;color:#fff;margin-top:34px;padding:0 28px 22px}
+.c .foot .big{font:400 clamp(44px,13vw,120px)/1 Impact,"Arial Black",sans-serif;letter-spacing:.05em;padding-top:6px}
+.c .foot .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:#aaa}
+
+.sig{margin:0 auto 56px;font-size:12px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.55);text-align:center}
+.sig::after{content:"";display:block;width:40px;height:1px;background:rgba(255,255,255,.35);margin:8px auto 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(24px);background:#fff;color:#111;padding:10px 18px;border-radius:999px;font-weight:600;font-size:13.5px;opacity:0;transition:.25s var(--ease-soft);pointer-events:none;z-index:40;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:720px){
+  .nav a{display:inline-block;padding:10px 6px}
+  .a .lab,.b .lab{font-size:12px}
+  .a .hero,.b .banner{grid-template-columns:1fr}
+  .a .cats,.b .cats,.c .cats{grid-template-columns:repeat(2,1fr)}
+  .a .cards,.b .cards,.c .cards{grid-template-columns:1fr}
+  .a .top,.b .top{padding:16px 18px}
+  .a .hero,.a .sec,.a .best,.a .foot{padding-left:18px;padding-right:18px}
+  .b .banner{margin:14px 18px 0;padding:26px 20px 0}
+  .b .cats,.b .cards{padding:0 18px}
+  .b .foot{margin:26px 18px 0}
+  .c .cats,.c .cards{padding:0 14px}
+  .c .top{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+<div class="switch" role="group" aria-label="Направление">
+  <a class="back-btn" href="vitrina.html">← Витрина</a>
+  <b>Один магазин, три направления</b>
+  <button data-v="a" aria-pressed="true" type="button">А. Тёплая редакция</button>
+  <button data-v="b" aria-pressed="false" type="button">Б. Чистая</button>
+  <button data-v="c" aria-pressed="false" type="button">В. Громкая</button>
+</div>
+<p class="note">Один и тот же магазин цветов на чистых CSS и SVG без единой картинки: меняются только раскладка, типографика, палитра и графические приёмы (волны, арка, зубчатые рамки по формуле лепестка, курсив-акцент и подписи в скобках).</p>
+<div id="app"></div>
+<div class="sig">ДОЛЖА</div>
+<div class="toast" id="toast">Добавлено в корзину</div>
+
+<script>
+(function(){
+  let cartCount=0;
+  const DATA={
+    brand:"ЛЕПЕСТОК",
+    nav:["Каталог","Поводы","О нас","Доставка"],
+    cats:[["РОЗЫ",["#ff7aa8","#ffb3cc","#ffe08a"]],["ПИОНЫ",["#f9a8c9","#ffd6e6","#ffd45a"]],["ТЮЛЬПАНЫ",["#ffb347","#ffd9a0","#fff2a0"]],["ХРИЗАНТЕМЫ",["#c9a8ff","#eadcff","#ffe27a"]]],
+    best:[
+      ["Букет «Нежность»","Пионы и эвкалипт","3 200 ₽",["#f9a8c9","#ffd6e6","#ffd45a"]],
+      ["Букет «Рассвет»","Розы, тюльпаны","4 500 ₽",["#ff8a5c","#ffc9a8","#fff2a0"]],
+      ["Букет «Классика»","Розы, зелень","2 800 ₽",["#ff5a7a","#ff9db3","#ffe08a"]]
+    ]
+  };
+  const CART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h13l-1.5 9H8L6 3H3"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>';
+
+  function flower(x,y,s,p){
+    let g=`<g transform="translate(${x} ${y}) scale(${s})">`;
+    for(let i=0;i<8;i++)g+=`<ellipse cx="0" cy="-19" rx="10.5" ry="21" fill="${p[0]}" transform="rotate(${i*45})"/>`;
+    for(let i=0;i<8;i++)g+=`<ellipse cx="0" cy="-12" rx="7" ry="13" fill="${p[1]}" transform="rotate(${i*45+22.5})"/>`;
+    return g+`<circle r="7" fill="${p[2]}"/></g>`;
+  }
+  function bouquet(p){
+    const leaf="#3f8a5b",leaf2="#2f6e48";
+    return `<svg viewBox="0 0 200 230" aria-hidden="true">`
+      +`<path d="M100 224 C98 170 66 130 62 92" stroke="${leaf2}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+      +`<path d="M100 224 C100 170 100 120 101 70" stroke="${leaf2}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+      +`<path d="M100 224 C104 170 134 130 140 96" stroke="${leaf2}" stroke-width="5" fill="none" stroke-linecap="round"/>`
+      +`<ellipse cx="78" cy="170" rx="9" ry="22" fill="${leaf}" transform="rotate(-38 78 170)"/>`
+      +`<ellipse cx="124" cy="166" rx="9" ry="22" fill="${leaf}" transform="rotate(38 124 166)"/>`
+      +`<ellipse cx="100" cy="190" rx="8" ry="18" fill="${leaf}"/>`
+      +flower(62,86,.9,p)+flower(140,92,.85,p)+flower(101,62,1.05,p)
+      +`<path d="M70 214 L130 214 L118 228 L82 228Z" fill="#e9d9c3"/></svg>`;
+  }
+  function scallop(n,amp){
+    const pts=[],k=n||14,a=amp||.05;
+    for(let i=0;i<k*8;i++){
+      const t=i/(k*8)*6.2832,r=50*(1+a*Math.cos(k*t));
+      pts.push((50+r*Math.cos(t)).toFixed(2)+"% "+(50+r*Math.sin(t)).toFixed(2)+"%");
+    }
+    return `polygon(${pts.join(",")})`;
+  }
+  const SC=scallop(14,.045);
+  function wave(fill,bg){
+    return `<svg class="wave"${bg?` style="background:${bg}"`:""} viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,84 480,0 720,32 C960,62 1200,8 1440,40 L1440,80 L0,80Z" fill="${fill}"/></svg>`;
+  }
+  function nav(extra){
+    return `<nav class="nav">${DATA.nav.map(n=>`<a href="#" onclick="return false">${n}</a>`).join("")}${extra}</nav>`;
+  }
+  function renderA(){
+    return `<section class="v a">`
+      +`<div class="top"><span class="logo">${DATA.brand}</span>${nav(`<span class="cart-lbl" style="font-size:14px;font-weight:600">Корзина (${cartCount})</span>`)}</div>`
+      +`<div class="hero"><div><h1>Цветы, которые<br>живут <em>дольше.</em></h1><p class="lead">Свежие букеты каждое утро, доставка по городу в день заказа.</p><div class="btns"><button class="btn f" type="button">Выбрать букет</button><button class="btn o" type="button">О мастерской</button></div></div>`
+      +`<div class="arch">${bouquet(DATA.best[0][3])}</div></div>`
+      +wave("#fff")
+      +`<div class="sec"><h2>Выберите <em>повод</em></h2><div class="row cats">${DATA.cats.map(c=>`<div><div class="badge" style="clip-path:${SC}">${bouquet(c[1])}</div><span class="lab">[ ${c[0]} ]</span></div>`).join("")}</div></div>`
+      +wave("#f3eadf","#fff")
+      +`<div class="best"><h2><span class="arrow">←</span>Хиты <em>недели</em><span class="arrow">→</span></h2><div class="row cards">${DATA.best.map(b=>`<div class="card"><div class="ill">${bouquet(b[3])}</div><div class="n">${b[0]}</div><div class="d">${b[1]}</div><div class="p">${b[2]}</div><button class="add" data-add="${b[0]}" type="button">В корзину</button></div>`).join("")}</div></div>`
+      +`<div style="background:#f3eadf;line-height:0">${wave("#1f3a2e")}</div>`
+      +`<div class="foot"><div class="in"><div><div class="logo">${DATA.brand}</div><div>Букеты, собранные не спеша</div></div><div>Каталог · Поводы · Доставка</div><div>Должа · демонстрация стиля А</div></div></div>`
+      +`</section>`;
+  }
+  function renderB(){
+    return `<section class="v b">`
+      +`<div class="top"><span class="logo">${DATA.brand}</span>${nav(`<span class="cart-lbl" style="font-size:14px">Корзина (${cartCount})</span>`)}</div>`
+      +`<div class="banner"><div><h1>Свежие букеты<br>каждый день</h1><p class="lead">Собираем из сезонных цветов и привозим в день заказа.</p><button class="btn" type="button">Смотреть каталог</button></div><div>${bouquet(DATA.best[1][3])}</div></div>`
+      +`<h2>Выберите повод</h2><div class="row cats">${DATA.cats.map(c=>`<div><div class="badge" style="clip-path:${SC};--sc:${SC}">${bouquet(c[1])}</div><span class="lab">${c[0]}</span></div>`).join("")}</div>`
+      +`<h2>Хиты недели</h2><div class="row cards">${DATA.best.map(b=>`<div class="card"><div class="ill">${bouquet(b[3])}</div><div class="n">${b[0]}</div><div class="d">${b[1]}</div><div class="p">${b[2]}</div><button class="cart" data-add="${b[0]}" type="button" aria-label="В корзину">${CART}</button></div>`).join("")}</div>`
+      +`<div class="foot"><span class="logo">${DATA.brand}</span><span>Каталог · Поводы · Доставка</span><span>Должа · демонстрация стиля Б</span></div>`
+      +`</section>`;
+  }
+  function renderC(){
+    return `<section class="v c">`
+      +`<div class="hero"><div class="top"><span class="logo">${DATA.brand}</span>${nav(`<span class="cart-lbl" style="color:#fff;font-weight:700;font-size:13px">Корзина (${cartCount})</span>`)}</div>`
+      +`<h1>ЦВЕТЫ НА ВСЕ<br>ПОВОДЫ</h1><p class="lead">Привезём сегодня. Соберём как для себя.</p><button class="btn" type="button">ВЫБРАТЬ БУКЕТ</button>`
+      +`<div class="trio">${bouquet(DATA.best[2][3])}${bouquet(DATA.best[0][3])}${bouquet(DATA.best[1][3])}</div></div>`
+      +`<div style="line-height:0;background:#ffd24d;margin-top:-1px">${wave("#fff")}</div>`
+      +`<h2>ВЫБЕРИ ПОВОД</h2><div class="row cats">${DATA.cats.map(c=>`<div><div class="badge" style="clip-path:${SC}">${bouquet(c[1])}</div><span class="lab">[ ${c[0]} ]</span></div>`).join("")}</div>`
+      +`<h2><i>←</i>ХИТЫ НЕДЕЛИ<i>→</i></h2><div class="row cards">${DATA.best.map(b=>`<div class="card"><div class="ill">${bouquet(b[3])}</div><div><div class="n">${b[0]}</div><div class="d">${b[1]}</div><div class="p">${b[2]}</div><button class="cart" data-add="${b[0]}" type="button" aria-label="В корзину">${CART}</button></div></div>`).join("")}</div>`
+      +`<div style="line-height:0;background:#fff;margin-top:34px">${wave("#050505")}</div>`
+      +`<div class="foot" style="margin-top:-1px"><div class="big">${DATA.brand}</div><div class="in"><span>Каталог · Поводы · Доставка</span><span>Должа · демонстрация стиля В</span></div></div>`
+      +`</section>`;
+  }
+
+  const app=document.getElementById("app"),R={a:renderA,b:renderB,c:renderC};
+  let curV="a";
+  function show(v){
+    curV=v;
+    app.innerHTML=R[v]();
+    document.querySelectorAll(".switch button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));
+    try{history.replaceState(null,"","#"+v)}catch(e){}
+  }
+  document.querySelectorAll(".switch button").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.v);window.scrollTo({top:0,behavior:"smooth"})}));
+  document.addEventListener("click",e=>{
+    const addBtn=e.target.closest("[data-add]");
+    if(!addBtn)return;
+    cartCount++;
+    document.querySelectorAll(".cart-lbl").forEach(el=>{el.textContent=`Корзина (${cartCount})`});
+    const t=document.getElementById("toast");
+    t.textContent=`В корзине (${cartCount}): ${addBtn.dataset.add}`;
+    t.classList.add("on");
+    clearTimeout(window.__ct);
+    window.__ct=setTimeout(()=>t.classList.remove("on"),1400);
+  });
+
+  const h=(location.hash||"#a").slice(1);
+  show(R[h]?h:"a");
+})();
+</script>
+</body>
+</html>

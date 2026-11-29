@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Blanc Project 2.0 - Clean Gantt Chart UI (1:1 @cansaasagency) - Должа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="vendor/gsap.min.js"></script>
+  <style>
+    :root {
+      --ink: #17191c;
+      --ink-soft: #3c4047;
+      --muted: #767c87;
+      --dim: #9aa0ab;
+      --line: #ecedf0;
+      --line-strong: #dfe2e7;
+      --rail-bg: #f8f9fb;
+      --blue: #2563eb;
+      --dark-btn: #26272b;
+
+      --bar-green-bg: #d3f8e4;
+      --bar-green-bd: #b8eed2;
+      --bar-blue-bg: #dce9fd;
+      --bar-blue-bd: #c5dbfb;
+      --bar-purple-bg: #f2e9ff;
+      --bar-purple-bd: #e2d2fc;
+      --bar-peach-bg: #fdecd4;
+      --bar-peach-bd: #f7dab2;
+      --bar-gray-bg: #f7f8fa;
+      --bar-gray-bd: #eaecf0;
+
+      --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; overflow-x: hidden; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      background:
+        radial-gradient(920px 580px at 8% 8%, rgba(164, 214, 240, 0.72), transparent 68%),
+        radial-gradient(840px 540px at 92% 94%, rgba(205, 232, 246, 0.45), transparent 68%),
+        linear-gradient(135deg, #c6e4f4 0%, #eaf4fa 36%, #f7fbfd 72%, #eef6fb 100%);
+      padding: 16px 18px 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .studio-top {
+      width: 100%;
+      max-width: 1360px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .vitrina-back, .demo-btn {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(23, 25, 28, 0.1);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(24, 48, 72, 0.06);
+      transition: transform 0.2s ease;
+    }
+    .vitrina-back:hover, .demo-btn:hover { transform: translateY(-1px); }
+    .demo-btn.dark { background: #1e2024; color: #fff; border-color: #1e2024; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    /* Main SaaS App Shell */
+    .app-window {
+      width: 100%;
+      max-width: 1360px;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 30px 70px -22px rgba(27, 52, 78, 0.18), 0 2px 10px rgba(27, 52, 78, 0.05);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .app-topbar {
+      height: 52px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fcfcfd;
+    }
+    .ws-brand { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .cs-badge { width: 24px; height: 24px; border-radius: 6px; background: #17191c; color: #fff; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .ws-chev { width: 20px; height: 20px; border-radius: 5px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 10px; display: inline-flex; align-items: center; justify-content: center; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .top-pill-btn {
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .top-pill-btn:hover { background: #f5f6f8; }
+
+    .app-body { display: grid; grid-template-columns: 54px 220px minmax(0, 1fr); min-height: 760px; }
+    .app-body.sidebar-collapsed { grid-template-columns: 54px 0px minmax(0, 1fr); }
+    .app-body.sidebar-collapsed .ws-sidebar { overflow: hidden; border-right: 0; padding: 0; }
+
+    /* Left Narrow Icon Rail */
+    .icon-rail { background: var(--rail-bg); border-right: 1px solid var(--line); padding: 12px 6px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+    .rail-group { display: flex; flex-direction: column; gap: 10px; align-items: center; width: 100%; }
+    .rail-item { border: 0; background: transparent; color: var(--muted); font-family: inherit; font-size: 10.5px; font-weight: 500; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; width: 42px; padding: 4px 0; border-radius: 8px; }
+    .rail-icon-box { width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
+    .rail-item.active { color: var(--ink); font-weight: 600; }
+    .rail-item.active .rail-icon-box { background: #fff; border: 1px solid var(--line-strong); box-shadow: 0 2px 5px rgba(0,0,0,0.05); color: var(--ink); }
+    .cansaas-mark { width: 30px; height: 30px; border-radius: 8px; background: #104e3b; color: #fff; font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Workspace Sidebar */
+    .ws-sidebar { border-right: 1px solid var(--line); padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; }
+    .sb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px; }
+    .sb-head h2 { font-size: 14.5px; font-weight: 600; }
+    .icon-sq-btn { width: 28px; height: 28px; border-radius: 7px; border: 0; background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .icon-sq-btn:hover { background: #f3f4f6; color: var(--ink); }
+    .create-work-btn { width: 100%; height: 36px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; cursor: pointer; margin-bottom: 16px; }
+    .create-work-btn:hover { background: #f9fafb; }
+    .sb-sec-lbl { font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; color: var(--dim); padding: 0 6px; margin: 8px 0 6px; display: flex; justify-content: space-between; }
+    .sb-nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .sb-link { height: 31px; padding: 0 8px; border-radius: 7px; border: 0; background: transparent; color: var(--ink-soft); font-family: inherit; font-size: 12.5px; font-weight: 500; display: flex; align-items: center; gap: 9px; cursor: pointer; text-align: left; width: 100%; }
+    .sb-link:hover { background: #f5f6f8; }
+    .sb-link.active { background: #f1f2f5; color: var(--ink); font-weight: 600; }
+    .sb-link svg { width: 15px; height: 15px; color: var(--muted); flex-shrink: 0; }
+    .proj-tree { margin-left: 15px; padding-left: 10px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+    .proj-dot { width: 18px; height: 18px; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
+
+    .upgrade-box { margin-top: 16px; padding: 12px; border-radius: 12px; background: #f8f9fb; border: 1px solid var(--line); }
+    .pro-chip { display: inline-block; padding: 2px 7px; border-radius: 5px; background: #eaecf0; color: #4b5563; font-size: 10px; font-weight: 600; margin-bottom: 6px; }
+    .upgrade-box h4 { font-size: 12px; font-weight: 600; }
+    .upgrade-box p { font-size: 11px; color: var(--muted); margin: 3px 0 10px; line-height: 1.35; }
+    .upgrade-btn { width: 100%; height: 30px; border-radius: 7px; border: 0; background: var(--dark-btn); color: #fff; font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+
+    /* Main Project Area */
+    .project-main { display: flex; flex-direction: column; min-width: 0; position: relative; }
+    .proj-header { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .proj-title-block { display: flex; align-items: center; gap: 12px; }
+    .blanc-logo { width: 38px; height: 38px; border-radius: 10px; background: #f6effe; border: 1px solid #eadcf9; color: #8b2cf5; display: inline-flex; align-items: center; justify-content: center; }
+    .proj-title-block h1 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+    .proj-title-block p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .proj-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .view-seg { display: inline-flex; background: #f5f6f8; border: 1px solid var(--line); border-radius: 9px; padding: 2px; gap: 2px; }
+    .v-seg-btn { width: 32px; height: 28px; border-radius: 7px; border: 0; background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .v-seg-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .tb-btn { height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink-soft); font-family: inherit; font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .tb-btn.active-filter { border-color: var(--blue); color: var(--blue); background: #eff6ff; }
+    .tb-icon-only { width: 34px; padding: 0; justify-content: center; }
+    .add-work-btn { height: 34px; padding: 0 14px; border-radius: 9px; border: 0; background: var(--dark-btn); color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
+
+    /* Split Gantt Workspace */
+    .gantt-split { display: grid; grid-template-columns: 306px minmax(0, 1fr); flex: 1; min-height: 640px; position: relative; }
+    .alt-board-wrap { display: none; padding: 20px; flex: 1; background: #fafbfc; }
+    .alt-board-wrap.active { display: block; }
+
+    .task-list-col { border-right: 1px solid var(--line); display: flex; flex-direction: column; background: #fff; }
+    .search-wrap { height: 58px; padding: 11px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; }
+    .search-box { width: 100%; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: #fafafa; padding: 0 10px; display: flex; align-items: center; gap: 8px; color: var(--muted); }
+    .search-box input { border: 0; background: transparent; width: 100%; font-family: inherit; font-size: 12.5px; color: var(--ink); outline: none; }
+
+    .group-header-row { height: 34px; padding: 0 14px; display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--ink-soft); background: #fcfcfd; border-bottom: 1px solid #f3f4f6; cursor: pointer; user-select: none; }
+    .grp-count { padding: 1px 7px; border-radius: 999px; background: #f0f1f4; color: var(--muted); font-size: 11px; font-weight: 600; }
+
+    .task-left-row { height: 50px; padding: 0 12px 0 14px; border-bottom: 1px solid #f5f6f8; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: background-color 0.15s ease; }
+    .task-left-row:hover { background: #f9fafb; }
+    .task-left-row.selected { background: #f3f6fc; }
+    .task-check { width: 15px; height: 15px; border-radius: 50%; border: 1.4px solid #cfd4dc; background: #fff; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; color: #fff; cursor: pointer; }
+    .task-left-row.done .task-check { background: var(--blue); border-color: var(--blue); }
+    .task-left-row.done .t-name { text-decoration: line-through; color: var(--muted); }
+    .task-ico { width: 28px; height: 28px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .t-info { min-width: 0; flex: 1; }
+    .t-name { font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .t-meta { font-size: 11px; color: var(--dim); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    /* Right Timeline */
+    .timeline-col { overflow-x: auto; position: relative; background: #fff; }
+    .timeline-canvas { min-width: 770px; position: relative; }
+    .cal-header { height: 58px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; padding-top: 7px; background: #fff; }
+    .cal-months { display: grid; grid-template-columns: repeat(15, 1fr); padding: 0 4px; font-size: 11.5px; font-weight: 600; }
+    .cal-days { display: grid; grid-template-columns: repeat(15, 1fr); padding-bottom: 6px; align-items: center; }
+    .cal-day { text-align: center; font-size: 11.5px; color: var(--muted); display: flex; justify-content: center; }
+    .cal-day b { color: var(--ink); font-weight: 600; margin-left: 3px; }
+    .cal-day.today-pill span { background: var(--blue); color: #fff; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 11px; }
+    .cal-day.today-pill b { color: #fff; }
+
+    .timeline-rows-wrap { position: relative; }
+    .bg-day-cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(15, 1fr); pointer-events: none; z-index: 1; }
+    .bg-col { border-right: 1px solid #f4f5f7; height: 100%; }
+    .bg-col.weekend {
+      background-image: repeating-linear-gradient(-45deg, rgba(150,158,172,0.085) 0px, rgba(150,158,172,0.085) 2px, transparent 2px, transparent 7px);
+      background-color: rgba(246, 247, 250, 0.65);
+    }
+    .bg-col.today-col { position: relative; }
+    .bg-col.today-col::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1.5px; background: rgba(37,99,235,0.28); }
+
+    .tl-group-spacer { height: 34px; border-bottom: 1px solid #f3f4f6; position: relative; z-index: 2; }
+    .tl-row { height: 50px; border-bottom: 1px solid #f6f7f9; position: relative; z-index: 2; display: flex; align-items: center; }
+
+    .gantt-bar {
+      position: absolute;
+      top: 5px;
+      height: 40px;
+      border-radius: 9px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transform-origin: left center;
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .gantt-bar:hover { box-shadow: 0 6px 16px rgba(23,25,28,0.08); transform: translateY(-1px); }
+    .gantt-bar.selected-bar { box-shadow: 0 0 0 1.8px #94a3b8, 0 8px 20px rgba(23,25,28,0.1); z-index: 5; }
+    .tone-green { background: var(--bar-green-bg); border: 1px solid var(--bar-green-bd); }
+    .tone-blue { background: var(--bar-blue-bg); border: 1px solid var(--bar-blue-bd); }
+    .tone-purple { background: var(--bar-purple-bg); border: 1px solid var(--bar-purple-bd); }
+    .tone-peach { background: var(--bar-peach-bg); border: 1px solid var(--bar-peach-bd); }
+    .tone-gray { background: var(--bar-gray-bg); border: 1px solid var(--bar-gray-bd); }
+    .bar-txt { min-width: 0; overflow: hidden; }
+    .bar-title { font-size: 12px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+    .bar-code { font-size: 10.5px; color: var(--muted); line-height: 1.1; }
+
+    /* Floating Task Popover Card (1:1 Slide 1) */
+    .task-popover {
+      position: absolute;
+      z-index: 20;
+      width: 288px;
+      background: #fff;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 20px 44px -10px rgba(20,28,40,0.18), 0 2px 8px rgba(20,28,40,0.06);
+      display: none;
+    }
+    .task-popover.open { display: block; }
+    .pop-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .pop-head h3 { font-size: 13.5px; font-weight: 600; }
+    .pop-head p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .status-pill { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .st-dot { width: 6px; height: 6px; border-radius: 50%; background: #ea580c; }
+    .pop-meta-list { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 14px; font-size: 12px; }
+    .pop-meta-item { display: flex; align-items: flex-start; gap: 9px; }
+    .pop-meta-ico { color: var(--muted); margin-top: 2px; width: 16px; display: inline-flex; justify-content: center; }
+    .pop-meta-lbl { font-size: 11px; color: var(--muted); }
+    .pop-meta-val { font-size: 12px; font-weight: 600; color: var(--ink); margin-top: 2px; display: flex; align-items: center; gap: 7px; }
+    .soke-photo { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+    .view-details-btn { width: 100%; height: 36px; border-radius: 9px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .view-details-btn:hover { background: #f6f7f9; }
+
+    /* Kanban / List / Overview Alternative Views */
+    .kanban-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .kb-col { background: #f3f4f7; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .kb-col h4 { font-size: 12px; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .kb-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 11px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+    .kb-card:hover { border-color: var(--blue); }
+
+    /* Slide 3: Right Work-Item Detail Drawer */
+    .detail-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(520px, 100%);
+      background: #fff;
+      border-left: 1px solid var(--line-strong);
+      box-shadow: -24px 0 54px rgba(18,26,38,0.14);
+      z-index: 35;
+      padding: 22px 24px;
+      overflow-y: auto;
+      transform: translateX(104%);
+      transition: transform 0.34s var(--ease-soft);
+    }
+    .detail-drawer.open { transform: translateX(0); }
+    .dd-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .dd-title-group { display: flex; gap: 12px; align-items: center; }
+    .dd-ico { width: 40px; height: 40px; border-radius: 10px; background: var(--bar-peach-bg); display: inline-flex; align-items: center; justify-content: center; }
+    .dd-title-group h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+    .dd-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .dd-sub b { color: var(--blue); font-weight: 600; }
+    .dd-btns { display: flex; gap: 6px; }
+    .dd-icon-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; color: var(--ink-soft); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+
+    .dd-dates-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+    .dd-date-card { border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; display: flex; align-items: center; gap: 9px; }
+    .dd-date-card small { display: block; font-size: 11px; color: var(--muted); }
+    .dd-date-card b { font-size: 12.5px; font-weight: 600; }
+    .dd-status-strip { margin-top: 12px; background: #f8f9fb; border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .dd-status-strip small { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+
+    .dd-tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--line); margin-top: 18px; overflow-x: auto; }
+    .dd-tab { padding: 9px 2px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+    .dd-tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
+
+    .dd-sec-title { font-size: 13.5px; font-weight: 600; margin: 18px 0 8px; }
+    .dd-desc { font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+    .figma-card { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; background: #fcfcfd; }
+    .figma-left { display: flex; align-items: center; gap: 11px; }
+    .figma-badge { width: 34px; height: 34px; border-radius: 8px; background: #f4f5f7; display: inline-flex; align-items: center; justify-content: center; }
+
+    .ac-checklist { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .ac-item { display: flex; align-items: center; gap: 10px; font-size: 13px; cursor: pointer; border: 0; background: transparent; font-family: inherit; color: var(--ink); text-align: left; }
+    .ac-box { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #cbd5e1; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; color: #fff; flex-shrink: 0; }
+    .ac-item.checked .ac-box { background: var(--blue); border-color: var(--blue); }
+    .ac-item.checked span:last-child { text-decoration: line-through; color: var(--muted); }
+
+    .cycle-card { margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .on-track-pill { padding: 3px 10px; border-radius: 999px; background: #dcfce7; color: #15803d; font-size: 11.5px; font-weight: 600; }
+    .activity-box { margin-top: 8px; padding: 11px 13px; border-radius: 11px; background: #f8f9fb; font-size: 12.5px; }
+
+    @media (max-width: 1024px) {
+      .app-body { grid-template-columns: 50px minmax(0, 1fr); }
+      .ws-sidebar { display: none; }
+      .gantt-split { grid-template-columns: 240px minmax(0, 1fr); }
+      .kanban-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      body { padding: 10px 10px 32px; }
+      .app-body { grid-template-columns: 1fr; }
+      .icon-rail { display: none; }
+      .gantt-split { grid-template-columns: 1fr; }
+      .task-list-col { border-right: 0; border-bottom: 1px solid var(--line); }
+      .search-box input { font-size: 16px; }
+      .dd-dates-grid, .dd-status-strip, .kanban-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-top">
+    <a class="vitrina-back" href="vitrina.html">← К витрине визуала</a>
+    <button class="demo-btn dark" type="button" id="playBlancDemoBtn">▶ Проиграть анимацию слайдов 1-3</button>
+  </div>
+
+  <div class="app-window">
+    <header class="app-topbar">
+      <div class="ws-brand" id="collapseSidebarTrigger">
+        <span class="cs-badge">CS</span>
+        <span>Cansaas Space</span>
+        <span class="ws-chev">⌄</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="top-pill-btn" type="button" id="manageWidgetsBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Manage widgets
+        </button>
+        <button class="top-pill-btn" type="button" id="helpTopBtn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg>
+          Help
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body" id="appBody">
+      <!-- Left Icon Rail -->
+      <nav class="icon-rail" aria-label="Workspace modules">
+        <div class="rail-group">
+          <button class="rail-item active" type="button" data-rail="work">
+            <span class="rail-icon-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg></span>
+            <span>Work</span>
+          </button>
+          <button class="rail-item" type="button" data-rail="wiki">
+            <span class="rail-icon-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6"/><circle cx="15" cy="15" r="6"/></svg></span>
+            <span>Wiki</span>
+          </button>
+          <button class="rail-item" type="button" data-rail="ai">
+            <span class="rail-icon-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></span>
+            <span>AI</span>
+          </button>
+        </div>
+        <div class="rail-group">
+          <button class="icon-sq-btn" type="button" aria-label="Support">?</button>
+          <button class="icon-sq-btn" type="button" aria-label="Settings">⚙</button>
+          <span class="cansaas-mark" aria-hidden="true">✳</span>
+        </div>
+      </nav>
+
+      <!-- Workspace Sidebar -->
+      <aside class="ws-sidebar" aria-label="Projects navigation">
+        <div>
+          <div class="sb-head">
+            <h2>Work</h2>
+            <button class="icon-sq-btn" type="button" id="sidebarToggleBtn" aria-label="Collapse sidebar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+            </button>
+          </div>
+
+          <button class="create-work-btn" type="button" id="createNewWorkBtn">
+            <span style="display:inline-flex;align-items:center;gap:7px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              Create New Work
+            </span>
+            <span>+</span>
+          </button>
+
+          <div class="sb-sec-lbl"><span>MENU</span></div>
+          <div class="sb-nav-list">
+            <button class="sb-link" type="button" data-sblink="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg> Home</button>
+            <button class="sb-link" type="button" data-sblink="ws"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 6 15"/></svg> Workspace</button>
+            <button class="sb-link" type="button" data-sblink="drafts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Drafts</button>
+            <button class="sb-link" type="button" data-sblink="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Notes</button>
+            <button class="sb-link" type="button" data-sblink="mywork"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> My Work</button>
+            <button class="sb-link" type="button" data-sblink="tpl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg> Templates</button>
+          </div>
+
+          <div class="sb-sec-lbl" style="margin-top:14px"><span>PROJECTS</span><span>+</span></div>
+          <div class="sb-nav-list">
+            <button class="sb-link" type="button" data-proj="Elevate Skin"><span class="proj-dot" style="background:#e8f0fe;color:#2563eb">✺</span> Elevate Skin</button>
+            <button class="sb-link" type="button" data-proj="Project Youve"><span class="proj-dot" style="background:#f2f5e6;color:#657a1e">▣</span> Project Youve</button>
+            <button class="sb-link" type="button" data-proj="Blanc Project 2.0" style="font-weight:600;color:var(--ink)"><span class="proj-dot" style="background:#f5ecfe;color:#8b2cf5">▲</span> Blanc Project 2.0</button>
+            <div class="proj-tree">
+              <button class="sb-link" type="button" data-projtab="overview">Overview</button>
+              <button class="sb-link active" type="button" data-projtab="items">Work Items</button>
+              <button class="sb-link" type="button" data-projtab="cycles">Cycles</button>
+              <button class="sb-link" type="button" data-projtab="intake">Intake</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="upgrade-box">
+          <span class="pro-chip">Pro</span>
+          <h4>Upgrade your workspace</h4>
+          <p>Unlock more features for your team.</p>
+          <button class="upgrade-btn" type="button">Learn More</button>
+        </div>
+      </aside>
+
+      <!-- Main Project Workspace -->
+      <main class="project-main">
+        <div class="proj-header">
+          <div class="proj-title-block">
+            <span class="blanc-logo" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 20h7.5L12 14l1.5 6H21L12 3z"/></svg>
+            </span>
+            <div>
+              <h1 id="projMainTitle">Blanc Project 2.0</h1>
+              <p id="projMainSub">Track and manage your project work items</p>
+            </div>
+          </div>
+
+          <div class="proj-toolbar">
+            <div class="view-seg" role="tablist" aria-label="View mode">
+              <button class="v-seg-btn active" type="button" data-vmode="gantt" aria-label="Timeline view" title="Gantt Timeline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              </button>
+              <button class="v-seg-btn" type="button" data-vmode="board" aria-label="Kanban Board" title="Board">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+              </button>
+              <button class="v-seg-btn" type="button" data-vmode="list" aria-label="List view" title="List">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+              </button>
+              <button class="v-seg-btn" type="button" data-vmode="cal" aria-label="Cycles view" title="Cycles">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </button>
+            </div>
+
+            <button class="tb-btn" type="button" id="filterCycleBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+              Filter<span id="filterName"></span>
+            </button>
+            <button class="tb-btn tb-icon-only" type="button" id="exportBtn" aria-label="Share">↑</button>
+            <button class="tb-btn tb-icon-only" type="button" id="statsBtn" aria-label="Analytics">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </button>
+            <button class="add-work-btn" type="button" id="addWorkItemBtn">⊕ Add Work Item</button>
+          </div>
+        </div>
+
+        <!-- Primary Gantt Split View -->
+        <div class="gantt-split" id="ganttSplit">
+          <div class="task-list-col">
+            <div class="search-wrap">
+              <label class="search-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                <input type="text" id="taskSearchInput" placeholder="Search work items..." aria-label="Search work items" />
+              </label>
+            </div>
+            <div id="leftTaskContainer"></div>
+          </div>
+
+          <div class="timeline-col" id="timelineCol">
+            <div class="timeline-canvas" id="timelineCanvas">
+              <div class="cal-header">
+                <div class="cal-months">
+                  <span style="grid-column: 1 / span 6">January 2026</span>
+                  <span style="grid-column: 7 / span 2; color:var(--dim); font-weight:500; text-align:right; padding-right:10px">Week 4</span>
+                  <span style="grid-column: 9 / span 7; padding-left:6px">February 2026</span>
+                </div>
+                <div class="cal-days" id="calDaysRow"></div>
+              </div>
+
+              <div class="timeline-rows-wrap" id="timelineRowsWrap">
+                <div class="bg-day-cols" id="bgDayCols"></div>
+                <div id="rightBarsContainer"></div>
+
+                <!-- Floating Popover Card (1:1 Slide 1) -->
+                <div class="task-popover" id="taskPopover">
+                  <div class="pop-head">
+                    <div>
+                      <h3 id="popTitle">Design UI Mockups</h3>
+                      <p id="popCode">UIX-215</p>
+                    </div>
+                    <span class="status-pill"><i class="st-dot"></i> <span id="popStatus">In Progress</span></span>
+                  </div>
+
+                  <div class="pop-meta-list">
+                    <div class="pop-meta-item">
+                      <span class="pop-meta-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                      <div>
+                        <div class="pop-meta-lbl">Start - End</div>
+                        <div class="pop-meta-val" id="popDates">Jan 25, 2026 - Feb 3, 2026</div>
+                      </div>
+                    </div>
+                    <div class="pop-meta-item">
+                      <span class="pop-meta-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>
+                      <div>
+                        <div class="pop-meta-lbl">Priority</div>
+                        <div class="pop-meta-val"><span style="color:#eab308;letter-spacing:-1px">▮▮</span> <span id="popPriority">Medium Priority</span></div>
+                      </div>
+                    </div>
+                    <div class="pop-meta-item">
+                      <span class="pop-meta-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+                      <div>
+                        <div class="pop-meta-lbl">Assignee</div>
+                        <div class="pop-meta-val"><img class="soke-photo" src="assets/blanc/avatar_soke.webp" alt="Soke Bahtera" /> <span id="popAssignee">Soke Bahtera</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button class="view-details-btn" type="button" id="openDetailDrawerBtn">View Details →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary View Container (Board / List / Overview / Cycles so ALL tabs work!) -->
+        <div class="alt-board-wrap" id="altBoardWrap"></div>
+
+        <!-- Slide 3: Right Work-Item Detail Drawer -->
+        <aside class="detail-drawer" id="detailDrawer" aria-label="Work item details">
+          <div class="dd-top">
+            <div class="dd-title-group">
+              <span class="dd-ico" id="ddIcon"></span>
+              <div>
+                <h2 id="ddTitle">Design UI Mockups</h2>
+                <div class="dd-sub"><span id="ddCode">UIX-215</span> • <b>Project Blanc 2.0 ↗</b></div>
+              </div>
+            </div>
+            <div class="dd-btns">
+              <button class="dd-icon-btn" type="button" aria-label="More">⋮</button>
+              <button class="dd-icon-btn" type="button" aria-label="Copy link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </button>
+              <button class="dd-icon-btn" type="button" aria-label="Close" id="ddCloseBtn">✕</button>
+            </div>
+          </div>
+
+          <div class="dd-dates-grid">
+            <div class="dd-date-card">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <div><small>Start date</small><b id="ddStart">Jan 25, 2026</b></div>
+            </div>
+            <div class="dd-date-card">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <div><small>End date</small><b id="ddEnd">Feb 3, 2026</b></div>
+            </div>
+            <div class="dd-date-card">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              <div><small>Duration</small><b id="ddDur">8 days</b></div>
+            </div>
+          </div>
+
+          <div class="dd-status-strip">
+            <div>
+              <small>Status</small>
+              <span class="status-pill"><i class="st-dot"></i> <span id="ddStatus">In Progress</span></span>
+            </div>
+            <div>
+              <small>Priority</small>
+              <div style="font-size:12.5px;font-weight:600;margin-top:4px"><span style="color:#eab308">▮▮</span> <span id="ddPrio">Medium Priority</span></div>
+            </div>
+            <div>
+              <small>Assignee</small>
+              <div style="font-size:12.5px;font-weight:600;margin-top:4px;display:flex;align-items:center;gap:6px">
+                <img class="soke-photo" src="assets/blanc/avatar_soke.webp" alt="Soke Bahtera" /> <span id="ddUser">Soke Bahtera</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dd-tabs" id="ddTabsBar">
+            <button class="dd-tab active" type="button" data-ddtab="overview">≡ Overview</button>
+            <button class="dd-tab" type="button" data-ddtab="subtasks">⑂ Sub tasks (2)</button>
+            <button class="dd-tab" type="button" data-ddtab="cycles">↻ Cycles (1)</button>
+            <button class="dd-tab" type="button" data-ddtab="activity">⚡ Activity</button>
+            <button class="dd-tab" type="button" data-ddtab="files">📎 Files (3)</button>
+          </div>
+
+          <div id="ddBodyPane">
+            <div class="dd-sec-title">Description</div>
+            <p class="dd-desc">
+              Prepare UI mockups for the new feature based on the latest requirements. Ensure the design follows Blanc 2.0 design system and is consistent across platforms.
+            </p>
+
+            <!-- Genuine 5-Petal Figma SVG Mark (1:1 dl_10_03.jpg) -->
+            <div class="figma-card">
+              <div class="figma-left">
+                <span class="figma-badge">
+                  <svg width="18" height="18" viewBox="0 0 38 57" fill="none">
+                    <path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE"/>
+                    <path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0ACF83"/>
+                    <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262"/>
+                    <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E"/>
+                    <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF"/>
+                  </svg>
+                </span>
+                <div>
+                  <div style="font-size:13px;font-weight:600">Design_Mockup_v2.fig</div>
+                  <div style="font-size:11.5px;color:var(--muted)">2.4 MB • Figma</div>
+                </div>
+              </div>
+              <span style="color:var(--muted);font-size:14px">↓</span>
+            </div>
+
+            <div class="dd-sec-title">Acceptance Criteria</div>
+            <div class="ac-checklist" id="acChecklist">
+              <button class="ac-item checked" type="button"><span class="ac-box">✓</span><span>Design file includes all main screens</span></button>
+              <button class="ac-item" type="button"><span class="ac-box">✓</span><span>Follow design system guidelines</span></button>
+              <button class="ac-item" type="button"><span class="ac-box">✓</span><span>Get approval from product team</span></button>
+            </div>
+
+            <div class="dd-sec-title">Cycles</div>
+            <div class="cycle-card">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span class="proj-dot" style="width:32px;height:32px;border-radius:8px;background:#dcfce7;color:#16a34a;font-size:15px">↻</span>
+                <div>
+                  <div style="font-size:12.5px;font-weight:600">Cycle 1 • Getting Started with Blanc</div>
+                  <div style="font-size:11px;color:var(--muted)">Jan 25 - Feb 3, 2026</div>
+                </div>
+              </div>
+              <span class="on-track-pill">On Track</span>
+            </div>
+
+            <div class="dd-sec-title">Activity</div>
+            <div class="activity-box">
+              <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:5px">
+                <span><b style="color:var(--ink)">Soke Bahtera</b> commented</span>
+                <span>Jan 28, 2026 • 14:20</span>
+              </div>
+              <div>Updated the mockup for desktop view</div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // Crisp Duotone SVGs matching dl_10_02.jpg (ZERO Windows emojis!)
+      const ICONS = {
+        play: '<svg width="13" height="13" viewBox="0 0 24 24" fill="#10b981"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+        folder: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#64748b"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+        tools: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6d28d9" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6.3 6.3 2.8 2.8 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-2.2 2.5-2.5z"/></svg>',
+        palette: '<svg width="15" height="15" viewBox="0 0 24 24" fill="#e5a95c" stroke="#92400e" stroke-width="1.4"><path d="M12 2a10 10 0 0 0 0 20c1.7 0 3-1.3 3-3 0-.8-.3-1.5-.8-2-.5-.5-.8-1.2-.8-2 0-1.7 1.3-3 3-3h2.4A8.8 8.8 0 0 0 22 10.5C22 5.8 17.5 2 12 2z"/><circle cx="7.5" cy="10.5" r="1.4" fill="#ef4444" stroke="none"/><circle cx="11" cy="7" r="1.4" fill="#2563eb" stroke="none"/><circle cx="15.5" cy="7.8" r="1.4" fill="#16a34a" stroke="none"/></svg>',
+        gear: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.8 1 1.5 1.1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+        bug: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#dc2626" stroke="#1e293b" stroke-width="1.6"><ellipse cx="12" cy="14" rx="6" ry="7"/><path d="M9 7a3 3 0 0 1 6 0" fill="#1e293b"/><line x1="12" y1="7" x2="12" y2="21"/><line x1="3" y1="13" x2="6" y2="13"/><line x1="18" y1="13" x2="21" y2="13"/></svg>',
+        laptop: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#1e293b"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 18h20v2H2z"/></svg>',
+        box: '<svg width="14" height="14" viewBox="0 0 24 24" fill="#d9a066" stroke="#78350f" stroke-width="1.5"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><polyline points="3.3 8 12 13 20.7 8"/><line x1="12" y1="21" x2="12" y2="13"/></svg>',
+        rocket: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>',
+        wrench: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#78716c" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6.3 6.3 2.8 2.8 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.2-2.2 2.5-2.5z"/></svg>',
+        tube: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2"/><line x1="8.5" y1="2" x2="15.5" y2="2"/><line x1="9.5" y1="12" x2="14.5" y2="12"/></svg>',
+        bars: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.4"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>'
+      };
+
+      const days = [
+        { dow: "M", d: 24, month: "Jan", weekend: false },
+        { dow: "T", d: 25, month: "Jan", weekend: false },
+        { dow: "W", d: 26, month: "Jan", weekend: false },
+        { dow: "T", d: 27, month: "Jan", weekend: false },
+        { dow: "F", d: 28, month: "Jan", weekend: false },
+        { dow: "S", d: 29, month: "Jan", weekend: true },
+        { dow: "S", d: 30, month: "Jan", weekend: true },
+        { dow: "M", d: 31, month: "Jan", weekend: false, today: true },
+        { dow: "T", d: 1,  month: "Feb", weekend: false },
+        { dow: "W", d: 2,  month: "Feb", weekend: false },
+        { dow: "T", d: 3,  month: "Feb", weekend: false },
+        { dow: "F", d: 4,  month: "Feb", weekend: false },
+        { dow: "S", d: 5,  month: "Feb", weekend: true },
+        { dow: "S", d: 6,  month: "Feb", weekend: true },
+        { dow: "M", d: 7,  month: "Feb", weekend: false }
+      ];
+
+      const tasks = [
+        { id: "t1", group: "Production Phases", name: "Kick Off Production", code: "BLANC-087", daysLbl: 4, start: 1, span: 4, tone: "green", ico: "play", status: "Completed", prio: "High Priority", user: "Soke Bahtera", done: false },
+        { id: "t2", group: "Production Phases", name: "Review PRD & Requirements", code: "BLANC-080", daysLbl: 5, start: 1, span: 7, tone: "blue", ico: "folder", status: "In Review", prio: "High Priority", user: "Raka Aditya", done: false },
+        { id: "t3", group: "Production Phases", name: "Set Up Development Environment", code: "DEV-102", daysLbl: 7, start: 1, span: 9, tone: "purple", ico: "tools", status: "In Progress", prio: "Medium Priority", user: "Ethan Cole", done: false },
+        { id: "t4", group: "Production Phases", name: "Design UI Mockups", code: "UIX-215", daysLbl: 8, start: 1, span: 10, tone: "peach", ico: "palette", status: "In Progress", prio: "Medium Priority", user: "Soke Bahtera", done: false },
+        { id: "t5", group: "Production Phases", name: "Implement Core Features", code: "FEAT-309", daysLbl: 5, start: 7, span: 7, tone: "gray", ico: "gear", status: "Planned", prio: "High Priority", user: "Maria Santos", done: false },
+        { id: "t6", group: "Production Phases", name: "Perform QA Testing", code: "QA-411", daysLbl: 6, start: 7, span: 8, tone: "blue", ico: "bug", status: "Planned", prio: "Medium Priority", user: "Dewi Sari", done: false },
+
+        { id: "t7", group: "Development", name: "Development Build", code: "BLANC-087", daysLbl: 8, start: 7, span: 8, tone: "gray", ico: "laptop", status: "In Progress", prio: "High Priority", user: "Ethan Cole", done: false },
+        { id: "t8", group: "Development", name: "Release Candidate", code: "BLANC-092", daysLbl: 5, start: 7, span: 8, tone: "green", ico: "box", status: "On Track", prio: "High Priority", user: "Nadia Putri", done: false },
+        { id: "t9", group: "Development", name: "Bug Fix Patch", code: "BLANC-101", daysLbl: 3, start: 7, span: 8, tone: "purple", ico: "bug", status: "Queued", prio: "Low Priority", user: "Maria Santos", done: false },
+        { id: "t10", group: "Development", name: "Production Launch", code: "BLANC-110", daysLbl: 7, start: 7, span: 7, tone: "gray", ico: "rocket", status: "Scheduled", prio: "High Priority", user: "Nadia Putri", done: false },
+        { id: "t11", group: "Development", name: "Hotfix Update", code: "BLANC-115", daysLbl: 6, start: 4, span: 8, tone: "peach", ico: "wrench", status: "In Progress", prio: "Medium Priority", user: "Ethan Cole", done: false },
+        { id: "t12", group: "Development", name: "Feature Testing", code: "BLANC-120", daysLbl: 4, start: 2, span: 10, tone: "blue", ico: "tube", status: "In Progress", prio: "Medium Priority", user: "Dewi Sari", done: false },
+        { id: "t13", group: "Development", name: "Performance Review", code: "BLANC-130", daysLbl: 2, start: 8.5, span: 6.2, tone: "green", ico: "bars", status: "Scheduled", prio: "Low Priority", user: "Soke Bahtera", done: false }
+      ];
+
+      const collapsedGroups = new Set();
+      let selectedTaskId = "t4";
+      let popoverOpen = true;
+      let searchQuery = "";
+      let viewMode = "gantt";
+      const filterModes = ["", ": Production", ": Development"];
+      let filterIdx = 0;
+
+      function renderCalendarGrid() {
+        document.getElementById("calDaysRow").innerHTML = days.map(day => `
+          <div class="cal-day ${day.today ? "today-pill" : ""}"><span>${day.dow} <b>${day.d}</b></span></div>
+        `).join("");
+        document.getElementById("bgDayCols").innerHTML = days.map(day => `
+          <div class="bg-col ${day.weekend ? "weekend" : ""} ${day.today ? "today-col" : ""}"></div>
+        `).join("");
+      }
+
+      function toneBoxBg(tone) {
+        return { green: "#d3f8e4", blue: "#dce9fd", purple: "#f2e9ff", peach: "#fdecd4", gray: "#f1f3f6" }[tone] || "#f1f3f6";
+      }
+
+      function formatTaskRange(t) {
+        const sIdx = Math.max(0, Math.min(14, Math.floor(t.start)));
+        const eIdx = Math.max(sIdx, Math.min(14, Math.floor(t.start + t.span - 1)));
+        const sd = days[sIdx];
+        const ed = days[eIdx];
+        return {
+          startStr: `${sd.month} ${sd.d}, 2026`,
+          endStr: `${ed.month} ${ed.d}, 2026`,
+          rangeStr: `${sd.month} ${sd.d}, 2026 - ${ed.month} ${ed.d}, 2026`
+        };
+      }
+
+      function renderGantt(animateBars = false) {
+        const q = searchQuery.trim().toLowerCase();
+        const groups = ["Production Phases", "Development"].filter((_, idx) => filterIdx === 0 || filterIdx === idx + 1);
+        const leftRoot = document.getElementById("leftTaskContainer");
+        const rightRoot = document.getElementById("rightBarsContainer");
+
+        let leftHtml = "";
+        let rightHtml = "";
+        let rowCounter = 0;
+        let selectedRowTop = 180;
+        let selectedTaskObj = null;
+
+        groups.forEach(gName => {
+          const items = tasks.filter(t => t.group === gName && (!q || t.name.toLowerCase().includes(q) || t.code.toLowerCase().includes(q)));
+          const isCol = collapsedGroups.has(gName);
+          leftHtml += `
+            <div class="group-header-row" data-grp-toggle="${gName}">
+              <span>${isCol ? "▸" : "⌄"}</span><span>${gName}</span><span class="grp-count">${items.length}</span>
+            </div>
+          `;
+          rightHtml += `<div class="tl-group-spacer"></div>`;
+          rowCounter += 34;
+
+          if (!isCol) {
+            items.forEach(t => {
+              const isSel = t.id === selectedTaskId && popoverOpen;
+              if (t.id === selectedTaskId) { selectedRowTop = rowCounter + 50; selectedTaskObj = t; }
+              const svgIcon = ICONS[t.ico] || ICONS.gear;
+
+              leftHtml += `
+                <div class="task-left-row ${isSel ? "selected" : ""} ${t.done ? "done" : ""}" data-task-row="${t.id}">
+                  <button class="task-check" type="button" data-check-id="${t.id}" aria-label="Complete ${t.name}">${t.done ? "✓" : ""}</button>
+                  <span class="task-ico" style="background:${toneBoxBg(t.tone)}">${svgIcon}</span>
+                  <div class="t-info">
+                    <div class="t-name">${t.name}</div>
+                    <div class="t-meta">${t.code} • ${t.daysLbl} days</div>
+                  </div>
+                </div>
+              `;
+
+              const leftPct = ((t.start / 15) * 100).toFixed(2);
+              const widthPct = ((t.span / 15) * 100).toFixed(2);
+              rightHtml += `
+                <div class="tl-row">
+                  <div class="gantt-bar tone-${t.tone} ${isSel ? "selected-bar" : ""}" data-bar-id="${t.id}" style="left:${leftPct}%;width:${widthPct}%">
+                    <span style="display:inline-flex">${svgIcon}</span>
+                    <div class="bar-txt">
+                      <div class="bar-title">${t.name}</div>
+                      <div class="bar-code">${t.code}</div>
+                    </div>
+                  </div>
+                </div>
+              `;
+              rowCounter += 50;
+            });
+          }
+        });
+
+        leftRoot.innerHTML = leftHtml;
+        rightRoot.innerHTML = rightHtml;
+        renderPopover(selectedTaskObj, selectedRowTop);
+
+        if (animateBars && window.gsap) {
+          gsap.fromTo(".gantt-bar", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.5, stagger: 0.03, ease: "power2.out" });
+        }
+      }
+
+      function renderPopover(taskObj, topPx) {
+        const pop = document.getElementById("taskPopover");
+        if (!taskObj || !popoverOpen) { pop.classList.remove("open"); return; }
+        const dt = formatTaskRange(taskObj);
+        document.getElementById("popTitle").textContent = taskObj.name;
+        document.getElementById("popCode").textContent = taskObj.code;
+        document.getElementById("popStatus").textContent = taskObj.status;
+        document.getElementById("popDates").textContent = dt.rangeStr;
+        document.getElementById("popPriority").textContent = taskObj.prio;
+        document.getElementById("popAssignee").textContent = taskObj.user;
+
+        const leftPct = Math.min(54, Math.max(2, (taskObj.start / 15) * 100));
+        pop.style.left = leftPct + "%";
+        pop.style.top = Math.min(topPx + 4, 336) + "px";
+        pop.classList.add("open");
+        if (window.gsap) gsap.fromTo(pop, { opacity: 0, y: 6, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "power2.out" });
+      }
+
+      function renderAltView(mode) {
+        const gSplit = document.getElementById("ganttSplit");
+        const alt = document.getElementById("altBoardWrap");
+        if (mode === "gantt" || mode === "items") {
+          gSplit.style.display = "grid";
+          alt.classList.remove("active");
+          renderGantt(true);
+          return;
+        }
+        gSplit.style.display = "none";
+        alt.classList.add("active");
+
+        if (mode === "board") {
+          const cols = ["Planned", "In Progress", "In Review", "Completed"];
+          alt.innerHTML = `<div class="kanban-grid">` + cols.map(st => {
+            const list = tasks.filter(t => (st === "Planned" ? ["Planned", "Queued", "Scheduled"].includes(t.status) : st === "Completed" ? ["Completed", "On Track"].includes(t.status) : t.status === st));
+            return `<div class="kb-col"><h4><span>${st}</span><span>${list.length}</span></h4>` +
+              list.map(t => `<div class="kb-card" data-kb-open="${t.id}">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px"><span class="task-ico" style="width:22px;height:22px;background:${toneBoxBg(t.tone)}">${ICONS[t.ico]}</span><b style="font-size:12px">${t.name}</b></div>
+                <div style="font-size:11px;color:var(--muted)">${t.code} • ${t.daysLbl} days • ${t.user}</div>
+              </div>`).join("") + `</div>`;
+          }).join("") + `</div>`;
+        } else if (mode === "list") {
+          alt.innerHTML = `<div style="background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden">` +
+            tasks.map(t => `<div class="task-left-row" data-kb-open="${t.id}" style="padding:0 16px">
+              <span class="task-ico" style="background:${toneBoxBg(t.tone)}">${ICONS[t.ico]}</span>
+              <b style="font-size:12.5px;flex:1">${t.name}</b>
+              <span style="font-size:11.5px;color:var(--muted);width:100px">${t.code}</span>
+              <span class="status-pill">${t.status}</span>
+            </div>`).join("") + `</div>`;
+        } else {
+          alt.innerHTML = `<div class="kanban-grid" style="grid-template-columns:repeat(3,1fr)">
+            <div class="kb-card"><b>Cycle 1 • Getting Started with Blanc</b><p style="font-size:12px;color:var(--muted);margin-top:6px">13 work items • 68% velocity • Jan 25 - Feb 3, 2026</p></div>
+            <div class="kb-card"><b>Production Phases (6)</b><p style="font-size:12px;color:var(--muted);margin-top:6px">Mockups &amp; PRD on track</p></div>
+            <div class="kb-card"><b>Development (7)</b><p style="font-size:12px;color:var(--muted);margin-top:6px">Release Candidate scheduled Feb 2</p></div>
+          </div>`;
+        }
+        if (window.gsap) gsap.fromTo(alt.children, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" });
+      }
+
+      function syncDrawer(taskObj) {
+        if (!taskObj) return;
+        const dt = formatTaskRange(taskObj);
+        document.getElementById("ddIcon").innerHTML = ICONS[taskObj.ico] || ICONS.palette;
+        document.getElementById("ddIcon").style.background = toneBoxBg(taskObj.tone);
+        document.getElementById("ddTitle").textContent = taskObj.name;
+        document.getElementById("ddCode").textContent = taskObj.code;
+        document.getElementById("ddStart").textContent = dt.startStr;
+        document.getElementById("ddEnd").textContent = dt.endStr;
+        document.getElementById("ddDur").textContent = taskObj.daysLbl + " days";
+        document.getElementById("ddStatus").textContent = taskObj.status;
+        document.getElementById("ddPrio").textContent = taskObj.prio;
+        document.getElementById("ddUser").textContent = taskObj.user;
+      }
+
+      // Clicks & Dragging
+      document.getElementById("leftTaskContainer").addEventListener("click", e => {
+        const chk = e.target.closest("[data-check-id]");
+        if (chk) { e.stopPropagation(); const t = tasks.find(x => x.id === chk.dataset.checkId); if (t) { t.done = !t.done; renderGantt(); } return; }
+        const grp = e.target.closest("[data-grp-toggle]");
+        if (grp) { const g = grp.dataset.grpToggle; if (collapsedGroups.has(g)) collapsedGroups.delete(g); else collapsedGroups.add(g); renderGantt(); return; }
+        const row = e.target.closest("[data-task-row]");
+        if (row) { selectedTaskId = row.dataset.taskRow; popoverOpen = true; renderGantt(); }
+      });
+
+      let dragState = null;
+      const rightContainer = document.getElementById("rightBarsContainer");
+      rightContainer.addEventListener("pointerdown", e => {
+        const bar = e.target.closest("[data-bar-id]");
+        if (!bar) return;
+        const t = tasks.find(x => x.id === bar.dataset.barId);
+        if (!t) return;
+        dragState = { id: t.id, task: t, startX: e.clientX, origStart: t.start, moved: false, colPx: document.getElementById("timelineCanvas").getBoundingClientRect().width / 15 };
+        bar.setPointerCapture(e.pointerId);
+      });
+      rightContainer.addEventListener("pointermove", e => {
+        if (!dragState) return;
+        const dx = e.clientX - dragState.startX;
+        if (Math.abs(dx) > 4) dragState.moved = true;
+        if (dragState.moved) {
+          const next = Math.max(0, Math.min(15 - dragState.task.span, Math.round((dragState.origStart + dx / dragState.colPx) * 2) / 2));
+          if (next !== dragState.task.start) { dragState.task.start = next; selectedTaskId = dragState.id; popoverOpen = true; renderGantt(); }
+        }
+      });
+      rightContainer.addEventListener("pointerup", () => {
+        if (dragState && !dragState.moved) { selectedTaskId = dragState.id; popoverOpen = true; renderGantt(); }
+        dragState = null;
+      });
+
+      const drawer = document.getElementById("detailDrawer");
+      document.getElementById("openDetailDrawerBtn").addEventListener("click", () => {
+        syncDrawer(tasks.find(x => x.id === selectedTaskId) || tasks[3]);
+        drawer.classList.add("open");
+      });
+      document.getElementById("ddCloseBtn").addEventListener("click", () => drawer.classList.remove("open"));
+      document.getElementById("altBoardWrap").addEventListener("click", e => {
+        const card = e.target.closest("[data-kb-open]");
+        if (card) {
+          selectedTaskId = card.dataset.kbOpen;
+          syncDrawer(tasks.find(x => x.id === selectedTaskId));
+          drawer.classList.add("open");
+        }
+      });
+
+      // Drawer Tabs
+      document.getElementById("ddTabsBar").addEventListener("click", e => {
+        const tb = e.target.closest("[data-ddtab]");
+        if (!tb) return;
+        document.querySelectorAll(".dd-tab").forEach(x => x.classList.toggle("active", x === tb));
+      });
+      document.getElementById("acChecklist").addEventListener("click", e => {
+        const btn = e.target.closest(".ac-item");
+        if (btn) btn.classList.toggle("checked");
+      });
+
+      // View Switchers & Project Switchers
+      document.querySelectorAll("[data-vmode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-vmode]").forEach(x => x.classList.remove("active"));
+          btn.classList.add("active");
+          viewMode = btn.dataset.vmode;
+          renderAltView(viewMode);
+        });
+      });
+      document.querySelectorAll("[data-projtab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-projtab]").forEach(x => x.classList.remove("active"));
+          btn.classList.add("active");
+          renderAltView(btn.dataset.projtab);
+        });
+      });
+      document.querySelectorAll("[data-proj]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById("projMainTitle").textContent = btn.dataset.proj;
+          renderGantt(true);
+        });
+      });
+
+      document.getElementById("taskSearchInput").addEventListener("input", e => { searchQuery = e.target.value; renderGantt(); });
+      document.getElementById("filterCycleBtn").addEventListener("click", e => {
+        filterIdx = (filterIdx + 1) % filterModes.length;
+        document.getElementById("filterName").textContent = filterModes[filterIdx];
+        e.currentTarget.classList.toggle("active-filter", filterIdx !== 0);
+        renderGantt(true);
+      });
+      document.getElementById("sidebarToggleBtn").addEventListener("click", () => document.getElementById("appBody").classList.toggle("sidebar-collapsed"));
+      document.getElementById("collapseSidebarTrigger").addEventListener("click", () => document.getElementById("appBody").classList.toggle("sidebar-collapsed"));
+
+      function addSampleTask() {
+        const n = tasks.length + 1;
+        const id = "t" + n;
+        tasks.unshift({ id, group: "Production Phases", name: `Design QA Signoff #${n - 13}`, code: `BLANC-${140 + n}`, daysLbl: 4, start: 3, span: 5, tone: "green", ico: "palette", status: "In Progress", prio: "Medium Priority", user: "Soke Bahtera", done: false });
+        selectedTaskId = id; popoverOpen = true;
+        renderAltView("gantt");
+      }
+      document.getElementById("addWorkItemBtn").addEventListener("click", addSampleTask);
+      document.getElementById("createNewWorkBtn").addEventListener("click", addSampleTask);
+
+      // Guided Demo of All 3 Carousel Slides!
+      document.getElementById("playBlancDemoBtn").addEventListener("click", () => {
+        drawer.classList.remove("open");
+        renderAltView("gantt");
+        selectedTaskId = "t4"; popoverOpen = true; renderGantt(true);
+        if (!window.gsap) return;
+        gsap.timeline()
+          .to(".app-window", { scale: 1.04, transformOrigin: "20% 25%", duration: 0.7, delay: 0.7, ease: "power2.inOut" })
+          .to(".app-window", { scale: 1, duration: 0.6, delay: 0.7, ease: "power2.inOut" })
+          .call(() => { syncDrawer(tasks[3]); drawer.classList.add("open"); });
+      });
+
+      window.__blancOpenDetails = (taskId = "t4") => {
+        selectedTaskId = taskId; popoverOpen = true; renderGantt(false);
+        syncDrawer(tasks.find(x => x.id === taskId) || tasks[3]);
+        drawer.classList.add("open");
+      };
+
+      renderCalendarGrid();
+      renderGantt(true);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>CrumbAI -> Crumb &amp; Co (1:1 @adrien.ninet) - Должа</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/CustomEase.min.js"></script>
+  <style>
+    :root {
+      --stage-bg: #f7f7f5;
+      --ink: #1e1916;
+      --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; overflow-x: hidden; }
+    body {
+      background: var(--stage-bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px 16px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Top Studio Utility Controls */
+    .studio-bar {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .st-btn {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(30, 25, 22, 0.12);
+      background: #ffffff;
+      color: #1e1916;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .st-btn:hover { transform: translateY(-1px); border-color: rgba(30,25,22,0.28); }
+    .st-btn.primary-play {
+      background: #18181b;
+      color: #ffffff;
+      border-color: #18181b;
+    }
+    .st-btn.active-mode {
+      background: #eceae4;
+      border-color: #18181b;
+    }
+    .st-right { display: flex; gap: 7px; flex-wrap: wrap; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid #d96b38;
+      outline-offset: 2px;
+    }
+
+    /* 9-Step Checklist Pills Above Tablet (1:1 @adrien.ninet) */
+    .steps-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      max-width: 960px;
+    }
+    .steps-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .step-pill {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #3f3f46;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+    .step-pill:hover { background: rgba(0, 0, 0, 0.05); }
+    .step-pill .s-ico { font-size: 12px; opacity: 0.72; width: 14px; text-align: center; }
+    .step-pill .s-cnt {
+      font-size: 11.5px;
+      color: #8b8b95;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .step-pill.active-scanning {
+      background: #d4d4d8;
+      color: #18181b;
+    }
+    .step-pill.done {
+      background: #17171a;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .step-pill.done .s-cnt {
+      background: rgba(255, 255, 255, 0.16);
+      color: #e4e4e7;
+    }
+
+    /* Outer Camera Viewport (for smooth zoom-ins just like 05.mp4!) */
+    .camera-viewport {
+      width: 100%;
+      max-width: 980px;
+      border-radius: 36px;
+      overflow: visible;
+      position: relative;
+    }
+    .camera-rig {
+      width: 100%;
+      transform-origin: 50% 30%;
+      will-change: transform;
+    }
+
+    /* Realistic Dark Space-Gray iPad Bezel (1:1 05_initial.png & 05_details_hover.png) */
+    .ipad-bezel {
+      width: 100%;
+      background: linear-gradient(145deg, #2b2c31 0%, #141519 40%, #0d0e11 100%);
+      padding: 18px;
+      border-radius: 34px;
+      box-shadow:
+        0 34px 70px -22px rgba(15, 16, 24, 0.34),
+        0 6px 18px rgba(15, 16, 24, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.28);
+      position: relative;
+    }
+    .ipad-cam {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #1e3a5f 25%, #090a0d 75%);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* Inner Screen Surface (switches smoothly from Dark AI Slop to Warm Bakery Linen!) */
+    .ipad-screen {
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 188px minmax(0, 1fr);
+      min-height: 632px;
+      position: relative;
+      /* Default = Step 0 Dark CrumbAI */
+      background: #0d0f1b;
+      color: #f4f4f8;
+      transition: background-color 0.55s ease, color 0.45s ease;
+    }
+
+    /* Warm Palette Active (Step >= 3: Color) */
+    .ipad-screen.is-warm {
+      background: #faf6f0;
+      color: #1f1916;
+    }
+    /* Editorial Typography Active (Step >= 5: Type) */
+    .ipad-screen.is-type {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    }
+
+    /* Red AI-Slop Diagnostic Callout Tags (05.mp4 1.75s..4.50s) */
+    .slop-tag {
+      position: absolute;
+      z-index: 25;
+      background: #e14942;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(225, 73, 66, 0.45);
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.75) translateY(4px);
+      white-space: nowrap;
+    }
+    .ipad-screen.show-slop-tags .slop-tag {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Red Spacing Rulers Overlay (Step 2: Spacing 14, 05_crumb_dashboard.jpg!) */
+    .spacing-tag {
+      position: absolute;
+      z-index: 26;
+      background: #ef4444;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .ipad-screen.show-spacing .spacing-tag { opacity: 1; }
+    .ipad-screen.show-spacing .sp-guide {
+      outline: 1px dashed rgba(239, 68, 68, 0.65);
+    }
+
+    /* ================= LEFT SIDEBAR ================= */
+    .cr-sidebar {
+      background: #111322;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 18px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: background-color 0.55s ease, border-color 0.45s ease, padding 0.4s ease;
+    }
+    .ipad-screen.is-spaced .cr-sidebar { padding: 20px 14px; }
+    .ipad-screen.is-warm .cr-sidebar {
+      background: #f4efe6;
+      border-right: 1px solid rgba(31, 25, 22, 0.07);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 4px 14px;
+      position: relative;
+    }
+    .brand-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #635bff, #9b51e0);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+    .ipad-screen.is-icons .brand-box {
+      background: transparent;
+    }
+    .brand-box img { width: 22px; height: 22px; object-fit: contain; }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .new-sparkle-pill {
+      margin-left: auto;
+      background: linear-gradient(90deg, #a855f7, #ec4899);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .ipad-screen.is-decluttered .new-sparkle-pill {
+      opacity: 0;
+      transform: scale(0.5);
+      pointer-events: none;
+    }
+
+    .sb-menu-cap {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.34);
+      padding: 0 8px 8px;
+      transition: opacity 0.3s ease, height 0.3s ease;
+    }
+    .ipad-screen.is-decluttered .sb-menu-cap {
+      opacity: 0;
+      height: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .cr-nav { display: flex; flex-direction: column; gap: 3px; }
+    .cr-nav-btn {
+      height: 35px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(244, 244, 248, 0.68);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .cr-nav-btn.active {
+      background: rgba(99, 91, 255, 0.2);
+      border-color: rgba(129, 118, 255, 0.38);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .ipad-screen.is-warm .cr-nav-btn { color: #5c534b; }
+    .ipad-screen.is-warm .cr-nav-btn:hover { background: rgba(31, 25, 22, 0.04); }
+    .ipad-screen.is-warm .cr-nav-btn.active {
+      background: #eae2d5;
+      border-color: transparent;
+      color: #1f1916;
+    }
+    .nav-cnt {
+      margin-left: auto;
+      font-size: 10.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(99, 91, 255, 0.24);
+      color: #b7b3ff;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .ipad-screen.is-warm .nav-cnt {
+      background: transparent;
+      color: #8c8177;
+      padding: 0;
+    }
+    .nav-ico-slot {
+      width: 17px;
+      height: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .nav-ico-slot img { width: 17px; height: 17px; object-fit: contain; }
+
+    /* Purple AI Upsell Box in Sidebar (removed in Step 1 Declutter) */
+    .upsell-card {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 13px;
+      background: linear-gradient(155deg, rgba(98, 62, 218, 0.35), rgba(44, 30, 98, 0.45));
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      position: relative;
+      transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.4s ease;
+      max-height: 160px;
+    }
+    .upsell-card h4 { font-size: 11.5px; font-weight: 700; color: #fff; }
+    .upsell-card p { font-size: 10px; color: rgba(255,255,255,0.68); margin: 4px 0 9px; line-height: 1.35; }
+    .upsell-btn {
+      width: 100%;
+      height: 27px;
+      border-radius: 7px;
+      border: 0;
+      background: #ffffff;
+      color: #1e1b4b;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ipad-screen.is-decluttered .upsell-card {
+      opacity: 0;
+      transform: scale(0.92);
+      max-height: 0;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* ================= MAIN CONTENT AREA ================= */
+    .cr-main {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      transition: padding 0.4s ease, gap 0.4s ease;
+    }
+    .ipad-screen.is-spaced .cr-main {
+      padding: 20px 24px 24px;
+      gap: 16px;
+    }
+
+    /* Top Header Row */
+    .cr-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .cr-date-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(244,244,248,0.52);
+      transition: color 0.35s ease, font-size 0.3s ease;
+    }
+    .ipad-screen.is-warm .cr-date-lbl { color: #7c7268; }
+    .ipad-screen.is-copy .cr-date-lbl {
+      letter-spacing: -0.01em;
+      font-size: 12.5px;
+      color: #1f1916;
+    }
+    .cr-date-lbl span { color: #8c8177; font-weight: 500; margin-left: 5px; }
+
+    .cr-top-right { display: flex; align-items: center; gap: 8px; }
+    .cr-search {
+      width: 208px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+    .ipad-screen.is-warm .cr-search {
+      background: #ffffff;
+      border-color: rgba(31, 25, 22, 0.09);
+    }
+    .cr-search input {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font-family: inherit;
+      font-size: 11.5px;
+      width: 100%;
+      outline: none;
+    }
+    .cr-bell {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.05);
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ipad-screen.is-warm .cr-bell {
+      background: #ffffff;
+      border-color: rgba(31,25,22,0.09);
+    }
+
+    /* HERO BANNER (1:1 Purple Slop -> Peach Bakery Banner with 4K Oven Scene!) */
+    .cr-hero {
+      border-radius: 16px;
+      background: linear-gradient(125deg, #4b39ef 0%, #525df8 48%, #a64ef2 84%, #7a3ee4 100%);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      min-height: 176px;
+      transition: background 0.55s ease;
+    }
+    .ipad-screen.is-warm .cr-hero {
+      background: #fae5cf;
+    }
+    .hero-copy-side {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .ai-os-pill {
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      transition: opacity 0.3s ease, max-height 0.3s ease, margin 0.3s ease;
+    }
+    .ipad-screen.is-decluttered .ai-os-pill {
+      opacity: 0;
+      max-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+    }
+
+    .hero-h2 {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      position: relative;
+    }
+    .grad-baker {
+      background: linear-gradient(90deg, #fde047, #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .ipad-screen.is-warm .grad-baker {
+      background: linear-gradient(90deg, #f3a683, #d980fa);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 12px;
+      line-height: 1.45;
+      opacity: 0.85;
+      margin-top: 7px;
+      max-width: 360px;
+    }
+    .ipad-screen.is-warm .hero-sub { color: #57493f; opacity: 1; }
+
+    .hero-ctas {
+      display: flex;
+      gap: 9px;
+      margin-top: 14px;
+      position: relative;
+    }
+    .btn-main-cta {
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 9px;
+      border: 0;
+      background: #ffffff;
+      color: #2e1065;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.65);
+      transition: background-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease;
+    }
+    .ipad-screen.is-decluttered .btn-main-cta { box-shadow: none; }
+    .ipad-screen.is-warm .btn-main-cta {
+      background: #1f1916;
+      color: #ffffff;
+      border-radius: 999px;
+    }
+    .ipad-screen.is-details .btn-main-cta {
+      box-shadow: 0 3px 0 #d96b38;
+    }
+    .btn-main-cta:hover { transform: translateY(-1px); }
+
+    .btn-sec-cta {
+      height: 34px;
+      padding: 0 15px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.32);
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    .ipad-screen.is-warm .btn-sec-cta {
+      background: #fcf8f2;
+      color: #1f1916;
+      border-color: rgba(31,25,22,0.08);
+      border-radius: 999px;
+    }
+
+    /* Right Visual Half of Hero: 3D Croissant -> 4K French Baker Oven Scene */
+    .hero-art-side {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-croissant-3d {
+      width: 86px;
+      height: 86px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 20px rgba(22, 10, 56, 0.38));
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .ipad-screen.is-warm .hero-croissant-3d {
+      filter: drop-shadow(0 10px 16px rgba(120, 72, 32, 0.22));
+    }
+    .hero-baker-scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+      border-left: 1.5px solid #4a2d1b;
+      opacity: 0;
+      clip-path: inset(0 0 0 100%);
+      transition: opacity 0.35s ease, clip-path 0.65s var(--ease-soft);
+    }
+    .ipad-screen.is-imagery .hero-croissant-3d {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+    .ipad-screen.is-imagery .hero-baker-scene {
+      opacity: 1;
+      clip-path: inset(0 0 0 0%);
+    }
+
+    /* Glance Header (appears in Step 4 Copy) */
+    .glance-head {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: -6px;
+    }
+    .ipad-screen.is-copy .glance-head { display: flex; }
+    .glance-head h3 { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .glance-link {
+      border: 0;
+      background: transparent;
+      color: #6d6259;
+      font-family: inherit;
+      font-size: 11.5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    /* 6 KPI CARDS ROW */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      position: relative;
+    }
+    .cr-kpi {
+      border-radius: 13px;
+      background: #151829;
+      border: 1.5px solid rgba(255, 255, 255, 0.06);
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.45s ease, border-color 0.25s ease, transform 0.25s var(--ease-soft), box-shadow 0.25s ease;
+    }
+    .ipad-screen.is-warm .cr-kpi {
+      background: #f5ede2;
+      border-color: transparent;
+    }
+    .ipad-screen.is-details .cr-kpi:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+    }
+    .ipad-screen.is-details .cr-kpi.selected-kpi {
+      background: #ffffff;
+      border-color: #1f1916;
+      box-shadow: 0 8px 18px rgba(31, 25, 22, 0.06);
+    }
+
+    .kpi-emoji-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #5846e8, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      margin-bottom: 8px;
+      transition: background 0.35s ease;
+    }
+    .ipad-screen.is-warm .kpi-emoji-box {
+      background: #faead7;
+    }
+    .kpi-illus-img {
+      width: 48px;
+      height: 44px;
+      object-fit: contain;
+      margin-bottom: 6px;
+      display: none;
+    }
+    .ipad-screen.is-icons .kpi-emoji-box { display: none; }
+    .ipad-screen.is-icons .kpi-illus-img { display: block; }
+
+    .kpi-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(244,244,248,0.5);
+    }
+    .ipad-screen.is-warm .kpi-lbl { color: #6e6359; }
+    .ipad-screen.is-copy .kpi-lbl {
+      text-transform: none;
+      letter-spacing: -0.01em;
+      font-size: 11px;
+      font-weight: 600;
+      color: #4a413a;
+    }
+
+    .kpi-num {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 3px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-delta {
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      white-space: nowrap;
+    }
+    .ipad-screen.is-warm .kpi-delta {
+      background: transparent;
+      padding: 0;
+      color: #7c7268;
+      font-weight: 500;
+    }
+    .ipad-screen.is-warm .kpi-delta b { color: #1f8a4c; font-weight: 700; }
+
+    /* BOTTOM GRID: BAKE LIST + RIGHT COLUMN */
+    .bottom-split {
+      display: grid;
+      grid-template-columns: 1.52fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .ipad-screen.is-spaced .bottom-split { gap: 14px; }
+
+    .cr-panel {
+      border-radius: 14px;
+      background: #141727;
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 14px 16px;
+      position: relative;
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+    .ipad-screen.is-warm .cr-panel {
+      background: #ffffff;
+      border-color: rgba(31,25,22,0.07);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .panel-title-wrap h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-pill {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+    .ipad-screen.is-decluttered .live-pill { display: none; }
+    .panel-sub {
+      display: none;
+      font-size: 11px;
+      color: #847970;
+      margin-top: 1px;
+    }
+    .ipad-screen.is-copy .panel-sub { display: block; }
+
+    .shift-switch {
+      display: none;
+      background: #f3ede4;
+      padding: 2px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+    .ipad-screen.is-details .shift-switch { display: inline-flex; }
+    .sh-btn {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 0;
+      background: transparent;
+      color: #796e65;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sh-btn.active { background: #ffffff; color: #1f1916; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+    .bake-rows { display: flex; flex-direction: column; }
+    .bake-row {
+      display: grid;
+      grid-template-columns: 34px 22px minmax(0, 1fr) 34px 72px;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .ipad-screen.is-icons .bake-row {
+      grid-template-columns: 36px minmax(0, 1fr) 34px 72px;
+    }
+    .ipad-screen.is-icons .bake-em { display: none; }
+    .ipad-screen.is-warm .bake-row { border-bottom-color: #f2ece3; }
+    .bake-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .bake-time { font-size: 10.5px; color: #8c8696; font-variant-numeric: tabular-nums; }
+    .bake-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bake-oven { font-size: 10px; color: #8c8696; }
+    .bake-qty { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
+    .st-badge {
+      justify-self: end;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .st-done { background: rgba(16,185,129,0.16); color: #34d399; }
+    .st-oven { background: rgba(245,158,11,0.18); color: #fbbf24; }
+    .st-proof { background: rgba(99,102,241,0.18); color: #a5b4fc; }
+    .st-next { background: rgba(255,255,255,0.09); color: #cbd5e1; }
+    .ipad-screen.is-warm .st-done { background: #e3f7ec; color: #1b7a46; }
+    .ipad-screen.is-warm .st-oven { background: #fdece3; color: #c4511f; }
+    .ipad-screen.is-warm .st-proof { background: #fef5d9; color: #9c6b12; }
+    .ipad-screen.is-warm .st-next { background: #f2eee8; color: #5c534b; }
+
+    /* Right Stack: Fake AI Insights -> Special Orders Empty State + Next out the door */
+    .right-col-stack { display: flex; flex-direction: column; gap: 12px; }
+
+    .ai-tips-card {
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(88, 48, 168, 0.28), rgba(30, 24, 64, 0.45));
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      padding: 13px 15px;
+      position: relative;
+      transition: opacity 0.35s ease, max-height 0.35s ease;
+      max-height: 165px;
+    }
+    .ai-tips-card h4 { font-size: 12px; font-weight: 700; color: #e9d5ff; margin-bottom: 7px; }
+    .ai-tips-card li { list-style: none; font-size: 10.5px; color: rgba(244,244,248,0.78); margin-top: 5px; line-height: 1.35; }
+    .ipad-screen.is-decluttered .ai-tips-card {
+      opacity: 0;
+      max-height: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      margin-bottom: -12px;
+      pointer-events: none;
+    }
+
+    .empty-special-card {
+      display: none;
+      text-align: center;
+      padding: 16px 14px;
+    }
+    .ipad-screen.is-empty .empty-special-card { display: block; }
+    .empty-special-card img {
+      width: 58px;
+      height: 46px;
+      object-fit: contain;
+      margin: 0 auto 6px;
+      display: block;
+    }
+    .empty-special-card h4 { font-size: 12px; font-weight: 700; }
+    .empty-special-card p { font-size: 10.5px; color: #847970; margin: 3px auto 10px; max-width: 210px; line-height: 1.38; }
+    .add-special-btn {
+      height: 28px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.4px solid #1f1916;
+      background: #ffffff;
+      color: #1f1916;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-special-btn:hover { background: #f6f0e6; }
+
+    .next-door-list { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+    .nd-item {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      font-size: 11.5px;
+    }
+    .nd-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.06);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .ipad-screen.is-warm .nd-ico { background: #f6ede1; }
+    .nd-ico img { width: 18px; height: 18px; object-fit: contain; }
+    .nd-sub { font-size: 10px; color: #8c8696; }
+    .nd-time { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .author-foot {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .ipad-screen { grid-template-columns: 1fr; }
+      .cr-sidebar { display: none; }
+      .kpi-row { grid-template-columns: repeat(3, 1fr); }
+      .bottom-split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      body { padding: 10px 10px 32px; }
+      .ipad-bezel { padding: 10px; border-radius: 22px; }
+      .cr-hero { grid-template-columns: 1fr; }
+      .hero-art-side { min-height: 150px; }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+      .cr-search { width: 148px; }
+      .cr-search input { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-bar">
+    <a class="st-btn" href="vitrina.html">← К витрине визуала</a>
+    <div class="st-right">
+      <button class="st-btn primary-play" type="button" id="playFullVideoBtn">▶ Проиграть как в видео (9 шагов)</button>
+      <button class="st-btn active-mode" type="button" id="jumpBeforeBtn">До: CrumbAI (0/9)</button>
+      <button class="st-btn" type="button" id="toggleSlopTagsBtn">Метки ошибок ИИ</button>
+      <button class="st-btn" type="button" id="jumpAfterBtn">После: Crumb &amp; Co (9/9)</button>
+    </div>
+  </div>
+
+  <!-- Exact 2-Row 9-Pill Bar from 05.mp4 -->
+  <div class="steps-header" role="toolbar" aria-label="9 anti-slop passes">
+    <div class="steps-row" id="stepsRowTop"></div>
+    <div class="steps-row" id="stepsRowBot"></div>
+  </div>
+
+  <div class="camera-viewport">
+    <div class="camera-rig" id="cameraRig">
+      <div class="ipad-bezel">
+        <i class="ipad-cam" aria-hidden="true"></i>
+
+        <div class="ipad-screen" id="ipadScreen">
+          <!-- Spacing Rulers (Step 2) -->
+          <span class="spacing-tag" style="top:54px;left:22px">12px</span>
+          <span class="spacing-tag" style="top:58px;left:214px">24px</span>
+          <span class="spacing-tag" style="top:248px;left:214px">16px</span>
+          <span class="spacing-tag" style="top:384px;left:214px">20px</span>
+
+          <!-- LEFT SIDEBAR -->
+          <aside class="cr-sidebar sp-guide">
+            <div>
+              <div class="brand-row">
+                <span class="slop-tag" style="top:-12px;right:-6px">Sparkle badge</span>
+                <span class="brand-box">
+                  <img id="brandLogoImg" src="assets/crumb/croissant_3d.webp" alt="Crumb logo" />
+                </span>
+                <span class="brand-title" id="brandTitle">CrumbAI</span>
+                <span class="new-sparkle-pill">NEW ✨</span>
+              </div>
+
+              <div class="sb-menu-cap">MAIN MENU</div>
+
+              <nav class="cr-nav" id="sidebarNav"></nav>
+            </div>
+
+            <div class="upsell-card">
+              <span class="slop-tag" style="top:-11px;left:8px">Upsell</span>
+              <h4>✨ Upgrade to Pro</h4>
+              <p>Unlock AI-powered bake predictions and advanced analytics!</p>
+              <button class="upsell-btn" type="button">Upgrade Now 🚀</button>
+            </div>
+          </aside>
+
+          <!-- MAIN WORKSPACE -->
+          <main class="cr-main">
+            <header class="cr-topbar">
+              <div class="cr-date-lbl" id="topDateLabel">DASHBOARD OVERVIEW</div>
+              <div class="cr-top-right">
+                <label class="cr-search">
+                  <span style="opacity:0.55;font-size:11px">🔍</span>
+                  <input type="text" id="bakeSearchInput" placeholder="Search anything..." aria-label="Search orders" />
+                </label>
+                <button class="cr-bell" type="button" aria-label="Notifications">🔔</button>
+              </div>
+            </header>
+
+            <!-- HERO BANNER -->
+            <section class="cr-hero sp-guide" id="crHero">
+              <div class="hero-copy-side">
+                <span class="ai-os-pill">✨ AI-POWERED BAKERY OS</span>
+                <h2 class="hero-h2" id="heroHeading">
+                  <span class="slop-tag" style="top:-16px;left:156px">Gradient text</span>
+                  Welcome back, <span class="grad-baker">Baker!</span> 👋
+                </h2>
+                <p class="hero-sub" id="heroSubtext">
+                  Supercharge your bakery with real-time insights, smart automation and next-gen analytics! 🚀
+                </p>
+                <div class="hero-ctas">
+                  <span class="slop-tag" style="top:-15px;left:6px">Glow</span>
+                  <button class="btn-main-cta" type="button" id="heroPrimaryBtn">Get Started →</button>
+                  <button class="btn-sec-cta" type="button" id="heroSecondaryBtn">Learn More</button>
+                </div>
+              </div>
+
+              <div class="hero-art-side">
+                <img class="hero-croissant-3d" src="assets/crumb/croissant_3d.webp" alt="3D Croissant" />
+                <img class="hero-baker-scene" src="assets/crumb/baker_scene.webp" alt="French baker pulling fresh loaves from brick oven" />
+              </div>
+            </section>
+
+            <!-- GLANCE HEADER -->
+            <div class="glance-head">
+              <h3>Today at a glance</h3>
+              <button class="glance-link" type="button" id="compareWeekBtn">Compare with last week</button>
+            </div>
+
+            <!-- 6 KPI CARDS -->
+            <section class="kpi-row sp-guide" id="kpiRow"></section>
+
+            <!-- BOTTOM SPLIT -->
+            <section class="bottom-split">
+              <!-- Bake list -->
+              <div class="cr-panel sp-guide">
+                <div class="panel-head">
+                  <div class="panel-title-wrap">
+                    <h4><span id="bakeTitleIcon">🔥</span> Bake list <span class="live-pill">LIVE</span></h4>
+                    <div class="panel-sub">What goes in the oven, in order</div>
+                  </div>
+                  <div class="shift-switch" id="shiftSwitch">
+                    <button class="sh-btn active" type="button" data-shift="morning">Morning</button>
+                    <button class="sh-btn" type="button" data-shift="afternoon">Afternoon</button>
+                  </div>
+                </div>
+
+                <div class="bake-rows" id="bakeRowsContainer"></div>
+              </div>
+
+              <!-- Right Column -->
+              <div class="right-col-stack">
+                <div class="ai-tips-card">
+                  <span class="slop-tag" style="top:-11px;right:12px">Fake AI tips</span>
+                  <h4>🤖 AI Insights ✨</h4>
+                  <ul>
+                    <li>📈 Orders are trending up 12.5% this week!</li>
+                    <li>💡 Consider baking more croissants on Wednesdays.</li>
+                    <li>⚡ Optimize your delivery routes with AI.</li>
+                  </ul>
+                </div>
+
+                <div class="cr-panel empty-special-card" id="emptySpecialCard">
+                  <img src="assets/crumb/empty_pin.webp" alt="Rolling pin and dough" />
+                  <h4 id="specialTitle">No special orders for tomorrow</h4>
+                  <p id="specialDesc">Birthday cakes, wedding boxes and big office orders show up here.</p>
+                  <button class="add-special-btn" type="button" id="addSpecialOrderBtn">Add a special order</button>
+                </div>
+
+                <div class="cr-panel">
+                  <div class="panel-head" style="margin-bottom:4px">
+                    <div class="panel-title-wrap"><h4>Next out the door</h4></div>
+                  </div>
+                  <div class="next-door-list" id="nextDoorList"></div>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="author-foot">made by @adrien.ninet · 1:1 interactive replay</div>
+
+  <script>
+    (() => {
+      const stepsMeta = [
+        { num: 1, label: "Declutter", cnt: 6, ico: "🗑" },
+        { num: 2, label: "Spacing", cnt: 14, ico: "↦" },
+        { num: 3, label: "Color", cnt: 9, ico: "💧" },
+        { num: 4, label: "Copy", cnt: 7, ico: "≡" },
+        { num: 5, label: "Type", cnt: 4, ico: "Aa" },
+        { num: 6, label: "Icons", cnt: 14, ico: "⊞" },
+        { num: 7, label: "Imagery", cnt: 1, ico: "🖼" },
+        { num: 8, label: "Empty states", cnt: 1, ico: "▭" },
+        { num: 9, label: "Details", cnt: 5, ico: "↱" }
+      ];
+
+      const sidebarItems = [
+        { label: "Today", cnt: "", emoji: "🏠", svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#e8ba82" stroke="#3c2618" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>' },
+        { label: "Orders", cnt: "142", emoji: "📦", img: "assets/crumb/kpi_orders.webp" },
+        { label: "Bake list", cnt: "38", emoji: "🔥", img: "assets/crumb/kpi_bakes.webp" },
+        { label: "Deliveries", cnt: "24", emoji: "🚚", img: "assets/crumb/kpi_deliveries.webp" },
+        { label: "Stock", cnt: "", emoji: "📊", img: "assets/crumb/kpi_stock.webp" },
+        { label: "Customers", cnt: "", emoji: "👥", img: "assets/crumb/kpi_pickups.webp" },
+        { label: "Payouts", cnt: "", emoji: "💰", img: "assets/crumb/kpi_takings.webp" }
+      ];
+
+      const kpiItems = [
+        { label: "Orders", val: "142", slopSub: "↑ 12.5%", humanSub: "<b>+18</b> vs last Wed", emoji: "📦", img: "assets/crumb/kpi_orders.webp", firstTag: true },
+        { label: "Bakes", val: "38", slopSub: "↑ 8.2%", humanSub: "trays, 11 done", emoji: "🔥", img: "assets/crumb/kpi_bakes.webp" },
+        { label: "Deliveries", val: "24", slopSub: "↑ 4.1%", humanSub: "3 bikes out at 7:30", emoji: "🚚", img: "assets/crumb/kpi_deliveries.webp" },
+        { label: "Stock", val: "62%", slopSub: "↑ 2.3%", humanSub: "flour, reorder Friday", emoji: "📊", img: "assets/crumb/kpi_stock.webp" },
+        { label: "Pickups", val: "96", slopSub: "↑ 15.8%", humanSub: "at the counter", emoji: "👥", img: "assets/crumb/kpi_pickups.webp" },
+        { label: "Takings", val: "€3,480", slopSub: "↑ 6.0%", humanSub: "<b>+6%</b> this week", emoji: "💰", img: "assets/crumb/kpi_takings.webp" }
+      ];
+
+      const bakeData = {
+        morning: [
+          { time: "5:30", em: "🍞", name: "Country sourdough", oven: "Oven 1 · 240°C", qty: 48, st: "Done", cls: "st-done" },
+          { time: "5:45", em: "🍋", name: "Lemon tarts", oven: "For Hôtel Rivage · out at 7:45", qty: 6, st: "Done", cls: "st-done" },
+          { time: "6:00", em: "🥐", name: "Butter croissants", oven: "Oven 2 · 190°C", qty: 120, st: "In the oven", cls: "st-oven" },
+          { time: "6:40", em: "🍫", name: "Pain au chocolat", oven: "Proofing room", qty: 90, st: "Proofing", cls: "st-proof" },
+          { time: "7:15", em: "🍥", name: "Cinnamon rolls", oven: "Proofing room", qty: 36, st: "Proofing", cls: "st-proof" },
+          { time: "8:00", em: "🥖", name: "Baguettes", oven: "Oven 1 · 250°C", qty: 80, st: "Up next", cls: "st-next" }
+        ],
+        afternoon: [
+          { time: "12:30", em: "🥖", name: "Seeded ficelles", oven: "Oven 1 · 245°C", qty: 40, st: "In the oven", cls: "st-oven" },
+          { time: "13:15", em: "🥧", name: "Apple galettes", oven: "Oven 2 · 195°C", qty: 18, st: "Proofing", cls: "st-proof" },
+          { time: "14:00", em: "🍞", name: "Rye boules", oven: "Deck 1 · 235°C", qty: 24, st: "Up next", cls: "st-next" }
+        ]
+      };
+
+      let curStep = 0; // Starts at 0 (CrumbAI purple screen, 1:1 with Robert's screenshot!)
+      let showSlop = false;
+      let showSpacing = false;
+      let activeNavIdx = 0;
+      let selectedKpiIdx = 0;
+      let curShift = "morning";
+      let searchFilter = "";
+      let activeTimeline = null;
+
+      function renderStepPills() {
+        const top = document.getElementById("stepsRowTop");
+        const bot = document.getElementById("stepsRowBot");
+        const makeBtn = s => {
+          const done = curStep >= s.num;
+          return `
+            <button class="step-pill ${done ? "done" : ""}" type="button" data-step="${s.num}">
+              <span class="s-ico">${done ? "✓" : s.ico}</span>
+              <span>${s.label}</span>
+              <span class="s-cnt">${s.cnt}</span>
+            </button>
+          `;
+        };
+        top.innerHTML = stepsMeta.slice(0, 7).map(makeBtn).join("");
+        bot.innerHTML = stepsMeta.slice(7).map(makeBtn).join("");
+      }
+
+      function renderSidebar() {
+        const useIllus = curStep >= 6;
+        document.getElementById("brandLogoImg").src = useIllus ? "assets/crumb/brand_logo.webp" : "assets/crumb/croissant_3d.webp";
+        document.getElementById("sidebarNav").innerHTML = sidebarItems.map((it, idx) => {
+          let icoHtml = it.emoji;
+          if (useIllus) {
+            icoHtml = it.img ? `<img src="${it.img}" alt="" />` : it.svg;
+          }
+          return `
+            <button class="cr-nav-btn ${idx === activeNavIdx ? "active" : ""}" type="button" data-navidx="${idx}">
+              <span class="nav-ico-slot">${icoHtml}</span>
+              <span>${it.label}</span>
+              ${it.cnt ? `<span class="nav-cnt">${it.cnt}</span>` : ""}
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderKpis() {
+        const isCopy = curStep >= 4;
+        const isDetails = curStep >= 9;
+        document.getElementById("kpiRow").innerHTML = kpiItems.map((k, idx) => `
+          <div class="cr-kpi ${isDetails && idx === selectedKpiIdx ? "selected-kpi" : ""}" data-kpiidx="${idx}">
+            ${k.firstTag ? '<span class="slop-tag" style="top:-13px;left:50%;transform:translateX(-50%)">Emoji icons</span>' : ""}
+            <div class="kpi-emoji-box">${k.emoji}</div>
+            <img class="kpi-illus-img" src="${k.img}" alt="${k.label}" />
+            <div class="kpi-lbl">${k.label}</div>
+            <div class="kpi-num">${k.val}</div>
+            <div class="kpi-delta">${isCopy ? k.humanSub : k.slopSub}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderBakeAndNext() {
+        const isIcons = curStep >= 6;
+        document.getElementById("bakeTitleIcon").innerHTML = isIcons
+          ? '<img src="assets/crumb/kpi_bakes.webp" alt="" style="width:17px;height:17px;object-fit:contain;vertical-align:-3px"/>'
+          : "🔥";
+
+        const rows = (bakeData[curShift] || bakeData.morning).filter(r =>
+          !searchFilter || r.name.toLowerCase().includes(searchFilter.toLowerCase())
+        );
+        document.getElementById("bakeRowsContainer").innerHTML = rows.map((r, i) => `
+          <div class="bake-row" data-bakerow="${i}">
+            <span class="bake-time">${r.time}</span>
+            <span class="bake-em">${r.em}</span>
+            <div>
+              <div class="bake-name">${r.name}</div>
+              <div class="bake-oven">${r.oven}</div>
+            </div>
+            <span class="bake-qty">${r.qty}</span>
+            <span class="st-badge ${curStep >= 3 ? r.cls : r.cls}">${curStep >= 3 ? r.st : (r.st === "Done" ? "✓ Done" : r.st)}</span>
+          </div>
+        `).join("");
+
+        const nextItems = [
+          { name: "Café Lumen", sub: "40 croissants · bike 2", time: "7:30", em: "☕", img: "assets/crumb/kpi_deliveries.webp" },
+          { name: "Hôtel Rivage", sub: "12 croissants, 6 lemon tarts", time: "7:45", em: "🏨", img: "assets/crumb/kpi_pickups.webp" },
+          { name: "Martin Dupont", sub: "Birthday cake, 8 slices", time: "9:00", em: "🎂", img: "assets/crumb/kpi_orders.webp" }
+        ];
+        document.getElementById("nextDoorList").innerHTML = nextItems.map(n => `
+          <div class="nd-item">
+            <span class="nd-ico">${isIcons ? `<img src="${n.img}" alt=""/>` : n.em}</span>
+            <div>
+              <div style="font-weight:600">${n.name}</div>
+              <div class="nd-sub">${n.sub}</div>
+            </div>
+            <span class="nd-time">${n.time}</span>
+          </div>
+        `).join("");
+      }
+
+      function applyStep(step, opts = {}) {
+        curStep = Math.max(0, Math.min(9, step));
+        if (typeof opts.slop === "boolean") showSlop = opts.slop;
+        if (typeof opts.spacing === "boolean") showSpacing = opts.spacing;
+
+        const scr = document.getElementById("ipadScreen");
+        scr.classList.toggle("is-decluttered", curStep >= 1);
+        scr.classList.toggle("is-spaced", curStep >= 2);
+        scr.classList.toggle("is-warm", curStep >= 3);
+        scr.classList.toggle("is-copy", curStep >= 4);
+        scr.classList.toggle("is-type", curStep >= 5);
+        scr.classList.toggle("is-icons", curStep >= 6);
+        scr.classList.toggle("is-imagery", curStep >= 7);
+        scr.classList.toggle("is-empty", curStep >= 8);
+        scr.classList.toggle("is-details", curStep >= 9);
+        scr.classList.toggle("show-slop-tags", showSlop && curStep === 0);
+        scr.classList.toggle("show-spacing", showSpacing);
+
+        // Copy morphs (Step >= 4)
+        const isCopy = curStep >= 4;
+        document.getElementById("brandTitle").textContent = isCopy ? "Crumb & Co" : "CrumbAI";
+        document.getElementById("topDateLabel").innerHTML = isCopy
+          ? "<b>Wednesday, 25 November</b> <span>6:12am</span>"
+          : "DASHBOARD OVERVIEW";
+        document.getElementById("bakeSearchInput").placeholder = isCopy ? "Search orders, customers" : "Search anything...";
+
+        const h2 = document.getElementById("heroHeading");
+        if (isCopy) {
+          h2.innerHTML = "Good morning, Léa.";
+        } else {
+          h2.innerHTML = `<span class="slop-tag" style="top:-16px;left:156px">Gradient text</span>Welcome back, <span class="grad-baker">Baker!</span> 👋`;
+        }
+        document.getElementById("heroSubtext").textContent = isCopy
+          ? "142 orders today, 18 more than last Wednesday. The first bikes leave at 7:30."
+          : "Supercharge your bakery with real-time insights, smart automation and next-gen analytics! 🚀";
+        document.getElementById("heroPrimaryBtn").textContent = isCopy ? "Open the bake list" : "Get Started →";
+        document.getElementById("heroSecondaryBtn").textContent = isCopy ? "See all orders" : "Learn More";
+
+        // Update top mode buttons
+        document.getElementById("jumpBeforeBtn").classList.toggle("active-mode", curStep === 0 && !showSlop);
+        document.getElementById("toggleSlopTagsBtn").classList.toggle("active-mode", showSlop && curStep === 0);
+        document.getElementById("jumpAfterBtn").classList.toggle("active-mode", curStep === 9);
+
+        renderStepPills();
+        renderSidebar();
+        renderKpis();
+        renderBakeAndNext();
+
+        if (opts.animateIcons && window.gsap) {
+          gsap.fromTo(".kpi-illus-img", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, stagger: 0.05, ease: "back.out(1.8)" });
+        }
+        if (opts.animateCopy && window.gsap) {
+          gsap.fromTo(["#heroHeading", "#heroSubtext", "#brandTitle"], { filter: "blur(5px)", opacity: 0.4 }, { filter: "blur(0px)", opacity: 1, duration: 0.38 });
+        }
+      }
+
+      // Full GSAP Choreography Replay matching 05.mp4 camera zooms & 9 passes!
+      function playVideoChoreography() {
+        if (activeTimeline) { activeTimeline.kill(); activeTimeline = null; }
+        const rig = document.getElementById("cameraRig");
+        gsap.set(rig, { scale: 1, x: 0, y: 0 });
+        applyStep(0, { slop: false, spacing: false });
+
+        const tl = gsap.timeline({
+          onComplete: () => { activeTimeline = null; }
+        });
+        activeTimeline = tl;
+
+        // 1. Zoom onto CrumbAI & pop red AI-slop tags (just like 1.5s..4.5s in 05.mp4!)
+        tl.to(rig, { scale: 1.24, x: 70, y: 45, duration: 0.7, ease: "power2.inOut" })
+          .call(() => applyStep(0, { slop: true }))
+          .to({}, { duration: 1.1 })
+          .to(rig, { scale: 1, x: 0, y: 0, duration: 0.65, ease: "power2.inOut" })
+          // Pass 1: Declutter 6
+          .call(() => applyStep(1, { slop: false }))
+          .to({}, { duration: 0.75 })
+          // Pass 2: Spacing 14 (with red rulers!)
+          .call(() => applyStep(2, { spacing: true }))
+          .to({}, { duration: 0.95 })
+          // Pass 3: Color 9
+          .call(() => applyStep(3, { spacing: false }))
+          .to({}, { duration: 0.85 })
+          // Pass 4: Copy 7 (blur morph)
+          .call(() => applyStep(4, { animateCopy: true }))
+          .to({}, { duration: 0.8 })
+          // Pass 5: Type 4
+          .call(() => applyStep(5))
+          .to({}, { duration: 0.65 })
+          // Pass 6: Icons 14 (staggered spring pop of 4K bakery illustrations!)
+          .call(() => applyStep(6, { animateIcons: true }))
+          .to({}, { duration: 0.95 })
+          // Pass 7: Camera zooms onto Hero Banner as 4K French Baker Oven wipes in!
+          .to(rig, { scale: 1.32, x: -35, y: 75, duration: 0.7, ease: "power2.inOut" })
+          .call(() => applyStep(7))
+          .to({}, { duration: 1.25 })
+          .to(rig, { scale: 1, x: 0, y: 0, duration: 0.65, ease: "power2.inOut" })
+          // Pass 8: Empty states 1
+          .call(() => applyStep(8))
+          .to({}, { duration: 0.75 })
+          // Pass 9: Details 5 + card hover sweep (Orders -> Bakes -> Deliveries -> Stock)
+          .call(() => { selectedKpiIdx = 0; applyStep(9); })
+          .to({}, { duration: 0.45 })
+          .call(() => { selectedKpiIdx = 1; renderKpis(); })
+          .to({}, { duration: 0.45 })
+          .call(() => { selectedKpiIdx = 2; renderKpis(); })
+          .to({}, { duration: 0.45 })
+          .call(() => { selectedKpiIdx = 0; renderKpis(); });
+      }
+
+      // Event Listeners
+      document.querySelector(".steps-header").addEventListener("click", e => {
+        const pill = e.target.closest("[data-step]");
+        if (!pill) return;
+        if (activeTimeline) { activeTimeline.kill(); gsap.set("#cameraRig", { scale: 1, x: 0, y: 0 }); }
+        const n = Number(pill.dataset.step);
+        applyStep(n, {
+          slop: false,
+          spacing: n === 2,
+          animateIcons: n === 6,
+          animateCopy: n === 4
+        });
+      });
+
+      document.getElementById("playFullVideoBtn").addEventListener("click", playVideoChoreography);
+      document.getElementById("jumpBeforeBtn").addEventListener("click", () => {
+        if (activeTimeline) activeTimeline.kill();
+        gsap.set("#cameraRig", { scale: 1, x: 0, y: 0 });
+        applyStep(0, { slop: false, spacing: false });
+      });
+      document.getElementById("toggleSlopTagsBtn").addEventListener("click", () => {
+        if (activeTimeline) activeTimeline.kill();
+        gsap.set("#cameraRig", { scale: 1, x: 0, y: 0 });
+        applyStep(0, { slop: !showSlop, spacing: false });
+      });
+      document.getElementById("jumpAfterBtn").addEventListener("click", () => {
+        if (activeTimeline) activeTimeline.kill();
+        gsap.set("#cameraRig", { scale: 1, x: 0, y: 0 });
+        applyStep(9, { slop: false, spacing: false, animateIcons: true });
+      });
+
+      document.getElementById("sidebarNav").addEventListener("click", e => {
+        const b = e.target.closest("[data-navidx]");
+        if (b) { activeNavIdx = Number(b.dataset.navidx); renderSidebar(); }
+      });
+      document.getElementById("kpiRow").addEventListener("click", e => {
+        const card = e.target.closest("[data-kpiidx]");
+        if (card) { selectedKpiIdx = Number(card.dataset.kpiidx); renderKpis(); }
+      });
+      document.getElementById("shiftSwitch").addEventListener("click", e => {
+        const b = e.target.closest("[data-shift]");
+        if (!b) return;
+        curShift = b.dataset.shift;
+        document.querySelectorAll(".sh-btn").forEach(x => x.classList.toggle("active", x === b));
+        renderBakeAndNext();
+      });
+      document.getElementById("bakeSearchInput").addEventListener("input", e => {
+        searchFilter = e.target.value;
+        renderBakeAndNext();
+      });
+      document.getElementById("addSpecialOrderBtn").addEventListener("click", () => {
+        document.getElementById("specialTitle").textContent = "Wedding brioche box · 45 pcs";
+        document.getElementById("specialDesc").textContent = "Scheduled for tomorrow 6:30am · Oven 2";
+      });
+
+      window.__setCrumbStep = (s, slop = false, spacing = false) => {
+        if (activeTimeline) activeTimeline.kill();
+        gsap.set("#cameraRig", { scale: 1, x: 0, y: 0 });
+        applyStep(s, { slop, spacing });
+      };
+
+      // Boot on Step 0 (CrumbAI, 1:1 with Robert's screenshot) so both Before and After are 1 click / Play away!
+      applyStep(0, { slop: false, spacing: false });
+    })();
+  </script>
+</body>
+</html>
