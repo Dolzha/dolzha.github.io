@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>игРРай - тайм-кафе, лофт и клуб НРИ в Новосибирске</title>
+<meta name="description" content="Антикафе со свободным посещением, аренда лофта под праздники, клуб настольно-ролевых игр и выездные программы в центре Новосибирска. Советская, 52 и Гоголя, 40.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root {
+    --bg-0: #0C0B0E;
+    --bg-1: #131116;
+    --bg-2: #1A171F;
+    --surface: rgba(26, 23, 31, 0.78);
+    --surface-solid: #18151D;
+    --text: #F6F2EC;
+    --muted: #B6AFA7;
+    --muted-2: #8B837B;
+    --accent: #C82342;
+    --accent-hover: #DF2E4F;
+    --accent-glow: rgba(200, 35, 66, 0.34);
+    --warm: #E2A96B;
+    --border: rgba(246, 242, 236, 0.11);
+    --border-strong: rgba(246, 242, 236, 0.22);
+    --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+    --glass-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.07));
+    --font-display: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --pad-x: clamp(20px, 2.8vw, 56px);
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --header-h: 88px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; color-scheme: dark; background: var(--bg-0); }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg-0);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+  /* Subtle ambient grain overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap {
+    width: 100%;
+    padding-inline: var(--pad-x);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ================= HEADER (Draughts centered + Loft Hall glass transparency) ================= */
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    padding-inline: var(--pad-x);
+    background: linear-gradient(180deg, rgba(12, 11, 14, 0.68) 0%, rgba(12, 11, 14, 0.24) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(246, 242, 236, 0.08);
+    transition: background 0.45s var(--ease), border-color 0.45s var(--ease), height 0.45s var(--ease);
+  }
+  .site-header.scrolled {
+    background: rgba(12, 11, 14, 0.86);
+    border-bottom-color: rgba(246, 242, 236, 0.14);
+    height: 76px;
+  }
+  .header-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: clamp(16px, 2vw, 36px);
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(18px, 2vw, 34px);
+  }
+  .nav-left { justify-content: flex-start; }
+  .nav-right { justify-content: flex-end; }
+  .nav-link {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(246, 242, 236, 0.88);
+    transition: color 0.35s var(--ease);
+    white-space: nowrap;
+  }
+  .nav-link:hover { color: #FFFFFF; }
+  .logo-center {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+  }
+  .logo-center:hover { transform: translateY(-1px); opacity: 0.94; }
+  .logo-center img {
+    height: 54px;
+    width: auto;
+    object-fit: contain;
+    transition: height 0.4s var(--ease);
+  }
+  .site-header.scrolled .logo-center img { height: 48px; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 8px;
+  }
+  .glass-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--glass);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    transition: transform 0.4s var(--ease), background 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .glass-icon svg { width: 17px; height: 17px; fill: currentColor; }
+  .glass-icon:hover {
+    transform: translateY(-2px);
+    background: var(--glass-hover);
+    border-color: rgba(246, 242, 236, 0.38);
+  }
+  .phone-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    transition: transform 0.4s var(--ease), background 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .phone-pill:hover {
+    transform: translateY(-2px);
+    background: var(--glass-hover);
+    border-color: rgba(246, 242, 236, 0.38);
+  }
+
+  /* ================= HERO (Draughts London centered energy + 4K real loft slideshow) ================= */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 760px;
+    max-height: 980px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--bg-0);
+  }
+  .hero-slides {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: scale(1.045);
+    transition: opacity 1.3s var(--ease), transform 7s ease-out;
+  }
+  .hero-slide.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse 78% 66% at 50% 48%, rgba(12, 11, 14, 0.36) 0%, rgba(12, 11, 14, 0.74) 100%),
+      linear-gradient(180deg, rgba(12, 11, 14, 0.50) 0%, rgba(12, 11, 14, 0.18) 38%, rgba(12, 11, 14, 0.86) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    max-width: 1240px;
+    padding: calc(var(--header-h) + 18px) var(--pad-x) 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(38px, 4.15vw, 66px);
+    line-height: 1.09;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-shadow: 0 12px 42px rgba(0, 0, 0, 0.56);
+    max-width: 1180px;
+  }
+  .hero-sub {
+    margin-top: 22px;
+    font-size: clamp(18px, 1.38vw, 21px);
+    line-height: 1.5;
+    color: rgba(246, 242, 236, 0.92);
+    max-width: 720px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.58);
+  }
+  .hero-actions {
+    margin-top: 38px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  /* Buttons (consistent across entire site, NO arrows) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    border-radius: 12px;
+    transition: transform 0.45s var(--ease), background 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--accent);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 30px var(--accent-glow);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 14px 36px rgba(223, 46, 79, 0.42);
+  }
+  .btn-glass {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  .btn-glass:hover {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.10));
+    border-color: rgba(255, 255, 255, 0.46);
+  }
+  .btn-sm {
+    padding: 13px 24px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+
+  /* Hero bottom architectural bar */
+  .hero-bottom {
+    position: absolute;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    bottom: 28px;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(246, 242, 236, 0.12);
+  }
+  .hero-places {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 14px;
+    color: rgba(246, 242, 236, 0.80);
+  }
+  .hero-place {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-place-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+    display: inline-flex;
+  }
+  .hero-place-icon svg { width: 100%; height: 100%; }
+  .hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-dot-btn {
+    width: 34px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(246, 242, 236, 0.25);
+    transition: background 0.4s var(--ease), width 0.4s var(--ease);
+  }
+  .hero-dot-btn.active {
+    width: 52px;
+    background: var(--accent);
+  }
+  .hero-slide-num {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: rgba(246, 242, 236, 0.72);
+    margin-right: 6px;
+  }
+
+  /* ================= SECTIONS BASE ================= */
+  section.block {
+    padding-block: clamp(76px, 7.5vw, 124px);
+    position: relative;
+    overflow: hidden;
+  }
+  .bg-0 { background: var(--bg-0); }
+  .bg-1 {
+    background: var(--bg-1);
+    border-top: 1px solid rgba(246, 242, 236, 0.06);
+    border-bottom: 1px solid rgba(246, 242, 236, 0.06);
+  }
+  .bg-glow::after {
+    content: "";
+    position: absolute;
+    width: 680px;
+    height: 680px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 35, 66, 0.08) 0%, rgba(226, 169, 107, 0.03) 45%, transparent 72%);
+    top: -220px;
+    right: -180px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: clamp(36px, 4vw, 56px);
+  }
+  .sec-head-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: clamp(36px, 4vw, 56px);
+  }
+  .sec-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(44px, 4.4vw, 68px);
+    line-height: 1.05;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .sec-lead {
+    font-size: clamp(19px, 1.45vw, 22px);
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 740px;
+  }
+
+  /* ================= 1. FORMATS (2x2 Wide Rectangular Editorial Cards) ================= */
+  .formats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(18px, 2vw, 28px);
+  }
+  .format-card {
+    position: relative;
+    min-height: clamp(340px, 27vw, 430px);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: clamp(24px, 2.5vw, 38px);
+    transition: border-color 0.45s var(--ease), transform 0.45s var(--ease);
+  }
+  .format-card:hover {
+    border-color: rgba(200, 35, 66, 0.55);
+    transform: translateY(-2px);
+  }
+  .format-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+  .format-card:hover img { transform: scale(1.04); }
+  .format-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(12, 11, 14, 0.14) 0%, rgba(12, 11, 14, 0.56) 46%, rgba(12, 11, 14, 0.93) 100%);
+  }
+  .format-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 620px;
+  }
+  .format-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .format-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(26px, 2.1vw, 34px);
+    line-height: 1.15;
+    color: #FFFFFF;
+  }
+  .format-price {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    z-index: 3;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(12, 11, 14, 0.68);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(246, 242, 236, 0.24);
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .format-desc {
+    font-size: 16px;
+    line-height: 1.55;
+    color: rgba(246, 242, 236, 0.86);
+  }
+
+  /* ================= 2. HALLS (Loft Hall inspired 2-row long rectangular cards, NO circles) ================= */
+  .filter-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+  }
+  .filter-btn {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 11px 22px;
+    border-radius: 10px;
+    color: var(--muted);
+    transition: background 0.35s var(--ease), color 0.35s var(--ease);
+  }
+  .filter-btn.active {
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .filter-btn:not(.active):hover { color: #FFFFFF; }
+
+  .halls-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(20px, 2.2vw, 32px);
+  }
+  .hall-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1B1821 0%, #131117 100%);
+    border: 1px solid var(--border);
+    transition: border-color 0.45s var(--ease), transform 0.45s var(--ease);
+  }
+  .hall-card:hover {
+    border-color: rgba(246, 242, 236, 0.28);
+    transform: translateY(-2px);
+  }
+  .hall-card.hidden { display: none; }
+  .hall-media {
+    position: relative;
+    aspect-ratio: 16 / 9.5;
+    overflow: hidden;
+  }
+  .hall-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+  .hall-card:hover .hall-media img { transform: scale(1.035); }
+  .hall-media-grad {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(12, 11, 14, 0) 48%, rgba(12, 11, 14, 0.78) 100%);
+  }
+  .hall-chips {
+    position: absolute;
+    left: 20px;
+    bottom: 18px;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hall-chip {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(12, 11, 14, 0.70);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(246, 242, 236, 0.20);
+    color: var(--text);
+  }
+  .hall-body {
+    padding: clamp(22px, 2.2vw, 32px);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 12px;
+  }
+  .hall-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(24px, 1.9vw, 30px);
+    color: #FFFFFF;
+  }
+  .hall-text {
+    font-size: 15.5px;
+    line-height: 1.58;
+    color: var(--muted);
+    flex: 1;
+  }
+  .hall-footer {
+    margin-top: 12px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(246, 242, 236, 0.09);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hall-price-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hall-price-val {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 22px;
+    color: #FFFFFF;
+  }
+  .hall-price-note {
+    font-size: 13px;
+    color: var(--muted-2);
+  }
+
+  /* ================= 3. NRI CLUB (Asymmetric Showcase + Interactive Photo Switcher) ================= */
+  .nri-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(28px, 4vw, 64px);
+    align-items: stretch;
+  }
+  .nri-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .nri-photo-frame {
+    position: relative;
+    flex: 1;
+    min-height: 460px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .nri-photo-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease);
+  }
+  .nri-photo-frame img.active { opacity: 1; }
+  .nri-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .nri-tab {
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: background 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease);
+  }
+  .nri-tab.active {
+    background: rgba(200, 35, 66, 0.16);
+    border-color: rgba(200, 35, 66, 0.55);
+    color: #FFFFFF;
+  }
+  .nri-tab:not(.active):hover { color: #FFFFFF; border-color: var(--border-strong); }
+
+  .nri-list-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .nri-rows {
+    display: flex;
+    flex-direction: column;
+  }
+  .nri-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(246, 242, 236, 0.11);
+    transition: border-color 0.35s var(--ease);
+  }
+  .nri-row:last-child { border-bottom: 1px solid rgba(246, 242, 236, 0.11); }
+  .nri-row:hover { border-top-color: rgba(200, 35, 66, 0.45); }
+  .nri-row-info { display: flex; flex-direction: column; gap: 5px; }
+  .nri-row-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 21px;
+    color: #FFFFFF;
+  }
+  .nri-row-desc { font-size: 15px; color: var(--muted); line-height: 1.5; }
+  .nri-row-price {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 19px;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .nri-cta-row {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .nri-note { font-size: 14.5px; color: var(--muted); max-width: 340px; }
+
+  /* ================= 4. VYEZD (Off-site programs for classes, birthdays, corporate) ================= */
+  .vyezd-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(24px, 3.2vw, 52px);
+    align-items: stretch;
+  }
+  .vyezd-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .vyezd-offer {
+    padding: clamp(24px, 2.5vw, 34px);
+    border-radius: 20px;
+    background: linear-gradient(155deg, rgba(30, 26, 37, 0.90), rgba(18, 16, 23, 0.96));
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.4s var(--ease);
+  }
+  .vyezd-offer:hover { border-color: rgba(200, 35, 66, 0.48); }
+  .vyezd-offer-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .vyezd-offer-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(21px, 1.65vw, 26px);
+    color: #FFFFFF;
+  }
+  .vyezd-offer-price {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--warm);
+    white-space: nowrap;
+  }
+  .vyezd-offer-text {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .vyezd-offer-sub {
+    font-size: 14px;
+    color: rgba(246, 242, 236, 0.72);
+    padding-top: 10px;
+    border-top: 1px solid rgba(246, 242, 236, 0.08);
+  }
+
+  .vyezd-perks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .perk-card {
+    padding: 20px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .medallion {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--glass);
+    border: 1px solid var(--border-strong);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+  .medallion svg { width: 24px; height: 24px; }
+  .perk-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 16px;
+    color: #FFFFFF;
+    line-height: 1.3;
+  }
+  .perk-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+  .vyezd-photo-col {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    min-height: 460px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 30px;
+  }
+  .vyezd-photo-col img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .vyezd-photo-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(12, 11, 14, 0.08) 35%, rgba(12, 11, 14, 0.90) 100%);
+  }
+  .vyezd-photo-body {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .vyezd-photo-caption {
+    font-size: 16px;
+    line-height: 1.55;
+    color: rgba(246, 242, 236, 0.92);
+  }
+
+  /* ================= 5. PRICES (Live December 2026 Switcher) ================= */
+  .prices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(18px, 2vw, 28px);
+    align-items: stretch;
+  }
+  .price-card {
+    padding: clamp(26px, 2.5vw, 36px);
+    border-radius: 22px;
+    background: linear-gradient(160deg, #191620 0%, #121017 100%);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .price-card.featured {
+    border-color: rgba(200, 35, 66, 0.62);
+    background: linear-gradient(160deg, rgba(200, 35, 66, 0.12) 0%, #15121B 48%, #110F16 100%);
+    box-shadow: 0 20px 54px rgba(200, 35, 66, 0.12);
+  }
+  .price-card-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(24px, 1.9vw, 30px);
+    color: #FFFFFF;
+  }
+  .price-card-sub { font-size: 15px; color: var(--muted); margin-top: -10px; }
+  .price-lines {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .price-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 0;
+    border-top: 1px solid rgba(246, 242, 236, 0.09);
+  }
+  .price-line:last-child { border-bottom: 1px solid rgba(246, 242, 236, 0.09); }
+  .price-line-name { font-size: 15px; color: rgba(246, 242, 236, 0.88); }
+  .price-line-val {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .price-includes {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .discount-strip {
+    margin-top: 24px;
+    padding: 20px 28px;
+    border-radius: 16px;
+    background: rgba(200, 35, 66, 0.10);
+    border: 1px solid rgba(200, 35, 66, 0.34);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .discount-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .discount-text {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 500;
+    color: #FFFFFF;
+  }
+
+  /* ================= 6. REVIEWS (3x2 Full Grid, No Stars, No 5.0) ================= */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 1.8vw, 24px);
+  }
+  .review-card {
+    padding: clamp(24px, 2.2vw, 32px);
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(28, 25, 34, 0.86), rgba(18, 16, 22, 0.94));
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .review-text {
+    font-size: 15.5px;
+    line-height: 1.62;
+    color: rgba(246, 242, 236, 0.90);
+  }
+  .review-meta {
+    padding-top: 14px;
+    border-top: 1px solid rgba(246, 242, 236, 0.08);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .review-author {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    color: #FFFFFF;
+  }
+  .review-topic {
+    font-size: 13px;
+    color: var(--muted-2);
+  }
+
+  /* ================= 7. CONTACTS (Dark Leaflet OSM Map + Glass Card) ================= */
+  .contacts-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(22px, 2.8vw, 40px);
+    align-items: stretch;
+  }
+  .map-box {
+    min-height: 500px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+    background: #16141B;
+  }
+  #map { width: 100%; height: 100%; min-height: 500px; z-index: 1; }
+  /* Sleek dark map aesthetic for OSM tiles */
+  #map .leaflet-tile-pane {
+    filter: invert(92%) hue-rotate(180deg) brightness(92%) contrast(92%) saturate(75%);
+  }
+  #map .leaflet-control-attribution {
+    background: rgba(12, 11, 14, 0.72);
+    color: var(--muted-2);
+    font-size: 11px;
+  }
+  #map .leaflet-control-attribution a { color: var(--muted); }
+  #map .leaflet-bar {
+    border: 1px solid rgba(246, 242, 236, 0.18);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  #map .leaflet-bar a {
+    background: rgba(20, 18, 24, 0.90);
+    color: #F6F2EC;
+    border-bottom: 1px solid rgba(246, 242, 236, 0.14);
+  }
+  #map .leaflet-bar a:hover { background: #C82342; color: #FFFFFF; }
+
+  .contact-card {
+    padding: clamp(26px, 2.6vw, 38px);
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(28, 25, 34, 0.92), rgba(16, 14, 21, 0.97));
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+  .venue-list { display: flex; flex-direction: column; gap: 12px; }
+  .venue-item {
+    text-align: left;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.35s var(--ease), background 0.35s var(--ease);
+  }
+  .venue-item.active, .venue-item:hover {
+    border-color: rgba(200, 35, 66, 0.58);
+    background: rgba(200, 35, 66, 0.09);
+  }
+  .venue-addr {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 19px;
+    color: #FFFFFF;
+  }
+  .venue-sub { font-size: 14px; color: var(--muted); }
+
+  .contact-hours {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-block: 14px;
+    border-top: 1px solid rgba(246, 242, 236, 0.09);
+    border-bottom: 1px solid rgba(246, 242, 236, 0.09);
+  }
+  .contact-label { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted-2); font-family: var(--font-display); font-weight: 600; }
+  .contact-val { font-size: 16px; color: var(--text); }
+  .contact-phone {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 26px;
+    color: #FFFFFF;
+    transition: color 0.3s var(--ease);
+  }
+  .contact-phone:hover { color: var(--accent-hover); }
+
+  .socials-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    background: var(--glass);
+    border: 1px solid var(--border-strong);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    transition: transform 0.35s var(--ease), background 0.35s var(--ease), border-color 0.35s var(--ease);
+  }
+  .social-pill svg { width: 17px; height: 17px; fill: currentColor; }
+  .social-pill:hover {
+    transform: translateY(-2px);
+    background: var(--glass-hover);
+    border-color: rgba(246, 242, 236, 0.40);
+  }
+
+  /* ================= FOOTER ================= */
+  .site-footer {
+    background: #09080B;
+    border-top: 1px solid rgba(246, 242, 236, 0.09);
+    padding-block: 44px;
+    position: relative;
+    z-index: 2;
+  }
+  .footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .footer-brand img { height: 48px; width: auto; }
+  .footer-brand-text { font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+  .footer-links a {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    transition: color 0.3s var(--ease);
+  }
+  .footer-links a:hover { color: #FFFFFF; }
+
+  /* ================= MODAL ================= */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(8, 7, 10, 0.78);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease);
+  }
+  .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+  .modal-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 34px;
+    border-radius: 22px;
+    background: #17141C;
+    border: 1px solid var(--border-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text);
+    font-size: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 28px;
+    color: #FFFFFF;
+  }
+  .modal-sub { font-size: 15px; color: var(--muted); margin-top: -8px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 13px; color: var(--muted); font-family: var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; }
+  .field input, .field select {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-strong);
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    font-size: 15px;
+    outline: none;
+  }
+  .field select option { background: #17141C; color: #FFFFFF; }
+  .field input:focus, .field select:focus { border-color: var(--accent); }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 1220px) {
+    .nav-group { gap: 14px; }
+    .phone-pill { display: none; }
+  }
+  @media (max-width: 1024px) {
+    .formats-grid, .halls-grid, .nri-layout, .vyezd-layout, .contacts-layout { grid-template-columns: 1fr; }
+    .prices-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .vyezd-perks { grid-template-columns: 1fr; }
+    .nav-left, .nav-right .nav-link { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-grid">
+    <nav class="nav-group nav-left" aria-label="Основное меню">
+      <a class="nav-link" href="#formats">Форматы</a>
+      <a class="nav-link" href="#halls">Залы</a>
+      <a class="nav-link" href="#nri">Клуб НРИ</a>
+      <a class="nav-link" href="#vyezd">Выездные</a>
+    </nav>
+
+    <a class="logo-center" href="#top" aria-label="игРРай - на главную">
+      <img src="img/logo_mark.png" alt="игРРай">
+    </a>
+
+    <div class="nav-group nav-right">
+      <a class="nav-link" href="#prices">Цены</a>
+      <a class="nav-link" href="#reviews">Отзывы</a>
+      <a class="nav-link" href="#contacts">Контакты</a>
+      <div class="header-actions">
+        <a class="glass-icon" href="https://t.me/svetlana_igrrai" target="_blank" rel="noopener" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></a>
+        <a class="glass-icon" href="https://vk.ru/igrrai" target="_blank" rel="noopener" aria-label="ВКонтакте"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m9.489.004l.729-.003h3.564l.73.003l.914.01l.433.007l.418.011l.403.014l.388.016l.374.021l.36.025l.345.03l.333.033c1.74.196 2.933.616 3.833 1.516s1.32 2.092 1.516 3.833l.034.333l.029.346l.025.36l.02.373l.025.588l.012.41l.013.644l.009.915l.004.98l-.001 3.313l-.003.73l-.01.914l-.007.433l-.011.418l-.014.403l-.016.388l-.021.374l-.025.36l-.03.345l-.033.333c-.196 1.74-.616 2.933-1.516 3.833s-2.092 1.32-3.833 1.516l-.333.034l-.346.029l-.36.025l-.373.02l-.588.025l-.41.012l-.644.013l-.915.009l-.98.004l-3.313-.001l-.73-.003l-.914-.01l-.433-.007l-.418-.011l-.403-.014l-.388-.016l-.374-.021l-.36-.025l-.345-.03l-.333-.033c-1.74-.196-2.933-.616-3.833-1.516S.367 20.221.171 18.48l-.034-.333l-.029-.346l-.025-.36l-.02-.373l-.025-.588l-.012-.41l-.013-.644l-.009-.915l-.004-.98l.001-3.313l.003-.73l.01-.914l.007-.433l.011-.418l.014-.403l.016-.388l.021-.374l.025-.36l.03-.345l.033-.333c.196-1.74.616-2.933 1.516-3.833S3.779.367 5.52.171l.333-.034l.346-.029l.36-.025l.373-.02l.588-.025l.41-.012l.644-.013zM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01c1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92"/></svg></a>
+        <a class="phone-pill" href="tel:+79231905200">+7 (923) 190-52-00</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-label="Главный экран">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide active"><img src="img/hero_1_loft.jpg" alt="Лофт-зал игРРай с диванами и гирляндами"></div>
+      <div class="hero-slide"><img src="img/hero_2_dnd.jpg" alt="Партия D&amp;D с ведущим в клубе НРИ игРРай"></div>
+      <div class="hero-slide"><img src="img/hero_3_hall.jpg" alt="Большой зал лофта игРРай"></div>
+      <div class="hero-slide"><img src="img/hero_4_games.jpg" alt="Компания друзей за настольной игрой в игРРае"></div>
+    </div>
+    <div class="hero-scrim"></div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">Антикафе, лофт и клуб НРИ<br>в центре Новосибирска</h1>
+      <p class="hero-sub">Свободный вход в настолки, три отдельных зала со своей едой,<br>партии D&amp;D с ведущими и выездные программы</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button" data-open-modal="Аренда зала">Забронировать зал</button>
+        <a class="btn btn-glass" href="#formats">Выбрать формат</a>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-places">
+        <span class="hero-place"><span class="hero-place-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M19.7165 20.3624C21.143 19.5846 22 18.5873 22 17.5C22 16.3475 21.0372 15.2961 19.4537 14.5C17.6226 13.5794 14.9617 13 12 13C9.03833 13 6.37738 13.5794 4.54631 14.5C2.96285 15.2961 2 16.3475 2 17.5C2 18.6525 2.96285 19.7039 4.54631 20.5C6.37738 21.4206 9.03833 22 12 22C15.1066 22 17.8823 21.3625 19.7165 20.3624Z" opacity=".5"/><path fill="currentColor" fill-rule="evenodd" d="M5 8.51464C5 4.9167 8.13401 2 12 2C15.866 2 19 4.9167 19 8.51464C19 12.0844 16.7658 16.2499 13.2801 17.7396C12.4675 18.0868 11.5325 18.0868 10.7199 17.7396C7.23416 16.2499 5 12.0844 5 8.51464ZM12 11C13.1046 11 14 10.1046 14 9C14 7.89543 13.1046 7 12 7C10.8954 7 10 7.89543 10 9C10 10.1046 10.8954 11 12 11Z" clip-rule="evenodd"/></svg></span>ул. Советская, 52 (м. Красный проспект)</span>
+        <span class="hero-place"><span class="hero-place-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M19.7165 20.3624C21.143 19.5846 22 18.5873 22 17.5C22 16.3475 21.0372 15.2961 19.4537 14.5C17.6226 13.5794 14.9617 13 12 13C9.03833 13 6.37738 13.5794 4.54631 14.5C2.96285 15.2961 2 16.3475 2 17.5C2 18.6525 2.96285 19.7039 4.54631 20.5C6.37738 21.4206 9.03833 22 12 22C15.1066 22 17.8823 21.3625 19.7165 20.3624Z" opacity=".5"/><path fill="currentColor" fill-rule="evenodd" d="M5 8.51464C5 4.9167 8.13401 2 12 2C15.866 2 19 4.9167 19 8.51464C19 12.0844 16.7658 16.2499 13.2801 17.7396C12.4675 18.0868 11.5325 18.0868 10.7199 17.7396C7.23416 16.2499 5 12.0844 5 8.51464ZM12 11C13.1046 11 14 10.1046 14 9C14 7.89543 13.1046 7 12 7C10.8954 7 10 7.89543 10 9C10 10.1046 10.8954 11 12 11Z" clip-rule="evenodd"/></svg></span>ул. Гоголя, 40 (м. Маршала Покрышкина)</span>
+      </div>
+      <div class="hero-dots" aria-label="Переключение фотографий">
+        <span class="hero-slide-num" id="heroNum">01 / 04</span>
+        <button class="hero-dot-btn active" type="button" data-slide="0" aria-label="Фото 1"></button>
+        <button class="hero-dot-btn" type="button" data-slide="1" aria-label="Фото 2"></button>
+        <button class="hero-dot-btn" type="button" data-slide="2" aria-label="Фото 3"></button>
+        <button class="hero-dot-btn" type="button" data-slide="3" aria-label="Фото 4"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 1. FORMATS ================= -->
+  <section class="block bg-0 bg-glow" id="formats">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Форматы</h2>
+        <p class="sec-lead">Можно заглянуть на пару часов в настолки, собрать праздник в отдельном зале, записаться на D&amp;D или позвать нашу команду на выезд</p>
+      </div>
+
+      <div class="formats-grid">
+        <article class="format-card">
+          <img src="img/fmt_anticafe.jpg" alt="Антикафе игРРай с фирменными кружками и чаем">
+          <div class="format-scrim"></div>
+          <span class="format-price">от 200 Р/час</span>
+          <div class="format-body">
+            <h3 class="format-name">Антикафе со свободным посещением</h3>
+            <p class="format-desc">Приходите компанией или в одиночку на Советскую, 52: огромная игротека настольных игр, PlayStation 4, безлимитный чай с печеньем и администраторы, которые объяснят правила</p>
+          </div>
+        </article>
+
+        <article class="format-card">
+          <img src="img/fmt_loft.jpg" alt="Лофт под праздники и вечеринки">
+          <div class="format-scrim"></div>
+          <span class="format-price">от 1 000 Р/час</span>
+          <div class="format-body">
+            <h3 class="format-name">Лофт под праздники и вечеринки</h3>
+            <p class="format-desc">Три отдельных зала вместимостью до 25 человек на Советской и Гоголя. Можно со своей едой и напитками, вся посуда на месте, доступен комплект «Супер-пати» с ведущим и фотографом</p>
+          </div>
+        </article>
+
+        <article class="format-card">
+          <img src="img/fmt_nri.jpg" alt="Клуб настольно-ролевых игр НРИ и D&amp;D">
+          <div class="format-scrim"></div>
+          <span class="format-price">от 500 Р</span>
+          <div class="format-body">
+            <h3 class="format-name">Клуб настольно-ролевых игр</h3>
+            <p class="format-desc">Ваншоты и длинные кампании по D&amp;D с опытными гейм-мастерами, детективные вечера «Кровь на часовой башне», открытые игротеки и ночные партии по пятницам и субботам</p>
+          </div>
+        </article>
+
+        <article class="format-card">
+          <img src="img/fmt_vyezd.jpg" alt="Выездные программы для классов и корпоративов">
+          <div class="format-scrim"></div>
+          <span class="format-price">от 4 000 Р/час</span>
+          <div class="format-body">
+            <h3 class="format-name">Выездные программы</h3>
+            <p class="format-desc">Проводим Мафию, Бункер, Квиз-Мафию и командные игры у вас в школе, офисе, ресторане или дома. Отдельная 3-часовая программа «Классный вариант» для 2-9 классов</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. HALLS (2-Row Wide Rectangular Cards) ================= -->
+  <section class="block bg-1" id="halls">
+    <div class="wrap">
+      <div class="sec-head-row">
+        <div>
+          <h2 class="sec-title">Залы</h2>
+          <p class="sec-lead" style="margin-top:14px;">Две площадки в центре города - в каждом зале своя буфетная зона с посудой, чайником, микроволновкой, холодильником и кулером</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Выбор площадки">
+          <button class="filter-btn active" type="button" data-venue="all">Все залы</button>
+          <button class="filter-btn" type="button" data-venue="sov">Советская, 52</button>
+          <button class="filter-btn" type="button" data-venue="gog">Гоголя, 40</button>
+        </div>
+      </div>
+
+      <div class="halls-grid" id="hallsGrid">
+        <article class="hall-card" data-venue="gog">
+          <div class="hall-media">
+            <img src="img/hall_big.jpg" alt="Большой зал на Гоголя, 40">
+            <div class="hall-media-grad"></div>
+            <div class="hall-chips">
+              <span class="hall-chip">ул. Гоголя, 40</span>
+              <span class="hall-chip">до 20-25 гостей</span>
+            </div>
+          </div>
+          <div class="hall-body">
+            <h3 class="hall-title">Большой зал</h3>
+            <p class="hall-text">Просторный лофт для дней рождений, вечеринок и корпоративов: большая диванная зона, мультиканальный проектор на всю стену, bluetooth-колонка, радио-микрофоны и популярные настольные игры</p>
+            <div class="hall-footer">
+              <div class="hall-price-wrap">
+                <span class="hall-price-val">от 1 500 Р/час</span>
+                <span class="hall-price-note">комплект «Супер-пати» от 13 500 Р</span>
+              </div>
+              <button class="btn btn-glass btn-sm" type="button" data-open-modal="Большой зал (Гоголя, 40)">Забронировать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hall-card" data-venue="sov">
+          <div class="hall-media">
+            <img src="img/hall_sovetskaya.jpg" alt="Отдельный зал на Советской, 52">
+            <div class="hall-media-grad"></div>
+            <div class="hall-chips">
+              <span class="hall-chip">ул. Советская, 52</span>
+              <span class="hall-chip">до 10-12 гостей</span>
+            </div>
+          </div>
+          <div class="hall-body">
+            <h3 class="hall-title">Зал на Советской</h3>
+            <p class="hall-text">Уютная отдельная комната для своей компании: мягкие диваны, отдельный стол для еды и напитков, плазма с PlayStation 4, bluetooth-колонка, караоке-микрофоны и доступ к полной коллекции настолок</p>
+            <div class="hall-footer">
+              <div class="hall-price-wrap">
+                <span class="hall-price-val">от 1 000 Р/час</span>
+                <span class="hall-price-note">комплект «Супер-пати» от 12 500 Р</span>
+              </div>
+              <button class="btn btn-glass btn-sm" type="button" data-open-modal="Зал на Советской, 52">Забронировать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hall-card" data-venue="gog">
+          <div class="hall-media">
+            <img src="img/hall_blue.jpg" alt="Синяя комната на Гоголя, 40">
+            <div class="hall-media-grad"></div>
+            <div class="hall-chips">
+              <span class="hall-chip">ул. Гоголя, 40</span>
+              <span class="hall-chip">до 8 гостей</span>
+            </div>
+          </div>
+          <div class="hall-body">
+            <h3 class="hall-title">Синяя комната</h3>
+            <p class="hall-text">Атмосферный камерный зал для настольных кампаний, D&amp;D и тёплых встреч: полноформатный стол, мягкие стулья и кресла-мешки, неоновая подсветка, плазма с PS4, колонка и кондиционер</p>
+            <div class="hall-footer">
+              <div class="hall-price-wrap">
+                <span class="hall-price-val">от 1 000 Р/час</span>
+                <span class="hall-price-note">комплект «Супер-пати» от 12 500 Р</span>
+              </div>
+              <button class="btn btn-glass btn-sm" type="button" data-open-modal="Синяя комната (Гоголя, 40)">Забронировать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="hall-card" data-venue="sov">
+          <div class="hall-media">
+            <img src="img/hall_timecafe.jpg" alt="Игротека в общем зале тайм-кафе">
+            <div class="hall-media-grad"></div>
+            <div class="hall-chips">
+              <span class="hall-chip">ул. Советская, 52</span>
+              <span class="hall-chip">свободный вход</span>
+            </div>
+          </div>
+          <div class="hall-body">
+            <h3 class="hall-title">Общий зал тайм-кафе</h3>
+            <p class="hall-text">Приходите в любое время без аренды комнаты: отдельный столик для компании, стеллажи настольных игр от быстрых патигеймов до стратегий, безлимитный чай, печенье и помощь с правилами</p>
+            <div class="hall-footer">
+              <div class="hall-price-wrap">
+                <span class="hall-price-val">200 Р/час</span>
+                <span class="hall-price-note">дневной или ночной абонемент 800 Р</span>
+              </div>
+              <button class="btn btn-glass btn-sm" type="button" data-open-modal="Столик в тайм-кафе">Занять столик</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. NRI CLUB ================= -->
+  <section class="block bg-0 bg-glow" id="nri">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Клуб НРИ</h2>
+        <p class="sec-lead">Каждую неделю собираем столы на настольно-ролевые приключения и открытые игротеки - можно прийти впервые и без своей компании</p>
+      </div>
+
+      <div class="nri-layout">
+        <div class="nri-visual">
+          <div class="nri-photo-frame" id="nriFrame">
+            <img class="active" src="img/nri_1_master.jpg" alt="Гейм-мастер ведёт партию НРИ">
+            <img src="img/nri_2_map.jpg" alt="Игровая карта и фишки на столе">
+            <img src="img/nri_3_circle.jpg" alt="Вечерняя игра в кругу компании">
+          </div>
+          <div class="nri-tabs">
+            <button class="nri-tab active" type="button" data-nri="0">Партия с мастером</button>
+            <button class="nri-tab" type="button" data-nri="1">Карты и реквизит</button>
+            <button class="nri-tab" type="button" data-nri="2">Вечерние столы</button>
+          </div>
+        </div>
+
+        <div class="nri-list-wrap">
+          <div class="nri-rows">
+            <div class="nri-row">
+              <div class="nri-row-info">
+                <h3 class="nri-row-title">D&amp;D ваншоты и кампании</h3>
+                <p class="nri-row-desc">Разовые приключения на вечер и длинные сюжеты для 3-5 игроков с проработанным реквизитом и поддержкой новичков</p>
+              </div>
+              <span class="nri-row-price">от 500 Р</span>
+            </div>
+
+            <div class="nri-row">
+              <div class="nri-row-info">
+                <h3 class="nri-row-title">Кровь на часовой башне</h3>
+                <p class="nri-row-desc">Атмосферная детективная ролевая игра до 15 человек с ведущим и неожиданными ролями для каждого участника</p>
+              </div>
+              <span class="nri-row-price">950 Р</span>
+            </div>
+
+            <div class="nri-row">
+              <div class="nri-row-info">
+                <h3 class="nri-row-title">Открытые игротеки по хитам</h3>
+                <p class="nri-row-desc">Собираемся на «Бункер», «Зомбицид», «Мистер Х», «Плоский мир» и «Летопись» - ведущий знакомит с правилами с нуля</p>
+              </div>
+              <span class="nri-row-price">от 500 Р</span>
+            </div>
+
+            <div class="nri-row">
+              <div class="nri-row-info">
+                <h3 class="nri-row-title">Социальная игРРоночь</h3>
+                <p class="nri-row-desc">Каждую пятницу и субботу с 22:00 до 06:00 - играем до утра в открытой компании за чаем и любимыми настолками</p>
+              </div>
+              <span class="nri-row-price">800 Р</span>
+            </div>
+
+            <div class="nri-row">
+              <div class="nri-row-info">
+                <h3 class="nri-row-title">КиноКлуб и Открытая Читка</h3>
+                <p class="nri-row-desc">Тёплые авторские вечера со Светланой и Кириллом на Советской, 52 - смотрим, читаем роли и общаемся</p>
+              </div>
+              <span class="nri-row-price">700 Р</span>
+            </div>
+          </div>
+
+          <div class="nri-cta-row">
+            <button class="btn btn-primary" type="button" data-open-modal="Запись в клуб НРИ">Записаться на игру</button>
+            <span class="nri-note">Подберём ближайший стол под ваш уровень - опыт в НРИ не обязателен</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. VYEZD (Off-site programs) ================= -->
+  <section class="block bg-1" id="vyezd">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Выездные</h2>
+        <p class="sec-lead">Приезжаем с ведущими, играми и реквизитом на вашу площадку - в школу, офис, ресторан или домой</p>
+      </div>
+
+      <div class="vyezd-layout">
+        <div class="vyezd-cards">
+          <article class="vyezd-offer">
+            <div class="vyezd-offer-head">
+              <h3 class="vyezd-offer-title">Корпоративы, тимбилдинги и ДР</h3>
+              <span class="vyezd-offer-price">4 000 - 7 000 Р/час</span>
+            </div>
+            <p class="vyezd-offer-text">Проводим Мафию, Бункер, Квиз-Мафию, «Кровь на часовой башне» и сотню весёлых вечериночных игр на вашей площадке. Ведущий берёт на себя объяснение правил, динамику и вовлечение всей компании</p>
+            <div class="vyezd-offer-sub">В новогодний период с 14 по 30 декабря стоимость выезда составляет 5&nbsp;000 - 10&nbsp;000&nbsp;Р/час</div>
+          </article>
+
+          <article class="vyezd-offer">
+            <div class="vyezd-offer-head">
+              <h3 class="vyezd-offer-title">«Классный вариант» для 2-9 классов</h3>
+              <span class="vyezd-offer-price">1 400 Р/чел.</span>
+            </div>
+            <p class="vyezd-offer-text">Готовая 3-часовая программа для группы от 10 до 25 школьников в игРРае или на выезде: самые хитовые командные игры, квиз по возрасту и, конечно, Мафия</p>
+            <div class="vyezd-offer-sub">Сопровождающие взрослые (1-4 человека) участвуют бесплатно. С 14 по 30 декабря - 1&nbsp;500&nbsp;Р/чел.</div>
+          </article>
+
+          <div class="vyezd-perks">
+            <div class="perk-card">
+              <span class="medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M2 14C2 10.2288 2 8.34315 3.17157 7.17157C4.34315 6 6.22876 6 10 6H14C17.7712 6 19.6569 6 20.8284 7.17157C22 8.34315 22 10.2288 22 14C22 17.7712 22 19.6569 20.8284 20.8284C19.6569 22 17.7712 22 14 22H10C6.22876 22 4.34315 22 3.17157 20.8284C2 19.6569 2 17.7712 2 14Z" opacity=".5"/><path fill="currentColor" d="M17.25 6.04688C17.8152 6.07633 18.3113 6.12371 18.75 6.20215V21.7979C18.3113 21.8763 17.8152 21.9237 17.25 21.9531V6.04688Z"/><path fill="currentColor" d="M12.0518 1.25C12.9502 1.24997 13.7001 1.25011 14.2949 1.33008C14.9225 1.41451 15.489 1.60031 15.9443 2.05566C16.3997 2.51102 16.5855 3.07747 16.6699 3.70508C16.7499 4.29985 16.75 5.04978 16.75 5.94824V6H15.25C15.25 5.03599 15.2485 4.38831 15.1836 3.90527C15.1215 3.44389 15.0141 3.24652 14.8838 3.11621C14.7535 2.98591 14.5561 2.87845 14.0947 2.81641C13.6117 2.75146 12.964 2.75 12 2.75C11.036 2.75 10.3883 2.75146 9.90527 2.81641C9.44388 2.87845 9.24652 2.98591 9.11621 3.11621C8.9859 3.24652 8.87845 3.44389 8.81641 3.90527C8.75146 4.38831 8.75 5.03599 8.75 6H7.25V5.94824C7.24997 5.04978 7.25011 4.29985 7.33008 3.70508C7.41451 3.07747 7.60031 2.51102 8.05566 2.05566C8.51102 1.60031 9.07747 1.41451 9.70508 1.33008C10.2999 1.25011 11.0498 1.24997 11.9482 1.25H12.0518Z"/><path fill="currentColor" fill-rule="evenodd" d="M10 15C10.4714 15 10.7071 15 10.8535 15.1465C11 15.2929 11 15.5286 11 16V17C11 17.4714 11 17.7071 10.8535 17.8535C10.7071 18 10.4714 18 10 18H6.75V21.9531C6.18483 21.9237 5.68869 21.8763 5.25 21.7979V17.9268C5.25403 17.9287 5.25855 17.9298 5.2627 17.9316C5.2183 17.9117 5.17987 17.8869 5.14648 17.8535C5.00004 17.7071 5 17.4714 5 17V16C5 15.5286 5.00004 15.2929 5.14648 15.1465C5.17996 15.113 5.21814 15.0873 5.2627 15.0674C5.25843 15.0693 5.25415 15.0712 5.25 15.0732V6.20215C5.68869 6.12371 6.18483 6.07633 6.75 6.04688V15H10Z" clip-rule="evenodd"/></svg></span>
+              <div class="perk-title">Привозим всё с собой</div>
+              <p class="perk-desc">Коробки игр, карточки, маски и реквизит под выбранный сценарий</p>
+            </div>
+            <div class="perk-card">
+              <span class="medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M20 9C20.4142 9 20.75 9.33579 20.75 9.75V10.75C20.75 15.3298 17.2314 19.0883 12.75 19.4688V21.75C12.75 22.1642 12.4142 22.5 12 22.5C11.5858 22.5 11.25 22.1642 11.25 21.75V19.4688C6.7686 19.0883 3.25 15.3298 3.25 10.75V9.75C3.25 9.33579 3.58579 9 4 9C4.41421 9 4.75 9.33579 4.75 9.75V10.75C4.75 14.7541 7.99594 18 12 18C16.0041 18 19.25 14.7541 19.25 10.75V9.75C19.25 9.33579 19.5858 9 20 9Z"/><path fill="currentColor" d="M14 10C14.4142 10 14.75 10.3358 14.75 10.75C14.75 11.1642 14.4142 11.5 14 11.5H10C9.58579 11.5 9.25 11.1642 9.25 10.75C9.25 10.3358 9.58579 10 10 10H14Z"/><path fill="currentColor" d="M13 7C13.4142 7 13.75 7.33579 13.75 7.75C13.75 8.16421 13.4142 8.5 13 8.5H11C10.5858 8.5 10.25 8.16421 10.25 7.75C10.25 7.33579 10.5858 7 11 7H13Z"/><path fill="currentColor" fill-rule="evenodd" d="M12 2C8.82436 2 6.25 4.57436 6.25 7.75V10.75C6.25 13.9256 8.82436 16.5 12 16.5C15.1756 16.5 17.75 13.9256 17.75 10.75V7.75C17.75 4.57436 15.1756 2 12 2ZM14 11.5C14.4142 11.5 14.75 11.1642 14.75 10.75C14.75 10.3358 14.4142 10 14 10H10C9.58579 10 9.25 10.3358 9.25 10.75C9.25 11.1642 9.58579 11.5 10 11.5H14ZM13.75 7.75C13.75 8.16421 13.4142 8.5 13 8.5H11C10.5858 8.5 10.25 8.16421 10.25 7.75C10.25 7.33579 10.5858 7 11 7H13C13.4142 7 13.75 7.33579 13.75 7.75Z" clip-rule="evenodd" opacity=".5"/></svg></span>
+              <div class="perk-title">Живые игромастера</div>
+              <p class="perk-desc">Быстро объясняют правила и вовлекают даже тех, кто играет впервые</p>
+            </div>
+            <div class="perk-card">
+              <span class="medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 13C15.3137 13 18 14.567 18 16.5C18 18.433 15.3137 20 12 20C8.68629 20 6 18.433 6 16.5C6 14.567 8.68629 13 12 13Z"/><path fill="currentColor" d="M12 4C13.933 4 15.5 5.567 15.5 7.5C15.5 9.433 13.933 11 12 11C10.067 11 8.5 9.433 8.5 7.5C8.5 5.567 10.067 4 12 4Z"/><g fill="currentColor" opacity=".5"><path d="M6 14C8.20914 14 10 15.1193 10 16.5C10 17.8807 8.20914 19 6 19C3.79086 19 2 17.8807 2 16.5C2 15.1193 3.79086 14 6 14Z"/><path d="M18 14C20.2091 14 22 15.1193 22 16.5C22 17.8807 20.2091 19 18 19C15.7909 19 14 17.8807 14 16.5C14 15.1193 15.7909 14 18 14Z"/><path d="M7 5C8.38071 5 9.5 6.11929 9.5 7.5C9.5 8.88071 8.38071 10 7 10C5.61929 10 4.5 8.88071 4.5 7.5C4.5 6.11929 5.61929 5 7 5Z"/><path d="M17 5C18.3807 5 19.5 6.11929 19.5 7.5C19.5 8.88071 18.3807 10 17 10C15.6193 10 14.5 8.88071 14.5 7.5C14.5 6.11929 15.6193 5 17 5Z"/></g></svg></span>
+              <div class="perk-title">Под любую компанию</div>
+              <p class="perk-desc">Собираем программу под возраст, число гостей и формат события</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="vyezd-photo-col">
+          <img src="img/vyezd_party.jpg" alt="Праздник с ведущими игРРая">
+          <div class="vyezd-photo-scrim"></div>
+          <div class="vyezd-photo-body">
+            <p class="vyezd-photo-caption">Напишите дату, сколько будет гостей и где планируете праздник - подберём сценарий и рассчитаем точную стоимость</p>
+            <button class="btn btn-primary" type="button" data-open-modal="Выездная программа">Рассчитать выезд</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. PRICES ================= -->
+  <section class="block bg-0 bg-glow" id="prices">
+    <div class="wrap">
+      <div class="sec-head-row">
+        <div>
+          <h2 class="sec-title">Цены</h2>
+          <p class="sec-lead" style="margin-top:14px;">Понятные тарифы без скрытых доплат - можно приносить свою еду и напитки, а переключить даты можно прямо здесь</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Период цен">
+          <button class="filter-btn active" type="button" data-period="base">1 - 13 декабря</button>
+          <button class="filter-btn" type="button" data-period="ny">14 - 30 декабря</button>
+        </div>
+      </div>
+
+      <div class="prices-grid">
+        <article class="price-card">
+          <div>
+            <h3 class="price-card-title">Тайм-кафе</h3>
+            <p class="price-card-sub">Свободный вход на Советской, 52</p>
+          </div>
+          <div class="price-lines">
+            <div class="price-line">
+              <span class="price-line-name">Почасовое пребывание (до 4 ч)</span>
+              <span class="price-line-val">200 Р/час</span>
+            </div>
+            <div class="price-line">
+              <span class="price-line-name">Дневной абонемент (12:00-22:00)</span>
+              <span class="price-line-val">800 Р</span>
+            </div>
+            <div class="price-line">
+              <span class="price-line-name">Ночной абонемент (22:00-06:00)</span>
+              <span class="price-line-val">800 Р</span>
+            </div>
+            <div class="price-line">
+              <span class="price-line-name">Открытые игротеки и D&amp;D</span>
+              <span class="price-line-val">от 500 Р</span>
+            </div>
+          </div>
+          <p class="price-includes">В стоимость входит отдельный столик, доступ к библиотеке настольных игр, PlayStation 4 по заявке, безлимитный чай, печенье и Wi-Fi</p>
+          <button class="btn btn-glass btn-sm" type="button" data-open-modal="Свободное посещение">Забронировать столик</button>
+        </article>
+
+        <article class="price-card">
+          <div>
+            <h3 class="price-card-title">Аренда залов</h3>
+            <p class="price-card-sub">Закрытое пространство только для вас</p>
+          </div>
+          <div class="price-lines">
+            <div class="price-line">
+              <span class="price-line-name">Зал на Советской (будни / вых.)</span>
+              <span class="price-line-val" data-base="1 000 - 2 500 Р/ч" data-ny="2 500 - 3 500 Р/ч">1 000 - 2 500 Р/ч</span>
+            </div>
+            <div class="price-line">
+              <span class="price-line-name">Большой зал на Гоголя (будни / вых.)</span>
+              <span class="price-line-val" data-base="1 500 - 3 000 Р/ч" data-ny="3 000 - 3 500 Р/ч">1 500 - 3 000 Р/ч</span>
+            </div>
+            <div class="price-line">
+              <span class="price-line-name">Синяя комната на Гоголя (будни / вых.)</span>
+              <span class="price-line-val" data-base="1 000 - 2 200 Р/ч" data-ny="2 500 - 2 700 Р/ч">1 000 - 2 200 Р/ч</span>
+            </div>
+            <div class="price-line">
+              <span class="price-line-name">Игромастер-ведущий</span>
+              <span class="price-line-val" data-base="2 000 - 3 000 Р/ч" data-ny="3 000 - 6 000 Р/ч">2 000 - 3 000 Р/ч</span>
+            </div>
+          </div>
+          <p class="price-includes">В каждом зале вся необходимая посуда, чайник, микроволновка, холодильник, кулер, музыка, игры и техника</p>
+          <button class="btn btn-glass btn-sm" type="button" data-open-modal="Аренда зала">Выбрать зал</button>
+        </article>
+
+        <article class="price-card featured">
+          <div>
+            <h3 class="price-card-title">Комплект «Супер-пати»</h3>
+            <p class="price-card-sub">Готовый праздник под ключ на 3 часа</p>
+          </div>
+          <div class="price-lines">
+            <div class="price-line">
+              <span class="price-line-name">Советская / Синяя (будни)</span>
+              <span class="price-line-val" data-base="12 500 Р" data-ny="14 500 Р">12 500 Р</span>
+            </div>
+            <div class="price-line">
+              <span class="price-line-name">Советская / Синяя (выходные)</span>
+              <span class="price-line-val" data-base="14 500 Р" data-ny="16 500 Р">14 500 Р</span>
+            </div>
+            <div class="price-line">
+              <span class="price-line-name">Большой зал на Гоголя (будни)</span>
+              <span class="price-line-val" data-base="13 500 Р" data-ny="14 500 Р">13 500 Р</span>
+            </div>
+            <div class="price-line">
+              <span class="price-line-name">Большой зал на Гоголя (выходные)</span>
+              <span class="price-line-val" data-base="15 500 Р" data-ny="16 500 Р">15 500 Р</span>
+            </div>
+          </div>
+          <p class="price-includes">Выбранная комната на 3 часа, личный игромастер-ведущий, программа по запросу именинника и репортажный фотограф</p>
+          <button class="btn btn-primary btn-sm" type="button" data-open-modal="Комплект Супер-пати">Забронировать «Супер-пати»</button>
+        </article>
+      </div>
+
+      <div class="discount-strip">
+        <div class="discount-left">
+          <span class="medallion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12Z" opacity=".5"/><path fill="currentColor" fill-rule="evenodd" d="M6.91381 11.25H2.00024C2 11.4932 2 11.7431 2 12C2 12.2569 2 12.5068 2.00024 12.75H9.98737C10.0033 12.7502 10.0193 12.7503 10.0354 12.7503H10.163C9.82428 14.1835 8.53669 15.25 7 15.25C6.58579 15.25 6.25 15.5858 6.25 16C6.25 16.4142 6.58579 16.75 7 16.75C8.86003 16.75 10.4704 15.6809 11.25 14.1236V21.9998C11.4932 22 11.7431 22 12 22C12.2569 22 12.5068 22 12.75 21.9998V14.1236C13.5296 15.6809 15.14 16.75 17 16.75C17.4142 16.75 17.75 16.4142 17.75 16C17.75 15.5858 17.4142 15.25 17 15.25C15.4633 15.25 14.1757 14.1835 13.837 12.7503H13.9649C13.9809 12.7503 13.9969 12.7502 14.0129 12.75H21.9998C22 12.5068 22 12.2569 22 12C22 11.7431 22 11.4932 21.9998 11.25H17.0865C17.4373 10.8117 17.6995 10.2947 17.8425 9.7228C18.3807 7.56979 16.4305 5.61958 14.2775 6.15783C13.7055 6.30083 13.1884 6.56307 12.75 6.91404V2.00024C12.5068 2 12.2569 2 12 2C11.7431 2 11.4932 2 11.25 2.00024V6.91381C10.8117 6.56295 10.2947 6.3008 9.7228 6.15783C7.56979 5.61958 5.61958 7.56979 6.15783 9.7228C6.3008 10.2947 6.56296 10.8117 6.91381 11.25ZM11.25 11.25H9.99743C8.86764 11.233 7.88786 10.4582 7.61305 9.359C7.34943 8.30455 8.30455 7.34943 9.359 7.61305C10.4582 7.88785 11.233 8.86763 11.25 9.99741V11.25ZM14.0029 11.25H12.7503V10.0354L12.7502 10.0056C12.7636 8.87236 13.5394 7.88852 14.6413 7.61305C15.6957 7.34943 16.6509 8.30455 16.3872 9.359C16.1124 10.4582 15.1326 11.233 14.0029 11.25Z" clip-rule="evenodd"/></svg></span>
+          <span class="discount-text">Именинникам скидка 10% на аренду комнаты и залов</span>
+        </div>
+        <button class="btn btn-glass btn-sm" type="button" data-open-modal="День рождения со скидкой 10%">Узнать свободные даты</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. REVIEWS ================= -->
+  <section class="block bg-1" id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Отзывы</h2>
+        <p class="sec-lead">Больше десяти лет в Новосибирске - что рассказывают гости после игротек, дней рождений, походов с классом и партий НРИ</p>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-card">
+          <p class="review-text">«Душевное коммьюнити, дружелюбное к новичкам, аренда под праздники и развлечения под ключ! Что ещё может желать любитель игр? Люблю это место и рекомендую всем»</p>
+          <div class="review-meta">
+            <span class="review-author">Меллора Ганченкова</span>
+            <span class="review-topic">Праздники и настолки</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <p class="review-text">«До знакомства с игРРаем считала, что настольные игры не моё. Здесь открыла мир социальных настолок. Радует, что можно прийти и со своей компанией, и в одиночку в выходные - тебя сразу вовлекут в открытые игры»</p>
+          <div class="review-meta">
+            <span class="review-author">Арина Седунова</span>
+            <span class="review-topic">Открытые игротеки</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <p class="review-text">«Отличное место для любителей настолок и НРИ. Попала к гейм-мастеру Григорию на детективную партию - он очень внимательно подошёл и к реквизиту, и к отыгрышу персонажей. С нетерпением жду следующую игру»</p>
+          <div class="review-meta">
+            <span class="review-author">Spcyanide</span>
+            <span class="review-topic">Клуб НРИ</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <p class="review-text">«Побывали здесь компанией 12 человек, очень хорошо отпраздновали день рождения. Отдельная комната, никто не беспокоит. Удобные диваны, множество настольных игр на любой вкус плюс приставка»</p>
+          <div class="review-meta">
+            <span class="review-author">Евгений Анкудинов</span>
+            <span class="review-topic">День рождения в зале</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <p class="review-text">«Ходила туда с классом, честно ничего особенного не ожидала, но это были лучшие 3 часа: весело, душевно, ведущий сразу почувствовал наш настрой и всё время был с нами на одной волне»</p>
+          <div class="review-meta">
+            <span class="review-author">Оксана</span>
+            <span class="review-topic">Программа для класса</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <p class="review-text">«Чудесное место для проведения мероприятия! Очень понравилась команда - помогали по всем вопросам, всё спокойно подсказали и организовали. И очень удобно, что можно прийти со своей едой»</p>
+          <div class="review-meta">
+            <span class="review-author">Валерия</span>
+            <span class="review-topic">Аренда лофта</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. CONTACTS ================= -->
+  <section class="block bg-0" id="contacts">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Контакты</h2>
+        <p class="sec-lead">Две площадки в центре Новосибирска рядом с метро - выберите адрес на карте или напишите нам в удобный мессенджер</p>
+      </div>
+
+      <div class="contacts-layout">
+        <div class="map-box">
+          <div id="map" aria-label="Карта площадок игРРай в Новосибирске"></div>
+        </div>
+
+        <div class="contact-card">
+          <div class="venue-list">
+            <button class="venue-item active" type="button" data-lat="55.043799" data-lon="82.913002" data-idx="0">
+              <span class="venue-addr">ул. Советская, 52, 1 этаж</span>
+              <span class="venue-sub">м. Красный проспект (310 м) - тайм-кафе и зал до 12 гостей</span>
+            </button>
+            <button class="venue-item" type="button" data-lat="55.043547" data-lon="82.937341" data-idx="1">
+              <span class="venue-addr">ул. Гоголя, 40</span>
+              <span class="venue-sub">м. Маршала Покрышкина - Большой зал до 25 гостей и Синяя комната</span>
+            </button>
+          </div>
+
+          <div class="contact-hours">
+            <span class="contact-label">График работы</span>
+            <span class="contact-val">Пн-Чт, Вс: 12:00-22:00</span>
+            <span class="contact-val">Пт-Сб: 12:00-06:00 (игРРоночи)</span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <span class="contact-label">Телефон и мессенджеры</span>
+            <a class="contact-phone" href="tel:+79231905200">+7 (923) 190-52-00</a>
+            <div class="socials-row">
+              <a class="social-pill" href="https://t.me/svetlana_igrrai" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg><span>Telegram</span></a>
+              <a class="social-pill" href="https://wa.me/79231905200" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg><span>WhatsApp</span></a>
+              <a class="social-pill" href="https://vk.ru/igrrai" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="m9.489.004l.729-.003h3.564l.73.003l.914.01l.433.007l.418.011l.403.014l.388.016l.374.021l.36.025l.345.03l.333.033c1.74.196 2.933.616 3.833 1.516s1.32 2.092 1.516 3.833l.034.333l.029.346l.025.36l.02.373l.025.588l.012.41l.013.644l.009.915l.004.98l-.001 3.313l-.003.73l-.01.914l-.007.433l-.011.418l-.014.403l-.016.388l-.021.374l-.025.36l-.03.345l-.033.333c-.196 1.74-.616 2.933-1.516 3.833s-2.092 1.32-3.833 1.516l-.333.034l-.346.029l-.36.025l-.373.02l-.588.025l-.41.012l-.644.013l-.915.009l-.98.004l-3.313-.001l-.73-.003l-.914-.01l-.433-.007l-.418-.011l-.403-.014l-.388-.016l-.374-.021l-.36-.025l-.345-.03l-.333-.033c-1.74-.196-2.933-.616-3.833-1.516S.367 20.221.171 18.48l-.034-.333l-.029-.346l-.025-.36l-.02-.373l-.025-.588l-.012-.41l-.013-.644l-.009-.915l-.004-.98l.001-3.313l.003-.73l.01-.914l.007-.433l.011-.418l.014-.403l.016-.388l.021-.374l.025-.36l.03-.345l.033-.333c.196-1.74.616-2.933 1.516-3.833S3.779.367 5.52.171l.333-.034l.346-.029l.36-.025l.373-.02l.588-.025l.41-.012l.644-.013zM6.79 7.3H4.05c.13 6.24 3.25 9.99 8.72 9.99h.31v-3.57c2.01.2 3.53 1.67 4.14 3.57h2.84c-.78-2.84-2.83-4.41-4.11-5.01c1.28-.74 3.08-2.54 3.51-4.98h-2.58c-.56 1.98-2.22 3.78-3.8 3.95V7.3H10.5v6.92c-1.6-.4-3.62-2.34-3.71-6.92"/></svg><span>ВКонтакте</span></a>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="button" data-open-modal="Бронирование">Забронировать время</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="footer-brand">
+        <img src="img/logo_mark.png" alt="игРРай">
+        <div class="footer-brand-text">
+          игРРай - тайм-кафе, лофт и клуб НРИ<br>
+          Новосибирск, ул. Советская, 52 и ул. Гоголя, 40
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Навигация в подвале">
+        <a href="#formats">Форматы</a>
+        <a href="#halls">Залы</a>
+        <a href="#nri">Клуб НРИ</a>
+        <a href="#vyezd">Выездные</a>
+        <a href="#prices">Цены</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Booking Modal -->
+<div class="modal-backdrop" id="bookingModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" type="button" id="closeModal" aria-label="Закрыть">&times;</button>
+    <h3 class="modal-title" id="modalTitle">Забронировать время</h3>
+    <p class="modal-sub">Оставьте контакты - администратор уточнит свободные даты и ответит в течение 15 минут</p>
+    <form id="bookingForm" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="field">
+        <label for="fFormat">Формат или зал</label>
+        <select id="fFormat">
+          <option>Зал на Советской, 52 (до 12 гостей)</option>
+          <option>Большой зал на Гоголя, 40 (до 25 гостей)</option>
+          <option>Синяя комната на Гоголя, 40 (до 8 гостей)</option>
+          <option>Комплект «Супер-пати»</option>
+          <option>Столик в тайм-кафе</option>
+          <option>Запись в клуб НРИ</option>
+          <option>Выездная программа</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fName">Ваше имя</label>
+        <input id="fName" type="text" placeholder="Например, Алексей" required>
+      </div>
+      <div class="field">
+        <label for="fPhone">Телефон или Telegram</label>
+        <input id="fPhone" type="text" placeholder="+7 (923) 000-00-00" required>
+      </div>
+      <button class="btn btn-primary" type="submit" style="margin-top:6px;">Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+  // Header scroll opacity
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // Hero smooth auto slideshow
+  const slides = [...document.querySelectorAll('.hero-slide')];
+  const dots = [...document.querySelectorAll('.hero-dot-btn')];
+  const heroNum = document.getElementById('heroNum');
+  let curSlide = 0;
+  function goSlide(idx) {
+    slides[curSlide].classList.remove('active');
+    dots[curSlide].classList.remove('active');
+    curSlide = (idx + slides.length) % slides.length;
+    slides[curSlide].classList.add('active');
+    dots[curSlide].classList.add('active');
+    heroNum.textContent = '0' + (curSlide + 1) + ' / 0' + slides.length;
+  }
+  let heroTimer = setInterval(() => goSlide(curSlide + 1), 6200);
+  dots.forEach(btn => btn.addEventListener('click', () => {
+    clearInterval(heroTimer);
+    goSlide(Number(btn.dataset.slide));
+    heroTimer = setInterval(() => goSlide(curSlide + 1), 6200);
+  }));
+
+  // Halls venue filter
+  const hallBtns = document.querySelectorAll('[data-venue].filter-btn');
+  const hallCards = document.querySelectorAll('.hall-card');
+  hallBtns.forEach(btn => btn.addEventListener('click', () => {
+    hallBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = btn.dataset.venue;
+    hallCards.forEach(c => {
+      c.classList.toggle('hidden', v !== 'all' && c.dataset.venue !== v);
+    });
+  }));
+
+  // NRI photo tabs
+  const nriTabs = document.querySelectorAll('.nri-tab');
+  const nriImgs = document.querySelectorAll('#nriFrame img');
+  nriTabs.forEach(tab => tab.addEventListener('click', () => {
+    nriTabs.forEach(t => t.classList.remove('active'));
+    nriImgs.forEach(im => im.classList.remove('active'));
+    tab.classList.add('active');
+    nriImgs[Number(tab.dataset.nri)].classList.add('active');
+  }));
+
+  // Prices period switcher (1-13 Dec vs 14-30 Dec)
+  const periodBtns = document.querySelectorAll('[data-period]');
+  const dynPrices = document.querySelectorAll('[data-base][data-ny]');
+  periodBtns.forEach(btn => btn.addEventListener('click', () => {
+    periodBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const p = btn.dataset.period;
+    dynPrices.forEach(el => { el.textContent = el.dataset[p]; });
+  }));
+
+  // Leaflet OSM map (setPrefix(false), real verified Novosibirsk coords)
+  if (typeof L !== 'undefined') {
+    const map = L.map('map', { scrollWheelZoom: false }).setView([55.04368, 82.92517], 14);
+    map.attributionControl.setPrefix(false);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: 'OpenStreetMap'
+    }).addTo(map);
+
+    const pinIcon = L.divIcon({
+      className: '',
+      html: '<div style="width:20px;height:20px;border-radius:50%;background:#C82342;border:3px solid #F6F2EC;box-shadow:0 4px 16px rgba(200,35,66,0.75);"></div>',
+      iconSize: [20, 20],
+      iconAnchor: [10, 10]
+    });
+
+    const m1 = L.marker([55.043799, 82.913002], { icon: pinIcon }).addTo(map)
+      .bindPopup('<b>игРРай - Советская, 52</b><br>Тайм-кафе и зал до 12 гостей');
+    const m2 = L.marker([55.043547, 82.937341], { icon: pinIcon }).addTo(map)
+      .bindPopup('<b>игРРай - Гоголя, 40</b><br>Большой зал до 25 гостей и Синяя комната');
+    const markers = [m1, m2];
+
+    document.querySelectorAll('.venue-item').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.venue-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const lat = Number(btn.dataset.lat), lon = Number(btn.dataset.lon), idx = Number(btn.dataset.idx);
+      map.flyTo([lat, lon], 16, { duration: 0.7 });
+      markers[idx].openPopup();
+    }));
+  }
+
+  // Modal
+  const modal = document.getElementById('bookingModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const fFormat = document.getElementById('fFormat');
+  document.querySelectorAll('[data-open-modal]').forEach(btn => btn.addEventListener('click', () => {
+    const label = btn.dataset.openModal;
+    modalTitle.textContent = label === 'Бронирование' ? 'Забронировать время' : label;
+    for (const opt of fFormat.options) {
+      if (opt.text.toLowerCase().includes(label.toLowerCase().slice(0, 8))) {
+        fFormat.value = opt.value;
+        break;
+      }
+    }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  }));
+  function closeM() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+  document.getElementById('closeModal').addEventListener('click', closeM);
+  modal.addEventListener('click', e => { if (e.target === modal) closeM(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+  document.getElementById('bookingForm').addEventListener('submit', e => {
+    e.preventDefault();
+    modalTitle.textContent = 'Заявка принята';
+    e.target.innerHTML = '<p style="font-size:16px;color:#B6AFA7;line-height:1.6;">Спасибо! В боевом сайте заявка сразу улетит в Telegram администратору. Для связи прямо сейчас звоните +7 (923) 190-52-00.</p><button class="btn btn-glass btn-sm" type="button" onclick="document.getElementById(\'closeModal\').click()">Закрыть</button>';
+  });
+</script>
+</body>
+</html>
