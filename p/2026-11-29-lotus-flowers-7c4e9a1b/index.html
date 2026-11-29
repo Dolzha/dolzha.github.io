@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Lotus Flowers - цветочный салон и доставка букетов в Казани</title>
+<meta name="description" content="Авторские букеты, цветочные композиции в коробках и корзинах, свадебная флористика и бережная доставка цветов в Казани. Салон Lotus Flowers на ул. Космонавтов, 6.">
+<link rel="icon" type="image/jpeg" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Prata&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --panel: #F2ECE1;
+    --surface: #FFFFFF;
+    --text: #2B3328;
+    --muted: #5F6A5B;
+    --accent: #4C5B46;
+    --accent-hover: #3B4836;
+    --accent-on: #FAF8F4;
+    --champagne: #DFD2BC;
+    --border: rgba(43, 51, 40, 0.12);
+    --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(250, 248, 244, 0.42));
+    --glass-card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(246, 241, 232, 0.48));
+    --glass-border: rgba(255, 255, 255, 0.65);
+    --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 22px 54px rgba(28, 33, 26, 0.14);
+    --font-display: 'Prata', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --pad-x: clamp(24px, 3vw, 60px);
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; color-scheme: light only; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ================= HERO (Full-bleed macro bouquet + glass header + glass card) ================= */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    min-height: max(660px, 100svh);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 108px var(--pad-x) clamp(36px, 5vw, 68px);
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+  }
+  .hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      95deg,
+      rgba(26, 31, 24, 0.44) 0%,
+      rgba(26, 31, 24, 0.16) 52%,
+      rgba(26, 31, 24, 0.06) 100%
+    );
+  }
+
+  /* Glass Header (outside .hero section so logo is strictly in header & footer) */
+  .site-header {
+    position: absolute;
+    top: clamp(16px, 2vw, 26px);
+    left: var(--pad-x);
+    right: var(--pad-x);
+    z-index: 20;
+    padding: 9px clamp(14px, 1.8vw, 26px);
+    border-radius: 999px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px) saturate(1.25);
+    -webkit-backdrop-filter: blur(22px) saturate(1.25);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.62), 0 12px 32px rgba(24, 29, 22, 0.12);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    white-space: nowrap;
+  }
+  .brand-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #FFFFFF;
+    border: 1px solid rgba(43, 51, 40, 0.1);
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: clamp(17px, 1.3vw, 21px);
+    letter-spacing: 0.02em;
+    color: var(--text);
+  }
+
+  .main-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(14px, 1.55vw, 28px);
+    white-space: nowrap;
+  }
+  .main-nav a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    opacity: 0.88;
+    transition: opacity 0.45s var(--ease);
+  }
+  .main-nav a:hover { opacity: 1; }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+  }
+  .soc-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    color: var(--text);
+    transition: transform 0.65s var(--ease), background 0.45s var(--ease);
+  }
+  .soc-circle:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.86);
+  }
+  .ic-soc { width: 16px; height: 16px; fill: currentColor; }
+
+  .phone-pill {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.18;
+    color: var(--text);
+    transition: transform 0.65s var(--ease), background 0.45s var(--ease);
+  }
+  .phone-pill strong {
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .phone-pill span {
+    font-size: 11px;
+    opacity: 0.74;
+    font-weight: 400;
+  }
+  .phone-pill:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Hero Content Card */
+  .hero-content {
+    position: relative;
+    z-index: 5;
+    margin-top: auto;
+    padding-top: clamp(32px, 5vh, 72px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .hero-card {
+    width: fit-content;
+    max-width: min(670px, 100%);
+    padding: clamp(28px, 3.2vw, 48px);
+    border-radius: 30px;
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(26px) saturate(1.28);
+    -webkit-backdrop-filter: blur(26px) saturate(1.28);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  .hero-card h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(34px, 3.6vw, 58px);
+    line-height: 1.09;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  .hero-lead {
+    font-size: clamp(17px, 1.3vw, 21px);
+    line-height: 1.5;
+    color: var(--text);
+    opacity: 0.88;
+    max-width: 540px;
+    margin-bottom: 30px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-on);
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: transform 0.65s var(--ease), background 0.45s var(--ease), box-shadow 0.65s var(--ease);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(43, 51, 40, 0.22);
+  }
+  .btn-glass {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 30px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.56);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 500;
+    transition: transform 0.65s var(--ease), background 0.45s var(--ease);
+  }
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.86);
+    transform: translateY(-2px);
+  }
+
+  /* ================= SHARED SECTION STRUCTURE ================= */
+  .section-wrap {
+    padding: clamp(56px, 6vw, 96px) var(--pad-x);
+  }
+  .section-panel {
+    position: relative;
+    background: var(--panel);
+    border-radius: 34px;
+    padding: clamp(40px, 4.5vw, 72px) clamp(24px, 3vw, 52px);
+    border: 1px solid rgba(43, 51, 40, 0.08);
+    overflow: hidden;
+  }
+  /* Ambient soft light spots behind glass panels - strictly z-index: 0 */
+  .section-panel::before,
+  .section-panel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(70px);
+  }
+  .section-panel::before {
+    width: 440px;
+    height: 440px;
+    top: -120px;
+    left: -80px;
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .section-panel::after {
+    width: 420px;
+    height: 420px;
+    bottom: -140px;
+    right: -60px;
+    background: rgba(223, 210, 188, 0.62);
+  }
+  .section-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .sec-header {
+    margin-bottom: clamp(28px, 3vw, 44px);
+    max-width: 760px;
+  }
+  .sec-header h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(36px, 3.6vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .sec-header p {
+    font-size: clamp(19px, 1.45vw, 23px);
+    line-height: 1.48;
+    color: var(--muted);
+  }
+
+  /* ================= 1. BUKETY (Gosha 4-col clean showcase + glass cards) ================= */
+  .bouquets-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(16px, 1.8vw, 28px);
+  }
+  .b-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(1.18);
+    -webkit-backdrop-filter: blur(18px) saturate(1.18);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 10px 28px rgba(43, 51, 40, 0.05);
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease);
+  }
+  .b-card:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 20px 44px rgba(43, 51, 40, 0.1);
+  }
+  .b-photo-wrap {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #EAE4D9;
+  }
+  .b-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+  .b-card:hover .b-photo-wrap img {
+    transform: scale(1.03);
+  }
+  .b-info {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+  .b-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(20px, 1.5vw, 24px);
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .b-row {
+    margin-top: auto;
+  }
+  .btn-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(43, 51, 40, 0.14);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease);
+  }
+  .b-card:hover .btn-card {
+    background: var(--accent);
+    color: var(--accent-on);
+    border-color: var(--accent);
+  }
+
+  /* ================= 2. KOMPOZICII (McQueens 3 tall vertical categories + glass capsules) ================= */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(18px, 2vw, 30px);
+  }
+  .comp-card {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: flex-end;
+    padding: clamp(18px, 2vw, 28px);
+    border: 1px solid rgba(43, 51, 40, 0.08);
+    transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease);
+  }
+  .comp-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 24px 54px rgba(43, 51, 40, 0.14);
+  }
+  .comp-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease);
+  }
+  .comp-card:hover img {
+    transform: scale(1.03);
+  }
+  .comp-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(25,30,24,0) 45%, rgba(25,30,24,0.34) 100%);
+    pointer-events: none;
+  }
+  .comp-glass {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 22px 24px;
+    border-radius: 22px;
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(22px) saturate(1.25);
+    -webkit-backdrop-filter: blur(22px) saturate(1.25);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  .comp-glass h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(22px, 1.8vw, 28px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .comp-glass p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.48;
+  }
+  .comp-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-on);
+    font-size: 15px;
+    font-weight: 500;
+    transition: background 0.45s var(--ease), transform 0.6s var(--ease);
+  }
+  .comp-link:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  /* ================= 3. SVADEBNYE (Neill Strain + McQueens 50/50 couture editorial spread with arch) ================= */
+  .wed-spread {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(28px, 4vw, 68px);
+    align-items: center;
+  }
+  .wed-copy {
+    max-width: 620px;
+  }
+  .wed-copy p.wed-intro {
+    font-size: clamp(18px, 1.35vw, 21px);
+    color: var(--text);
+    line-height: 1.56;
+    margin-bottom: 26px;
+  }
+  .wed-points {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+  .wed-points li {
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    font-size: 16px;
+    color: var(--text);
+  }
+  .wed-points strong {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .wed-points span {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .wed-visual {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(16px, 2vw, 26px);
+    align-items: end;
+  }
+  .wed-arch-frame {
+    padding: 12px;
+    border-radius: 999px 999px 28px 28px;
+    border: 1px solid rgba(43, 51, 40, 0.16);
+    background: rgba(255, 255, 255, 0.45);
+  }
+  .wed-arch-frame img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 999px 999px 20px 20px;
+  }
+  .wed-side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .wed-side-photo {
+    padding: 10px;
+    border-radius: 24px;
+    border: 1px solid rgba(43, 51, 40, 0.14);
+    background: rgba(255, 255, 255, 0.52);
+  }
+  .wed-side-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+  .wed-caption {
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--glass-bg);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.48;
+  }
+
+  /* ================= 4. DOSTAVKA (4 Iconify 56px centered cards + real salon interior) ================= */
+  .deliv-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(16px, 1.8vw, 26px);
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+  .feat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: clamp(26px, 2.5vw, 36px) 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease);
+  }
+  .feat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 42px rgba(43, 51, 40, 0.07);
+  }
+  .feat-icon-ring {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--panel);
+    border: 1px solid rgba(43, 51, 40, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .ic-feat { width: 40px; height: 40px; }
+  .feat-card h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(20px, 1.5vw, 24px);
+    line-height: 1.2;
+  }
+  .feat-card p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 280px;
+  }
+
+  .salon-banner {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: clamp(18px, 2.4vw, 34px);
+    background: var(--panel);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    align-items: center;
+  }
+  .salon-photo {
+    height: 100%;
+    min-height: 360px;
+    max-height: 440px;
+    overflow: hidden;
+  }
+  .salon-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .salon-copy {
+    padding: clamp(24px, 3vw, 44px);
+    padding-left: clamp(8px, 1vw, 18px);
+  }
+  .salon-copy h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(24px, 2vw, 32px);
+    line-height: 1.18;
+    margin-bottom: 14px;
+  }
+  .salon-copy p {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.55;
+  }
+
+  /* ================= 5. OTZYVY (3x2 grid, all visible, no stars / no 5.0) ================= */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 1.8vw, 26px);
+  }
+  .rev-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.76);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 10px 26px rgba(43, 51, 40, 0.04);
+    border-radius: 24px;
+    padding: clamp(24px, 2.2vw, 32px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    transition: transform 0.65s var(--ease);
+  }
+  .rev-card:hover { transform: translateY(-2px); }
+  .rev-text {
+    font-size: 16px;
+    line-height: 1.58;
+    color: var(--text);
+  }
+  .rev-author {
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .rev-author strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .rev-author span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ================= 6. KONTAKTY (White card + OSM Leaflet map) ================= */
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(18px, 2.4vw, 32px);
+    align-items: stretch;
+  }
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: clamp(28px, 3.2vw, 48px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 26px;
+    box-shadow: 0 16px 40px rgba(43, 51, 40, 0.05);
+  }
+  .contact-rows {
+    display: grid;
+    gap: 20px;
+  }
+  .c-item-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .c-item-val {
+    font-family: var(--font-display);
+    font-size: clamp(22px, 1.9vw, 28px);
+    line-height: 1.25;
+    color: var(--text);
+  }
+  .c-item-sub {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .contact-actions .btn-primary {
+    padding: 14px 22px;
+    font-size: 15px;
+  }
+  .ic-btn { width: 18px; height: 18px; }
+  .btn-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: transform 0.65s var(--ease), background 0.45s var(--ease);
+  }
+  .leaflet-control-attribution {
+    padding: 2px 10px !important;
+    font-size: 11px !important;
+  }
+  .btn-soft:hover {
+    background: #E8DFCE;
+    transform: translateY(-2px);
+  }
+
+  .map-box {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    min-height: 440px;
+    background: var(--panel);
+  }
+  #map {
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    z-index: 1;
+  }
+  .map-float-btn {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    z-index: 450;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 26px rgba(28, 33, 26, 0.14);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    transition: transform 0.65s var(--ease), background 0.45s var(--ease);
+  }
+  .map-float-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  /* ================= FOOTER (in site color) ================= */
+  .site-footer {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: clamp(32px, 3.5vw, 48px) var(--pad-x);
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .footer-nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .footer-nav a:hover { color: var(--text); }
+  .footer-meta {
+    font-size: 14px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top">
+    <img class="brand-logo" src="img/logo.jpg" alt="Логотип Lotus Flowers">
+    <span class="brand-name">Lotus Flowers</span>
+  </a>
+
+  <nav class="main-nav" aria-label="Разделы сайта">
+    <a href="#bukety">Букеты</a>
+    <a href="#kompozicii">Композиции</a>
+    <a href="#svadebnye">Свадебные</a>
+    <a href="#dostavka">Доставка</a>
+    <a href="#otzyvy">Отзывы</a>
+    <a href="#kontakty">Контакты</a>
+  </nav>
+
+  <div class="header-right">
+    <a class="soc-circle" href="https://t.me/lotus_flowers" target="_blank" rel="noopener" aria-label="Telegram Lotus Flowers"><svg class="ic-soc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></a>
+    <a class="soc-circle" href="https://wa.me/79872756263" target="_blank" rel="noopener" aria-label="WhatsApp Lotus Flowers"><svg class="ic-soc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></a>
+    <a class="phone-pill" href="tel:+79872756263">
+      <strong>+7 (987) 275-62-63</strong>
+      <span>Ежедневно 09:00-21:00</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg">
+    <img src="img/hero_bouquet.jpg" alt="Авторский букет из пионовидных роз Lotus Flowers в Казани">
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-card">
+      <h1>Авторские букеты и доставка цветов в Казани</h1>
+      <p class="hero-lead">Собираем свежие букеты за 30 минут, присылаем фото готовой работы и бережно доставляем к нужному часу.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#bukety">Подобрать букет</a>
+        <a class="btn-glass" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Написать флористу</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-wrap" id="bukety">
+  <div class="section-panel">
+    <div class="section-inner">
+      <div class="sec-header">
+        <h2>Букеты</h2>
+        <p>Собираем под ваш бюджет из свежей поставки: от нежных монобукетов до охапок из 51 и 101 розы.</p>
+      </div>
+      <div class="bouquets-grid">
+      <article class="b-card">
+        <div class="b-photo-wrap">
+          <img src="img/card_powder.jpg" alt="Нежный авторский букет с пионовидными розами в пудровых тонах" loading="lazy">
+        </div>
+        <div class="b-info">
+          <h3 class="b-title">Пудровый шёлк</h3>
+          <div class="b-row">
+            <a class="btn-card" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Узнать цену</a>
+          </div>
+        </div>
+      </article>
+      <article class="b-card">
+        <div class="b-photo-wrap">
+          <img src="img/card_peach.jpg" alt="Пышные французские персиковые розы в фирменной коробке Lotus Flowers" loading="lazy">
+        </div>
+        <div class="b-info">
+          <h3 class="b-title">Персиковые розы</h3>
+          <div class="b-row">
+            <a class="btn-card" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Узнать цену</a>
+          </div>
+        </div>
+      </article>
+      <article class="b-card">
+        <div class="b-photo-wrap">
+          <img src="img/card_hydrangea.jpg" alt="Воздушный букет с сиреневой и белой гортензией" loading="lazy">
+        </div>
+        <div class="b-info">
+          <h3 class="b-title">Двойная гортензия</h3>
+          <div class="b-row">
+            <a class="btn-card" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Узнать цену</a>
+          </div>
+        </div>
+      </article>
+      <article class="b-card">
+        <div class="b-photo-wrap">
+          <img src="img/card_white.jpg" alt="Белые пионовидные розы со свежим эвкалиптом" loading="lazy">
+        </div>
+        <div class="b-info">
+          <h3 class="b-title">Белые розы</h3>
+          <div class="b-row">
+            <a class="btn-card" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Узнать цену</a>
+          </div>
+        </div>
+      </article>
+      <article class="b-card">
+        <div class="b-photo-wrap">
+          <img src="img/card_lilac.jpg" alt="Насыщенная композиция из сиреневых и кремовых садовых роз" loading="lazy">
+        </div>
+        <div class="b-info">
+          <h3 class="b-title">Сиреневый сад</h3>
+          <div class="b-row">
+            <a class="btn-card" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Узнать цену</a>
+          </div>
+        </div>
+      </article>
+      <article class="b-card">
+        <div class="b-photo-wrap">
+          <img src="img/card_pastel.jpg" alt="Светлый весенний букет из роз, гвоздик и эвкалипта" loading="lazy">
+        </div>
+        <div class="b-info">
+          <h3 class="b-title">Нежная пастель</h3>
+          <div class="b-row">
+            <a class="btn-card" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Узнать цену</a>
+          </div>
+        </div>
+      </article>
+      <article class="b-card">
+        <div class="b-photo-wrap">
+          <img src="img/card_51red.jpg" alt="Классический объёмный монобукет из 51 бордово-красной розы" loading="lazy">
+        </div>
+        <div class="b-info">
+          <h3 class="b-title">51 красная роза</h3>
+          <div class="b-row">
+            <a class="btn-card" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Узнать цену</a>
+          </div>
+        </div>
+      </article>
+      <article class="b-card">
+        <div class="b-photo-wrap">
+          <img src="img/card_101red.jpg" alt="Грандиозная охапка из 101 свежей красной розы" loading="lazy">
+        </div>
+        <div class="b-info">
+          <h3 class="b-title">101 красная роза</h3>
+          <div class="b-row">
+            <a class="btn-card" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Узнать цену</a>
+          </div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-wrap" id="kompozicii">
+  <div class="sec-header">
+    <h2>Композиции</h2>
+    <p>Шляпные коробки, плетёные корзины и дополнения к подарку, для которых не нужна ваза.</p>
+  </div>
+  <div class="comp-grid">
+    <article class="comp-card">
+      <img src="img/card_hatbox.jpg" alt="Цветы в шляпной коробке Lotus Flowers" style="object-position:center 30%" loading="lazy">
+      <div class="comp-glass">
+        <h3>В шляпных коробках</h3>
+        <p>Удобно дарить в ресторане или офисе: цветы стоят в пропитанной флористической губке.</p>
+        <a class="comp-link" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Выбрать в коробке</a>
+      </div>
+    </article>
+
+    <article class="comp-card">
+      <img src="img/card_basket.jpg" alt="Цветочная композиция в плетёной корзине" style="object-position:center 38%" loading="lazy">
+      <div class="comp-glass">
+        <h3>В плетёных корзинах</h3>
+        <p>Объёмные подарочные корзины для юбилеев, дней рождения мам и важных семейных дат.</p>
+        <a class="comp-link" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Выбрать в корзине</a>
+      </div>
+    </article>
+
+    <article class="comp-card">
+      <img src="img/comp_duo.jpg" alt="Подарочные цветочные наборы Lotus Flowers" style="object-position:center 72%" loading="lazy">
+      <div class="comp-glass">
+        <h3>Подарочные наборы</h3>
+        <p>Дополним букет открыткой с вашим текстом, мягкой игрушкой или воздушными шарами.</p>
+        <a class="comp-link" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Собрать подарок</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section-wrap" id="svadebnye">
+  <div class="section-panel">
+    <div class="section-inner">
+      <div class="sec-header">
+        <h2>Свадебные</h2>
+        <p>Создаём букет невесты под оттенок платья и сезон, собираем утром в день церемонии.</p>
+      </div>
+      <div class="wed-spread">
+        <div class="wed-copy">
+          <p class="wed-intro">Обсуждаем оттенки, форму и настроение праздника по фотографии платья и вашим референсам в Telegram или при личной встрече в салоне.</p>
+          <ul class="wed-points">
+            <li>
+              <strong>Подбор по сезонности</strong>
+              <span>Предложим лучшие свежие сорта под вашу дату: пионы, пионовидные розы, гортензию и эвкалипт</span>
+            </li>
+            <li>
+              <strong>Сборка утром в день свадьбы</strong>
+              <span>Цветы не лежат заранее и сохраняют свежесть на прогулке, фотосессии и банкете</span>
+            </li>
+            <li>
+              <strong>Упаковка в контейнер с водой</strong>
+              <span>Передаём готовый букет в удобном аквабоксе, чтобы стебли питались до самой церемонии</span>
+            </li>
+          </ul>
+          <a class="btn-primary" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Обсудить букет невесты</a>
+        </div>
+
+        <div class="wed-visual">
+          <div class="wed-arch-frame">
+            <img src="img/wed_white.jpg" alt="Свадебный белый букет Lotus Flowers" loading="lazy">
+          </div>
+          <div class="wed-side-col">
+            <div class="wed-side-photo">
+              <img src="img/wed_pink.jpg" alt="Нежный розовый букет невесты" loading="lazy">
+            </div>
+            <div class="wed-caption">
+              Запишитесь на подбор свадебного букета заранее, чтобы мы заказали нужные сорта напрямую с поставки.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-wrap" id="dostavka">
+  <div class="sec-header">
+    <h2>Доставка</h2>
+    <p>Привозим цветы по Казани в защитной упаковке и всегда согласовываем готовый букет по фото.</p>
+  </div>
+
+  <div class="deliv-grid">
+    <article class="feat-card">
+      <div class="feat-icon-ring"><svg class="ic-feat" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M12 8V12L14.5 14.5"/></g></svg></div>
+      <h3>Сборка за 30 минут</h3>
+      <p>Собираем срочные букеты и передаём курьеру точно к согласованному времени</p>
+    </article>
+
+    <article class="feat-card">
+      <div class="feat-icon-ring"><svg class="ic-feat" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="13" r="3"/><path d="M14.2222 21H9.77778C6.65675 21 5.09624 21 3.97524 20.2646C3.48995 19.9462 3.07328 19.5371 2.74902 19.0607C2 17.9601 2 16.4279 2 13.3636C2 10.2994 2 8.76721 2.74902 7.6666C3.07328 7.19014 3.48995 6.78104 3.97524 6.46268C4.69555 5.99013 5.59733 5.82123 6.978 5.76086C7.63685 5.76086 8.20412 5.27068 8.33333 4.63636C8.52715 3.68489 9.37805 3 10.3663 3H13.6337C14.6219 3 15.4728 3.68489 15.6667 4.63636C15.7959 5.27068 16.3631 5.76086 17.022 5.76086C18.4027 5.82123 19.3044 5.99013 20.0248 6.46268C20.51 6.78104 20.9267 7.19014 21.251 7.6666C22 8.76721 22 10.2994 22 13.3636C22 16.4279 22 17.9601 21.251 19.0607C20.9267 19.5371 20.51 19.9462 20.0248 20.2646C18.9038 21 17.3433 21 14.2222 21Z"/><path d="M19 10H18"/></g></svg></div>
+      <h3>Фото до отправки</h3>
+      <p>Присылаем снимок готовой композиции в мессенджер перед выездом курьера</p>
+    </article>
+
+    <article class="feat-card">
+      <div class="feat-icon-ring"><svg class="ic-feat" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 12H2"/><path d="M12 2V22"/><path d="M13 12C13 14.2091 14.7909 16 17 16"/><path d="M11 12C11 14.2091 9.20914 16 7 16"/><path d="M12 12.0001H13.9649C15.4548 12.0001 16.7535 10.9861 17.1148 9.5407C17.5158 7.93697 16.0631 6.48431 14.4594 6.88524C13.014 7.24659 12 8.54529 12 10.0352V12.0001Z"/><path d="M12.0001 12.0001H10.0352C8.54529 12.0001 7.24659 10.9861 6.88524 9.5407C6.48431 7.93697 7.93698 6.48431 9.5407 6.88524C10.9861 7.24659 12.0001 8.54529 12.0001 10.0352V12.0001Z"/><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/></g></svg></div>
+      <h3>Предзаказ под запрос</h3>
+      <p>Привезём нужные сорта к празднику и подпишем открытку от вашего имени</p>
+    </article>
+
+    <article class="feat-card">
+      <div class="feat-icon-ring"><svg class="ic-feat" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M3.74132 20.5545C3.74132 20.5545 3.74132 20.5545 3.74132 20.5545C4.94094 22 7.17365 22 11.6391 22H12.3602C16.8257 22 19.0584 22 20.258 20.5545M3.74132 20.5545C2.5417 19.1091 2.95316 16.9146 3.77608 12.5257C4.3613 9.40452 4.65392 7.84393 5.76481 6.92196M20.258 20.5545C20.258 20.5545 20.258 20.5545 20.258 20.5545C21.4576 19.1091 21.0461 16.9146 20.2232 12.5257C19.638 9.40452 19.3454 7.84393 18.2345 6.92196M18.2345 6.92196C18.2345 6.92196 18.2345 6.92196 18.2345 6.92196C17.1236 6 15.5358 6 12.3602 6H11.6391C8.4635 6 6.87571 6 5.76481 6.92196C5.76481 6.92196 5.76482 6.92196 5.76481 6.92196"/><path d="M11.0429 15.8656C10.1649 15.2213 9 14.1812 9 13.1967C9 11.5235 10.65 10.8988 12 12.1913C13.35 10.8988 15 11.5235 15 13.1967C15 14.1812 13.8352 15.2214 12.9571 15.8656C12.5374 16.1736 12.3275 16.3276 12 16.3276C11.6725 16.3276 11.4626 16.1736 11.0429 15.8656Z"/><path d="M9 6V5C9 3.34315 10.3431 2 12 2C13.6569 2 15 3.34315 15 5V6"/></g></svg></div>
+      <h3>Самовывоз из салона</h3>
+      <p>Забирайте готовый букет на ул. Космонавтов, 6 ежедневно с 09:00 до 21:00</p>
+    </article>
+  </div>
+
+  <div class="salon-banner">
+    <div class="salon-photo">
+      <img src="img/interior.jpg" alt="Интерьер цветочного салона Lotus Flowers в Казани" loading="lazy">
+    </div>
+    <div class="salon-copy">
+      <h3>Живой выбор в салоне на Космонавтов, 6</h3>
+      <p>Приходите посмотреть свежую витрину вживую: флорист покажет цветы из холодильника, подберёт сочетание под повод и упакует букет для дороги.</p>
+      <a class="btn-primary" href="#kontakty">Посмотреть на карте</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-wrap" id="otzyvy">
+  <div class="section-panel">
+    <div class="section-inner">
+      <div class="sec-header">
+        <h2>Отзывы</h2>
+        <p>Покупатели в Казани возвращаются за стойкостью цветов, быстрой сборкой и точным попаданием в пожелания.</p>
+      </div>
+      <div class="reviews-grid">
+      <article class="rev-card">
+        <p class="rev-text">«Отличный цветочный магазин с большим выбором букетов. Флорист Дарья отзывчивая девушка, собрала именно то, что я хотел.»</p>
+        <div class="rev-author">
+          <strong>Ильшат Хамадиев</strong>
+          <span>Ноябрь 2026</span>
+        </div>
+      </article>
+      <article class="rev-card">
+        <p class="rev-text">«Позвонила и заказала букет, через 30 минут мне уже прислали готовую композицию и отправили на доставку. Цветы свежие и красивые, заказываю не первый раз.»</p>
+        <div class="rev-author">
+          <strong>Лейла Нуриева</strong>
+          <span>Сентябрь 2026</span>
+        </div>
+      </article>
+      <article class="rev-card">
+        <p class="rev-text">«Приходила на консультацию с фотографией платья, и мастер угадала с оттенками и формой. Букет собрали утром в день свадьбы, и к вечеру после прогулки и фотосессии он выглядел безупречно.»</p>
+        <div class="rev-author">
+          <strong>Ксения Масьян</strong>
+          <span>Август 2026</span>
+        </div>
+      </article>
+      <article class="rev-card">
+        <p class="rev-text">«Второй год беру только у них: цветок всегда свежий, букеты и композиции на высшем уровне, флористы всегда на связи и по предзаказу выполняют любой запрос.»</p>
+        <div class="rev-author">
+          <strong>Михаил Тюлюков</strong>
+          <span>Август 2026</span>
+        </div>
+      </article>
+      <article class="rev-card">
+        <p class="rev-text">«Заказывала здесь букет в подарок для мамы, остались в полном восторге и я, и именинница. Цветы свежие, с приятным ароматом, и приятно удивили адекватные цены.»</p>
+        <div class="rev-author">
+          <strong>Лада Брутенкова</strong>
+          <span>Июль 2026</span>
+        </div>
+      </article>
+      <article class="rev-card">
+        <p class="rev-text">«Люблю покупать домой цветы. Первый букет отсюда простоял три недели, поэтому вернулась снова. Приятное место, отличный выбор и внимательные флористы.»</p>
+        <div class="rev-author">
+          <strong>Рузана Хабибуллина</strong>
+          <span>Казань</span>
+        </div>
+      </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-wrap" id="kontakty">
+  <div class="sec-header">
+    <h2>Контакты</h2>
+    <p>Напишите в Telegram или WhatsApp, чтобы посмотреть свежую витрину и подобрать букет под ваш бюджет.</p>
+  </div>
+
+  <div class="contacts-grid">
+    <div class="contact-card">
+      <div class="contact-rows">
+        <div>
+          <div class="c-item-label">Адрес салона</div>
+          <div class="c-item-val">Казань, ул. Космонавтов, 6</div>
+          <div class="c-item-sub">1 этаж, Советский район</div>
+        </div>
+        <div>
+          <div class="c-item-label">Режим работы</div>
+          <div class="c-item-val">Ежедневно, 09:00-21:00</div>
+          <div class="c-item-sub">Приём предзаказов в мессенджерах</div>
+        </div>
+        <div>
+          <div class="c-item-label">Телефон</div>
+          <div class="c-item-val"><a href="tel:+79872756263">+7 (987) 275-62-63</a></div>
+        </div>
+      </div>
+
+      <div class="contact-actions">
+        <a class="btn-primary" href="https://t.me/lotus_flowers" target="_blank" rel="noopener"><svg class="ic-soc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg> Telegram</a>
+        <a class="btn-soft" href="https://wa.me/79872756263" target="_blank" rel="noopener"><svg class="ic-soc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg> WhatsApp</a>
+        <a class="btn-soft" href="tel:+79872756263"><svg class="ic-btn" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M20.0011 19.254C19.6399 19.6343 19.1917 19.9122 18.6763 19.9631C17.0468 20.1239 13.0621 19.9462 8.81536 15.4752C4.81072 11.259 4.09304 7.64546 4.00289 5.96594C3.96765 5.30945 4.25823 4.71766 4.69185 4.26114L6.26145 2.60864C7.13596 1.68795 8.61028 1.8305 9.37326 2.90961L10.6342 4.6931C11.2507 5.56497 11.1841 6.75924 10.4775 7.50311L10.1907 7.80507C10.1907 7.80507 9.10812 8.94484 12.0631 12.0559C15.0181 15.167 16.1007 14.0272 16.1007 14.0272L16.5562 13.5477C17.1858 12.8848 18.1672 12.7486 18.9728 13.2123L20.8833 14.312C22.1102 15.0182 22.3806 16.7489 21.4217 17.7584L20.0011 19.254Z"/></svg> Позвонить</a>
+      </div>
+    </div>
+
+    <div class="map-box">
+      <div id="map" aria-label="Карта расположения салона Lotus Flowers в Казани"></div>
+      <a class="map-float-btn" href="https://2gis.ru/firm/70000001080561398" target="_blank" rel="noopener"><svg class="ic-btn" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg> Открыть в 2ГИС</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="img/logo.jpg" alt="Lotus Flowers">
+      <span class="brand-name">Lotus Flowers</span>
+    </a>
+    <nav class="footer-nav" aria-label="Навигация в подвале">
+      <a href="#bukety">Букеты</a>
+      <a href="#kompozicii">Композиции</a>
+      <a href="#svadebnye">Свадебные</a>
+      <a href="#dostavka">Доставка</a>
+      <a href="#otzyvy">Отзывы</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <div class="footer-meta">
+      <div>г. Казань, ул. Космонавтов, 6</div>
+      <div>Ежедневно 09:00-21:00</div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+  (function initMap() {
+    if (typeof L === 'undefined') return;
+    const coords = [55.801076, 49.187316];
+    const map = L.map('map', { scrollWheelZoom: false }).setView(coords, 16);
+    map.attributionControl.setPrefix(false);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: 'OpenStreetMap',
+      maxZoom: 19
+    }).addTo(map);
+    const pin = L.divIcon({
+      className: 'lotus-pin',
+      html: '<div style="width:22px;height:22px;border-radius:50%;background:#4C5B46;border:4px solid #FAF8F4;box-shadow:0 4px 14px rgba(43,51,40,0.45)"></div>',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11]
+    });
+    L.marker(coords, { icon: pin }).addTo(map).bindPopup('<b>Lotus Flowers</b><br>ул. Космонавтов, 6');
+  })();
+</script>
+</body>
+</html>
