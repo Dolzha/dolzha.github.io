@@ -1,0 +1,2 @@
+/* Ключ доступа панели ЛедАвто к GitHub, зашифрован парой логин:пароль (AES-GCM, PBKDF2 600 000). Руками не править. */
+window.LA_KEY=[{"s":"Ir4ABZAAq1K7xjaSPLY5hg==","i":"oHJmvf4y8GDcl/sw","c":"2RYXmVXPnHwc8QaonyYp/4K7qfSQDJgm/KagsxJpeBsxzTHt5anVRIWliBvTKib6ukcag5ikR4UkmeoCRncGutEop7C7hgBDKPqzPHMg8PI/drNZknIk6FKHTw1+ZQVueFnqKunmArMQXYrMUw==","n":600000},{"s":"7z47PNR5eDabUpf2/Sl+sA==","i":"zlMZVEeiC9yJS9hQ","c":"/iZLY5LDkfwknnVUKivxZS5q7U+83xkhtk4xxRxrolXcSc4RuWMb9xyCPdBCfPyHtq+2gfMxvkA7r7weZOkNNN2XHdRNGbpdyPW9IjQhzGnfyMeyNcGJthwy/m+J6GpLWDZKArvPn6W7ee0tZA==","n":600000}];
