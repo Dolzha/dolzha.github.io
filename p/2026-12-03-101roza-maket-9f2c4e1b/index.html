@@ -1,0 +1,1443 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light only">
+  <title>101 роза - студия цветов и доставка букетов в Оренбурге</title>
+  <meta name="description" content="Свежие авторские букеты, 101 роза, французские розы в шляпных коробках и бережная доставка цветов в Оренбурге за 2 часа. Студия цветов 101 роза на ул. Транспортная, 1.">
+  <link rel="icon" type="image/jpeg" href="img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Forum&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    :root {
+      /* Палитра 4: Фарфор и пион (выбор Роберта 03.12) */
+      --bg: #FFFBFB;
+      --surface: #FBE9F0;
+      --surface-deep: #F6D8E4;
+      --card: #FFFFFF;
+      --text: #291E25;
+      --muted: #6A5863;
+      --accent: #C76282;
+      --accent-hover: #AC4D6C;
+      --accent-soft: #F8D4E2;
+      --line: rgba(41, 30, 37, 0.11);
+      --glass-bar: linear-gradient(135deg, rgba(255, 252, 253, 0.84), rgba(251, 233, 240, 0.68));
+      --glass-card: linear-gradient(135deg, rgba(255, 253, 254, 0.90), rgba(251, 233, 240, 0.78));
+      --glass-tile: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(251, 233, 240, 0.56));
+      --glass-border: rgba(255, 255, 255, 0.86);
+      --font-display: 'Forum', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --pad-x: clamp(24px, 3.2vw, 60px);
+      --r-card: 24px;
+      --r-panel: 30px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: light only; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* ================= ШАПКА НА СТЕКЛЕ (ЛОГО СЛЕВА) ================= */
+    .hdr {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      padding: 13px var(--pad-x);
+      background: var(--glass-bar);
+      backdrop-filter: blur(22px) saturate(1.25);
+      -webkit-backdrop-filter: blur(22px) saturate(1.25);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.62), 0 8px 28px rgba(41, 30, 37, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(16px, 2.4vw, 40px);
+      transition: background 0.55s var(--ease), box-shadow 0.55s var(--ease);
+    }
+    .hdr.is-scrolled {
+      background: linear-gradient(135deg, rgba(255, 253, 254, 0.94), rgba(251, 233, 240, 0.88));
+      box-shadow: 0 12px 32px rgba(41, 30, 37, 0.09);
+      border-bottom-color: var(--line);
+    }
+    .hdr-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .hdr-brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 18px rgba(41, 30, 37, 0.10);
+    }
+    .hdr-brand-name {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: lining-nums;
+      font-size: clamp(22px, 1.7vw, 27px);
+      line-height: 1.05;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .hdr-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.3vw, 38px);
+      white-space: nowrap;
+    }
+    .hdr-nav a {
+      font-size: clamp(16px, 1.15vw, 18px);
+      font-weight: 500;
+      color: var(--text);
+      opacity: 0.88;
+      transition: opacity 0.45s var(--ease), color 0.45s var(--ease);
+    }
+    .hdr-nav a:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .hdr-phone {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px rgba(41, 30, 37, 0.06);
+      font-size: 16px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      white-space: nowrap;
+      transition: transform 0.6s var(--ease), background 0.6s var(--ease);
+    }
+    .hdr-phone:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .glass-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 6px 16px rgba(41, 30, 37, 0.08);
+      color: var(--text);
+      transition: transform 0.6s var(--ease), background 0.6s var(--ease), color 0.6s var(--ease);
+    }
+    .glass-circle:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* ================= ГЛАВНЫЙ ЭКРАН (100SVH, ПАНОРАМА + СТЕКЛО) ================= */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 620px;
+      max-height: 980px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 96px var(--pad-x) 44px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      z-index: 0;
+    }
+    .hero-wash {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        96deg,
+        rgba(255, 251, 251, 0.66) 0%,
+        rgba(251, 233, 240, 0.24) 50%,
+        rgba(41, 30, 37, 0.04) 100%
+      );
+      pointer-events: none;
+    }
+    .hero-card {
+      position: relative;
+      z-index: 5;
+      width: fit-content;
+      max-width: clamp(500px, 44vw, 680px);
+      padding: clamp(28px, 3.2vw, 48px) clamp(28px, 3.4vw, 52px);
+      border-radius: var(--r-panel);
+      background: var(--glass-card);
+      backdrop-filter: blur(26px) saturate(1.28);
+      -webkit-backdrop-filter: blur(26px) saturate(1.28);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), 0 28px 70px rgba(41, 30, 37, 0.14);
+    }
+    .hero-card h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: lining-nums;
+      font-size: clamp(40px, 4.1vw, 66px);
+      line-height: 1.06;
+      color: var(--text);
+      margin-bottom: clamp(14px, 1.5vw, 22px);
+    }
+    .hero-lead {
+      font-size: clamp(18px, 1.35vw, 22px);
+      line-height: 1.48;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: clamp(22px, 2.2vw, 32px);
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-fill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(15px, 1.25vw, 18px) clamp(28px, 2.4vw, 38px);
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: clamp(16px, 1.15vw, 18px);
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(199, 98, 130, 0.28);
+      transition: transform 0.65s var(--ease), background 0.65s var(--ease), box-shadow 0.65s var(--ease);
+    }
+    .btn-fill:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(172, 77, 108, 0.34);
+    }
+    .btn-frost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(15px, 1.25vw, 18px) clamp(26px, 2.2vw, 34px);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text);
+      font-size: clamp(16px, 1.15vw, 18px);
+      font-weight: 500;
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 22px rgba(41, 30, 37, 0.08);
+      cursor: pointer;
+      transition: transform 0.65s var(--ease), background 0.65s var(--ease);
+    }
+    .btn-frost:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* ================= ОБЩИЕ СЕКЦИИ (ШИРОКАЯ СЕТКА) ================= */
+    .sec {
+      position: relative;
+      padding: clamp(64px, 6.5vw, 108px) var(--pad-x);
+      scroll-margin-top: 86px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 40px;
+      margin-bottom: clamp(32px, 3.2vw, 48px);
+    }
+    .sec-head-text {
+      max-width: 780px;
+    }
+    .sec-h2 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: lining-nums;
+      font-size: clamp(40px, 4vw, 62px);
+      line-height: 1.06;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .sec-sub {
+      font-size: clamp(19px, 1.45vw, 24px);
+      line-height: 1.44;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* ================= БЛОК 1: БУКЕТЫ (ВИТРИНА POSIFLORA) ================= */
+    .sec-bouquets {
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .sec-bouquets::before {
+      content: "";
+      position: absolute;
+      width: 640px;
+      height: 640px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      top: -220px;
+      right: -180px;
+      opacity: 0.48;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sec-bouquets > * { position: relative; z-index: 1; }
+
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .cat-tab {
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--glass-tile);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.55s var(--ease), color 0.55s var(--ease), border-color 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .cat-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .cat-tab.is-active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(199, 98, 130, 0.24);
+    }
+
+    .b-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(18px, 2vw, 28px);
+    }
+    .b-card {
+      background: var(--glass-tile);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 36px rgba(41, 30, 37, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease);
+    }
+    .b-card.is-hidden { display: none; }
+    .b-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 48px rgba(41, 30, 37, 0.11);
+    }
+    .b-img {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .b-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .b-card:hover .b-img img { transform: scale(1.03); }
+    .b-info {
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .b-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(23px, 1.75vw, 27px);
+      line-height: 1.18;
+      color: var(--text);
+    }
+    .b-bottom {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .b-price {
+      font-size: 20px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .b-btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.55s var(--ease), color 0.55s var(--ease), border-color 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .b-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ================= БЛОК 2: 101 РОЗА (РЕДАКЦИОННАЯ ГАЛЕРЕЯ СТУДИИ) ================= */
+    .sec-roses {
+      padding-top: clamp(24px, 3vw, 40px);
+      padding-bottom: clamp(40px, 4.5vw, 64px);
+    }
+    .roses-panel {
+      position: relative;
+      background: var(--surface);
+      border-radius: var(--r-panel);
+      padding: clamp(40px, 4.5vw, 68px) clamp(24px, 3.4vw, 56px);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+    }
+    .roses-panel::before {
+      content: "";
+      position: absolute;
+      width: 580px;
+      height: 580px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, transparent 70%);
+      bottom: -240px;
+      left: -140px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .roses-panel > * { position: relative; z-index: 1; }
+
+    .roses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(18px, 2.2vw, 30px);
+    }
+    .rose-card {
+      background: var(--glass-tile);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 40px rgba(41, 30, 37, 0.07);
+      transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease);
+    }
+    .rose-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 52px rgba(41, 30, 37, 0.12);
+    }
+    .rose-photo {
+      aspect-ratio: 1 / 1.04;
+      overflow: hidden;
+      background: var(--surface-deep);
+    }
+    .rose-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.7s var(--ease);
+    }
+    .rose-card:hover .rose-photo img { transform: scale(1.03); }
+    .rose-body {
+      padding: 24px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .rose-body h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: lining-nums;
+      font-size: clamp(26px, 2vw, 32px);
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .rose-body p {
+      font-size: 16px;
+      line-height: 1.52;
+      color: var(--muted);
+    }
+    .rose-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .rose-price {
+      font-size: 19px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    /* ================= БЛОК 3: ДОСТАВКА (ЗНАЧКИ 56PX ПО ЦЕНТРУ + СТЕКЛО) ================= */
+    .deliv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(18px, 2.2vw, 28px);
+    }
+    .deliv-card {
+      background: var(--glass-tile);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-card);
+      padding: clamp(28px, 2.8vw, 40px) clamp(20px, 2vw, 28px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 36px rgba(41, 30, 37, 0.06);
+      transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease);
+    }
+    .deliv-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 22px 46px rgba(41, 30, 37, 0.10);
+    }
+    .deliv-ico {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1.5px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      box-shadow: 0 8px 20px rgba(199, 98, 130, 0.12);
+    }
+    .deliv-card h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: lining-nums;
+      font-size: clamp(24px, 1.8vw, 28px);
+      line-height: 1.16;
+      color: var(--text);
+    }
+    .deliv-card p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 280px;
+    }
+
+    /* ================= БЛОК 4: О СТУДИИ (РАЗВОРОТ В 3 КОЛОНКИ) ================= */
+    .about-panel {
+      background: var(--surface);
+      border-radius: var(--r-panel);
+      padding: clamp(40px, 4.5vw, 68px) clamp(24px, 3.4vw, 56px);
+      border: 1px solid var(--glass-border);
+    }
+    .about-trio {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: clamp(20px, 2.4vw, 34px);
+      align-items: stretch;
+    }
+    .about-photo {
+      border-radius: var(--r-card);
+      overflow: hidden;
+      min-height: 410px;
+      background: var(--surface-deep);
+      box-shadow: 0 18px 44px rgba(41, 30, 37, 0.10);
+    }
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 32%;
+    }
+    .about-mid {
+      background: var(--glass-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-card);
+      padding: clamp(24px, 2.4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 18px 44px rgba(41, 30, 37, 0.07);
+    }
+    .about-mid h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: lining-nums;
+      font-size: clamp(28px, 2.3vw, 36px);
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .about-mid p {
+      font-size: 17px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+    .about-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .about-fact {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .about-fact svg {
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    /* ================= БЛОК 5: ОТЗЫВЫ (СЕТКА 3X2 БЕЗ ЗВЁЗД И РЕЙТИНГА) ================= */
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(18px, 2.2vw, 28px);
+    }
+    .rev-card {
+      background: var(--glass-tile);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-card);
+      padding: clamp(24px, 2.5vw, 34px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 36px rgba(41, 30, 37, 0.06);
+      transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease);
+    }
+    .rev-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px rgba(41, 30, 37, 0.10);
+    }
+    .rev-text {
+      font-size: 16px;
+      line-height: 1.58;
+      color: var(--text);
+    }
+    .rev-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .rev-author {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 22px;
+      color: var(--text);
+    }
+    .rev-date {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .rev-foot {
+      margin-top: 28px;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    /* ================= БЛОК 6: КОНТАКТЫ (БЕЛАЯ КАРТОЧКА + КАРТА OSM) ================= */
+    .sec-contacts {
+      padding-bottom: clamp(64px, 6.5vw, 96px);
+    }
+    .contacts-box {
+      position: relative;
+      border-radius: var(--r-panel);
+      overflow: hidden;
+      min-height: 520px;
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 54px rgba(41, 30, 37, 0.09);
+      background: var(--surface);
+    }
+    #map-101 {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .contact-card {
+      position: relative;
+      z-index: 10;
+      margin: clamp(24px, 3vw, 44px);
+      width: min(480px, calc(100% - 48px));
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-card);
+      padding: clamp(28px, 3vw, 40px);
+      box-shadow: 0 24px 60px rgba(41, 30, 37, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .contact-card h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: lining-nums;
+      font-size: clamp(28px, 2.2vw, 34px);
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .c-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .c-label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .c-val {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .c-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+    }
+    .c-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--glass-tile);
+      border: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      transition: transform 0.6s var(--ease), background 0.6s var(--ease), color 0.6s var(--ease), border-color 0.6s var(--ease);
+    }
+    .c-pill:hover {
+      transform: translateY(-2px);
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* ================= ПОДВАЛ В ЦВЕТЕ САЙТА ================= */
+    .ftr {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: clamp(32px, 3.5vw, 48px) var(--pad-x);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px 40px;
+    }
+    .ftr-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ftr-left img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+    }
+    .ftr-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: lining-nums;
+      font-size: 24px;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .ftr-addr {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .ftr-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+    }
+    .ftr-nav a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      opacity: 0.85;
+      transition: opacity 0.45s var(--ease), color 0.45s var(--ease);
+    }
+    .ftr-nav a:hover {
+      opacity: 1;
+      color: var(--accent);
+    }
+    .ftr-copy {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ================= МОДАЛЬНОЕ ОКНО ЗАКАЗА БУКЕТА ================= */
+    .modal-back {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(41, 30, 37, 0.42);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-back.is-open { display: flex; }
+    .modal-win {
+      width: min(500px, 100%);
+      background: var(--glass-card);
+      backdrop-filter: blur(28px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--r-panel);
+      padding: 34px 32px;
+      box-shadow: 0 32px 80px rgba(41, 30, 37, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .modal-top h3 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-variant-numeric: lining-nums;
+      font-size: 30px;
+      line-height: 1.15;
+    }
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .modal-item {
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+    .modal-note {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (max-width: 1180px) {
+      .b-grid { grid-template-columns: repeat(2, 1fr); }
+      .deliv-grid { grid-template-columns: repeat(2, 1fr); }
+      .roses-grid { grid-template-columns: 1fr 1fr; }
+      .about-trio { grid-template-columns: 1fr; }
+      .rev-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header class="hdr" id="site-hdr">
+    <a class="hdr-brand" href="#top">
+      <img src="img/logo.jpg" alt="Студия цветов 101 роза">
+      <span class="hdr-brand-name">101 роза</span>
+    </a>
+
+    <nav class="hdr-nav" aria-label="Основное меню">
+      <a href="#bukety">Букеты</a>
+      <a href="#rozy">101 роза</a>
+      <a href="#dostavka">Доставка</a>
+      <a href="#o-studii">О студии</a>
+      <a href="#otzyvy">Отзывы</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+
+    <div class="hdr-right">
+      <a class="hdr-phone" href="tel:+79867859380">+7 (986) 785-93-80</a>
+      <a class="glass-circle" href="https://t.me/studio_101rosa" target="_blank" rel="noopener" aria-label="Telegram студии">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5 2 12.5l7 1.5M21 5l-2.5 15L9 14m12-9-12 9m0 0v5.5l3.2-3.2"/></svg>
+      </a>
+      <a class="glass-circle" href="https://vk.ru/studio_101roses" target="_blank" rel="noopener" aria-label="ВКонтакте студии">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c.3 6.2 3.8 10 9.6 10h.4v-3.6c2.1.2 3.7 1.7 4.4 3.6H21c-.8-2.9-2.8-4.5-4.1-5.1 1.3-.8 3.1-2.6 3.5-4.9h-3.3c-.7 2.2-2.6 4.2-4.1 4.4V7H9.8v7.6C8.1 14.2 6.2 12.2 6.1 7H3Z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section class="hero" aria-label="Главный экран">
+      <img class="hero-bg" src="img/hero_pastel_roses.jpg" alt="Нежный букет розовых роз в пудровой упаковке">
+      <div class="hero-wash"></div>
+
+      <div class="hero-card">
+        <h1>Свежие букеты и 101&nbsp;роза в Оренбурге</h1>
+        <p class="hero-lead">Собираем авторские композиции вручную перед отправкой и доставляем по городу за 2 часа</p>
+        <div class="hero-btns">
+          <a class="btn-fill" href="#bukety">Выбрать букет</a>
+          <a class="btn-frost" href="https://t.me/studio_101rosa" target="_blank" rel="noopener">Подобрать в Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 1: БУКЕТЫ -->
+    <section class="sec sec-bouquets" id="bukety">
+      <div class="sec-head">
+        <div class="sec-head-text">
+          <h2 class="sec-h2">Букеты</h2>
+          <p class="sec-sub">Готовые композиции на витрине сегодня и сборка под ваш повод - реальные фото из студии</p>
+        </div>
+        <div class="cat-tabs" role="tablist" aria-label="Категории букетов">
+          <button class="cat-tab is-active" type="button" data-filter="all">Все букеты</button>
+          <button class="cat-tab" type="button" data-filter="ready">В наличии</button>
+          <button class="cat-tab" type="button" data-filter="order">На заказ</button>
+        </div>
+      </div>
+
+      <div class="b-grid">
+        <article class="b-card" data-cat="ready">
+          <div class="b-img"><img src="img/b_01_slivochnye_mechty.jpg" alt="Букет Сливочные мечты"></div>
+          <div class="b-info">
+            <h3 class="b-title">Сливочные мечты</h3>
+            <div class="b-bottom">
+              <span class="b-price">5 500 Р</span>
+              <button class="b-btn" type="button" data-order="Сливочные мечты" data-price="5 500 Р">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="b-card" data-cat="ready">
+          <div class="b-img"><img src="img/b_02_slivochnyy_rassvet.jpg" alt="Букет Сливочный рассвет"></div>
+          <div class="b-info">
+            <h3 class="b-title">Сливочный рассвет</h3>
+            <div class="b-bottom">
+              <span class="b-price">3 800 Р</span>
+              <button class="b-btn" type="button" data-order="Сливочный рассвет" data-price="3 800 Р">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="b-card" data-cat="ready">
+          <div class="b-img"><img src="img/b_03_vishnya_v_slivkah.jpg" alt="Букет Вишня в сливках"></div>
+          <div class="b-info">
+            <h3 class="b-title">Вишня в сливках</h3>
+            <div class="b-bottom">
+              <span class="b-price">3 220 Р</span>
+              <button class="b-btn" type="button" data-order="Вишня в сливках" data-price="3 220 Р">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="b-card" data-cat="ready">
+          <div class="b-img"><img src="img/b_05_nezhnoe_prikosnovenie.jpg" alt="Коробка Нежное прикосновение"></div>
+          <div class="b-info">
+            <h3 class="b-title">Нежное прикосновение</h3>
+            <div class="b-bottom">
+              <span class="b-price">2 420 Р</span>
+              <button class="b-btn" type="button" data-order="Нежное прикосновение" data-price="2 420 Р">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="b-card" data-cat="order">
+          <div class="b-img"><img src="img/b_06_nezhnyy_mono.jpg" alt="Букет Нежный моно"></div>
+          <div class="b-info">
+            <h3 class="b-title">Нежный моно</h3>
+            <div class="b-bottom">
+              <span class="b-price">от 5 300 Р</span>
+              <button class="b-btn" type="button" data-order="Нежный моно" data-price="от 5 300 Р">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="b-card" data-cat="order">
+          <div class="b-img"><img src="img/b_07_nezhnoe_priznanie.jpg" alt="Букет Нежное признание"></div>
+          <div class="b-info">
+            <h3 class="b-title">Нежное признание</h3>
+            <div class="b-bottom">
+              <span class="b-price">от 4 910 Р</span>
+              <button class="b-btn" type="button" data-order="Нежное признание" data-price="от 4 910 Р">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="b-card" data-cat="order">
+          <div class="b-img"><img src="img/b_08_rozovaya_dymka.jpg" alt="Букет Розовая дымка"></div>
+          <div class="b-info">
+            <h3 class="b-title">Розовая дымка</h3>
+            <div class="b-bottom">
+              <span class="b-price">от 3 760 Р</span>
+              <button class="b-btn" type="button" data-order="Розовая дымка" data-price="от 3 760 Р">Заказать</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="b-card" data-cat="order">
+          <div class="b-img"><img src="img/b_10_miss_ocharovanie.jpg" alt="Букет Мисс Очарование"></div>
+          <div class="b-info">
+            <h3 class="b-title">Мисс Очарование</h3>
+            <div class="b-bottom">
+              <span class="b-price">от 3 390 Р</span>
+              <button class="b-btn" type="button" data-order="Мисс Очарование" data-price="от 3 390 Р">Заказать</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- БЛОК 2: 101 РОЗА -->
+    <section class="sec sec-roses" id="rozy">
+      <div class="roses-panel">
+        <div class="sec-head">
+          <div class="sec-head-text">
+            <h2 class="sec-h2">101 роза</h2>
+            <p class="sec-sub">Фирменные охапки для важных признаний, французские розы в шляпных коробках и плетёные корзины</p>
+          </div>
+          <a class="btn-fill" href="https://t.me/studio_101rosa" target="_blank" rel="noopener">Уточнить наличие роз</a>
+        </div>
+
+        <div class="roses-grid">
+          <article class="rose-card">
+            <div class="rose-photo"><img src="img/studio_101_red.jpg" alt="Букет из 101 красной розы"></div>
+            <div class="rose-body">
+              <h3>101 красная роза</h3>
+              <p>Собираем плотную охапку из свежих роз к назначенному часу - для предложения, юбилея и особенного вечера</p>
+              <div class="rose-foot">
+                <span class="rose-price">По запросу</span>
+                <button class="b-btn" type="button" data-order="101 красная роза" data-price="По запросу">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rose-card">
+            <div class="rose-photo"><img src="img/studio_hatbox_red.jpg" alt="Французские розы в шляпной коробке с эвкалиптом"></div>
+            <div class="rose-body">
+              <h3>Французские розы в цилиндре</h3>
+              <p>Свежие розы с ветками эвкалипта в белой шляпной коробке с атласной лентой - удобно дарить без вазы</p>
+              <div class="rose-foot">
+                <span class="rose-price">от 2 920 Р</span>
+                <button class="b-btn" type="button" data-order="Французские розы в цилиндре" data-price="от 2 920 Р">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="rose-card">
+            <div class="rose-photo"><img src="img/studio_baskets.jpg" alt="Цветочные корзины студии 101 роза"></div>
+            <div class="rose-body">
+              <h3>Цветочные корзины</h3>
+              <p>Объёмные плетёные корзины с кустовыми розами, хризантемами и нежной зеленью в пудровой гамме</p>
+              <div class="rose-foot">
+                <span class="rose-price">Под ваш бюджет</span>
+                <button class="b-btn" type="button" data-order="Цветочная корзина" data-price="Под ваш бюджет">Заказать</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 3: ДОСТАВКА -->
+    <section class="sec" id="dostavka">
+      <div class="sec-head">
+        <div class="sec-head-text">
+          <h2 class="sec-h2">Доставка</h2>
+          <p class="sec-sub">Привозим букеты по Оренбургу ко времени или за 2 часа с момента подтверждения заказа</p>
+        </div>
+      </div>
+
+      <div class="deliv-grid">
+        <article class="deliv-card">
+          <div class="deliv-ico" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Доставка за 2 часа</h3>
+          <p>Курьер привезёт готовый букет по городу от 250 Р в удобный часовой интервал</p>
+        </article>
+
+        <article class="deliv-card">
+          <div class="deliv-ico" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8H4v-8"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </div>
+          <h3>Анонимная доставка</h3>
+          <p>Вручим цветы получателю с открыткой и сохраним имя отправителя в секрете</p>
+        </article>
+
+        <article class="deliv-card">
+          <div class="deliv-ico" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          </div>
+          <h3>Бонусы 10%</h3>
+          <p>Возвращаем 10% бонусами на следующие заказы букетов и композиций в студии</p>
+        </article>
+
+        <article class="deliv-card">
+          <div class="deliv-ico" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>Самовывоз из студии</h3>
+          <p>Соберём заказ к вашему приезду на ул. Транспортную, 1 каждый день с 09:00 до 21:00</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- БЛОК 4: О СТУДИИ -->
+    <section class="sec" id="o-studii">
+      <div class="about-panel">
+        <div class="sec-head">
+          <div class="sec-head-text">
+            <h2 class="sec-h2">О студии</h2>
+            <p class="sec-sub">Цветочный салон на первой линии ул. Транспортной, 1 в Оренбурге</p>
+          </div>
+        </div>
+
+        <div class="about-trio">
+          <div class="about-photo">
+            <img src="img/studio_facade.jpg" alt="Вход в студию цветов 101 роза на Транспортной 1">
+          </div>
+
+          <div class="about-mid">
+            <h3>Свежие цветы и помощь флористов без спешки</h3>
+            <p>В студии держим готовую витрину букетов и свежий срез, чтобы вы могли выбрать готовый вариант за 5 минут или собрать индивидуальную композицию под характер получателя.</p>
+            <p>Если не разбираетесь в сортах, достаточно назвать повод и бюджет - флористы предложат сочетания, покажут готовый букет и помогут красиво упаковать подарок.</p>
+            <div class="about-facts">
+              <div class="about-fact">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Букеты от 1 950 Р, шляпные коробки и корзины</span>
+              </div>
+              <div class="about-fact">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Сувенирные композиции и упаковка подарков</span>
+              </div>
+              <div class="about-fact">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Связь в Telegram, WhatsApp, Viber, MAX и ВКонтакте</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-photo">
+            <img src="img/studio_powder_bouquet.jpg" alt="Авторский пудровый букет студии 101 роза">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 5: ОТЗЫВЫ -->
+    <section class="sec" id="otzyvy">
+      <div class="sec-head">
+        <div class="sec-head-text">
+          <h2 class="sec-h2">Отзывы</h2>
+          <p class="sec-sub">Живые отклики покупателей студии в Оренбурге из карточки 2ГИС</p>
+        </div>
+      </div>
+
+      <div class="rev-grid">
+        <article class="rev-card">
+          <p class="rev-text">Заказывал 101 розу для предложения руки и сердца. Благодарен магазину за столь прекрасный букет! Уверен, по большей части благодаря ему мне и ответили «ДА»! Лучший магазин флористики в Оренбурге.</p>
+          <div class="rev-meta">
+            <span class="rev-author">Данил Землянов</span>
+            <span class="rev-date">Октябрь 2026</span>
+          </div>
+        </article>
+
+        <article class="rev-card">
+          <p class="rev-text">Спасибо большое данному магазину за оперативность и помощь. Возникли некоторые трудности, но они быстро разрешились, получательница осталась в восторге от цветов.</p>
+          <div class="rev-meta">
+            <span class="rev-author">Виктория Палаева</span>
+            <span class="rev-date">Декабрь 2026</span>
+          </div>
+        </article>
+
+        <article class="rev-card">
+          <p class="rev-text">Очень приятная атмосфера. Консультанты очень доступно объясняют. Огромный выбор цветов. Ушёл довольный и с прекрасным букетом для своей девушки.</p>
+          <div class="rev-meta">
+            <span class="rev-author">Александр Пимахин</span>
+            <span class="rev-date">Ноябрь 2026</span>
+          </div>
+        </article>
+
+        <article class="rev-card">
+          <p class="rev-text">Очень красивый букет, всё сделано с душой. Флористы настоящие профессионалы, помогли с выбором и учли все пожелания. Осталась очень довольна, обязательно вернусь ещё!</p>
+          <div class="rev-meta">
+            <span class="rev-author">Таня С.</span>
+            <span class="rev-date">Ноябрь 2026</span>
+          </div>
+        </article>
+
+        <article class="rev-card">
+          <p class="rev-text">Отличный магазин, цветы по лучшим ценам, стоят долго, пахнут приятно, большой выбор красивых букетов. Рекомендую.</p>
+          <div class="rev-meta">
+            <span class="rev-author">Радмир Надыров</span>
+            <span class="rev-date">Октябрь 2026</span>
+          </div>
+        </article>
+
+        <article class="rev-card">
+          <p class="rev-text">Очень хороший магазин, достаточно широкий выбор букетов. Букеты очень красиво оформлены и вызывают приятное впечатление. Персонал приветливый и вежливый. Рекомендую всем этот магазин.</p>
+          <div class="rev-meta">
+            <span class="rev-author">Павел Кришталь</span>
+            <span class="rev-date">Октябрь 2026</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="rev-foot">
+        <a class="btn-frost" href="https://2gis.ru/orenburg/firm/70000001053580967/tab/reviews" target="_blank" rel="noopener">Читать все отзывы на 2ГИС</a>
+      </div>
+    </section>
+
+    <!-- БЛОК 6: КОНТАКТЫ -->
+    <section class="sec sec-contacts" id="kontakty">
+      <div class="sec-head">
+        <div class="sec-head-text">
+          <h2 class="sec-h2">Контакты</h2>
+          <p class="sec-sub">Загляните в студию на Транспортной, 1 или напишите флористам в мессенджер</p>
+        </div>
+      </div>
+
+      <div class="contacts-box">
+        <div id="map-101" aria-label="Карта проезда к студии цветов 101 роза в Оренбурге"></div>
+
+        <div class="contact-card">
+          <h3>Студия цветов 101 роза</h3>
+          <div class="c-row">
+            <span class="c-label">Адрес</span>
+            <span class="c-val">г. Оренбург, ул. Транспортная, 1</span>
+          </div>
+          <div class="c-row">
+            <span class="c-label">График работы</span>
+            <span class="c-val">Ежедневно, 09:00-21:00</span>
+          </div>
+          <div class="c-row">
+            <span class="c-label">Телефон и мессенджеры</span>
+            <a class="c-val" href="tel:+79867859380">+7 (986) 785-93-80</a>
+          </div>
+          <div class="c-socials">
+            <a class="c-pill" href="https://t.me/studio_101rosa" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5 2 12.5l7 1.5M21 5l-2.5 15L9 14m12-9-12 9m0 0v5.5l3.2-3.2"/></svg>
+              <span>Telegram</span>
+            </a>
+            <a class="c-pill" href="https://vk.ru/studio_101roses" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c.3 6.2 3.8 10 9.6 10h.4v-3.6c2.1.2 3.7 1.7 4.4 3.6H21c-.8-2.9-2.8-4.5-4.1-5.1 1.3-.8 3.1-2.6 3.5-4.9h-3.3c-.7 2.2-2.6 4.2-4.1 4.4V7H9.8v7.6C8.1 14.2 6.2 12.2 6.1 7H3Z"/></svg>
+              <span>ВКонтакте</span>
+            </a>
+            <a class="c-pill" href="https://101roses.posiflora.com/studio101roses" target="_blank" rel="noopener">
+              <span>Витрина онлайн</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="ftr">
+    <div class="ftr-left">
+      <img src="img/logo.jpg" alt="Логотип 101 роза">
+      <div>
+        <div class="ftr-title">Студия цветов 101 роза</div>
+        <div class="ftr-addr">г. Оренбург, ул. Транспортная, 1</div>
+      </div>
+    </div>
+
+    <nav class="ftr-nav" aria-label="Меню в подвале">
+      <a href="#bukety">Букеты</a>
+      <a href="#rozy">101 роза</a>
+      <a href="#dostavka">Доставка</a>
+      <a href="#o-studii">О студии</a>
+      <a href="#otzyvy">Отзывы</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+
+    <div class="ftr-copy">Ежедневно 09:00-21:00</div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО ЗАКАЗА -->
+  <div class="modal-back" id="order-modal" aria-hidden="true">
+    <div class="modal-win" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-top">
+        <h3 id="modal-title">Заказать букет</h3>
+        <button class="modal-close" type="button" id="modal-close" aria-label="Закрыть окно">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-item">
+        <span id="modal-item-name">Сливочные мечты</span>
+        <span id="modal-item-price">5 500 Р</span>
+      </div>
+      <p class="modal-note">Напишите флористу в Telegram или позвоните по телефону - уточним наличие цветов, подпишем открытку и согласуем время доставки по Оренбургу.</p>
+      <div class="modal-actions">
+        <a class="btn-fill" id="modal-tg" href="https://t.me/studio_101rosa" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn-frost" href="tel:+79867859380">Позвонить +7 (986) 785-93-80</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    // Шапка при прокрутке
+    const hdr = document.getElementById('site-hdr');
+    window.addEventListener('scroll', () => {
+      hdr.classList.toggle('is-scrolled', window.scrollY > 24);
+    }, { passive: true });
+
+    // Фильтр букетов
+    const tabs = document.querySelectorAll('.cat-tab');
+    const cards = document.querySelectorAll('.b-card');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const f = tab.dataset.filter;
+        tabs.forEach(t => t.classList.toggle('is-active', t === tab));
+        cards.forEach(c => {
+          const show = f === 'all' || c.dataset.cat === f;
+          c.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+
+    // Модалка заказа букета
+    const modal = document.getElementById('order-modal');
+    const mName = document.getElementById('modal-item-name');
+    const mPrice = document.getElementById('modal-item-price');
+    const mTg = document.getElementById('modal-tg');
+    document.querySelectorAll('[data-order]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nm = btn.dataset.order;
+        const pr = btn.dataset.price;
+        mName.textContent = nm;
+        mPrice.textContent = pr;
+        const msg = encodeURIComponent(`Здравствуйте! Хочу заказать «${nm}» (${pr}) в Оренбурге.`);
+        mTg.href = `https://t.me/studio_101rosa?text=${msg}`;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+    function closeModal() {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Карта Leaflet + OpenStreetMap (Транспортная ул., 1, Оренбург)
+    if (window.L) {
+      const coords = [51.813371, 55.150059];
+      const map = L.map('map-101', { scrollWheelZoom: false, zoomControl: false }).setView([51.813371, 55.1462], 16);
+      L.control.zoom({ position: 'topright' }).addTo(map);
+      map.attributionControl.setPrefix(false);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: 'OpenStreetMap'
+      }).addTo(map);
+      const pin = L.divIcon({
+        className: 'pin-101',
+        html: '<div style="width:22px;height:22px;border-radius:50%;background:#C76282;border:4px solid #FFFBFB;box-shadow:0 4px 14px rgba(41,30,37,0.35);"></div>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+      L.marker(coords, { icon: pin }).addTo(map).bindPopup('Студия цветов 101 роза, ул. Транспортная, 1');
+    }
+  </script>
+</body>
+</html>
