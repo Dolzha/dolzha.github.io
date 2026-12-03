@@ -49,7 +49,7 @@ window.LEDAVTO = {
         {
           "name": "Замена штатных модулей",
           "from": true,
-          "price": "12000"
+          "price": "14000"
         }
       ]
     },
