@@ -125,8 +125,8 @@ window.LEDAVTO = {
       "rows": [
         {
           "name": "Полировка фар снаружи (пара)",
-          "from": true,
-          "price": "1 000"
+          "from": false,
+          "price": "2000"
         },
         {
           "name": "Глубокая полировка изнутри",
