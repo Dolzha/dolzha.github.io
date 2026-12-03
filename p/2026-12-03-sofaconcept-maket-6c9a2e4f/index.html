@@ -156,7 +156,7 @@
     .sc-search-clear:hover { background: var(--blue-soft); color: var(--blue-ink); }
     .sc-search-btn {
       border: none;
-      background: var(--blue);
+      background: var(--berry);
       color: #FFFFFF;
       padding: 8px 18px;
       border-radius: 999px;
@@ -166,7 +166,7 @@
       flex-shrink: 0;
       transition: background 0.45s var(--ease), transform 0.45s var(--ease);
     }
-    .sc-search-btn:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .sc-search-btn:hover { background: var(--berry-hover); transform: translateY(-1px); }
 
     .sc-head-contacts {
       display: flex;
@@ -627,23 +627,33 @@
       justify-content: center;
     }
 
-    /* === БЛОК НА ЗАКАЗ (ЧИСТЫЙ СВЕТЛЫЙ БАННЕР БЕЗ ЗАТЕМНЕНИЯ + 5 КАРТОЧЕК С ИКОНКАМИ ПО ЦЕНТРУ) === */
+    /* === БЛОК НА ЗАКАЗ (FULL-BLEED НА ВСЮ ШИРИНУ БЕЗ СКРУГЛЕНИЙ + 5 КАРТОЧЕК С ИКОНКАМИ) === */
+    .sc-section-order {
+      padding: clamp(54px, 5vw, 82px) 0;
+      background: var(--surface);
+    }
+    .sc-section-order .sc-sec-head,
+    .sc-section-order .ben-cards {
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+    }
     .custom-banner {
       position: relative;
       background: #FFFFFF;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.12fr 1fr;
       align-items: center;
-      min-height: 390px;
-      box-shadow: 0 14px 36px rgba(43, 82, 130, 0.05);
+      min-height: 410px;
+      width: 100%;
     }
     .custom-content {
       position: relative;
       z-index: 2;
-      padding: clamp(34px, 3.8vw, 54px);
+      padding: clamp(38px, 4vw, 60px) clamp(28px, 3vw, 48px) clamp(38px, 4vw, 60px) var(--pad-x);
     }
     .custom-content h3 {
       font-family: var(--font-display);
@@ -784,7 +794,7 @@
       color: rgba(255, 255, 255, 0.90);
     }
 
-    /* === БЛОК ОТЗЫВЫ (4 РЕАЛЬНЫХ ОТЗЫВА 2x2 НА ТЁПЛОМ ФОНЕ С ЦВЕТНЫМИ АКЦЕНТАМИ) === */
+    /* === БЛОК ОТЗЫВЫ (4 РЕАЛЬНЫХ ОТЗЫВА 2x2 БЕЗ КАВЫЧЕК И БЕЙДЖЕЙ, БУКВЫ В КРУЖКЕ СВЕРХУ) === */
     .reviews-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -797,29 +807,8 @@
       padding: 28px 30px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
       box-shadow: 0 10px 28px rgba(43, 82, 130, 0.04);
-    }
-    .review-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .review-quote-mark {
-      font-family: Georgia, serif;
-      font-size: 46px;
-      line-height: 0.7;
-      color: var(--berry);
-      opacity: 0.9;
-    }
-    .review-src-pill {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--muted);
-      background: var(--warm-bg);
-      padding: 5px 12px;
-      border-radius: 999px;
     }
     .review-text {
       font-size: 15.5px;
@@ -831,16 +820,14 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
     }
     .review-ava {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 16px;
+      font-size: 17px;
       color: #FFFFFF;
       display: grid;
       place-items: center;
@@ -853,7 +840,7 @@
     .review-name {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 16.5px;
+      font-size: 17px;
       color: var(--blue-ink);
     }
     .review-role {
@@ -861,12 +848,16 @@
       color: var(--muted);
     }
 
-    /* === БЛОК О САЛОНЕ (ЛЮБИМЫЙ ФОРМАТ ИЗ v2 С УЛУЧШЕННЫМ ФОТО, КНОПКОЙ «ЗАПИСАТЬСЯ», БЕЗ КУРСИВНОЙ ПОДПИСИ) === */
+    /* === БЛОК О САЛОНЕ (FULL-BLEED НА ВСЮ ШИРИНУ БЕЗ СКРУГЛЕНИЙ И БЕЗ ПЛАШКИ НАРВСКОЙ) === */
+    .sc-section-salon {
+      padding: 0;
+    }
     .salon-banner {
       position: relative;
-      border-radius: var(--radius-lg);
+      border-radius: 0;
       overflow: hidden;
-      min-height: 510px;
+      min-height: 520px;
+      width: 100%;
       display: flex;
       align-items: flex-end;
       background: #1B304D;
@@ -882,33 +873,21 @@
     .salon-banner-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(22, 41, 68, 0.88) 0%, rgba(22, 41, 68, 0.64) 50%, rgba(22, 41, 68, 0.18) 100%),
+      background: linear-gradient(90deg, rgba(22, 41, 68, 0.88) 0%, rgba(22, 41, 68, 0.62) 50%, rgba(22, 41, 68, 0.16) 100%),
                   linear-gradient(180deg, rgba(22, 41, 68, 0.12) 0%, rgba(22, 41, 68, 0.72) 100%);
     }
     .salon-banner-inner {
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: clamp(32px, 4vw, 52px);
+      padding: clamp(44px, 4.8vw, 68px) var(--pad-x);
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 34px;
       color: #FFFFFF;
     }
     .salon-main {
       max-width: 640px;
-    }
-    .salon-addr-tag {
-      display: inline-block;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: #E3ECF8;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
     }
     .salon-main h2 {
       font-family: var(--font-display);
@@ -1452,8 +1431,8 @@
       </div>
     </section>
 
-    <!-- НА ЗАКАЗ: ЧИСТЫЙ СВЕТЛЫЙ БАННЕР БЕЗ ЗАТЕМНЕНИЯ + 5 КАРТОЧЕК С ИКОНКАМИ ПО ЦЕНТРУ -->
-    <section class="sc-section sc-section-surface" id="na-zakaz">
+    <!-- НА ЗАКАЗ: FULL-BLEED БАННЕР НА ВСЮ ШИРИНУ БЕЗ СКРУГЛЕНИЙ + 5 КАРТОЧЕК С ИКОНКАМИ ПО ЦЕНТРУ -->
+    <section class="sc-section-order" id="na-zakaz">
       <div class="sc-sec-head">
         <div>
           <h2 class="sc-sec-title">На заказ</h2>
@@ -1558,22 +1537,17 @@
       </div>
     </section>
 
-    <!-- ОТЗЫВЫ (4 РЕАЛЬНЫХ ОТЗЫВА НА ТЁПЛОМ ФОНЕ С ЖИВЫМИ ЦВЕТАМИ) -->
+    <!-- ОТЗЫВЫ (4 РЕАЛЬНЫХ ОТЗЫВА БЕЗ КАВЫЧЕК И БЕЙДЖЕЙ, БУКВЫ В КРУЖКЕ СВЕРХУ) -->
     <section class="sc-section sc-section-warm" id="otzyvy">
       <div class="sc-sec-head">
         <div>
           <h2 class="sc-sec-title">Отзывы</h2>
-          <p class="sc-sec-sub">Реальные отзывы покупателей Sofa Concept из 2ГИС и Яндекс Карт</p>
+          <p class="sc-sec-sub">Что пишут покупатели о диванах и работе салона Sofa Concept</p>
         </div>
       </div>
 
       <div class="reviews-grid">
         <article class="review-card">
-          <div class="review-top">
-            <span class="review-quote-mark" aria-hidden="true">“</span>
-            <span class="review-src-pill">2ГИС</span>
-          </div>
-          <p class="review-text">Заказали в Sofa Concept 3 дивана, качеством довольны, индивидуально подобраны размеры, привезли, установили, всё отлично! За каждый диван приятный комплимент в виде бутылочки игристого.</p>
           <div class="review-author">
             <span class="review-ava ava-berry">Ю</span>
             <div>
@@ -1581,14 +1555,10 @@
               <div class="review-role">Заказала 3 дивана по размерам</div>
             </div>
           </div>
+          <p class="review-text">Заказали в Sofa Concept 3 дивана, качеством довольны, индивидуально подобраны размеры, привезли, установили, всё отлично! За каждый диван приятный комплимент в виде бутылочки игристого.</p>
         </article>
 
         <article class="review-card">
-          <div class="review-top">
-            <span class="review-quote-mark" aria-hidden="true">“</span>
-            <span class="review-src-pill">2ГИС</span>
-          </div>
-          <p class="review-text">Год назад покупали диван в этом салоне. Очень благодарны консультанту Вадиму, что посоветовал нам выбрать диван их фирмы. Диван удобный, продуманный и легко очищается. Ну и матрас асконовский в основании дивана, на котором можно спать и спина на нём не болит!</p>
           <div class="review-author">
             <span class="review-ava ava-blue">Л</span>
             <div>
@@ -1596,14 +1566,10 @@
               <div class="review-role">Диван с матрасом Askona</div>
             </div>
           </div>
+          <p class="review-text">Год назад покупали диван в этом салоне. Очень благодарны консультанту Вадиму, что посоветовал нам выбрать диван их фирмы. Диван удобный, продуманный и легко очищается. Ну и матрас асконовский в основании дивана, на котором можно спать и спина на нём не болит!</p>
         </article>
 
         <article class="review-card">
-          <div class="review-top">
-            <span class="review-quote-mark" aria-hidden="true">“</span>
-            <span class="review-src-pill">Яндекс Карты</span>
-          </div>
-          <p class="review-text">Качественная мебель. Грамотный продавец. Ежергин Вадим Сергеевич помог в выборе диванов. Рекомендую всем.</p>
           <div class="review-author">
             <span class="review-ava ava-sage">И</span>
             <div>
@@ -1611,14 +1577,10 @@
               <div class="review-role">Покупатель салона</div>
             </div>
           </div>
+          <p class="review-text">Качественная мебель. Грамотный продавец. Ежергин Вадим Сергеевич помог в выборе диванов. Рекомендую всем.</p>
         </article>
 
         <article class="review-card">
-          <div class="review-top">
-            <span class="review-quote-mark" aria-hidden="true">“</span>
-            <span class="review-src-pill">2ГИС / Flamp</span>
-          </div>
-          <p class="review-text">Заказывали мебель, диван и шкаф в Балтийской Галерее, качество на высоте. Рекомендую к посещению.</p>
           <div class="review-author">
             <span class="review-ava ava-amber">Е</span>
             <div>
@@ -1626,18 +1588,18 @@
               <div class="review-role">Покупатель в Балтийской Галерее</div>
             </div>
           </div>
+          <p class="review-text">Заказывали мебель, диван и шкаф в Балтийской Галерее, качество на высоте. Рекомендую к посещению.</p>
         </article>
       </div>
     </section>
 
-    <!-- О САЛОНЕ (ЛЮБИМЫЙ ФОРМАТ ИЗ v2 С УЛУЧШЕННЫМ ФОТО, КНОПКОЙ «ЗАПИСАТЬСЯ», БЕЗ НАДПИСИ «ЖДЁМ ВАС...») -->
-    <section class="sc-section" id="o-salone">
+    <!-- О САЛОНЕ (FULL-BLEED НА ВСЮ ШИРИНУ БЕЗ СКРУГЛЕНИЙ И БЕЗ ПЛАШКИ НАРВСКОЙ) -->
+    <section class="sc-section-salon" id="o-salone">
       <div class="salon-banner">
         <img class="salon-banner-img" src="img/salon_hd.jpg" alt="Салон мягкой мебели SOFA CONCEPT на Нарвской, 112">
         <div class="salon-banner-scrim"></div>
         <div class="salon-banner-inner">
           <div class="salon-main">
-            <div class="salon-addr-tag">Нарвская, 112, 4 этаж мебельного центра</div>
             <h2>Приходите посидеть на диванах в зале</h2>
             <p>В салоне можно спокойно сравнить посадку разных моделей, разложить механизм и приложить ткани при настоящем свете. Поможем подобрать диван под ваши размеры без спешки.</p>
             <button type="button" class="btn-berry" data-open-booking>Записаться</button>
