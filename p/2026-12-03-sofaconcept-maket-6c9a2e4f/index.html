@@ -15,8 +15,10 @@
     :root {
       --bg: #FAFAFA;
       --surface: #F2F4F8;
-      --surface-alt: #EAEFF6;
+      --warm-bg: #FAF6F0;
+      --warm-pill: #F4EFE8;
       --card: #FFFFFF;
+      --stage: #F5F4F1;
       --blue: #2B5282;
       --blue-hover: #21426A;
       --blue-ink: #1F3B5C;
@@ -25,7 +27,13 @@
       --muted: #5C6F86;
       --berry: #B3244D;
       --berry-hover: #961C3F;
-      --berry-soft: rgba(179, 36, 77, 0.10);
+      --berry-soft: rgba(179, 36, 77, 0.11);
+      --sage: #2E7D5B;
+      --sage-soft: #E9F5EF;
+      --amber: #B87A1E;
+      --amber-soft: #FDF3E2;
+      --terra: #BE5B3D;
+      --terra-soft: #FCEEE9;
       --line: rgba(43, 82, 130, 0.11);
       --line-strong: rgba(43, 82, 130, 0.22);
       --font-display: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -34,7 +42,6 @@
       --pad-x: clamp(24px, 3.2vw, 60px);
       --radius-lg: 26px;
       --radius-md: 20px;
-      --radius-sm: 14px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -52,29 +59,23 @@
     a { color: inherit; text-decoration: none; }
     button, input, select { font-family: inherit; }
 
-    .container {
-      width: 100%;
-      padding-left: var(--pad-x);
-      padding-right: var(--pad-x);
-    }
-
     /* === ШАПКА === */
     .sc-header {
       position: sticky;
       top: 0;
       z-index: 600;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
     .sc-head-top {
       display: grid;
-      grid-template-columns: auto minmax(260px, 520px) auto;
+      grid-template-columns: auto minmax(260px, 510px) auto;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding: 15px var(--pad-x);
+      padding: 14px var(--pad-x);
     }
     .sc-logo {
       display: inline-flex;
@@ -104,11 +105,11 @@
       font-size: 11px;
       letter-spacing: 0.06em;
       color: var(--blue);
-      opacity: 0.82;
+      opacity: 0.84;
       margin-top: 3px;
     }
 
-    /* Живой поиск в шапке */
+    /* Живой поиск */
     .sc-search {
       display: flex;
       align-items: center;
@@ -116,7 +117,7 @@
       background: var(--surface);
       border: 1px solid transparent;
       border-radius: 999px;
-      padding: 6px 8px 6px 18px;
+      padding: 5px 7px 5px 18px;
       transition: background 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
     }
     .sc-search:focus-within {
@@ -170,12 +171,13 @@
     .sc-head-contacts {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       flex-shrink: 0;
     }
     .sc-phone-col {
       text-align: right;
       line-height: 1.25;
+      margin-right: 4px;
     }
     .sc-phone-link {
       display: block;
@@ -191,7 +193,8 @@
       font-size: 12px;
       color: var(--muted);
     }
-    .sc-tg-circle {
+    /* Одинаковые круглые значки Telegram и местоположения */
+    .sc-head-ico {
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -201,13 +204,12 @@
       place-items: center;
       transition: background 0.45s var(--ease), color 0.45s var(--ease), transform 0.45s var(--ease);
     }
-    .sc-tg-circle:hover {
+    .sc-head-ico:hover {
       background: var(--blue);
       color: #FFFFFF;
       transform: translateY(-2px);
     }
 
-    /* Тонкая чистая полоса меню */
     .sc-nav-bar {
       border-top: 1px solid var(--line);
       padding: 11px var(--pad-x);
@@ -219,13 +221,13 @@
     .sc-nav {
       display: flex;
       align-items: center;
-      gap: clamp(22px, 2.5vw, 42px);
+      gap: clamp(22px, 2.6vw, 44px);
     }
     .sc-nav a {
       font-size: 14.5px;
       font-weight: 500;
       color: var(--blue-ink);
-      opacity: 0.85;
+      opacity: 0.88;
       transition: opacity 0.4s var(--ease), color 0.4s var(--ease);
     }
     .sc-nav a:hover {
@@ -237,17 +239,30 @@
       color: var(--muted);
     }
 
-    /* === ГЛАВНЫЙ ЭКРАН (ШИРОКИЙ ЗАГОЛОВОК В 1 СТРОКУ + ОДНА КНОПКА СПРАВА + ПАНОРАМА) === */
+    /* === ГЛАВНЫЙ ЭКРАН: ФОТО НА ВСЮ ШИРИНУ СВЕРХУ, ТЕКСТ В 1 СТРОКУ И КНОПКА «ЗАПИСАТЬСЯ» ВНИЗУ === */
     .sc-hero {
-      padding: clamp(34px, 3.6vw, 52px) var(--pad-x) clamp(44px, 4.5vw, 64px);
-      background: var(--bg);
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
     }
-    .sc-hero-bar {
+    .sc-hero-fullphoto {
+      width: 100%;
+      height: clamp(320px, 52vh, 530px);
+      overflow: hidden;
+      background: var(--stage);
+    }
+    .sc-hero-fullphoto img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 64%;
+    }
+    .sc-hero-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: clamp(24px, 3vw, 56px);
-      margin-bottom: clamp(26px, 2.8vw, 38px);
+      padding: clamp(28px, 3vw, 42px) var(--pad-x);
+      background: var(--card);
     }
     .sc-hero-copy {
       flex: 0 1 auto;
@@ -261,7 +276,7 @@
       letter-spacing: -0.022em;
       color: var(--blue-ink);
       white-space: nowrap;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .sc-hero-sub {
       font-size: clamp(15px, 1.16vw, 18.5px);
@@ -269,9 +284,9 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .sc-hero-cta {
-      flex-shrink: 0;
-    }
+    .sc-hero-cta { flex-shrink: 0; }
+
+    /* Кнопки */
     .btn-berry {
       display: inline-flex;
       align-items: center;
@@ -280,7 +295,7 @@
       color: #FFFFFF;
       border: none;
       border-radius: 999px;
-      padding: 17px 34px;
+      padding: 16px 36px;
       font-size: 15.5px;
       font-weight: 500;
       cursor: pointer;
@@ -290,22 +305,55 @@
     .btn-berry:hover {
       background: var(--berry-hover);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(179, 36, 77, 0.22);
+      box-shadow: 0 12px 28px rgba(179, 36, 77, 0.24);
     }
-    .btn-blue-soft {
+    .btn-blue {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--blue-soft);
-      color: var(--blue);
-      border: 1px solid transparent;
+      gap: 9px;
+      background: var(--blue);
+      color: #FFFFFF;
+      border: none;
       border-radius: 999px;
       padding: 15px 28px;
       font-size: 15px;
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.5s var(--ease), color 0.5s var(--ease), transform 0.5s var(--ease);
+      transition: background 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .btn-blue:hover { background: var(--blue-hover); transform: translateY(-2px); }
+    .btn-warm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--warm-pill);
+      color: var(--blue-ink);
+      border: 1px solid rgba(43, 82, 130, 0.12);
+      border-radius: 999px;
+      padding: 15px 26px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .btn-warm:hover { background: #EAE1D5; transform: translateY(-2px); }
+    .btn-blue-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: none;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.45s var(--ease), color 0.45s var(--ease), transform 0.45s var(--ease);
     }
     .btn-blue-soft:hover {
       background: var(--blue);
@@ -313,127 +361,39 @@
       transform: translateY(-2px);
     }
 
-    .sc-hero-panorama {
-      width: 100%;
-      height: clamp(410px, 56vh, 560px);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--line);
-    }
-    .sc-hero-panorama img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 62%;
-    }
-
-    /* === ОБЩИЕ ЗАГОЛОВКИ СЕКЦИЙ === */
+    /* === ОБЩИЕ СЕКЦИИ === */
     .sc-section {
-      padding: clamp(56px, 5.5vw, 88px) var(--pad-x);
+      padding: clamp(54px, 5vw, 82px) var(--pad-x);
     }
-    .sc-section-surface {
-      background: var(--surface);
-    }
+    .sc-section-surface { background: var(--surface); }
+    .sc-section-warm { background: var(--warm-bg); }
     .sc-sec-head {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px 32px;
-      margin-bottom: clamp(32px, 3.2vw, 46px);
+      margin-bottom: clamp(28px, 3vw, 42px);
     }
     .sc-sec-title {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: clamp(32px, 3vw, 46px);
+      font-size: clamp(32px, 2.9vw, 44px);
       line-height: 1.1;
       letter-spacing: -0.02em;
       color: var(--blue-ink);
     }
     .sc-sec-sub {
-      font-size: clamp(16px, 1.25vw, 19px);
+      font-size: clamp(16px, 1.2vw, 18.5px);
       line-height: 1.5;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 9px;
       max-width: 680px;
     }
 
-    /* === БЛОК 1: В ЗАЛЕ (СВЕТЛЫЙ ВОЗДУШНЫЙ БЛОК ВМЕСТО ЧЁРНОГО) === */
-    .salon-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: clamp(18px, 2vw, 28px);
-    }
-    .salon-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), border-color 0.5s var(--ease);
-    }
-    .salon-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 42px rgba(43, 82, 130, 0.08);
-      border-color: var(--line-strong);
-    }
-    .salon-photo {
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: var(--surface-alt);
-    }
-    .salon-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.65s var(--ease);
-    }
-    .salon-card:hover .salon-photo img { transform: scale(1.03); }
-    .salon-body {
-      padding: 22px 22px 24px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-    }
-    .salon-title {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 18.5px;
-      line-height: 1.28;
-      color: var(--blue-ink);
-    }
-    .salon-meta {
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--muted);
-      flex: 1;
-    }
-    .card-more-btn {
-      margin-top: 12px;
-      align-self: flex-start;
-      border: none;
-      background: var(--blue-soft);
-      color: var(--blue);
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.45s var(--ease), color 0.45s var(--ease);
-    }
-    .salon-card:hover .card-more-btn,
-    .model-card:hover .card-more-btn {
-      background: var(--berry);
-      color: #FFFFFF;
-    }
-
-    /* === КРУЖКИ КАТЕГОРИЙ (СОХРАНЕНО И ОЧИЩЕНО ПО ПРОСЬБЕ РОБЕРТА) === */
+    /* === КРУЖКИ КАТЕГОРИЙ (НА МЕСТЕ УБРАННОГО БЛОКА «В ЗАЛЕ») === */
     .circles-band {
-      padding: clamp(52px, 5vw, 76px) var(--pad-x) clamp(24px, 2.5vw, 36px);
+      padding: clamp(48px, 4.6vw, 72px) var(--pad-x) clamp(38px, 3.8vw, 56px);
       background: var(--bg);
     }
     .circles-grid {
@@ -449,16 +409,16 @@
       cursor: pointer;
       background: transparent;
       border: none;
-      padding: 8px;
+      padding: 6px;
       transition: transform 0.55s var(--ease);
     }
     .circle-item:hover { transform: translateY(-4px); }
     .circle-ring {
-      width: clamp(150px, 14vw, 212px);
-      height: clamp(150px, 14vw, 212px);
+      width: clamp(154px, 14.2vw, 212px);
+      height: clamp(154px, 14.2vw, 212px);
       border-radius: 50%;
       overflow: hidden;
-      background: var(--surface);
+      background: var(--stage);
       border: 4px solid #FFFFFF;
       box-shadow: 0 14px 34px rgba(43, 82, 130, 0.09);
       margin-bottom: 18px;
@@ -469,7 +429,7 @@
     }
     .circle-item:hover .circle-ring {
       border-color: var(--berry);
-      box-shadow: 0 18px 40px rgba(179, 36, 77, 0.14);
+      box-shadow: 0 18px 40px rgba(179, 36, 77, 0.16);
     }
     .circle-ring img {
       width: 100%;
@@ -477,18 +437,13 @@
       object-fit: cover;
       transition: transform 0.65s var(--ease);
     }
-    .circle-ring.is-contain {
-      padding: 24px;
-      background: var(--surface);
-    }
-    .circle-ring.is-contain img {
-      object-fit: contain;
-    }
+    .circle-ring.is-contain { padding: 24px; background: var(--stage); }
+    .circle-ring.is-contain img { object-fit: contain; }
     .circle-item:hover .circle-ring img { transform: scale(1.04); }
     .circle-name {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: clamp(17px, 1.3vw, 20px);
+      font-size: clamp(17px, 1.25vw, 19.5px);
       color: var(--blue-ink);
       margin-bottom: 5px;
       transition: color 0.4s var(--ease);
@@ -500,14 +455,14 @@
       line-height: 1.4;
     }
 
-    /* === БЛОК 2: КАТАЛОГ МОДЕЛЕЙ (3 В РЯД, ВОЗДУХ, 0 ШУМА) === */
+    /* === КАТАЛОГ МОДЕЛЕЙ (РОВНЫЕ 4 КАРТОЧКИ В РЯД, ЕДИНЫЙ РАЗМЕР ФОТО, БЕЗ ДУШНИНЫ) === */
     .cat-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px 24px;
-      margin-bottom: clamp(28px, 3vw, 40px);
+      margin-bottom: clamp(24px, 2.5vw, 34px);
     }
     .cat-pills {
       display: flex;
@@ -518,17 +473,14 @@
       border: 1px solid var(--line);
       background: var(--card);
       color: var(--blue-ink);
-      padding: 11px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 500;
       cursor: pointer;
       transition: background 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.45s var(--ease);
     }
-    .cat-pill:hover {
-      border-color: var(--blue);
-      transform: translateY(-2px);
-    }
+    .cat-pill:hover { border-color: var(--blue); transform: translateY(-2px); }
     .cat-pill.active {
       background: var(--blue);
       border-color: var(--blue);
@@ -555,59 +507,79 @@
 
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(22px, 2.4vw, 34px);
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(16px, 1.7vw, 24px);
     }
     .model-card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 24px;
-      overflow: hidden;
+      border-radius: 20px;
+      padding: 14px 14px 18px;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), border-color 0.5s var(--ease);
+      transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease), border-color 0.45s var(--ease);
     }
     .model-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 22px 46px rgba(43, 82, 130, 0.08);
+      box-shadow: 0 18px 38px rgba(43, 82, 130, 0.09);
       border-color: var(--line-strong);
     }
     .model-stage {
-      background: var(--surface);
-      aspect-ratio: 4 / 3;
-      padding: 28px;
+      position: relative;
+      background: var(--stage);
+      border-radius: 14px;
+      height: 204px;
+      padding: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-bottom: 14px;
+      overflow: hidden;
     }
     .model-stage img {
-      max-width: 92%;
+      max-width: 90%;
       max-height: 86%;
       width: auto;
       height: auto;
       object-fit: contain;
-      filter: drop-shadow(0 16px 20px rgba(31, 59, 92, 0.11));
-      transition: transform 0.65s var(--ease);
+      filter: drop-shadow(0 12px 16px rgba(31, 59, 92, 0.10));
+      transition: transform 0.6s var(--ease);
     }
-    .model-card:hover .model-stage img { transform: scale(1.03); }
+    .model-card:hover .model-stage img { transform: scale(1.04); }
+    .model-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--sage);
+      border: 1px solid rgba(46, 125, 91, 0.16);
+    }
+    .model-badge.is-order {
+      color: var(--blue);
+      border-color: rgba(43, 82, 130, 0.18);
+    }
     .model-body {
-      padding: 24px 26px 26px;
+      padding: 0 4px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      gap: 8px;
+      gap: 6px;
     }
     .model-title {
       font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 20px;
-      line-height: 1.26;
+      font-weight: 600;
+      font-size: 16.5px;
+      line-height: 1.28;
       color: var(--blue-ink);
     }
     .model-meta {
-      font-size: 14.5px;
-      line-height: 1.52;
+      font-size: 13.5px;
+      line-height: 1.48;
       color: var(--muted);
       flex: 1;
     }
@@ -615,73 +587,88 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-      margin-top: 8px;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
     }
-    .model-foot .card-more-btn { margin-top: 0; }
     .model-note {
-      font-size: 13.5px;
-      color: var(--blue);
+      font-size: 12.5px;
       font-weight: 500;
+      color: var(--blue);
+    }
+    .card-more-btn {
+      border: none;
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.45s var(--ease), color 0.45s var(--ease);
+    }
+    .model-card:hover .card-more-btn {
+      background: var(--berry);
+      color: #FFFFFF;
     }
     .catalog-empty {
       display: none;
       text-align: center;
-      padding: 48px 24px;
+      padding: 44px 24px;
       background: var(--surface);
-      border-radius: 24px;
+      border-radius: 22px;
       color: var(--muted);
-      font-size: 17px;
+      font-size: 16.5px;
     }
     .catalog-more-wrap {
-      margin-top: clamp(28px, 3vw, 40px);
+      margin-top: clamp(24px, 2.6vw, 34px);
       display: flex;
       justify-content: center;
     }
 
-    /* === БЛОК 3: НА ЗАКАЗ (ПОДБИРАЕМ ДИВАН ПОД КОМНАТУ - БЕЗ ЛИШНЕГО ШУМА) === */
+    /* === БЛОК НА ЗАКАЗ (ЧИСТЫЙ СВЕТЛЫЙ БАННЕР БЕЗ ЗАТЕМНЕНИЯ + 5 КАРТОЧЕК С ИКОНКАМИ ПО ЦЕНТРУ) === */
     .custom-banner {
       position: relative;
-      background: var(--surface);
+      background: #FFFFFF;
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.18fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
       align-items: center;
-      min-height: 400px;
+      min-height: 390px;
+      box-shadow: 0 14px 36px rgba(43, 82, 130, 0.05);
     }
     .custom-content {
       position: relative;
       z-index: 2;
-      padding: clamp(36px, 3.8vw, 56px);
+      padding: clamp(34px, 3.8vw, 54px);
     }
     .custom-content h3 {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: clamp(26px, 2.35vw, 37px);
+      font-size: clamp(26px, 2.4vw, 38px);
       line-height: 1.16;
       letter-spacing: -0.02em;
       color: var(--blue-ink);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .custom-content h3 span {
       display: block;
       color: var(--berry);
     }
     .custom-content p {
-      font-size: clamp(15.5px, 1.2vw, 18px);
+      font-size: clamp(15px, 1.15vw, 17.5px);
       line-height: 1.58;
       color: var(--muted);
       max-width: 520px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
     .custom-media {
       position: relative;
       height: 100%;
-      min-height: 410px;
+      min-height: 390px;
     }
     .custom-media img {
       width: 100%;
@@ -694,262 +681,393 @@
       position: absolute;
       inset: 0 auto 0 0;
       width: 34%;
-      background: linear-gradient(90deg, var(--surface) 0%, rgba(242, 244, 248, 0) 100%);
+      background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
       pointer-events: none;
     }
 
-    .custom-pillars {
+    /* 5 маленьких карточек с иконками из v2 по центру */
+    .ben-cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(20px, 2.4vw, 34px);
-      margin-top: clamp(24px, 2.6vw, 36px);
+      grid-template-columns: repeat(5, 1fr);
+      gap: clamp(14px, 1.6vw, 22px);
+      margin-top: clamp(22px, 2.4vw, 32px);
     }
-    .pillar-card {
+    .ben-card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 28px;
+      border-radius: 20px;
+      padding: 24px 18px 22px;
       display: flex;
-      align-items: flex-start;
-      gap: 18px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease);
     }
-    .pillar-ico {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--blue-soft);
-      color: var(--blue);
+    .ben-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(43, 82, 130, 0.07);
+    }
+    .ben-ico {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    .pillar-card h4 {
+    .ben-ico svg { width: 28px; height: 28px; }
+    .ben-ico.c-berry { background: var(--berry-soft); color: var(--berry); }
+    .ben-ico.c-blue  { background: var(--blue-soft); color: var(--blue); }
+    .ben-ico.c-sage  { background: var(--sage-soft); color: var(--sage); }
+    .ben-ico.c-amber { background: var(--amber-soft); color: var(--amber); }
+    .ben-ico.c-terra { background: var(--terra-soft); color: var(--terra); }
+    .ben-card h4 {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 18px;
+      font-size: 15.5px;
+      line-height: 1.25;
       color: var(--blue-ink);
-      margin-bottom: 6px;
     }
-    .pillar-card p {
-      font-size: 14.5px;
-      line-height: 1.52;
+    .ben-card p {
+      font-size: 13px;
+      line-height: 1.45;
       color: var(--muted);
     }
 
-    /* === БЛОК 4: ТКАНИ === */
+    /* === БЛОК ТКАНИ И ОБИВКИ (4 СОЧНЫХ КВАДРАТИКА 1:1) === */
     .fabrics-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(22px, 2.4vw, 34px);
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(16px, 1.8vw, 26px);
     }
-    .fabric-card {
-      background: var(--card);
+    .fabric-sq {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--stage);
       border: 1px solid var(--line);
-      border-radius: 24px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
-    .fabric-photo {
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: var(--surface);
-    }
-    .fabric-photo img {
+    .fabric-sq img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.65s var(--ease);
     }
-    .fabric-card:hover .fabric-photo img { transform: scale(1.03); }
-    .fabric-body {
-      padding: 24px 26px 26px;
+    .fabric-sq:hover img { transform: scale(1.04); }
+    .fabric-sq::after {
+      content: '';
+      position: absolute;
+      inset: 42% 0 0 0;
+      background: linear-gradient(180deg, rgba(22, 36, 56, 0) 0%, rgba(22, 36, 56, 0.72) 100%);
+      pointer-events: none;
     }
-    .fabric-body h3 {
+    .fabric-cap {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      z-index: 2;
+      color: #FFFFFF;
+    }
+    .fabric-cap h3 {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 20px;
-      color: var(--blue-ink);
-      margin-bottom: 8px;
+      font-size: 19px;
+      line-height: 1.22;
+      margin-bottom: 4px;
     }
-    .fabric-body p {
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: var(--muted);
+    .fabric-cap p {
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.90);
     }
 
-    /* === БЛОК 5: ОТЗЫВЫ === */
+    /* === БЛОК ОТЗЫВЫ (4 РЕАЛЬНЫХ ОТЗЫВА 2x2 НА ТЁПЛОМ ФОНЕ С ЦВЕТНЫМИ АКЦЕНТАМИ) === */
     .reviews-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(22px, 2.4vw, 34px);
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(18px, 2vw, 28px);
     }
     .review-card {
       background: var(--card);
-      border: 1px solid var(--line);
+      border: 1px solid rgba(43, 82, 130, 0.09);
       border-radius: 24px;
-      padding: 28px;
+      padding: 28px 30px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
+      box-shadow: 0 10px 28px rgba(43, 82, 130, 0.04);
+    }
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .review-quote-mark {
+      font-family: Georgia, serif;
+      font-size: 46px;
+      line-height: 0.7;
+      color: var(--berry);
+      opacity: 0.9;
+    }
+    .review-src-pill {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--warm-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .review-text {
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--blue-ink);
+      flex: 1;
     }
     .review-author {
       display: flex;
       align-items: center;
       gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
     }
     .review-ava {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background: var(--blue-soft);
-      color: var(--blue);
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 17px;
+      font-size: 16px;
+      color: #FFFFFF;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
+    .ava-berry { background: var(--berry); }
+    .ava-blue  { background: var(--blue); }
+    .ava-sage  { background: var(--sage); }
+    .ava-amber { background: var(--amber); }
     .review-name {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 17px;
+      font-size: 16.5px;
       color: var(--blue-ink);
     }
     .review-role {
       font-size: 13px;
       color: var(--muted);
     }
-    .review-text {
-      font-size: 15px;
-      line-height: 1.62;
-      color: var(--blue-ink);
-      flex: 1;
-    }
-    .review-source {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--blue);
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
 
-    /* === БЛОК 6: О САЛОНЕ (СВЕТЛЫЙ ВОЗДУШНЫЙ РАЗВОРОТ БЕЗ ТЁМНОЙ ШТОРКИ) === */
-    .about-box {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: clamp(28px, 3.6vw, 56px);
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--line);
+    /* === БЛОК О САЛОНЕ (ЛЮБИМЫЙ ФОРМАТ ИЗ v2 С УЛУЧШЕННЫМ ФОТО, КНОПКОЙ «ЗАПИСАТЬСЯ», БЕЗ КУРСИВНОЙ ПОДПИСИ) === */
+    .salon-banner {
+      position: relative;
       border-radius: var(--radius-lg);
-      padding: clamp(32px, 3.8vw, 52px);
-    }
-    .about-copy h3 {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: clamp(26px, 2.4vw, 38px);
-      line-height: 1.16;
-      letter-spacing: -0.02em;
-      color: var(--blue-ink);
-      margin-bottom: 18px;
-    }
-    .about-copy p {
-      font-size: clamp(15.5px, 1.2vw, 18px);
-      line-height: 1.6;
-      color: var(--muted);
-      margin-bottom: 18px;
-      max-width: 560px;
-    }
-    .about-place {
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--blue);
-      margin-bottom: 28px;
-    }
-    .about-photo {
-      border-radius: 20px;
       overflow: hidden;
-      aspect-ratio: 4 / 3;
-      border: 1px solid var(--line);
-      background: var(--card);
+      min-height: 510px;
+      display: flex;
+      align-items: flex-end;
+      background: #1B304D;
     }
-    .about-photo img {
+    .salon-banner-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 45%;
     }
-
-    /* === БЛОК 7: КОНТАКТЫ === */
-    .contacts-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: clamp(24px, 2.8vw, 38px);
-      align-items: stretch;
+    .salon-banner-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(22, 41, 68, 0.88) 0%, rgba(22, 41, 68, 0.64) 50%, rgba(22, 41, 68, 0.18) 100%),
+                  linear-gradient(180deg, rgba(22, 41, 68, 0.12) 0%, rgba(22, 41, 68, 0.72) 100%);
     }
-    .contacts-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: clamp(24px, 2.8vw, 36px);
+    .salon-banner-inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: clamp(32px, 4vw, 52px);
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 32px;
+      color: #FFFFFF;
     }
-    .info-tiles {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+    .salon-main {
+      max-width: 640px;
     }
-    .info-tile {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px 20px;
+    .salon-addr-tag {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #E3ECF8;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
     }
-    .info-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 6px;
-    }
-    .info-val {
+    .salon-main h2 {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 17.5px;
-      color: var(--blue-ink);
-      margin-bottom: 3px;
+      font-size: clamp(32px, 3vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
     }
-    .info-sub {
+    .salon-main p {
+      font-size: clamp(15.5px, 1.2vw, 18px);
+      line-height: 1.58;
+      color: rgba(255, 255, 255, 0.90);
+      margin-bottom: 24px;
+    }
+    .salon-feats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 320px));
+      gap: 16px;
+    }
+    .salon-feat {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .salon-feat svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      color: #FFFFFF;
+    }
+    .salon-feat b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .salon-feat span {
+      display: block;
       font-size: 13px;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.84);
     }
 
-    .calc-form-card {
-      background: var(--card);
+    /* === БЛОК КОНТАКТЫ (ПРОСТАЯ БЕЛАЯ КАРТОЧКА ИЗ v1 + ОКОШКО РАСЧЁТА ПОВЕРХ ЖИВОЙ КАРТЫ OSM) === */
+    .contacts-stage {
+      position: relative;
+      isolation: isolate;
+      z-index: 1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 24px;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: clamp(24px, 3vw, 38px);
+      background: var(--surface);
     }
-    .calc-form-card h3 {
+    #salon-map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .ct-card-v1 {
+      position: relative;
+      z-index: 410;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(28px, 2.8vw, 36px);
+      width: min(468px, 100%);
+      box-shadow: 0 22px 50px rgba(31, 59, 92, 0.14);
+    }
+    .ct-card-v1 h2 {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 21px;
+      font-size: clamp(30px, 2.6vw, 40px);
+      line-height: 1.1;
+      color: var(--blue-ink);
+      margin-bottom: 8px;
+    }
+    .ct-lead {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .ct-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+      font-size: 16px;
+      color: var(--blue-ink);
+    }
+    .ct-row svg {
+      width: 22px;
+      height: 22px;
+      color: var(--blue);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ct-row small {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .ct-btns {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .ct-btns .btn-blue,
+    .ct-btns .btn-warm {
+      padding: 14px 22px;
+      font-size: 14.5px;
+    }
+
+    /* Аккуратное компактное окошко расчёта справа */
+    .calc-window {
+      position: relative;
+      z-index: 410;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(26px, 2.6vw, 34px);
+      width: min(390px, 100%);
+      box-shadow: 0 22px 50px rgba(31, 59, 92, 0.14);
+    }
+    .calc-window h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 22px;
       color: var(--blue-ink);
       margin-bottom: 6px;
     }
-    .calc-form-card > p {
+    .calc-window > p {
       font-size: 14px;
       color: var(--muted);
       margin-bottom: 18px;
     }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    .calc-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
       margin-bottom: 14px;
     }
     .sc-input {
@@ -963,91 +1081,34 @@
       outline: none;
       transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
     }
-    .sc-input:focus {
-      background: var(--card);
-      border-color: var(--blue);
-    }
+    .sc-input:focus { background: var(--card); border-color: var(--blue); }
     .sc-check {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       cursor: pointer;
     }
-    .sc-check input {
-      accent-color: var(--berry);
-      width: 16px;
-      height: 16px;
-    }
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .sc-check input { accent-color: var(--berry); width: 15px; height: 15px; }
+    .calc-window .btn-berry { width: 100%; }
     .form-feedback {
       display: none;
-      margin-top: 14px;
-      padding: 12px 16px;
+      margin-top: 12px;
+      padding: 11px 14px;
       border-radius: 12px;
       background: var(--blue-soft);
       color: var(--blue-ink);
-      font-size: 14px;
+      font-size: 13.5px;
     }
     .form-feedback.show { display: block; }
 
-    .map-shell {
-      position: relative;
-      isolation: isolate;
-      z-index: 1;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--line);
-      min-height: 480px;
-      background: var(--surface);
-    }
-    #salon-map {
-      width: 100%;
-      height: 100%;
-      min-height: 480px;
-    }
-    .map-card {
-      position: absolute;
-      left: 20px;
-      bottom: 20px;
-      z-index: 400;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px 22px;
-      box-shadow: 0 14px 34px rgba(31, 59, 92, 0.14);
-      max-width: 340px;
-    }
-    .map-card-title {
-      font-family: var(--font-display);
-      font-weight: 600;
-      font-size: 16px;
-      color: var(--blue-ink);
-      margin-bottom: 4px;
-    }
-    .map-card-addr {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .map-card-link {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--berry);
-    }
-
-    /* === ПОДВАЛ В ФИРМЕННОМ СИНЕМ === */
+    /* === ПОДВАЛ === */
     .sc-footer {
       background: var(--footer-bg);
       color: #E7EEF7;
-      padding: clamp(40px, 4vw, 56px) var(--pad-x);
+      padding: clamp(40px, 4vw, 54px) var(--pad-x);
     }
     .footer-inner {
       display: flex;
@@ -1055,7 +1116,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 24px 40px;
-      padding-bottom: 28px;
+      padding-bottom: 26px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     .footer-logo .sc-logo-sofa { color: #FFFFFF; }
@@ -1074,13 +1135,13 @@
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px 24px;
-      padding-top: 22px;
-      padding-right: 84px;
+      padding-top: 20px;
+      padding-right: 104px;
       font-size: 13px;
       color: #B4C7DD;
     }
 
-    /* === МОДАЛЬНОЕ ОКНО ТОВАРА И ЗАПИСИ === */
+    /* === МОДАЛЬНОЕ ОКНО ТОВАРА === */
     .sc-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1125,29 +1186,16 @@
       align-items: stretch;
     }
     .modal-product-img {
-      background: var(--surface);
+      background: var(--stage);
       padding: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 360px;
     }
-    .modal-product-img img {
-      max-height: 310px;
-      width: auto;
-      object-fit: contain;
-    }
-    .modal-product-img.is-cover {
-      padding: 0;
-    }
-    .modal-product-img.is-cover img {
-      width: 100%;
-      height: 100%;
-      max-height: none;
-      object-fit: cover;
-    }
+    .modal-product-img img { max-height: 310px; width: auto; object-fit: contain; }
     .modal-product-body {
-      padding: 36px 34px;
+      padding: 34px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1160,11 +1208,7 @@
       line-height: 1.22;
       color: var(--blue-ink);
     }
-    .modal-product-body p {
-      font-size: 15px;
-      line-height: 1.58;
-      color: var(--muted);
-    }
+    .modal-product-body p { font-size: 15px; line-height: 1.58; color: var(--muted); }
     .modal-specs {
       list-style: none;
       display: flex;
@@ -1176,60 +1220,92 @@
       font-size: 14px;
       color: var(--blue-ink);
     }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Плавающая кнопка связи (мягкая, не навязчивая) */
-    .fab-wrap {
+    /* === ПЛАВАЮЩАЯ КНОПКА СВЯЗИ ИЗ v1 В БРУСНИЧНОМ ЦВЕТЕ === */
+    .fb {
       position: fixed;
-      right: 26px;
-      bottom: 26px;
-      z-index: 550;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
+      right: 28px;
+      bottom: 28px;
+      z-index: 650;
     }
-    .fab-menu {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 10px;
-      box-shadow: 0 18px 40px rgba(31, 59, 92, 0.16);
-    }
-    .fab-menu.open { display: flex; }
-    .fab-item {
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--blue-ink);
-      white-space: nowrap;
-      transition: background 0.4s var(--ease);
-    }
-    .fab-item:hover { background: var(--surface); }
-    .fab-btn {
-      width: 54px;
-      height: 54px;
+    .fb > button {
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
-      border: none;
       background: var(--berry);
       color: #FFFFFF;
+      border: 0;
       display: grid;
       place-items: center;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(179, 36, 77, 0.28);
-      transition: background 0.45s var(--ease), transform 0.45s var(--ease);
+      position: relative;
+      box-shadow: 0 14px 30px rgba(179, 36, 77, 0.36);
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), background 0.45s var(--ease);
     }
-    .fab-btn:hover { background: var(--berry-hover); transform: translateY(-2px); }
+    .fb > button::before {
+      content: '';
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      border: 2px solid rgba(179, 36, 77, 0.45);
+      animation: ring 2.8s ease-out infinite;
+    }
+    @keyframes ring {
+      0% { transform: scale(0.92); opacity: 1; }
+      70%, 100% { transform: scale(1.18); opacity: 0; }
+    }
+    .fb > button:hover {
+      background: var(--berry-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(179, 36, 77, 0.44);
+    }
+    .fb > button svg { width: 32px; height: 32px; }
+    .fb-m {
+      position: absolute;
+      right: 0;
+      bottom: 86px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 248px;
+      padding: 10px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 44px rgba(31, 59, 92, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+    }
+    .fb.on .fb-m {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .fb-m a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--blue-ink);
+      transition: background 0.35s var(--ease), color 0.35s var(--ease);
+    }
+    .fb-m a svg { width: 20px; height: 20px; color: var(--berry); flex-shrink: 0; }
+    .fb-m a:hover { background: var(--berry-soft); color: var(--berry); }
 
     @media (max-width: 1180px) {
       .sc-hero-copy h1, .sc-hero-sub { white-space: normal; }
-      .salon-grid { grid-template-columns: repeat(2, 1fr); }
-      .catalog-grid, .custom-pillars, .fabrics-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
-      .circles-grid { grid-template-columns: repeat(3, 1fr); }
-      .custom-banner, .about-box, .contacts-grid, .modal-product-grid { grid-template-columns: 1fr; }
+      .catalog-grid, .fabrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .ben-cards, .circles-grid { grid-template-columns: repeat(3, 1fr); }
+      .custom-banner, .reviews-grid, .modal-product-grid { grid-template-columns: 1fr; }
+      .contacts-stage { flex-direction: column; align-items: stretch; }
+      .salon-feats { grid-template-columns: 1fr; }
       .custom-media::before { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -1270,18 +1346,20 @@
           <a class="sc-phone-link" href="tel:+79097992765">+7 909 799-27-65</a>
           <span class="sc-hours">Каждый день с 10:00 до 20:00</span>
         </div>
-        <a class="sc-tg-circle" href="https://t.me/vezhergin" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+        <a class="sc-head-ico" href="https://t.me/vezhergin" target="_blank" rel="noopener" aria-label="Написать в Telegram">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5 2 12.5l7 1.5M21 5l-2.5 15L9 14m12-9-12 9m0 0v5.5l3.2-3.2"/></svg>
+        </a>
+        <a class="sc-head-ico" href="#kontakty" aria-label="Адрес салона на карте">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         </a>
       </div>
     </div>
 
     <div class="sc-nav-bar">
       <nav class="sc-nav" aria-label="Разделы сайта">
-        <a href="#v-zale">В зале</a>
         <a href="#katalog">Каталог</a>
         <a href="#na-zakaz">На заказ</a>
-        <a href="#tkani">Ткани</a>
+        <a href="#tkani">Ткани и обивки</a>
         <a href="#otzyvy">Отзывы</a>
         <a href="#o-salone">О салоне</a>
         <a href="#kontakty">Контакты</a>
@@ -1291,37 +1369,23 @@
   </header>
 
   <main id="top">
-    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <!-- ГЛАВНЫЙ ЭКРАН: ПАНОРАМА НА ВСЮ ШИРИНУ, ТЕКСТ И КНОПКА «ЗАПИСАТЬСЯ» НИЖЕ -->
     <section class="sc-hero">
-      <div class="sc-hero-bar">
+      <div class="sc-hero-fullphoto">
+        <img src="img/hero.jpg" alt="Светлая просторная гостиная с угловым диваном на заказ">
+      </div>
+      <div class="sc-hero-bottom">
         <div class="sc-hero-copy">
           <h1>Диваны под размеры вашей комнаты</h1>
           <p class="sc-hero-sub">Подберём ширину, глубину посадки, механизм и ткань под ваш интерьер в салоне на Нарвской, 112</p>
         </div>
         <div class="sc-hero-cta">
-          <button type="button" class="btn-berry" data-open-booking>Записаться в салон</button>
+          <button type="button" class="btn-berry" data-open-booking>Записаться</button>
         </div>
-      </div>
-
-      <div class="sc-hero-panorama">
-        <img src="img/hero.jpg" alt="Светлая просторная гостиная с угловым диваном на заказ">
       </div>
     </section>
 
-    <!-- БЛОК 1: В ЗАЛЕ (СВЕТЛЫЙ ВОЗДУШНЫЙ БЛОК ВМЕСТО ЧЁРНОГО) -->
-    <section class="sc-section sc-section-surface" id="v-zale">
-      <div class="sc-sec-head">
-        <div>
-          <h2 class="sc-sec-title">В зале</h2>
-          <p class="sc-sec-sub">На каждой модели можно посидеть в салоне на Нарвской, 112. Понравившийся диван изготовим в нужном размере и обивке</p>
-        </div>
-        <a class="btn-blue-soft" href="#katalog">Смотреть весь каталог</a>
-      </div>
-
-      <div class="salon-grid" id="featuredGrid"></div>
-    </section>
-
-    <!-- КРУЖКИ КАТЕГОРИЙ -->
+    <!-- КАТЕГОРИИ В КРУЖКАХ (НА МЕСТЕ УБРАННОГО БЛОКА «В ЗАЛЕ») -->
     <section class="circles-band" aria-label="Категории мягкой мебели">
       <div class="circles-grid">
         <button type="button" class="circle-item" data-jump-cat="uglovye">
@@ -1356,7 +1420,7 @@
       </div>
     </section>
 
-    <!-- БЛОК 2: КАТАЛОГ -->
+    <!-- КАТАЛОГ МОДЕЛЕЙ (РОВНАЯ 4-КОЛОНОЧНАЯ СЕТКА, ОДИНАКОВЫЙ РАЗМЕР ФОТО, БЕЗ ДУШНИНЫ) -->
     <section class="sc-section" id="katalog">
       <div class="sc-sec-head">
         <div>
@@ -1388,7 +1452,7 @@
       </div>
     </section>
 
-    <!-- БЛОК 3: НА ЗАКАЗ -->
+    <!-- НА ЗАКАЗ: ЧИСТЫЙ СВЕТЛЫЙ БАННЕР БЕЗ ЗАТЕМНЕНИЯ + 5 КАРТОЧЕК С ИКОНКАМИ ПО ЦЕНТРУ -->
     <section class="sc-section sc-section-surface" id="na-zakaz">
       <div class="sc-sec-head">
         <div>
@@ -1407,221 +1471,251 @@
         </div>
       </div>
 
-      <div class="custom-pillars">
-        <div class="pillar-card">
-          <div class="pillar-ico" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/></svg>
+      <div class="ben-cards">
+        <div class="ben-card">
+          <div class="ben-ico c-berry">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M233.91 74.79L181.22 22.1a14 14 0 0 0-19.8 0L22.09 161.41a14 14 0 0 0 0 19.8l52.69 52.69a14 14 0 0 0 19.8 0L233.91 94.59a14 14 0 0 0 0-19.8m-8.49 11.31L86.1 225.41a2 2 0 0 1-2.83 0l-52.69-52.68a2 2 0 0 1 0-2.83L64 136.48l27.76 27.76a6 6 0 1 0 8.48-8.48L72.48 128L96 104.48l27.76 27.76a6 6 0 0 0 8.48-8.48L104.48 96L128 72.49l27.76 27.75a6 6 0 0 0 8.48-8.48L136.49 64l33.41-33.41a2 2 0 0 1 2.83 0l52.69 52.68a2 2 0 0 1 0 2.83"/></svg>
           </div>
-          <div>
-            <h4>Размеры точно по месту</h4>
-            <p>Подбираем ширину, глубину посадки и сторону оттоманки так, чтобы диван встал без лишних зазоров</p>
-          </div>
+          <h4>Размеры под комнату</h4>
+          <p>Ширина, глубина и угол точно по месту</p>
         </div>
 
-        <div class="pillar-card">
-          <div class="pillar-ico" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4"/><path d="M2 11v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 19v2"/><path d="M20 19v2"/></svg>
+        <div class="ben-card">
+          <div class="ben-ico c-blue">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M86 180a10 10 0 1 1-10-10a10 10 0 0 1 10 10m152-23.81V208a14 14 0 0 1-14 14H76a44 44 0 0 1-7.58-.65a42 42 0 0 1-33.81-48.64l25-143.13a13.94 13.94 0 0 1 16.21-11.36l54.67 9.72a14 14 0 0 1 11.3 16.21l-12.67 72.44l71-25.75a14 14 0 0 1 17.89 8.32l19.09 52.22a15.7 15.7 0 0 1 .9 4.81m-133.07 29L130 42.08a2 2 0 0 0-1.58-2.32L73.72 30h-.34a1.84 1.84 0 0 0-1.07.35a2 2 0 0 0-.82 1.3l-25 143.13a30 30 0 0 0 24.09 34.76a29.25 29.25 0 0 0 22-4.89a29.8 29.8 0 0 0 12.33-19.44Zm8.25 13.17L224.71 158a2 2 0 0 0 1.11-1a1.86 1.86 0 0 0 .06-1.46l-19.09-52.21a2 2 0 0 0-2.53-1.17l-77.53 28.09l-10 57.07a42 42 0 0 1-3.55 11.06ZM226 170.27L116.35 210H224a2 2 0 0 0 2-2Z"/></svg>
           </div>
-          <div>
-            <h4>Матрас Askona в основании</h4>
-            <p>В раскладные модели можно поставить ортопедическое основание для комфортного сна каждый день</p>
-          </div>
+          <h4>Каталоги тканей в зале</h4>
+          <p>Сравниваете фактуру прямо на диванах</p>
         </div>
 
-        <div class="pillar-card">
-          <div class="pillar-ico" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+        <div class="ben-card">
+          <div class="ben-ico c-sage">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M238 107.37V72a14 14 0 0 0-14-14H32a14 14 0 0 0-14 14v35.37A14 14 0 0 0 10 120v48a14 14 0 0 0 14 14h10v18a6 6 0 0 0 12 0v-18h164v18a6 6 0 0 0 12 0v-18h10a14 14 0 0 0 14-14v-48a14 14 0 0 0-8-12.63M226 72v34h-10a14 14 0 0 0-14 14v18h-68V70h90a2 2 0 0 1 2 2M32 70h90v68H54v-18a14 14 0 0 0-14-14H30V72a2 2 0 0 1 2-2m202 98a2 2 0 0 1-2 2H24a2 2 0 0 1-2-2v-48a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v24a6 6 0 0 0 6 6h160a6 6 0 0 0 6-6v-24a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2Z"/></svg>
           </div>
-          <div>
-            <h4>Срок по договору и установка</h4>
-            <p>Фиксируем сроки заранее, привозим готовый диван и аккуратно собираем у вас дома в Калининграде</p>
+          <h4>Матрас Askona</h4>
+          <p>Ровное основание для сна каждый день</p>
+        </div>
+
+        <div class="ben-card">
+          <div class="ben-ico c-amber">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 26a102 102 0 1 0 102 102A102.12 102.12 0 0 0 128 26m0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90m62-90a6 6 0 0 1-6 6h-56a6 6 0 0 1-6-6V72a6 6 0 0 1 12 0v50h50a6 6 0 0 1 6 6"/></svg>
           </div>
+          <h4>Срок по договору</h4>
+          <p>Дату готовности фиксируем заранее</p>
+        </div>
+
+        <div class="ben-card">
+          <div class="ben-ico c-terra">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m253.57 117.78l-14-35a13.93 13.93 0 0 0-13-8.8H190V64a6 6 0 0 0-6-6H32a14 14 0 0 0-14 14v112a14 14 0 0 0 14 14h18.6a30 30 0 0 0 58.8 0h53.2a30 30 0 0 0 58.8 0H240a14 14 0 0 0 14-14v-64a6 6 0 0 0-.43-2.22M190 86h36.58a2 2 0 0 1 1.86 1.26l10.7 26.74H190ZM30 72a2 2 0 0 1 2-2h146v68H30Zm50 138a18 18 0 1 1 18-18a18 18 0 0 1-18 18m82.6-24h-53.2a30 30 0 0 0-58.8 0H32a2 2 0 0 1-2-2v-34h148v15.48A30.1 30.1 0 0 0 162.6 186m29.4 24a18 18 0 1 1 18-18a18 18 0 0 1-18 18m50-26a2 2 0 0 1-2 2h-18.6a30.05 30.05 0 0 0-29.4-24c-.67 0-1.34 0-2 .07V126h52Z"/></svg>
+          </div>
+          <h4>Доставка и сборка</h4>
+          <p>Привозим и ставим у вас дома в Калининграде</p>
         </div>
       </div>
     </section>
 
-    <!-- БЛОК 4: ТКАНИ -->
+    <!-- ТКАНИ И ОБИВКИ (4 СОЧНЫХ КВАДРАТИКА 1:1) -->
     <section class="sc-section" id="tkani">
       <div class="sc-sec-head">
         <div>
-          <h2 class="sc-sec-title">Ткани</h2>
-          <p class="sc-sec-sub">Каталоги тканей находятся в зале рядом с моделями - оттенок и плотность лучше оценивать руками при живом свете</p>
+          <h2 class="sc-sec-title">Ткани и обивки</h2>
+          <p class="sc-sec-sub">Каталоги обивок находятся в зале рядом с диванами - оттенок и мягкость лучше оценивать руками при живом свете</p>
         </div>
       </div>
 
       <div class="fabrics-grid">
-        <article class="fabric-card">
-          <div class="fabric-photo">
-            <img src="img/y049s.jpg" alt="Образцы мебельных тканей на диване в зале" style="object-position: center 42%;">
-          </div>
-          <div class="fabric-body">
-            <h3>Образцы прямо на диване</h3>
-            <p>Можно приложить ткань к готовой модели в салоне и посмотреть оттенок без искажений экрана</p>
+        <article class="fabric-sq">
+          <img src="img/y049s.jpg" alt="Образцы мебельных тканей прямо на диване" style="object-position: 36% 78%; transform: scale(1.16);">
+          <div class="fabric-cap">
+            <h3>Образцы на диване</h3>
+            <p>Прикладываем веера тканей к готовым моделям в зале</p>
           </div>
         </article>
 
-        <article class="fabric-card">
-          <div class="fabric-photo">
-            <img src="img/g13.jpg" alt="Крупный план мягкого велюра со стёжкой">
-          </div>
-          <div class="fabric-body">
-            <h3>Лёгкая чистка</h3>
-            <p>Обивки с защитным плетением, с которых в быту просто убрать повседневные следы и пятна</p>
+        <article class="fabric-sq">
+          <img src="img/g13.jpg" alt="Крупный план мягкого оливкового велюра со стёжкой">
+          <div class="fabric-cap">
+            <h3>Велюр с лёгкой чисткой</h3>
+            <p>Плотный ворс, с которого просто убрать бытовые следы</p>
           </div>
         </article>
 
-        <article class="fabric-card">
-          <div class="fabric-photo">
-            <img src="img/g21.jpg" alt="Светлая фактурная рогожка и букле">
+        <article class="fabric-sq">
+          <img src="img/g21.jpg" alt="Светлая рельефная рогожка и букле">
+          <div class="fabric-cap">
+            <h3>Рогожка и букле</h3>
+            <p>Спокойные светлые фактуры с мягким плетением</p>
           </div>
-          <div class="fabric-body">
-            <h3>Спокойные и яркие оттенки</h3>
-            <p>Велюр, рогожка и букле - от светлого молочного и серого до глубокого синего и ягодного</p>
+        </article>
+
+        <article class="fabric-sq">
+          <img src="img/g06.jpg" alt="Глубокий синий велюр на диване">
+          <div class="fabric-cap">
+            <h3>Глубокие оттенки</h3>
+            <p>От благородного синего и терракоты до ягодного</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- БЛОК 5: ОТЗЫВЫ -->
-    <section class="sc-section sc-section-surface" id="otzyvy">
+    <!-- ОТЗЫВЫ (4 РЕАЛЬНЫХ ОТЗЫВА НА ТЁПЛОМ ФОНЕ С ЖИВЫМИ ЦВЕТАМИ) -->
+    <section class="sc-section sc-section-warm" id="otzyvy">
       <div class="sc-sec-head">
         <div>
           <h2 class="sc-sec-title">Отзывы</h2>
-          <p class="sc-sec-sub">Что пишут покупатели Sofa Concept в 2ГИС и Яндекс Картах</p>
+          <p class="sc-sec-sub">Реальные отзывы покупателей Sofa Concept из 2ГИС и Яндекс Карт</p>
         </div>
       </div>
 
       <div class="reviews-grid">
         <article class="review-card">
+          <div class="review-top">
+            <span class="review-quote-mark" aria-hidden="true">“</span>
+            <span class="review-src-pill">2ГИС</span>
+          </div>
+          <p class="review-text">Заказали в Sofa Concept 3 дивана, качеством довольны, индивидуально подобраны размеры, привезли, установили, всё отлично! За каждый диван приятный комплимент в виде бутылочки игристого.</p>
           <div class="review-author">
-            <span class="review-ava">Ю</span>
+            <span class="review-ava ava-berry">Ю</span>
             <div>
               <div class="review-name">Юлия</div>
               <div class="review-role">Заказала 3 дивана по размерам</div>
             </div>
           </div>
-          <p class="review-text">Заказали в Sofa Concept 3 дивана, качеством довольны, индивидуально подобраны размеры, привезли, установили, всё отлично! За каждый диван приятный комплимент в виде бутылочки игристого.</p>
-          <div class="review-source">2ГИС</div>
         </article>
 
         <article class="review-card">
+          <div class="review-top">
+            <span class="review-quote-mark" aria-hidden="true">“</span>
+            <span class="review-src-pill">2ГИС</span>
+          </div>
+          <p class="review-text">Год назад покупали диван в этом салоне. Очень благодарны консультанту Вадиму, что посоветовал нам выбрать диван их фирмы. Диван удобный, продуманный и легко очищается. Ну и матрас асконовский в основании дивана, на котором можно спать и спина на нём не болит!</p>
           <div class="review-author">
-            <span class="review-ava">Л</span>
+            <span class="review-ava ava-blue">Л</span>
             <div>
               <div class="review-name">Лиза Иваненко</div>
               <div class="review-role">Диван с матрасом Askona</div>
             </div>
           </div>
-          <p class="review-text">Год назад покупали диван в этом салоне. Очень благодарны консультанту Вадиму, что посоветовал нам выбрать диван их фирмы. Диван удобный, продуманный и легко очищается. Ну и матрас асконовский в основании дивана, на котором можно спать и спина на нём не болит!</p>
-          <div class="review-source">2ГИС</div>
         </article>
 
         <article class="review-card">
+          <div class="review-top">
+            <span class="review-quote-mark" aria-hidden="true">“</span>
+            <span class="review-src-pill">Яндекс Карты</span>
+          </div>
+          <p class="review-text">Качественная мебель. Грамотный продавец. Ежергин Вадим Сергеевич помог в выборе диванов. Рекомендую всем.</p>
           <div class="review-author">
-            <span class="review-ava">И</span>
+            <span class="review-ava ava-sage">И</span>
             <div>
               <div class="review-name">Иван Г.</div>
               <div class="review-role">Покупатель салона</div>
             </div>
           </div>
-          <p class="review-text">Качественная мебель. Грамотный продавец. Ежергин Вадим Сергеевич помог в выборе диванов. Рекомендую всем.</p>
-          <div class="review-source">Яндекс Карты</div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-top">
+            <span class="review-quote-mark" aria-hidden="true">“</span>
+            <span class="review-src-pill">2ГИС / Flamp</span>
+          </div>
+          <p class="review-text">Заказывали мебель, диван и шкаф в Балтийской Галерее, качество на высоте. Рекомендую к посещению.</p>
+          <div class="review-author">
+            <span class="review-ava ava-amber">Е</span>
+            <div>
+              <div class="review-name">Екатерина М.</div>
+              <div class="review-role">Покупатель в Балтийской Галерее</div>
+            </div>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- БЛОК 6: О САЛОНЕ -->
+    <!-- О САЛОНЕ (ЛЮБИМЫЙ ФОРМАТ ИЗ v2 С УЛУЧШЕННЫМ ФОТО, КНОПКОЙ «ЗАПИСАТЬСЯ», БЕЗ НАДПИСИ «ЖДЁМ ВАС...») -->
     <section class="sc-section" id="o-salone">
-      <div class="sc-sec-head">
-        <div>
-          <h2 class="sc-sec-title">О салоне</h2>
-        </div>
-      </div>
+      <div class="salon-banner">
+        <img class="salon-banner-img" src="img/salon_hd.jpg" alt="Салон мягкой мебели SOFA CONCEPT на Нарвской, 112">
+        <div class="salon-banner-scrim"></div>
+        <div class="salon-banner-inner">
+          <div class="salon-main">
+            <div class="salon-addr-tag">Нарвская, 112, 4 этаж мебельного центра</div>
+            <h2>Приходите посидеть на диванах в зале</h2>
+            <p>В салоне можно спокойно сравнить посадку разных моделей, разложить механизм и приложить ткани при настоящем свете. Поможем подобрать диван под ваши размеры без спешки.</p>
+            <button type="button" class="btn-berry" data-open-booking>Записаться</button>
+          </div>
 
-      <div class="about-box">
-        <div class="about-copy">
-          <h3>Приходите посидеть на диванах в зале</h3>
-          <p>В салоне можно спокойно сравнить мягкость посадки разных моделей, разложить механизм и приложить каталоги тканей при настоящем освещении. Поможем подобрать диван под ваши размеры и интерьер без спешки.</p>
-          <div class="about-place">Калининград, ул. Нарвская, 112, 4 этаж, ТЦ Балтийская галерея</div>
-          <button type="button" class="btn-berry" data-open-booking>Записаться на примерку</button>
-        </div>
-        <div class="about-photo">
-          <img src="img/y054.jpg" alt="Зал салона мягкой мебели SOFA CONCEPT на Нарвской, 112">
+          <div class="salon-feats">
+            <div class="salon-feat">
+              <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M238 107.37V72a14 14 0 0 0-14-14H32a14 14 0 0 0-14 14v35.37A14 14 0 0 0 10 120v48a14 14 0 0 0 14 14h10v18a6 6 0 0 0 12 0v-18h164v18a6 6 0 0 0 12 0v-18h10a14 14 0 0 0 14-14v-48a14 14 0 0 0-8-12.63M226 72v34h-10a14 14 0 0 0-14 14v18h-68V70h90a2 2 0 0 1 2 2M32 70h90v68H54v-18a14 14 0 0 0-14-14H30V72a2 2 0 0 1 2-2m202 98a2 2 0 0 1-2 2H24a2 2 0 0 1-2-2v-48a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v24a6 6 0 0 0 6 6h160a6 6 0 0 0 6-6v-24a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2Z"/></svg>
+              <div>
+                <b>Пробуйте посадку вживую</b>
+                <span>На каждой модели можно посидеть</span>
+              </div>
+            </div>
+
+            <div class="salon-feat">
+              <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M26.22 94.41A6 6 0 0 0 26 96v16a38 38 0 0 0 16 31v73a6 6 0 0 0 6 6h160a6 6 0 0 0 6-6v-73a38 38 0 0 0 16-31V96a6 6 0 0 0-.23-1.64l-14.34-50.21A14.07 14.07 0 0 0 202 34H54a14.07 14.07 0 0 0-13.43 10.15Zm25.89-47A2 2 0 0 1 54 46h148a2 2 0 0 1 1.92 1.45L216.05 90H40ZM102 102h52v10a26 26 0 0 1-52 0Zm-64 0h52v10a26 26 0 0 1-38.18 23a6 6 0 0 0-1.65-1A26 26 0 0 1 38 112Zm164 108H54v-61.34a38 38 0 0 0 42-16.21a37.95 37.95 0 0 0 64 0a38 38 0 0 0 42 16.21Zm3.83-76a6 6 0 0 0-1.65 1A26 26 0 0 1 166 112v-10h52v10a26 26 0 0 1-12.17 22"/></svg>
+              <div>
+                <b>Каталоги тканей в зале</b>
+                <span>Смотрите оттенки прямо на моделях</span>
+              </div>
+            </div>
+
+            <div class="salon-feat">
+              <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m253.57 117.78l-14-35a13.93 13.93 0 0 0-13-8.8H190V64a6 6 0 0 0-6-6H32a14 14 0 0 0-14 14v112a14 14 0 0 0 14 14h18.6a30 30 0 0 0 58.8 0h53.2a30 30 0 0 0 58.8 0H240a14 14 0 0 0 14-14v-64a6 6 0 0 0-.43-2.22M190 86h36.58a2 2 0 0 1 1.86 1.26l10.7 26.74H190ZM30 72a2 2 0 0 1 2-2h146v68H30Zm50 138a18 18 0 1 1 18-18a18 18 0 0 1-18 18m82.6-24h-53.2a30 30 0 0 0-58.8 0H32a2 2 0 0 1-2-2v-34h148v15.48A30.1 30.1 0 0 0 162.6 186m29.4 24a18 18 0 1 1 18-18a18 18 0 0 1-18 18m50-26a2 2 0 0 1-2 2h-18.6a30.05 30.05 0 0 0-29.4-24c-.67 0-1.34 0-2 .07V126h52Z"/></svg>
+              <div>
+                <b>Привозим и устанавливаем</b>
+                <span>Доставка и сборка по Калининграду</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- БЛОК 7: КОНТАКТЫ -->
+    <!-- КОНТАКТЫ: ПРОСТАЯ БЕЛАЯ КАРТОЧКА ИЗ v1 + ОКОШКО РАСЧЁТА ПОВЕРХ КАРТЫ -->
     <section class="sc-section sc-section-surface" id="kontakty">
-      <div class="sc-sec-head">
-        <div>
-          <h2 class="sc-sec-title">Контакты</h2>
-          <p class="sc-sec-sub">Напишите размеры комнаты или приезжайте на Нарвскую, 112 - покажем модели в зале и сделаем расчёт</p>
-        </div>
-      </div>
+      <div class="contacts-stage">
+        <div id="salon-map" aria-label="Карта проезда к салону SOFA CONCEPT"></div>
 
-      <div class="contacts-grid">
-        <div class="contacts-panel">
-          <div class="info-tiles">
-            <div class="info-tile">
-              <div class="info-label">Адрес салона</div>
-              <div class="info-val">ул. Нарвская, 112</div>
-              <div class="info-sub">4 этаж, ТЦ Балтийская галерея</div>
-            </div>
-
-            <div class="info-tile">
-              <div class="info-label">Режим работы</div>
-              <div class="info-val">10:00 - 20:00</div>
-              <div class="info-sub">Ежедневно, без выходных</div>
-            </div>
-
-            <div class="info-tile">
-              <div class="info-label">Телефон</div>
-              <div class="info-val"><a href="tel:+79097992765">+7 909 799-27-65</a></div>
-              <div class="info-sub">Звонки и консультации</div>
-            </div>
-
-            <div class="info-tile">
-              <div class="info-label">Telegram</div>
-              <div class="info-val"><a href="https://t.me/vezhergin" target="_blank" rel="noopener">@vezhergin</a></div>
-              <div class="info-sub">Быстрый ответ и расчёт</div>
-            </div>
+        <div class="ct-card-v1">
+          <h2>Контакты</h2>
+          <p class="ct-lead">Покажем модели в зале и образцы тканей</p>
+          <div class="ct-row">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 66a38 38 0 1 0 38 38a38 38 0 0 0-38-38m0 64a26 26 0 1 1 26-26a26 26 0 0 1-26 26m0-112a86.1 86.1 0 0 0-86 86c0 30.91 14.34 63.74 41.47 94.94a252.3 252.3 0 0 0 41.09 38a6 6 0 0 0 6.88 0a252.3 252.3 0 0 0 41.09-38c27.13-31.2 41.47-64 41.47-94.94a86.1 86.1 0 0 0-86-86m0 206.51C113 212.93 54 163.62 54 104a74 74 0 0 1 148 0c0 59.62-59 108.93-74 120.51"/></svg>
+            <div>Калининград, Нарвская, 112<small>4 этаж, ТЦ Балтийская галерея</small></div>
           </div>
-
-          <form class="calc-form-card" id="calcForm">
-            <h3>Расчёт по размерам вашей комнаты</h3>
-            <p>Укажите примерную длину стены и тип мебели - свяжемся в часы работы салона</p>
-            <div class="form-grid">
-              <input class="sc-input" type="text" id="fName" placeholder="Ваше имя" required>
-              <input class="sc-input" type="tel" id="fPhone" placeholder="Телефон" required>
-              <input class="sc-input" type="text" id="fSize" placeholder="Длина стены, например 260 см">
-              <select class="sc-input" id="fType" aria-label="Тип мебели">
-                <option value="Угловой диван">Угловой диван</option>
-                <option value="Прямой диван">Прямой диван</option>
-                <option value="Диван-кровать">Диван-кровать</option>
-                <option value="Кресло или пуф">Кресло или пуф</option>
-              </select>
-            </div>
-            <label class="sc-check">
-              <input type="checkbox" checked required>
-              <span>Согласен на обработку персональных данных</span>
-            </label>
-            <div class="form-actions">
-              <button type="submit" class="btn-berry">Получить расчёт</button>
-              <a class="btn-blue-soft" href="https://t.me/vezhergin" target="_blank" rel="noopener">Написать в Telegram</a>
-            </div>
-            <div class="form-feedback" id="formFeedback">Заявка принята в демо-режиме макета. Для живого расчёта напишите в Telegram @vezhergin или позвоните +7 909 799-27-65.</div>
-          </form>
-        </div>
-
-        <div class="map-shell">
-          <div id="salon-map" aria-label="Карта проезда к салону SOFA CONCEPT"></div>
-          <div class="map-card">
-            <div class="map-card-title">SOFA CONCEPT - салон мягкой мебели</div>
-            <div class="map-card-addr">Калининград, ул. Нарвская, 112, 4 этаж</div>
-            <a class="map-card-link" href="https://2gis.ru/kaliningrad/firm/70000001036653896" target="_blank" rel="noopener">Построить маршрут на карте</a>
+          <div class="ct-row">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128 26a102 102 0 1 0 102 102A102.12 102.12 0 0 0 128 26m0 192a90 90 0 1 1 90-90a90.1 90.1 0 0 1-90 90m62-90a6 6 0 0 1-6 6h-56a6 6 0 0 1-6-6V72a6 6 0 0 1 12 0v50h50a6 6 0 0 1 6 6"/></svg>
+            <div>Каждый день с 10:00 до 20:00</div>
+          </div>
+          <div class="ct-row">
+            <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m221.59 160.3l-47.24-21.17a14 14 0 0 0-13.28 1.22a5 5 0 0 0-.56.42l-24.69 21a1.88 1.88 0 0 1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91 1.91 0 0 1 0-1.68l21.07-25a6 6 0 0 0 .42-.58a14 14 0 0 0 1.12-13.27L95.73 34.49a14 14 0 0 0-14.56-8.38A54.24 54.24 0 0 0 34 80c0 78.3 63.7 142 142 142a54.25 54.25 0 0 0 53.89-47.17a14 14 0 0 0-8.3-14.53M176 210c-71.68 0-130-58.32-130-130a42.23 42.23 0 0 1 36.67-42h.23a2 2 0 0 1 1.84 1.31l21.1 47.11a2 2 0 0 1 0 1.67l-21.11 25.06a5 5 0 0 0-.43.57a14 14 0 0 0-.91 13.73c8.87 18.16 27.17 36.32 45.53 45.19a14 14 0 0 0 13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92 1.92 0 0 1 1.6-.1l47.25 21.17a2 2 0 0 1 1.21 2A42.24 42.24 0 0 1 176 210"/></svg>
+            <div><a href="tel:+79097992765">+7 909 799-27-65</a></div>
+          </div>
+          <div class="ct-btns">
+            <a class="btn-blue" href="https://t.me/vezhergin" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M227.57 27.7a7 7 0 0 0-7.13-1.22L17.78 105.79a12.23 12.23 0 0 0 2.1 23.39L74 139.81V200a14 14 0 0 0 24.08 9.71l26.64-27.63l41.58 36.45a13.9 13.9 0 0 0 9.2 3.49a14.3 14.3 0 0 0 4.36-.69a13.86 13.86 0 0 0 9.34-10.17l40.62-176.59a7 7 0 0 0-2.25-6.87M22.05 117.37a.46.46 0 0 1 0-.32a.5.5 0 0 1 .15-.08l159.71-62.52l-103.3 74l-56.41-11.04Zm67.39 84A2 2 0 0 1 86 200v-51.89l29.69 26Zm88.07 7.08a1.93 1.93 0 0 1-1.34 1.44a2 2 0 0 1-2-.4l-84.53-74.15L215 45.5Z"/></svg>
+              Написать в Telegram
+            </a>
+            <a class="btn-warm" href="https://2gis.ru/kaliningrad/firm/70000001036653896" target="_blank" rel="noopener">Маршрут</a>
           </div>
         </div>
+
+        <form class="calc-window" id="calcForm">
+          <h3>Расчёт по размерам</h3>
+          <p>Укажите длину стены - подготовим варианты и перезвоним в часы работы</p>
+          <div class="calc-fields">
+            <input class="sc-input" type="text" id="fName" placeholder="Ваше имя" required>
+            <input class="sc-input" type="tel" id="fPhone" placeholder="Телефон" required>
+            <input class="sc-input" type="text" id="fSize" placeholder="Длина стены, например 260 см">
+          </div>
+          <label class="sc-check">
+            <input type="checkbox" checked required>
+            <span>Согласен на обработку персональных данных</span>
+          </label>
+          <button type="submit" class="btn-berry">Получить расчёт</button>
+          <div class="form-feedback" id="formFeedback">Заявка принята в демо-режиме макета. Для живого расчёта напишите в Telegram @vezhergin.</div>
+        </form>
       </div>
     </section>
   </main>
@@ -1644,10 +1738,9 @@
       </a>
 
       <nav class="footer-nav" aria-label="Меню в подвале">
-        <a href="#v-zale">В зале</a>
         <a href="#katalog">Каталог</a>
         <a href="#na-zakaz">На заказ</a>
-        <a href="#tkani">Ткани</a>
+        <a href="#tkani">Ткани и обивки</a>
         <a href="#otzyvy">Отзывы</a>
         <a href="#o-salone">О салоне</a>
         <a href="#kontakty">Контакты</a>
@@ -1665,7 +1758,7 @@
     <div class="sc-modal">
       <button type="button" class="sc-modal-close" id="modalClose" aria-label="Закрыть">×</button>
       <div class="modal-product-grid">
-        <div class="modal-product-img" id="modalImgBox">
+        <div class="modal-product-img">
           <img id="modalImg" src="" alt="">
         </div>
         <div class="modal-product-body">
@@ -1676,7 +1769,7 @@
             <li>Обивка: выбор по каталогам тканей в зале на Нарвской, 112</li>
             <li>Основание: возможно оснащение матрасом Askona для сна</li>
           </ul>
-          <div class="form-actions">
+          <div class="modal-actions">
             <button type="button" class="btn-berry" id="modalCalcBtn">Рассчитать под размеры</button>
             <a class="btn-blue-soft" href="https://t.me/vezhergin" target="_blank" rel="noopener">Спросить в Telegram</a>
           </div>
@@ -1685,64 +1778,35 @@
     </div>
   </div>
 
-  <!-- ПЛАВАЮЩАЯ КНОПКА СВЯЗИ -->
-  <div class="fab-wrap">
-    <div class="fab-menu" id="fabMenu">
-      <a class="fab-item" href="https://t.me/vezhergin" target="_blank" rel="noopener">Написать в Telegram</a>
-      <a class="fab-item" href="tel:+79097992765">Позвонить +7 909 799-27-65</a>
-      <a class="fab-item" href="#kontakty">Расчёт по размерам</a>
+  <!-- ПЛАВАЮЩАЯ КНОПКА СВЯЗИ ИЗ v1 В БРУСНИЧНОМ ЦВЕТЕ -->
+  <div class="fb" id="fb">
+    <div class="fb-m">
+      <a href="https://t.me/vezhergin" target="_blank" rel="noopener">
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M227.57 27.7a7 7 0 0 0-7.13-1.22L17.78 105.79a12.23 12.23 0 0 0 2.1 23.39L74 139.81V200a14 14 0 0 0 24.08 9.71l26.64-27.63l41.58 36.45a13.9 13.9 0 0 0 9.2 3.49a14.3 14.3 0 0 0 4.36-.69a13.86 13.86 0 0 0 9.34-10.17l40.62-176.59a7 7 0 0 0-2.25-6.87M22.05 117.37a.46.46 0 0 1 0-.32a.5.5 0 0 1 .15-.08l159.71-62.52l-103.3 74l-56.41-11.04Zm67.39 84A2 2 0 0 1 86 200v-51.89l29.69 26Zm88.07 7.08a1.93 1.93 0 0 1-1.34 1.44a2 2 0 0 1-2-.4l-84.53-74.15L215 45.5Z"/></svg>
+        Написать в Telegram
+      </a>
+      <a href="tel:+79097992765">
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="m221.59 160.3l-47.24-21.17a14 14 0 0 0-13.28 1.22a5 5 0 0 0-.56.42l-24.69 21a1.88 1.88 0 0 1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91 1.91 0 0 1 0-1.68l21.07-25a6 6 0 0 0 .42-.58a14 14 0 0 0 1.12-13.27L95.73 34.49a14 14 0 0 0-14.56-8.38A54.24 54.24 0 0 0 34 80c0 78.3 63.7 142 142 142a54.25 54.25 0 0 0 53.89-47.17a14 14 0 0 0-8.3-14.53M176 210c-71.68 0-130-58.32-130-130a42.23 42.23 0 0 1 36.67-42h.23a2 2 0 0 1 1.84 1.31l21.1 47.11a2 2 0 0 1 0 1.67l-21.11 25.06a5 5 0 0 0-.43.57a14 14 0 0 0-.91 13.73c8.87 18.16 27.17 36.32 45.53 45.19a14 14 0 0 0 13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92 1.92 0 0 1 1.6-.1l47.25 21.17a2 2 0 0 1 1.21 2A42.24 42.24 0 0 1 176 210"/></svg>
+        Позвонить
+      </a>
+      <a href="#kontakty" id="fbCalcLink">
+        <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M233.91 74.79L181.22 22.1a14 14 0 0 0-19.8 0L22.09 161.41a14 14 0 0 0 0 19.8l52.69 52.69a14 14 0 0 0 19.8 0L233.91 94.59a14 14 0 0 0 0-19.8m-8.49 11.31L86.1 225.41a2 2 0 0 1-2.83 0l-52.69-52.68a2 2 0 0 1 0-2.83L64 136.48l27.76 27.76a6 6 0 1 0 8.48-8.48L72.48 128L96 104.48l27.76 27.76a6 6 0 0 0 8.48-8.48L104.48 96L128 72.49l27.76 27.75a6 6 0 0 0 8.48-8.48L136.49 64l33.41-33.41a2 2 0 0 1 2.83 0l52.69 52.68a2 2 0 0 1 0 2.83"/></svg>
+        Расчёт по размерам
+      </a>
     </div>
-    <button type="button" class="fab-btn" id="fabBtn" aria-label="Связаться с салоном">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <button type="button" aria-label="Связаться">
+      <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M229.93 186.58a78 78 0 0 0-61.77-112.16a78 78 0 1 0-142.09 64.16L18.58 164A14 14 0 0 0 36 181.42l25.46-7.49a78 78 0 0 0 26.39 7.63a78 78 0 0 0 106.77 40.37l25.38 7.49A14 14 0 0 0 237.42 212ZM62 161.5a6 6 0 0 0-1.69.24l-27.77 8.17a2 2 0 0 1-2.48-2.48l8.17-27.77a6.05 6.05 0 0 0-.47-4.53a66 66 0 1 1 27.08 27.08a6 6 0 0 0-2.84-.71m155.71 26.16l8.17 27.77a2 2 0 0 1-2.48 2.48l-27.77-8.17a6.06 6.06 0 0 0-4.53.47a66 66 0 0 1-90-28.4a77.92 77.92 0 0 0 71-94.68a66 66 0 0 1 46.07 96a6.05 6.05 0 0 0-.43 4.53Z"/></svg>
     </button>
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const FEATURED = [
-      {
-        id: 'f1',
-        title: 'Угловой диван с оттоманкой, синий',
-        cat: 'uglovye',
-        meta: 'Оттоманка слева или справа, ширина и глубина под вашу комнату',
-        desc: 'Просторный угловой диван для гостиной. Длину угла и глубину сиденья подбираем под вашу комнату, ткань выбираете по каталогам в салоне.',
-        img: 'img/g03.jpg',
-        cover: true
-      },
-      {
-        id: 'f2',
-        title: 'Прямой диван для гостиной, деним',
-        cat: 'pryamye',
-        meta: 'Высокие опоры, мягкие подушки и обивка, которую легко чистить',
-        desc: 'Удобный прямой диван с мягкой спинкой. Под диваном удобно убирать, а оттенок и фактуру ткани можно подобрать под ваши стены.',
-        img: 'img/g02.jpg',
-        cover: true
-      },
-      {
-        id: 'f3',
-        title: 'Модульный диван, молочный',
-        cat: 'uglovye',
-        meta: 'Секции подбираем по размеру комнаты, глубокая мягкая посадка',
-        desc: 'Светлый модульный диван для просторной гостиной. Можно собрать прямой или угловой вариант из нужного числа секций.',
-        img: 'img/g15.jpg',
-        cover: true
-      },
-      {
-        id: 'f4',
-        title: 'Диван-кровать с бортиками, пудровый',
-        cat: 'krovati',
-        meta: 'Днём диван, ночью полноценная кровать с мягкими бортиками',
-        desc: 'Удобный вариант для детской или гостевой комнаты. Остаётся больше свободного места, а спальное место раскладывается за пару секунд.',
-        img: 'img/y006.jpg',
-        cover: true
-      }
-    ];
-
     const CATALOG = [
       {
         id: 'c1',
         title: 'Угловой диван со стёжкой, изумрудный',
         cat: 'uglovye',
+        badge: 'В салоне',
         note: 'Любая сторона угла',
         meta: 'Оттоманка слева или справа, мягкая стёжка на спинке',
         desc: 'Угловой диван с мягкой стёжкой на спинке. Изготавливается под нужные габариты комнаты с выбором стороны оттоманки и ткани.',
@@ -1752,6 +1816,7 @@
         id: 'c2',
         title: 'Угловой диван с ящиком для белья',
         cat: 'uglovye',
+        badge: 'В салоне',
         note: 'С бельевым коробом',
         meta: 'Оттоманка поднимается целиком - внутри просторный короб для белья',
         desc: 'Угловая модель с вместительным коробом под оттоманкой и ровным спальным местом на каждый день.',
@@ -1761,6 +1826,7 @@
         id: 'c3',
         title: 'Прямой диван со стёжкой, серый',
         cat: 'pryamye',
+        badge: 'В салоне',
         note: 'Ножки из дерева',
         meta: 'Три посадочных места, декоративные подушки и износостойкий велюр',
         desc: 'Прямой диван в износостойком велюре графитового оттенка. Можно изменить длину и подобрать удобный механизм раскладывания.',
@@ -1770,33 +1836,17 @@
         id: 'c4',
         title: 'Прямой диван с кантом, бирюзовый',
         cat: 'pryamye',
+        badge: 'В салоне',
         note: 'Раскладной механизм',
         meta: 'Две широкие подушки и ровный кант по краю сиденья',
         desc: 'Прямой диван в глубоком бирюзовом цвете с мягкой посадкой. В салоне можно выбрать любую другую палитру ткани.',
         img: 'img/k_pr_biruza.webp'
       },
       {
-        id: 'c9',
-        title: 'Диван-кровать, серый',
-        cat: 'krovati',
-        note: 'Матрас Askona',
-        meta: 'Для ежедневного сна - в основании может быть матрас Askona',
-        desc: 'Удобный диван-кровать с ровным спальным местом без стыков. Раскладывается легко, подходит для сна каждую ночь.',
-        img: 'img/k_krovat_razl.webp'
-      },
-      {
-        id: 'c11',
-        title: 'Кресло с высокой спинкой, горчичное',
-        cat: 'kresla',
-        note: 'В тон дивану',
-        meta: 'Высокая спинка с боковой поддержкой и деревянные опоры',
-        desc: 'Уютное кресло для чтения и отдыха. Подберём обивку в комплект к дивану или в акцентном оттенке.',
-        img: 'img/k_kreslo_zhelt.webp'
-      },
-      {
         id: 'c5',
         title: 'Прямой диван, коралловый',
         cat: 'pryamye',
+        badge: 'В салоне',
         note: 'Длина под заказ',
         meta: 'Три места и стёжка на спинке - длину подберём под вашу комнату',
         desc: 'Тёплый акцентный диван с мягкой обивкой. Легко вписывается в гостиную, ширина и ткань выбираются индивидуально.',
@@ -1806,15 +1856,38 @@
         id: 'c6',
         title: 'Прямой диван, горчичный',
         cat: 'pryamye',
+        badge: 'Под заказ',
+        isOrder: true,
         note: 'Обивка на выбор',
         meta: 'Ровная посадка без лишних деталей, выбор оттенков в зале',
         desc: 'Спокойный прямой диван для гостиной или кухни-гостиной. Обивку можно подобрать в тон стен или сделать ярким акцентом.',
         img: 'img/k_pr_zhelt.webp'
       },
       {
+        id: 'c9',
+        title: 'Диван-кровать, серый',
+        cat: 'krovati',
+        badge: 'В салоне',
+        note: 'Матрас Askona',
+        meta: 'Для ежедневного сна - в основании может быть матрас Askona',
+        desc: 'Удобный диван-кровать с ровным спальным местом без стыков. Раскладывается легко, подходит для сна каждую ночь.',
+        img: 'img/k_krovat_razl.webp'
+      },
+      {
+        id: 'c11',
+        title: 'Кресло с высокой спинкой, горчичное',
+        cat: 'kresla',
+        badge: 'В салоне',
+        note: 'В тон дивану',
+        meta: 'Высокая спинка с боковой поддержкой и деревянные опоры',
+        desc: 'Уютное кресло для чтения и отдыха. Подберём обивку в комплект к дивану или в акцентном оттенке.',
+        img: 'img/k_kreslo_zhelt.webp'
+      },
+      {
         id: 'c7',
         title: 'Диван с высокими подлокотниками, шоколадный',
         cat: 'pryamye',
+        badge: 'В салоне',
         note: 'Компактный размер',
         meta: 'Раскладывается в ровное спальное место, удобно для небольшой комнаты',
         desc: 'Компактный диван для небольшой комнаты или кабинета. В основании может быть матрас Askona для ежедневного сна.',
@@ -1824,6 +1897,7 @@
         id: 'c8',
         title: 'Прямой диван, изумрудный велюр',
         cat: 'pryamye',
+        badge: 'В салоне',
         note: 'Плотный велюр',
         meta: 'Мягкий плотный велюр и три глубоких посадочных места',
         desc: 'Просторный прямой диван в насыщенном изумрудном велюре. Приятная на ощупь ткань, которая легко чистится в быту.',
@@ -1833,6 +1907,7 @@
         id: 'c10',
         title: 'Кушетка для детской или кухни, бежевая',
         cat: 'krovati',
+        badge: 'В салоне',
         note: 'С ящиком хранения',
         meta: 'Компактная длина, две мягкие подушки и ящик для хранения',
         desc: 'Мягкая кушетка, которая экономит место в комнате. Изготовим в нужной длине и ткани под ваш интерьер.',
@@ -1842,6 +1917,7 @@
         id: 'c12',
         title: 'Банкетка со стёжкой, бирюзовая',
         cat: 'kresla',
+        badge: 'В салоне',
         note: 'Ширина под заказ',
         meta: 'Для прихожей, спальни или в комплект к дивану в той же ткани',
         desc: 'Аккуратная банкетка с мягким сиденьем и устойчивыми ножками. Размер и ткань выбираете по каталогам в зале.',
@@ -1849,12 +1925,10 @@
       }
     ];
 
-    const ALL_ITEMS = [...FEATURED, ...CATALOG];
     let activeCat = 'all';
     let searchQuery = '';
     let showAllCatalog = false;
 
-    const featuredGrid = document.getElementById('featuredGrid');
     const catalogGrid = document.getElementById('catalogGrid');
     const catalogEmpty = document.getElementById('catalogEmpty');
     const catalogMoreWrap = document.getElementById('catalogMoreWrap');
@@ -1864,29 +1938,16 @@
     const searchStatus = document.getElementById('searchStatus');
     const searchStatusText = document.getElementById('searchStatusText');
 
-    function renderFeatured() {
-      featuredGrid.innerHTML = FEATURED.map(item => `
-        <article class="salon-card" data-open-id="${item.id}">
-          <div class="salon-photo"><img src="${item.img}" alt="${item.title}"></div>
-          <div class="salon-body">
-            <h3 class="salon-title">${item.title}</h3>
-            <p class="salon-meta">${item.meta}</p>
-            <button type="button" class="card-more-btn">Подробнее</button>
-          </div>
-        </article>
-      `).join('');
-    }
-
     function renderCatalog() {
       const q = searchQuery.trim().toLowerCase();
-      let list = CATALOG.filter(item => {
+      const list = CATALOG.filter(item => {
         const catOk = activeCat === 'all' || item.cat === activeCat;
         const textOk = !q || (item.title + ' ' + item.meta + ' ' + item.desc + ' ' + item.note).toLowerCase().includes(q);
         return catOk && textOk;
       });
 
       const isFiltered = activeCat !== 'all' || q.length > 0;
-      const visible = (!isFiltered && !showAllCatalog) ? list.slice(0, 6) : list;
+      const visible = (!isFiltered && !showAllCatalog) ? list.slice(0, 8) : list;
 
       if (q) {
         searchStatus.classList.add('show');
@@ -1905,7 +1966,10 @@
       catalogEmpty.style.display = 'none';
       catalogGrid.innerHTML = visible.map(item => `
         <article class="model-card" data-open-id="${item.id}">
-          <div class="model-stage"><img src="${item.img}" alt="${item.title}"></div>
+          <div class="model-stage">
+            <span class="model-badge ${item.isOrder ? 'is-order' : ''}">${item.badge}</span>
+            <img src="${item.img}" alt="${item.title}">
+          </div>
           <div class="model-body">
             <h3 class="model-title">${item.title}</h3>
             <p class="model-meta">${item.meta}</p>
@@ -1917,7 +1981,7 @@
         </article>
       `).join('');
 
-      if (!isFiltered && list.length > 6 && !showAllCatalog) {
+      if (!isFiltered && list.length > 8 && !showAllCatalog) {
         catalogMoreWrap.style.display = 'flex';
         catalogMoreBtn.textContent = 'Показать все ' + list.length + ' моделей';
       } else {
@@ -1949,7 +2013,6 @@
       renderCatalog();
     });
 
-    // Поиск по каталогу
     function applySearch(scrollToCatalog) {
       searchQuery = searchInput.value;
       searchClear.classList.toggle('show', searchQuery.trim().length > 0);
@@ -1979,27 +2042,21 @@
 
     // Модалка модели
     const modal = document.getElementById('productModal');
-    const modalImgBox = document.getElementById('modalImgBox');
     const modalImg = document.getElementById('modalImg');
     const modalTitle = document.getElementById('modalTitle');
     const modalDesc = document.getElementById('modalDesc');
-    let currentModalItem = null;
 
     function openProductModal(id) {
-      const item = ALL_ITEMS.find(x => x.id === id);
+      const item = CATALOG.find(x => x.id === id);
       if (!item) return;
-      currentModalItem = item;
       modalImg.src = item.img;
       modalImg.alt = item.title;
-      modalImgBox.classList.toggle('is-cover', Boolean(item.cover));
       modalTitle.textContent = item.title;
       modalDesc.textContent = item.desc;
       modal.classList.add('open');
     }
 
-    function closeProductModal() {
-      modal.classList.remove('open');
-    }
+    function closeProductModal() { modal.classList.remove('open'); }
 
     document.addEventListener('click', e => {
       const card = e.target.closest('[data-open-id]');
@@ -2016,31 +2073,29 @@
 
     document.getElementById('modalCalcBtn').addEventListener('click', () => {
       closeProductModal();
-      const mapCat = { uglovye: 'Угловой диван', pryamye: 'Прямой диван', krovati: 'Диван-кровать', kresla: 'Кресло или пуф' };
-      if (currentModalItem && mapCat[currentModalItem.cat]) {
-        document.getElementById('fType').value = mapCat[currentModalItem.cat];
-      }
       document.getElementById('kontakty').scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => document.getElementById('fName').focus(), 550);
     });
 
-    // Форма расчёта (только локальный демо-ответ)
     document.getElementById('calcForm').addEventListener('submit', e => {
       e.preventDefault();
       document.getElementById('formFeedback').classList.add('show');
     });
 
-    // Плавающая кнопка связи
-    const fabBtn = document.getElementById('fabBtn');
-    const fabMenu = document.getElementById('fabMenu');
-    fabBtn.addEventListener('click', () => fabMenu.classList.toggle('open'));
+    // Плавающая кнопка связи из v1
+    const fb = document.getElementById('fb');
+    fb.querySelector('button').addEventListener('click', () => fb.classList.toggle('on'));
+    document.getElementById('fbCalcLink').addEventListener('click', () => {
+      fb.classList.remove('on');
+      setTimeout(() => document.getElementById('fName').focus(), 500);
+    });
     document.addEventListener('click', e => {
-      if (!e.target.closest('.fab-wrap')) fabMenu.classList.remove('open');
+      if (!e.target.closest('#fb')) fb.classList.remove('on');
     });
 
     // Карта OSM по координатам 2ГИС
     try {
-      const map = L.map('salon-map', { scrollWheelZoom: false }).setView([54.742418, 20.499344], 16);
+      const map = L.map('salon-map', { scrollWheelZoom: false, zoomControl: false }).setView([54.742418, 20.499344], 16);
       map.attributionControl.setPrefix(false);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
@@ -2048,14 +2103,13 @@
       }).addTo(map);
       const pin = L.divIcon({
         className: '',
-        html: '<div style="width:22px;height:22px;border-radius:50%;background:#B3244D;border:4px solid #FFFFFF;box-shadow:0 4px 14px rgba(179,36,77,0.45);"></div>',
-        iconSize: [22, 22],
-        iconAnchor: [11, 11]
+        html: '<div style="width:24px;height:24px;border-radius:50%;background:#B3244D;border:4px solid #FFFFFF;box-shadow:0 4px 16px rgba(179,36,77,0.5);"></div>',
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
       });
       L.marker([54.742418, 20.499344], { icon: pin }).addTo(map);
     } catch (e) {}
 
-    renderFeatured();
     renderCatalog();
   </script>
 </body>
