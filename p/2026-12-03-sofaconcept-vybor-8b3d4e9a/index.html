@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light only">
+  <title>SOFA CONCEPT (Калининград) - Выбор палитры, шрифта, референсов и главного экрана</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Onest:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Палитра 1: Воздушный фарфор (брусничный акцент + чернильный синий) */
+      --bg: #FAFAFA;
+      --surface: #F2F4F8;
+      --card: #FFFFFF;
+      --text: #1D3557;
+      --muted: #5A6B82;
+      --brand-blue: #1D3557;
+      --brand-berry: #A61C43;
+      --cta-bg: #A61C43;
+      --cta-hover: #8C1537;
+      --cta-text: #FFFFFF;
+      --accent-soft: rgba(166, 28, 67, 0.12);
+      --blue-soft: rgba(29, 53, 87, 0.08);
+      --line: rgba(29, 53, 87, 0.11);
+      --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(242, 244, 248, 0.74));
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --font-display: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --display-weight: 500;
+      --display-track: -0.02em;
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --pad-x: clamp(24px, 3.2vw, 60px);
+      --radius: 24px;
+    }
+
+    /* Палитра 2: Тёплый лён и ягода */
+    body[data-palette="p2"] {
+      --bg: #FAF8F5;
+      --surface: #F1EFEA;
+      --card: #FFFFFF;
+      --text: #1E3E6E;
+      --muted: #5F6D7E;
+      --brand-blue: #1E3E6E;
+      --brand-berry: #9E1B3E;
+      --cta-bg: #9E1B3E;
+      --cta-hover: #831432;
+      --cta-text: #FFFFFF;
+      --accent-soft: rgba(158, 27, 62, 0.12);
+      --blue-soft: rgba(30, 62, 110, 0.08);
+      --line: rgba(30, 62, 110, 0.11);
+      --glass: linear-gradient(135deg, rgba(255, 254, 252, 0.90), rgba(241, 239, 234, 0.78));
+    }
+
+    /* Палитра 3: Балтийский синий (синий ведущий на кнопках + брусника в акцентах) */
+    body[data-palette="p3"] {
+      --bg: #FFFFFF;
+      --surface: #F2F6FB;
+      --card: #FFFFFF;
+      --text: #163156;
+      --muted: #5A6E88;
+      --brand-blue: #1B4980;
+      --brand-berry: #B3244D;
+      --cta-bg: #1B4980;
+      --cta-hover: #143864;
+      --cta-text: #FFFFFF;
+      --accent-soft: rgba(27, 73, 128, 0.13);
+      --blue-soft: rgba(179, 36, 77, 0.09);
+      --line: rgba(22, 49, 86, 0.11);
+      --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.90), rgba(242, 246, 251, 0.76));
+    }
+
+    /* Палитра 4: Скандинавский камень (спокойная сланцево-синяя и мягкая брусника) */
+    body[data-palette="p4"] {
+      --bg: #F7F8FA;
+      --surface: #ECEFF5;
+      --card: #FFFFFF;
+      --text: #24446B;
+      --muted: #607085;
+      --brand-blue: #24446B;
+      --brand-berry: #962848;
+      --cta-bg: #962848;
+      --cta-hover: #7D1F3B;
+      --cta-text: #FFFFFF;
+      --accent-soft: rgba(150, 40, 72, 0.12);
+      --blue-soft: rgba(36, 68, 107, 0.08);
+      --line: rgba(36, 68, 107, 0.11);
+      --glass: linear-gradient(135deg, rgba(252, 253, 255, 0.88), rgba(236, 239, 245, 0.76));
+    }
+
+    /* Палитра 5: Вывеска 1:1 (точные HEX с вывески на Нарвской, 112) */
+    body[data-palette="p5"] {
+      --bg: #FFFFFF;
+      --surface: #F4F5F7;
+      --card: #FFFFFF;
+      --text: #1E365E;
+      --muted: #5E6878;
+      --brand-blue: #1E365E;
+      --brand-berry: #BA1E4E;
+      --cta-bg: #BA1E4E;
+      --cta-hover: #9C1640;
+      --cta-text: #FFFFFF;
+      --accent-soft: rgba(186, 30, 78, 0.12);
+      --blue-soft: rgba(30, 54, 94, 0.08);
+      --line: rgba(30, 54, 94, 0.11);
+      --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.90), rgba(244, 245, 247, 0.78));
+    }
+
+    /* 5 шрифтов заголовков */
+    body[data-font="onest"]    { --font-display: 'Onest', sans-serif; --display-weight: 500; --display-track: -0.02em; }
+    body[data-font="manrope"]  { --font-display: 'Manrope', sans-serif; --display-weight: 600; --display-track: -0.025em; }
+    body[data-font="tenor"]    { --font-display: 'Tenor Sans', sans-serif; --display-weight: 400; --display-track: -0.015em; }
+    body[data-font="lora"]     { --font-display: 'Lora', Georgia, serif; --display-weight: 500; --display-track: -0.01em; }
+    body[data-font="playfair"] { --font-display: 'Playfair Display', Georgia, serif; --display-weight: 500; --display-track: -0.01em; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: light only; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      transition: background 0.55s var(--ease), color 0.55s var(--ease);
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* === СЛУЖЕБНАЯ ПАНЕЛЬ ВЫБОРА ДЛЯ РОБЕРТА === */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(22, 36, 62, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F4F7FB;
+      padding: 12px var(--pad-x);
+      font-family: 'Inter', sans-serif;
+    }
+    .studio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 8px;
+    }
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .studio-brand-mark {
+      width: 30px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+    .studio-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #C7D4E8;
+    }
+    .copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+
+    .studio-controls {
+      display: grid;
+      grid-template-columns: 1.65fr 1.35fr 1fr;
+      gap: 8px;
+    }
+    .ctrl-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .ctrl-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #9FB5D4;
+      margin-right: 2px;
+    }
+    .pill {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: #E3ECF8;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease);
+    }
+    .pill:hover { background: rgba(255, 255, 255, 0.12); }
+    .pill.active {
+      background: #FFFFFF;
+      color: #16243E;
+      border-color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* === СЕКЦИИ ВИТРИНЫ === */
+    .stage-wrap {
+      padding: clamp(32px, 3.6vw, 56px) var(--pad-x);
+    }
+    .stage-wrap + .stage-wrap {
+      border-top: 1px solid var(--line);
+    }
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: clamp(22px, 2.5vw, 34px);
+    }
+    .stage-head h2 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-track);
+      font-size: clamp(28px, 2.5vw, 40px);
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .stage-head p {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 720px;
+      margin-top: 6px;
+    }
+
+    /* === ЖИВОЙ НАБРОСОК МАКЕТА === */
+    .mock-frame {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(22, 36, 62, 0.07);
+      transition: background 0.55s var(--ease);
+    }
+
+    /* Чистая однострочная шапка без перегруза */
+    .mock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px clamp(24px, 3vw, 48px);
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+    }
+    .mock-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .mock-logo svg {
+      width: 54px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .logo-berry-fill {
+      fill: var(--brand-berry);
+      transition: fill 0.5s var(--ease);
+    }
+    .mock-logo-words {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    .mock-logo-main {
+      font-family: 'Manrope', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+    .mock-logo-sofa {
+      color: var(--brand-blue);
+      transition: color 0.5s var(--ease);
+    }
+    .mock-logo-concept {
+      color: #777C84;
+      font-weight: 500;
+    }
+    .mock-logo-sub {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--brand-blue);
+      margin-top: 3px;
+      opacity: 0.85;
+    }
+
+    .mock-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2vw, 32px);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .mock-nav span {
+      cursor: pointer;
+      opacity: 0.86;
+      transition: opacity 0.45s var(--ease), color 0.45s var(--ease);
+    }
+    .mock-nav span:hover {
+      opacity: 1;
+      color: var(--brand-berry);
+    }
+
+    .mock-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .mock-phone-wrap {
+      text-align: right;
+      line-height: 1.25;
+    }
+    .mock-phone {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: lining-nums;
+    }
+    .mock-addr {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .mock-tg {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--brand-blue);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.55s var(--ease), background 0.5s var(--ease), color 0.5s var(--ease);
+    }
+    .mock-tg:hover {
+      transform: translateY(-2px);
+      background: var(--brand-blue);
+      color: #FFFFFF;
+    }
+
+    /* Переключение Героя А / Б */
+    body[data-hero="a"] .hero-variant-b { display: none; }
+    body[data-hero="b"] .hero-variant-a { display: none; }
+
+    /* ГЕРОЙ А: Панорама со стеклянной карточкой */
+    .hero-a {
+      position: relative;
+      height: clamp(540px, 68vh, 660px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: clamp(28px, 4vw, 56px);
+    }
+    .hero-a-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+    }
+    .hero-a-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(250, 250, 250, 0.34) 0%, rgba(250, 250, 250, 0.08) 55%, rgba(29, 53, 87, 0.04) 100%);
+    }
+    .hero-glass {
+      position: relative;
+      z-index: 2;
+      max-width: 590px;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      padding: clamp(32px, 3.6vw, 48px);
+      box-shadow: 0 22px 54px rgba(22, 36, 62, 0.10);
+    }
+    .hero-glass h1 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-track);
+      font-size: clamp(34px, 3.2vw, 50px);
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .hero-glass p {
+      font-size: clamp(16px, 1.25vw, 19px);
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 490px;
+    }
+
+    /* ГЕРОЙ Б: Светлая витрина с максимумом воздуха (Bolia + Unika) */
+    .hero-b {
+      background: var(--bg);
+      padding: clamp(32px, 3.6vw, 52px) clamp(24px, 3.2vw, 52px) clamp(28px, 3vw, 44px);
+    }
+    .hero-b-top {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: clamp(24px, 4vw, 64px);
+      align-items: end;
+      margin-bottom: clamp(24px, 2.8vw, 38px);
+    }
+    .hero-b-top h1 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-track);
+      font-size: clamp(38px, 3.8vw, 58px);
+      line-height: 1.07;
+      color: var(--text);
+    }
+    .hero-b-right p {
+      font-size: clamp(16px, 1.3vw, 19px);
+      color: var(--muted);
+      line-height: 1.58;
+      margin-bottom: 24px;
+      max-width: 500px;
+    }
+    .hero-b-frame {
+      border-radius: 26px;
+      overflow: hidden;
+      height: clamp(380px, 50vh, 500px);
+      border: 1px solid var(--line);
+    }
+    .hero-b-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 58%;
+    }
+
+    /* Кнопки - без стрелок, мягкий подъём 2px */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cta-bg);
+      color: var(--cta-text);
+      border: none;
+      border-radius: 999px;
+      padding: 15px 30px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.55s var(--ease), transform 0.55s var(--ease), box-shadow 0.55s var(--ease);
+    }
+    .btn-primary:hover {
+      background: var(--cta-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(29, 53, 87, 0.16);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card);
+      color: var(--brand-blue);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 15px 28px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.55s var(--ease), transform 0.55s var(--ease), border-color 0.55s var(--ease);
+    }
+    .btn-secondary:hover {
+      background: var(--surface);
+      border-color: var(--brand-blue);
+      transform: translateY(-2px);
+    }
+
+    .hero-note {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 20px;
+      padding: 12px clamp(24px, 3.2vw, 52px);
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* === БЛОК НОВОГО ВИДА: КАТАЛОГ С ВОЗДУХОМ (3 В РЯД ВМЕСТО 5 В КУЧЕ) === */
+    .catalog-preview {
+      padding: clamp(56px, 6vw, 88px) clamp(24px, 3.2vw, 52px);
+      background: var(--bg);
+    }
+    .cat-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 32px;
+      margin-bottom: clamp(32px, 3.5vw, 48px);
+    }
+    .cat-header h2 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-track);
+      font-size: clamp(34px, 3.2vw, 48px);
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .cat-sub {
+      font-size: clamp(16px, 1.3vw, 19px);
+      color: var(--muted);
+      margin-top: 10px;
+      max-width: 620px;
+    }
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .cat-tab {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .cat-tab:hover {
+      border-color: var(--brand-blue);
+      transform: translateY(-2px);
+    }
+    .cat-tab.active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #FFFFFF;
+    }
+
+    .sofa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(22px, 2.4vw, 34px);
+    }
+    .sofa-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), border-color 0.5s var(--ease);
+    }
+    .sofa-card.hidden { display: none; }
+    .sofa-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px rgba(22, 36, 62, 0.08);
+      border-color: rgba(29, 53, 87, 0.22);
+    }
+    .sofa-stage {
+      background: var(--surface);
+      aspect-ratio: 4 / 3;
+      padding: 28px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background 0.5s var(--ease);
+    }
+    .sofa-stage img {
+      max-width: 92%;
+      max-height: 86%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 20px rgba(22, 36, 62, 0.12));
+      transition: transform 0.65s var(--ease);
+    }
+    .sofa-card:hover .sofa-stage img {
+      transform: scale(1.03);
+    }
+    .sofa-status {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--brand-berry);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .sofa-body {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .sofa-title {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 21px;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .sofa-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.52;
+      flex: 1;
+    }
+    .sofa-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      margin-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+    .sofa-note {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brand-blue);
+    }
+    .sofa-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cta-text);
+      background: var(--cta-bg);
+      padding: 9px 18px;
+      border-radius: 999px;
+      transition: background 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .sofa-card:hover .sofa-btn {
+      background: var(--cta-hover);
+    }
+
+    /* === СЕКЦИЯ 2: ПИПЕТКА С ВЫВЕСКИ И 5 ПАЛИТР === */
+    .pipette-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    .sign-thumb {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 7;
+      background: #E8EAEF;
+    }
+    .sign-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .pipette-info h3 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .pipette-info p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .pipette-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pipette-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px 6px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .pipette-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+    }
+
+    .palettes-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .pal-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.55s var(--ease), border-color 0.45s var(--ease), box-shadow 0.55s var(--ease);
+    }
+    .pal-card:hover { transform: translateY(-2px); }
+    .pal-card.active {
+      border-color: var(--brand-berry);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .swatches-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .sw-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sw-sq {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid rgba(29, 53, 87, 0.12);
+    }
+    .sw-code {
+      font-size: 10px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .pal-title {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 19px;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .pal-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* === СЕКЦИЯ 3: ЛИСТ 5 ШРИФТОВ === */
+    .fonts-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .font-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 22px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.55s var(--ease), border-color 0.45s var(--ease), background 0.45s var(--ease);
+    }
+    .font-card:hover { transform: translateY(-2px); background: var(--card); }
+    .font-card.active {
+      background: var(--card);
+      border-color: var(--brand-berry);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .font-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-berry);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .font-sample {
+      font-size: clamp(22px, 1.85vw, 28px);
+      line-height: 1.18;
+      font-variant-numeric: lining-nums;
+      color: var(--text);
+    }
+    .font-check {
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      line-height: 1.45;
+    }
+
+    /* === СЕКЦИЯ 4: ОРИЕНТИР КЛИЕНТА + 3 СВЕЖИХ РЕФЕРЕНСА === */
+    .ref-client-box {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      background: var(--surface);
+      border: 1.5px solid var(--brand-blue);
+      border-radius: 26px;
+      padding: 24px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    .ref-client-img {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+    .ref-client-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .ref-client-text h3 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 26px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .ref-client-text p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.58;
+      margin-bottom: 14px;
+    }
+
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(18px, 2vw, 28px);
+    }
+    .ref-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(22, 36, 62, 0.05);
+      transition: transform 0.55s var(--ease);
+    }
+    .ref-card:hover { transform: translateY(-2px); }
+    .ref-shot {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .ref-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .ref-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .ref-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ref-body h3 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 23px;
+      color: var(--text);
+    }
+    .ref-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--brand-blue);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: background 0.45s var(--ease), color 0.45s var(--ease);
+    }
+    .ref-link:hover {
+      background: var(--brand-blue);
+      color: #FFFFFF;
+    }
+    .ref-body p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1200px) {
+      .studio-controls { grid-template-columns: 1fr; }
+      .palettes-grid, .fonts-grid { grid-template-columns: repeat(2, 1fr); }
+      .sofa-grid, .refs-grid { grid-template-columns: repeat(2, 1fr); }
+      .pipette-banner, .ref-client-box { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body data-palette="p1" data-font="onest" data-hero="a">
+
+  <!-- ПАНЕЛЬ ВЫБОРА ДЛЯ РОБЕРТА -->
+  <header class="studio-bar">
+    <div class="studio-top">
+      <div class="studio-brand">
+        <svg class="studio-brand-mark" viewBox="0 0 132 88" aria-hidden="true">
+          <path d="M9 82L18 32C22 14 36 6 58 6H122L113 56C109 74 95 82 73 82H9Z" fill="#FFFFFF" stroke="#8C939E" stroke-width="2.4"/>
+          <path d="M40 50L44 28C46 21 52 18 61 18H93L89 40C87 47 81 50 72 50H40Z" fill="#BA1E4E"/>
+          <path d="M100 18L92 49C89 57 82 61 72 61H40" fill="none" stroke="#8C939E" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M51 35H86" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M53 35C46 35 43 40 43 47V58C43 68 49 73 61 73H82" fill="none" stroke="#8C939E" stroke-width="4.4" stroke-linecap="round"/>
+        </svg>
+        <span>SOFA CONCEPT v3 (Калининград) - Выбор палитры (брусничный + синий), шрифта, референсов и главного экрана</span>
+      </div>
+      <div class="studio-status">
+        <span id="selection-text">Палитра 1 (Воздушный фарфор) + Onest + Герой А</span>
+        <button class="copy-btn" type="button" id="copy-choice">Скопировать выбор</button>
+      </div>
+    </div>
+    <div class="studio-controls">
+      <div class="ctrl-box">
+        <span class="ctrl-label">Палитра</span>
+        <button class="pill active" type="button" data-set-palette="p1">1. Фарфор</button>
+        <button class="pill" type="button" data-set-palette="p2">2. Тёплый лён</button>
+        <button class="pill" type="button" data-set-palette="p3">3. Синий ведущий</button>
+        <button class="pill" type="button" data-set-palette="p4">4. Камень</button>
+        <button class="pill" type="button" data-set-palette="p5">5. Вывеска 1:1</button>
+      </div>
+      <div class="ctrl-box">
+        <span class="ctrl-label">Шрифт</span>
+        <button class="pill active" type="button" data-set-font="onest">1. Onest</button>
+        <button class="pill" type="button" data-set-font="manrope">2. Manrope</button>
+        <button class="pill" type="button" data-set-font="tenor">3. Tenor Sans</button>
+        <button class="pill" type="button" data-set-font="lora">4. Lora</button>
+        <button class="pill" type="button" data-set-font="playfair">5. Playfair</button>
+      </div>
+      <div class="ctrl-box">
+        <span class="ctrl-label">Герой</span>
+        <button class="pill active" type="button" data-set-hero="a">А. Панорама со стеклом</button>
+        <button class="pill" type="button" data-set-hero="b">Б. Воздушная витрина</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- СЕКЦИЯ 1: ЖИВОЙ НАБРОСОК ГЛАВНОГО ЭКРАНА И НОВОГО КАТАЛОГА -->
+  <section class="stage-wrap">
+    <div class="stage-head">
+      <div>
+        <h2>Живой набросок: однострочная шапка, главный экран и просторный каталог</h2>
+        <p>Убрали перегруз из v2 (три полосы шапки, два спорящих баннера и чёрную коробку) - оставили чистый воздух, фирменный синий в каркасе и брусничный акцент с вывески</p>
+      </div>
+    </div>
+
+    <div class="mock-frame">
+      <!-- Чистая шапка в одну строку -->
+      <div class="mock-header">
+        <div class="mock-logo">
+          <svg viewBox="0 0 132 88" aria-hidden="true">
+            <path d="M9 82L18 32C22 14 36 6 58 6H122L113 56C109 74 95 82 73 82H9Z" fill="#FFFFFF" stroke="#7A7F86" stroke-width="2.4"/>
+            <path class="logo-berry-fill" d="M40 50L44 28C46 21 52 18 61 18H93L89 40C87 47 81 50 72 50H40Z"/>
+            <path d="M100 18L92 49C89 57 82 61 72 61H40" fill="none" stroke="#7A7F86" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M51 35H86" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M53 35C46 35 43 40 43 47V58C43 68 49 73 61 73H82" fill="none" stroke="#7A7F86" stroke-width="4.4" stroke-linecap="round"/>
+          </svg>
+          <div class="mock-logo-words">
+            <span class="mock-logo-main"><span class="mock-logo-sofa">SOFA</span> <span class="mock-logo-concept">CONCEPT</span></span>
+            <span class="mock-logo-sub">салон мягкой мебели</span>
+          </div>
+        </div>
+
+        <nav class="mock-nav" aria-label="Меню салона">
+          <span>Каталог</span>
+          <span>На заказ</span>
+          <span>Ткани</span>
+          <span>О салоне</span>
+          <span>Отзывы</span>
+          <span>Контакты</span>
+        </nav>
+
+        <div class="mock-right">
+          <div class="mock-phone-wrap">
+            <span class="mock-phone">+7 909 799-27-65</span>
+            <span class="mock-addr">Нарвская, 112, Калининград</span>
+          </div>
+          <span class="mock-tg" aria-label="Telegram">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5 2 12.5l7 1.5M21 5l-2.5 15L9 14m12-9-12 9m0 0v5.5l3.2-3.2"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- ВАРИАНТ А: Панорама со стеклянной карточкой -->
+      <div class="hero-a hero-variant-a">
+        <img class="hero-a-img" src="img/hero.jpg" alt="Светлая гостиная с угловым диваном на заказ">
+        <div class="hero-a-veil"></div>
+        <div class="hero-glass">
+          <h1>Диваны под размеры вашей комнаты</h1>
+          <p>Изготовим мягкую мебель с нужной шириной, глубиной и обивкой. Примерьте посадку и выберите ткань вживую в салоне на Нарвской, 112</p>
+          <div class="hero-actions">
+            <button class="btn-primary" type="button">Смотреть каталог</button>
+            <button class="btn-secondary" type="button">Рассчитать по размерам</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-note hero-variant-a">
+        <span>Вариант А: панорамный светлый интерьер во всю ширину + матовая стеклянная карточка слева</span>
+        <span>Без чёрных полос, без спорящих баннеров и без лишних плашек</span>
+      </div>
+
+      <!-- ВАРИАНТ Б: Воздушная светлая витрина (Bolia + Unika) -->
+      <div class="hero-b hero-variant-b">
+        <div class="hero-b-top">
+          <h1>Диваны под размеры вашей комнаты</h1>
+          <div class="hero-b-right">
+            <p>Подберём ширину, глубину посадки, механизм и ткань под ваш интерьер. Все базовые модели можно опробовать в салоне на Нарвской, 112</p>
+            <div class="hero-actions">
+              <button class="btn-primary" type="button">Смотреть каталог</button>
+              <button class="btn-secondary" type="button">Рассчитать по размерам</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero-b-frame">
+          <img src="img/hero_stock2.jpg" alt="Светлый диван с голубыми подушками в современном интерьере">
+        </div>
+      </div>
+      <div class="hero-note hero-variant-b">
+        <span>Вариант Б: максимум свободного воздуха сверху + крупная скруглённая панорама дивана с голубыми акцентами ниже</span>
+        <span>Чистая журнальная подача в духе Bolia и Unika</span>
+      </div>
+
+      <!-- БЛОК НОВОГО ВИДА: КАТАЛОГ С ВОЗДУХОМ (3 КАРТОЧКИ В РЯД, ЖИВОЙ ФИЛЬТР) -->
+      <div class="catalog-preview">
+        <div class="cat-header">
+          <div>
+            <h2>Каталог</h2>
+            <p class="cat-sub">Любую модель из зала повторим в нужной длине, ткани и со спальным местом на каждый день</p>
+          </div>
+          <div class="cat-tabs" id="catTabs">
+            <button class="cat-tab active" type="button" data-cat="all">Все модели</button>
+            <button class="cat-tab" type="button" data-cat="uglovye">Угловые</button>
+            <button class="cat-tab" type="button" data-cat="pryamye">Прямые</button>
+            <button class="cat-tab" type="button" data-cat="kresla">Кресла и пуфы</button>
+          </div>
+        </div>
+
+        <div class="sofa-grid" id="sofaGrid">
+          <article class="sofa-card" data-cat="uglovye">
+            <div class="sofa-stage">
+              <span class="sofa-status">В салоне</span>
+              <img src="img/k_ugl_zel2.webp" alt="Угловой диван со стёжкой">
+            </div>
+            <div class="sofa-body">
+              <h3 class="sofa-title">Угловой диван со стёжкой</h3>
+              <p class="sofa-desc">Оттоманка слева или справа, мягкая стёжка на спинке и подбор габаритов под комнату</p>
+              <div class="sofa-foot">
+                <span class="sofa-note">Любой размер и ткань</span>
+                <span class="sofa-btn">Подробнее</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sofa-card" data-cat="pryamye">
+            <div class="sofa-stage">
+              <span class="sofa-status">В салоне</span>
+              <img src="img/k_pr_seryi.webp" alt="Прямой диван на деревянных опорах">
+            </div>
+            <div class="sofa-body">
+              <h3 class="sofa-title">Прямой диван со стёжкой</h3>
+              <p class="sofa-desc">Три просторных посадочных места, износостойкий велюр и опоры из натурального дерева</p>
+              <div class="sofa-foot">
+                <span class="sofa-note">Раскладной механизм</span>
+                <span class="sofa-btn">Подробнее</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sofa-card" data-cat="uglovye">
+            <div class="sofa-stage">
+              <span class="sofa-status">С ящиком</span>
+              <img src="img/k_ugl_yaschik.webp" alt="Угловой диван с коробом для белья">
+            </div>
+            <div class="sofa-body">
+              <h3 class="sofa-title">Угловой диван с коробом</h3>
+              <p class="sofa-desc">Оттоманка поднимается целиком, внутри просторный бельевой короб и ровное спальное место</p>
+              <div class="sofa-foot">
+                <span class="sofa-note">Для сна каждый день</span>
+                <span class="sofa-btn">Подробнее</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sofa-card" data-cat="pryamye">
+            <div class="sofa-stage">
+              <span class="sofa-status">В салоне</span>
+              <img src="img/k_pr_biruza.webp" alt="Прямой диван с кантом бирюзовый">
+            </div>
+            <div class="sofa-body">
+              <h3 class="sofa-title">Прямой диван с кантом</h3>
+              <p class="sofa-desc">Две глубокие подушки, аккуратный кант по краю сиденья и мягкая посадка для отдыха</p>
+              <div class="sofa-foot">
+                <span class="sofa-note">Сотни оттенков ткани</span>
+                <span class="sofa-btn">Подробнее</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sofa-card" data-cat="kresla">
+            <div class="sofa-stage">
+              <span class="sofa-status">На заказ</span>
+              <img src="img/k_kreslo_zhelt.webp" alt="Кресло с высокой спинкой">
+            </div>
+            <div class="sofa-body">
+              <h3 class="sofa-title">Кресло с высокой спинкой</h3>
+              <p class="sofa-desc">Глубокая посадка с боковой поддержкой для зоны чтения или в пару к дивану гостиной</p>
+              <div class="sofa-foot">
+                <span class="sofa-note">В тон дивану или акцентом</span>
+                <span class="sofa-btn">Подробнее</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="sofa-card" data-cat="kresla">
+            <div class="sofa-stage">
+              <span class="sofa-status">В салоне</span>
+              <img src="img/k_banketka.webp" alt="Мягкая банкетка на заказ">
+            </div>
+            <div class="sofa-body">
+              <h3 class="sofa-title">Мягкая банкетка для прихожей</h3>
+              <p class="sofa-desc">Компактная форма под ширину коридора или спальни с обивкой, которую легко чистить</p>
+              <div class="sofa-foot">
+                <span class="sofa-note">Ширина под заказ</span>
+                <span class="sofa-btn">Подробнее</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 2: ПИПЕТКА С ВЫВЕСКИ И 5 ПАЛИТР -->
+  <section class="stage-wrap">
+    <div class="stage-head">
+      <div>
+        <h2>5 палитр по вывеске салона (брусничный + синий)</h2>
+        <p>Чтобы два фирменных цвета не превратили сайт в светофор, 80% экрана занимает светлый воздух, синий держит текст и каркас, а брусничный работает точным акцентом (либо наоборот в Палитре 3)</p>
+      </div>
+    </div>
+
+    <div class="pipette-banner">
+      <div class="sign-thumb">
+        <img src="img/sign_gis23.jpg" alt="Вывеска SOFA CONCEPT в салоне на Нарвской 112">
+      </div>
+      <div class="sign-thumb">
+        <img src="img/sign_y065.jpg" alt="Подсвеченная вывеска SOFA CONCEPT крупным планом">
+      </div>
+      <div class="pipette-info">
+        <h3>Пипетка с реальных вывесок SOFA CONCEPT</h3>
+        <p>На вывеске в Балтийской Галерее знак-подушка выполнен в насыщенном брусничном, слово SOFA и подпись - в глубоком синем, а слово CONCEPT - в спокойном сером на белом фоне</p>
+        <div class="pipette-chips">
+          <span class="pipette-chip"><span class="pipette-dot" style="background:#1E365E;"></span>Синий SOFA #1E365E</span>
+          <span class="pipette-chip"><span class="pipette-dot" style="background:#BA1E4E;"></span>Брусничный #BA1E4E</span>
+          <span class="pipette-chip"><span class="pipette-dot" style="background:#7A7F86;"></span>Серый CONCEPT #7A7F86</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="palettes-grid">
+      <div class="pal-card active" data-set-palette="p1">
+        <div class="swatches-4">
+          <div class="sw-item"><div class="sw-sq" style="background:#FAFAFA;"></div><span class="sw-code">#FAFAFA</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#F2F4F8;"></div><span class="sw-code">#F2F4F8</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#1D3557;"></div><span class="sw-code">#1D3557</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#A61C43;"></div><span class="sw-code">#A61C43</span></div>
+        </div>
+        <div class="pal-title">1. Воздушный фарфор</div>
+        <p class="pal-desc">Чистый светлый фон, благородный чернильно-синий каркас и сочный брусничный акцент на кнопках</p>
+      </div>
+
+      <div class="pal-card" data-set-palette="p2">
+        <div class="swatches-4">
+          <div class="sw-item"><div class="sw-sq" style="background:#FAF8F5;"></div><span class="sw-code">#FAF8F5</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#F1EFEA;"></div><span class="sw-code">#F1EFEA</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#1E3E6E;"></div><span class="sw-code">#1E3E6E</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#9E1B3E;"></div><span class="sw-code">#9E1B3E</span></div>
+        </div>
+        <div class="pal-title">2. Тёплый лён и ягода</div>
+        <p class="pal-desc">Уютный молочно-льняной фон под мягкую мебель, глубокий кобальт и спелая брусника</p>
+      </div>
+
+      <div class="pal-card" data-set-palette="p3">
+        <div class="swatches-4">
+          <div class="sw-item"><div class="sw-sq" style="background:#FFFFFF;"></div><span class="sw-code">#FFFFFF</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#F2F6FB;"></div><span class="sw-code">#F2F6FB</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#1B4980;"></div><span class="sw-code">#1B4980</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#B3244D;"></div><span class="sw-code">#B3244D</span></div>
+        </div>
+        <div class="pal-title">3. Балтийский синий</div>
+        <p class="pal-desc">Главный акцент на кнопках - фирменный синий, а брусничный работает деликатной деталью</p>
+      </div>
+
+      <div class="pal-card" data-set-palette="p4">
+        <div class="swatches-4">
+          <div class="sw-item"><div class="sw-sq" style="background:#F7F8FA;"></div><span class="sw-code">#F7F8FA</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#ECEFF5;"></div><span class="sw-code">#ECEFF5</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#24446B;"></div><span class="sw-code">#24446B</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#962848;"></div><span class="sw-code">#962848</span></div>
+        </div>
+        <div class="pal-title">4. Скандинавский камень</div>
+        <p class="pal-desc">Спокойная архитектурная подача: приглушённый серо-синий и сдержанная брусника без крика</p>
+      </div>
+
+      <div class="pal-card" data-set-palette="p5">
+        <div class="swatches-4">
+          <div class="sw-item"><div class="sw-sq" style="background:#FFFFFF;"></div><span class="sw-code">#FFFFFF</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#F4F5F7;"></div><span class="sw-code">#F4F5F7</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#1E365E;"></div><span class="sw-code">#1E365E</span></div>
+          <div class="sw-item"><div class="sw-sq" style="background:#BA1E4E;"></div><span class="sw-code">#BA1E4E</span></div>
+        </div>
+        <div class="pal-title">5. Вывеска 1:1</div>
+        <p class="pal-desc">Точное попадание в вывеску салона: чистый белый лист, синий #1E365E и яркая брусника #BA1E4E</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 3: ЛИСТ 5 ШРИФТОВ НА ВЫБРАННОЙ ПАЛИТРЕ -->
+  <section class="stage-wrap">
+    <div class="stage-head">
+      <div>
+        <h2>5 шрифтов для заголовков на выбранной палитре</h2>
+        <p>Кликните по любой карточке - шрифт сразу применится ко всему живому наброску сверху</p>
+      </div>
+    </div>
+
+    <div class="fonts-grid">
+      <div class="font-card active" data-set-font="onest">
+        <span class="font-name">1. Onest</span>
+        <div class="font-sample" style="font-family:'Onest',sans-serif;font-weight:500;letter-spacing:-0.02em;">Диваны под размеры вашей комнаты</div>
+        <div class="font-check">Каталог, Услуги, На заказ. Подберём ткань и посадку. 10:00 - 20:00, Нарвская, 112</div>
+      </div>
+
+      <div class="font-card" data-set-font="manrope">
+        <span class="font-name">2. Manrope</span>
+        <div class="font-sample" style="font-family:'Manrope',sans-serif;font-weight:600;letter-spacing:-0.025em;">Диваны под размеры вашей комнаты</div>
+        <div class="font-check">Каталог, Услуги, На заказ. Подберём ткань и посадку. 10:00 - 20:00, Нарвская, 112</div>
+      </div>
+
+      <div class="font-card" data-set-font="tenor">
+        <span class="font-name">3. Tenor Sans</span>
+        <div class="font-sample" style="font-family:'Tenor Sans',sans-serif;font-weight:400;letter-spacing:-0.015em;">Диваны под размеры вашей комнаты</div>
+        <div class="font-check">Каталог, Услуги, На заказ. Подберём ткань и посадку. 10:00 - 20:00, Нарвская, 112</div>
+      </div>
+
+      <div class="font-card" data-set-font="lora">
+        <span class="font-name">4. Lora</span>
+        <div class="font-sample" style="font-family:'Lora',Georgia,serif;font-weight:500;letter-spacing:-0.01em;">Диваны под размеры вашей комнаты</div>
+        <div class="font-check">Каталог, Услуги, На заказ. Подберём ткань и посадку. 10:00 - 20:00, Нарвская, 112</div>
+      </div>
+
+      <div class="font-card" data-set-font="playfair">
+        <span class="font-name">5. Playfair Display</span>
+        <div class="font-sample" style="font-family:'Playfair Display',Georgia,serif;font-weight:500;letter-spacing:-0.01em;">Диваны под размеры вашей комнаты</div>
+        <div class="font-check">Каталог, Услуги, На заказ. Подберём ткань и посадку. 10:00 - 20:00, Нарвская, 112</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 4: ОРИЕНТИР КЛИЕНТА + 3 СВЕЖИХ ВНЕШНИХ РЕФЕРЕНСА -->
+  <section class="stage-wrap">
+    <div class="stage-head">
+      <div>
+        <h2>Ориентир клиента и 3 свежих воздушных референса ниши</h2>
+        <p>От прежнего ориентира sofa39.ru оставляем только понятную логику каталога, а визуальный воздух и порядок берём из свежих мебельных сайтов ниже</p>
+      </div>
+    </div>
+
+    <div class="ref-client-box">
+      <div class="ref-client-img">
+        <img src="img/refs/client_sofa39_hero.png" alt="Прежний ориентир sofa39.ru">
+      </div>
+      <div class="ref-client-text">
+        <h3>Ориентир Вадима (30.11) + правка (03.12): sofa39.ru</h3>
+        <p>На звонке 30.11 Вадим попросил функциональный каталог с разделами и карточками моделей. Но перенос плотной сетки sofa39.ru дал эффект перегруза, и 03.12 Вадим честно сказал: «всё в одну кучу завалено, нет брендовых цветов брусничного и синего».</p>
+        <p>Поэтому в v3 оставляем удобный каталог (категории, карточки моделей, расчёт под размер), но полностью убираем 3-этажную шапку, чёрные вставки и тесные 5 колонок.</p>
+        <a class="ref-link" href="https://sofa39.ru/" target="_blank" rel="noopener">Открыть sofa39.ru</a>
+      </div>
+    </div>
+
+    <div class="refs-grid">
+      <article class="ref-card">
+        <div class="ref-shot"><img src="img/refs/ref_bolia_hero.jpg" alt="Референс Bolia"></div>
+        <div class="ref-body">
+          <div class="ref-head">
+            <h3>1. Bolia</h3>
+            <a class="ref-link" href="https://www.bolia.com/en/" target="_blank" rel="noopener">Открыть сайт</a>
+          </div>
+          <p>Скандинавский эталон воздуха: однострочная шапка без шума, много чистого белого вокруг крупного фото дивана и спокойная каталожная сетка без давления.</p>
+        </div>
+      </article>
+
+      <article class="ref-card">
+        <div class="ref-shot"><img src="img/refs/ref_unika_hero.jpg" alt="Референс Unika Moblar"></div>
+        <div class="ref-body">
+          <div class="ref-head">
+            <h3>2. Unika Moblar</h3>
+            <a class="ref-link" href="https://unikamoblar.ru/" target="_blank" rel="noopener">Открыть сайт</a>
+          </div>
+          <p>Светлый российский каталог дизайнерской мягкой мебели: крупные понятные заголовки, скруглённые объёмы, спокойные карточки без тесноты и лишних наклеек.</p>
+        </div>
+      </article>
+
+      <article class="ref-card">
+        <div class="ref-shot"><img src="img/refs/ref_sofacompany_hero.jpg" alt="Референс Sofacompany"></div>
+        <div class="ref-body">
+          <div class="ref-head">
+            <h3>3. Sofacompany</h3>
+            <a class="ref-link" href="https://sofacompany.com/" target="_blank" rel="noopener">Открыть сайт</a>
+          </div>
+          <p>Датский каталог диванов на заказ: прямо на первом экране показано, как благородно работают вместе ягодно-брусничный и глубокий синий на светлом фоне.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    const PAL_NAMES = {
+      p1: 'Палитра 1 (Воздушный фарфор)',
+      p2: 'Палитра 2 (Тёплый лён и ягода)',
+      p3: 'Палитра 3 (Балтийский синий)',
+      p4: 'Палитра 4 (Скандинавский камень)',
+      p5: 'Палитра 5 (Вывеска 1:1)'
+    };
+    const FONT_NAMES = {
+      onest: 'Onest',
+      manrope: 'Manrope',
+      tenor: 'Tenor Sans',
+      lora: 'Lora',
+      playfair: 'Playfair Display'
+    };
+    const HERO_NAMES = {
+      a: 'Герой А (Панорама со стеклом)',
+      b: 'Герой Б (Воздушная витрина)'
+    };
+
+    const state = { palette: 'p1', font: 'onest', hero: 'a' };
+
+    function syncUI() {
+      document.body.dataset.palette = state.palette;
+      document.body.dataset.font = state.font;
+      document.body.dataset.hero = state.hero;
+
+      document.querySelectorAll('[data-set-palette]').forEach(el => {
+        el.classList.toggle('active', el.dataset.setPalette === state.palette);
+      });
+      document.querySelectorAll('[data-set-font]').forEach(el => {
+        el.classList.toggle('active', el.dataset.setFont === state.font);
+      });
+      document.querySelectorAll('[data-set-hero]').forEach(el => {
+        el.classList.toggle('active', el.dataset.setHero === state.hero);
+      });
+
+      const summary = PAL_NAMES[state.palette] + ' + ' + FONT_NAMES[state.font] + ' + ' + HERO_NAMES[state.hero];
+      document.getElementById('selection-text').textContent = summary;
+      try { localStorage.setItem('sofa_v3_vybor', JSON.stringify(state)); } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-set-palette]').forEach(el => {
+      el.addEventListener('click', () => { state.palette = el.dataset.setPalette; syncUI(); });
+    });
+    document.querySelectorAll('[data-set-font]').forEach(el => {
+      el.addEventListener('click', () => { state.font = el.dataset.setFont; syncUI(); });
+    });
+    document.querySelectorAll('[data-set-hero]').forEach(el => {
+      el.addEventListener('click', () => { state.hero = el.dataset.setHero; syncUI(); });
+    });
+
+    // Фильтр каталога в живом наброске
+    document.querySelectorAll('#catTabs .cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('#catTabs .cat-tab').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('#sofaGrid .sofa-card').forEach(card => {
+          card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
+        });
+      });
+    });
+
+    // Копирование выбора
+    document.getElementById('copy-choice').addEventListener('click', () => {
+      const txt = 'SOFA CONCEPT v3: ' + document.getElementById('selection-text').textContent;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const btn = document.getElementById('copy-choice');
+      btn.textContent = 'Скопировано';
+      setTimeout(() => { btn.textContent = 'Скопировать выбор'; }, 1800);
+    });
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('sofa_v3_vybor') || 'null');
+      if (saved && PAL_NAMES[saved.palette] && FONT_NAMES[saved.font] && HERO_NAMES[saved.hero]) {
+        Object.assign(state, saved);
+      }
+    } catch (e) {}
+    syncUI();
+  </script>
+</body>
+</html>
