@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light only">
+  <title>101 роза (Оренбург) - Референсы, 4 палитры, 5 шрифтов и живой набросок</title>
+  <link rel="icon" type="image/jpeg" href="img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=Forum&family=Inter:wght@400;500;600&family=Jost:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Палитра 1: Пудровый шёлк и пыльная роза */
+      --bg: #FDF7F8;
+      --surface: #F7E8EC;
+      --card: #FFFFFF;
+      --text: #2E1E24;
+      --muted: #6E5861;
+      --accent: #B85A72;
+      --accent-hover: #9E475E;
+      --accent-soft: #F3D5DD;
+      --line: rgba(46, 30, 36, 0.11);
+      --glass: linear-gradient(135deg, rgba(255, 250, 251, 0.82), rgba(247, 232, 236, 0.62));
+      --glass-strong: linear-gradient(135deg, rgba(255, 252, 253, 0.90), rgba(247, 232, 236, 0.78));
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --display-weight: 500;
+      --display-track: -0.01em;
+      --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --pad-x: clamp(24px, 3.2vw, 60px);
+      --radius: 22px;
+    }
+
+    /* Палитра 2: Розовый кварц и рубин логотипа */
+    body[data-palette="p2"] {
+      --bg: #FEF9F9;
+      --surface: #F5DADF;
+      --card: #FFFFFF;
+      --text: #2B1B20;
+      --muted: #6C555C;
+      --accent: #A83244;
+      --accent-hover: #8E2536;
+      --accent-soft: #F6CFD6;
+      --line: rgba(43, 27, 32, 0.12);
+      --glass: linear-gradient(135deg, rgba(255, 251, 251, 0.84), rgba(245, 218, 223, 0.66));
+      --glass-strong: linear-gradient(135deg, rgba(255, 252, 252, 0.91), rgba(245, 218, 223, 0.80));
+    }
+
+    /* Палитра 3: Крем-брюле и румяная пудра */
+    body[data-palette="p3"] {
+      --bg: #FCF8F5;
+      --surface: #F5E6E7;
+      --card: #FFFFFF;
+      --text: #322424;
+      --muted: #705E5F;
+      --accent: #BD7280;
+      --accent-hover: #A25B69;
+      --accent-soft: #F2D8DC;
+      --line: rgba(50, 36, 36, 0.11);
+      --glass: linear-gradient(135deg, rgba(254, 250, 248, 0.84), rgba(245, 230, 231, 0.66));
+      --glass-strong: linear-gradient(135deg, rgba(255, 252, 250, 0.91), rgba(245, 230, 231, 0.80));
+    }
+
+    /* Палитра 4: Молочный фарфор и пионовая роза */
+    body[data-palette="p4"] {
+      --bg: #FFFBFB;
+      --surface: #FBE9F0;
+      --card: #FFFFFF;
+      --text: #291E25;
+      --muted: #6A5863;
+      --accent: #C76282;
+      --accent-hover: #AC4D6C;
+      --accent-soft: #F8D4E2;
+      --line: rgba(41, 30, 37, 0.11);
+      --glass: linear-gradient(135deg, rgba(255, 252, 253, 0.84), rgba(251, 233, 240, 0.64));
+      --glass-strong: linear-gradient(135deg, rgba(255, 253, 254, 0.92), rgba(251, 233, 240, 0.80));
+    }
+
+    /* Шрифты заголовков */
+    body[data-font="playfair"] { --font-display: 'Playfair Display', Georgia, serif; --display-weight: 500; --display-track: -0.01em; }
+    body[data-font="tenor"]    { --font-display: 'Tenor Sans', sans-serif; --display-weight: 400; --display-track: -0.015em; }
+    body[data-font="forum"]    { --font-display: 'Forum', Georgia, serif; --display-weight: 400; --display-track: 0em; }
+    body[data-font="bona"]     { --font-display: 'Bona Nova', Georgia, serif; --display-weight: 400; --display-track: -0.01em; }
+    body[data-font="jost"]     { --font-display: 'Jost', sans-serif; --display-weight: 500; --display-track: -0.02em; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; color-scheme: light only; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      transition: background 0.55s var(--ease), color 0.55s var(--ease);
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* === СЛУЖЕБНАЯ ПАНЕЛЬ ВЫБОРА ДЛЯ РОБЕРТА === */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(34, 24, 29, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FBF5F7;
+      padding: 12px var(--pad-x);
+      font-family: 'Inter', sans-serif;
+    }
+    .studio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      margin-bottom: 10px;
+    }
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .studio-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .studio-status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: #DEC8D0;
+    }
+    .copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.10);
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.20); transform: translateY(-1px); }
+
+    .studio-controls {
+      display: grid;
+      grid-template-columns: 1.35fr 1.45fr 0.95fr;
+      gap: 10px;
+    }
+    .ctrl-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ctrl-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #CFAEB8;
+      margin-right: 4px;
+    }
+    .pill {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: #F3E5EA;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease);
+    }
+    .pill:hover { border-color: rgba(255, 255, 255, 0.42); }
+    .pill.active {
+      background: #F5DADF;
+      color: #2B1B20;
+      border-color: #F5DADF;
+      font-weight: 600;
+    }
+
+    /* === ОБЩИЕ КОНТЕЙНЕРЫ ШИРОКОЙ СЕТКИ === */
+    .wrap {
+      width: 100%;
+      padding: 0 var(--pad-x);
+    }
+    .sec {
+      padding: clamp(48px, 5.5vw, 84px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 32px;
+      margin-bottom: clamp(24px, 2.8vw, 40px);
+    }
+    .sec-title {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-track);
+      font-variant-numeric: lining-nums;
+      font-size: clamp(32px, 3.2vw, 52px);
+      line-height: 1.12;
+      color: var(--text);
+    }
+    .sec-sub {
+      font-size: clamp(16px, 1.25vw, 20px);
+      color: var(--muted);
+      max-width: 720px;
+      margin-top: 8px;
+    }
+    .sec-note {
+      font-size: 14px;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    /* === ЖИВОЙ НАБРОСОК ГЛАВНОГО ЭКРАНА === */
+    .preview-stage {
+      padding: clamp(28px, 3vw, 44px) var(--pad-x) clamp(48px, 5vw, 72px);
+      border-bottom: 1px solid var(--line);
+    }
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stage-meta h2 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-track);
+      font-size: clamp(26px, 2.4vw, 38px);
+      line-height: 1.15;
+    }
+    .stage-meta p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .mock-frame {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 28px 70px rgba(46, 30, 36, 0.09);
+      background: var(--bg);
+    }
+
+    /* Шапка внутри наброска: чистая полоса со стеклом, лого слева (НЕ как у Lotus Flowers!) */
+    .mock-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px clamp(22px, 2.8vw, 48px);
+      background: var(--glass);
+      backdrop-filter: blur(22px) saturate(1.25);
+      -webkit-backdrop-filter: blur(22px) saturate(1.25);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .mock-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .mock-brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 18px rgba(46, 30, 36, 0.12);
+    }
+    .mock-brand-name {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-variant-numeric: lining-nums;
+      font-size: 22px;
+      letter-spacing: var(--display-track);
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .mock-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.2vw, 34px);
+    }
+    .mock-nav span {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      opacity: 0.9;
+    }
+    .mock-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .mock-phone {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mock-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      box-shadow: 0 4px 12px rgba(46, 30, 36, 0.08);
+    }
+
+    /* ВАРИАНТ А: Панорамный кадр + стеклянная карточка оффера слева (Ode a la Rose) */
+    .hero-canvas {
+      position: relative;
+      height: 760px;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .hero-a-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    .hero-a-tint {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(253, 247, 248, 0.56) 0%, rgba(253, 247, 248, 0.16) 54%, rgba(46, 30, 36, 0.04) 100%);
+      pointer-events: none;
+    }
+
+    /* ВАРИАНТ Б: Триптих из 3 НАСТОЯЩИХ вертикальных фото студии (Lacy Bird + Venus et Fleur) */
+    .hero-b-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+    }
+    .hero-b-cell {
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+    .hero-b-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+    .hero-b-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(46, 30, 36, 0.06) 0%, rgba(46, 30, 36, 0.24) 100%);
+      pointer-events: none;
+    }
+
+    .hero-glass-card {
+      position: relative;
+      z-index: 10;
+      margin-left: clamp(28px, 4vw, 68px);
+      margin-top: 64px;
+      width: fit-content;
+      max-width: 620px;
+      padding: clamp(28px, 3.2vw, 44px) clamp(28px, 3.4vw, 48px);
+      border-radius: 26px;
+      background: var(--glass-strong);
+      backdrop-filter: blur(26px) saturate(1.3);
+      -webkit-backdrop-filter: blur(26px) saturate(1.3);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 24px 60px rgba(46, 30, 36, 0.15);
+    }
+    .hero-glass-card h1 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      letter-spacing: var(--display-track);
+      font-variant-numeric: lining-nums;
+      font-size: clamp(38px, 3.8vw, 58px);
+      line-height: 1.08;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .hero-glass-card p {
+      font-size: clamp(17px, 1.3vw, 20px);
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 28px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(46, 30, 36, 0.14);
+      transition: transform 0.6s var(--ease), background 0.6s var(--ease), box-shadow 0.6s var(--ease);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(46, 30, 36, 0.18);
+    }
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: transform 0.6s var(--ease), background 0.6s var(--ease);
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateY(-2px);
+    }
+    .hero-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    body[data-hero="a"] .hero-variant-b { display: none; }
+    body[data-hero="b"] .hero-variant-a { display: none; }
+
+    /* === НОВЫЙ БЛОК ВИТРИНЫ (БУКЕТЫ В НАЛИЧИИ) ВНУТРИ НАБРОСКА === */
+    .sample-catalog {
+      padding: clamp(40px, 4.5vw, 64px) clamp(24px, 3.2vw, 48px);
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .sample-catalog::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      top: -180px;
+      right: -120px;
+      opacity: 0.55;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .sample-catalog > * { position: relative; z-index: 1; }
+    .cat-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .cat-tab {
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.55s var(--ease), color 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .cat-tab.active {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+    .cat-tab:hover { transform: translateY(-2px); }
+
+    .bouquet-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(16px, 2vw, 28px);
+    }
+    .b-card {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(46, 30, 36, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.65s var(--ease), box-shadow 0.65s var(--ease);
+    }
+    .b-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 44px rgba(46, 30, 36, 0.11);
+    }
+    .b-photo {
+      aspect-ratio: 4 / 5;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .b-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .b-card:hover .b-photo img { transform: scale(1.03); }
+    .b-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .b-name {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 22px;
+      line-height: 1.22;
+      color: var(--text);
+    }
+    .b-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+    }
+    .b-price {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .b-order {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      transition: background 0.5s var(--ease), color 0.5s var(--ease);
+    }
+    .b-card:hover .b-order {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    /* === СЕКЦИЯ 2: 4 ПАЛИТРЫ (ЧЕТЫРЬМЯ КВАДРАТАМИ ПО ПРАВИЛУ 17.11) === */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(16px, 2vw, 24px);
+    }
+    .pal-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.6s var(--ease), border-color 0.5s var(--ease), box-shadow 0.6s var(--ease);
+    }
+    .pal-card:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(46, 30, 36, 0.08); }
+    .pal-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .sw {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sw-sq {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1px solid rgba(46, 30, 36, 0.12);
+    }
+    .sw-code {
+      font-size: 11px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+    .pal-title {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 22px;
+      line-height: 1.2;
+    }
+    .pal-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* === СЕКЦИЯ 3: ЛИСТ 5 ШРИФТОВ НА ПАЛИТРЕ === */
+    .fonts-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .font-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 22px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.6s var(--ease), border-color 0.5s var(--ease), background 0.5s var(--ease);
+    }
+    .font-card:hover { transform: translateY(-2px); background: var(--card); }
+    .font-card.active {
+      background: var(--card);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .font-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .font-sample {
+      font-size: clamp(24px, 2vw, 31px);
+      line-height: 1.16;
+      font-variant-numeric: lining-nums;
+      color: var(--text);
+    }
+    .font-check {
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      line-height: 1.45;
+    }
+
+    /* === СЕКЦИЯ 4: ОРИЕНТИР КЛИЕНТКИ + 3 СВЕЖИХ РЕФЕРЕНСА === */
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(20px, 2.4vw, 32px);
+    }
+    .ref-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 34px rgba(46, 30, 36, 0.05);
+    }
+    .ref-card.client-ref {
+      grid-column: 1 / -1;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .client-ref-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 18px 18px 0;
+    }
+    .ref-shot {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #EFE7EA;
+      border: 1px solid var(--line);
+    }
+    .ref-card:not(.client-ref) .ref-shot {
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .ref-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .ref-body {
+      padding: 22px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ref-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ref-body h3 {
+      font-family: var(--font-display);
+      font-weight: var(--display-weight);
+      font-size: 26px;
+      line-height: 1.2;
+    }
+    .ref-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .ref-body p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 780px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body data-palette="p1" data-font="playfair" data-hero="a">
+
+  <!-- ПАНЕЛЬ ВЫБОРА ДЛЯ РОБЕРТА -->
+  <header class="studio-bar">
+    <div class="studio-top">
+      <div class="studio-brand">
+        <img src="img/logo.jpg" alt="101 роза">
+        <span>101 роза (Оренбург) - Шаг выбора: референсы, палитра, шрифт и набросок</span>
+      </div>
+      <div class="studio-status">
+        <span id="selection-text">Палитра 1 + Playfair Display + Герой А</span>
+        <button class="copy-btn" type="button" id="copy-choice">Скопировать выбор</button>
+      </div>
+    </div>
+    <div class="studio-controls">
+      <div class="ctrl-box">
+        <span class="ctrl-label">Палитра</span>
+        <button class="pill active" type="button" data-set-palette="p1">1. Пудровый шёлк</button>
+        <button class="pill" type="button" data-set-palette="p2">2. Кварц и рубин</button>
+        <button class="pill" type="button" data-set-palette="p3">3. Крем-брюле</button>
+        <button class="pill" type="button" data-set-palette="p4">4. Фарфор и пион</button>
+      </div>
+      <div class="ctrl-box">
+        <span class="ctrl-label">Шрифт</span>
+        <button class="pill active" type="button" data-set-font="playfair">1. Playfair</button>
+        <button class="pill" type="button" data-set-font="tenor">2. Tenor Sans</button>
+        <button class="pill" type="button" data-set-font="forum">3. Forum</button>
+        <button class="pill" type="button" data-set-font="bona">4. Bona Nova</button>
+        <button class="pill" type="button" data-set-font="jost">5. Jost</button>
+      </div>
+      <div class="ctrl-box">
+        <span class="ctrl-label">Главный экран</span>
+        <button class="pill active" type="button" data-set-hero="a">А. Панорама</button>
+        <button class="pill" type="button" data-set-hero="b">Б. Триптих студии</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- СЕКЦИЯ 1: ЖИВОЙ НАБРОСОК ГЛАВНОГО ЭКРАНА + БЛОК НОВОГО ВИДА -->
+  <section class="preview-stage">
+    <div class="stage-meta">
+      <h2>Живой набросок главного экрана и витрины букетов</h2>
+      <p>Переключайте палитру, шрифт и вариант героя в панели сверху - набросок меняется мгновенно</p>
+    </div>
+
+    <div class="mock-frame">
+      <!-- Шапка -->
+      <div class="mock-header">
+        <div class="mock-brand">
+          <img src="img/logo.jpg" alt="Логотип Студия цветов 101 роза">
+          <span class="mock-brand-name">101 роза</span>
+        </div>
+        <nav class="mock-nav" aria-label="Меню макета">
+          <span>Букеты</span>
+          <span>101 роза</span>
+          <span>Доставка</span>
+          <span>О студии</span>
+          <span>Отзывы</span>
+          <span>Контакты</span>
+        </nav>
+        <div class="mock-actions">
+          <span class="mock-phone">+7 (986) 785-93-80</span>
+          <span class="mock-icon-btn" aria-label="Telegram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5 2 12.5l7 1.5M21 5l-2.5 15L9 14m12-9-12 9m0 0v5.5l3.2-3.2"/></svg>
+          </span>
+          <span class="mock-icon-btn" aria-label="ВКонтакте">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7c.3 6.2 3.8 10 9.6 10h.4v-3.6c2.1.2 3.7 1.7 4.4 3.6H21c-.8-2.9-2.8-4.5-4.1-5.1 1.3-.8 3.1-2.6 3.5-4.9h-3.3c-.7 2.2-2.6 4.2-4.1 4.4V7H9.8v7.6C8.1 14.2 6.2 12.2 6.1 7H3Z"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <!-- ВАРИАНТ А: Панорамное фото + стеклянная пудровая карточка (Ode a la Rose) -->
+      <div class="hero-canvas hero-variant-a">
+        <img class="hero-a-bg" src="img/hero_pastel_roses.jpg" alt="Букет нежных розовых роз в пудровой упаковке">
+        <div class="hero-a-tint"></div>
+        <div class="hero-glass-card">
+          <h1>Свежие букеты и 101 роза в Оренбурге</h1>
+          <p>Собираем авторские композиции вручную перед отправкой и доставляем по городу за 2 часа</p>
+          <div class="hero-cta-row">
+            <button class="btn-primary" type="button">Выбрать букет</button>
+            <button class="btn-glass" type="button">Подобрать в Telegram</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-caption-bar hero-variant-a">
+        <span>Вариант А (по мотивам Ode a la Rose): полноширинный панорамный кадр + стеклянная пудровая карточка слева</span>
+        <span>Фон героя - широкий сток Unsplash 2400px (свои фото студии 3:4 стоят ниже в каталоге)</span>
+      </div>
+
+      <!-- ВАРИАНТ Б: Триптих из 3 НАСТОЯЩИХ вертикальных фото студии (Lacy Bird + Venus et Fleur) -->
+      <div class="hero-canvas hero-variant-b">
+        <div class="hero-b-grid">
+          <div class="hero-b-cell"><img src="img/studio_macro_pink.jpg" alt="Нежный букет хризантем и роз студии 101 роза" style="object-position:center 50%;"></div>
+          <div class="hero-b-cell"><img src="img/studio_101_red.jpg" alt="101 красная роза в студии 101 роза" style="object-position:center 22%;"></div>
+          <div class="hero-b-cell"><img src="img/studio_baskets.jpg" alt="Цветочные корзины на розовом фоне студии" style="object-position:center 20%;"></div>
+        </div>
+        <div class="hero-b-scrim"></div>
+        <div class="hero-glass-card">
+          <h1>Свежие букеты и 101 роза в Оренбурге</h1>
+          <p>Собираем авторские композиции вручную перед отправкой и доставляем по городу за 2 часа</p>
+          <div class="hero-cta-row">
+            <button class="btn-primary" type="button">Выбрать букет</button>
+            <button class="btn-glass" type="button">Подобрать в Telegram</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-caption-bar hero-variant-b">
+        <span>Вариант Б (по мотивам Lacy Bird и Venus et Fleur): триптих из 3 живых фото самой студии 101 роза</span>
+        <span>0% стока - все три кадра взяты из альбома владельца студии в 2ГИС в родных пропорциях</span>
+      </div>
+
+      <!-- БЛОК НОВОГО ВИДА: Букеты в наличии (живые фото и цены из Posiflora) -->
+      <div class="sample-catalog">
+        <div class="cat-top">
+          <div>
+            <h2 class="sec-title">Букеты</h2>
+            <p class="sec-sub">Реальные букеты из витрины студии в Оренбурге - фото целиком без обтравки и вырезки</p>
+          </div>
+          <div class="cat-tabs">
+            <button class="cat-tab active" type="button">В наличии</button>
+            <button class="cat-tab" type="button">На заказ</button>
+            <button class="cat-tab" type="button">101 роза и коробки</button>
+          </div>
+        </div>
+
+        <div class="bouquet-grid">
+          <article class="b-card">
+            <div class="b-photo"><img src="img/b_01_slivochnye_mechty.jpg" alt="Букет Сливочные мечты"></div>
+            <div class="b-body">
+              <h3 class="b-name">Сливочные мечты</h3>
+              <div class="b-foot">
+                <span class="b-price">5 500 Р</span>
+                <span class="b-order">Заказать</span>
+              </div>
+            </div>
+          </article>
+          <article class="b-card">
+            <div class="b-photo"><img src="img/b_02_slivochnyy_rassvet.jpg" alt="Букет Сливочный рассвет"></div>
+            <div class="b-body">
+              <h3 class="b-name">Сливочный рассвет</h3>
+              <div class="b-foot">
+                <span class="b-price">3 800 Р</span>
+                <span class="b-order">Заказать</span>
+              </div>
+            </div>
+          </article>
+          <article class="b-card">
+            <div class="b-photo"><img src="img/b_03_vishnya_v_slivkah.jpg" alt="Букет Вишня в сливках"></div>
+            <div class="b-body">
+              <h3 class="b-name">Вишня в сливках</h3>
+              <div class="b-foot">
+                <span class="b-price">3 220 Р</span>
+                <span class="b-order">Заказать</span>
+              </div>
+            </div>
+          </article>
+          <article class="b-card">
+            <div class="b-photo"><img src="img/b_05_nezhnoe_prikosnovenie.jpg" alt="Коробка Нежное прикосновение"></div>
+            <div class="b-body">
+              <h3 class="b-name">Нежное прикосновение</h3>
+              <div class="b-foot">
+                <span class="b-price">2 420 Р</span>
+                <span class="b-order">Заказать</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 2: 4 ПАЛИТРЫ В ПУДРОВО-РОЗОВОЙ ГАММЕ -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">4 пудрово-розовые палитры</h2>
+          <p class="sec-sub">Сняты с логотипа 101 ROSES, розового фасада студии и обложки ВК по пожеланию клиентки</p>
+        </div>
+        <span class="sec-note">Клик по карточке сразу применяет палитру на наброске выше</span>
+      </div>
+
+      <div class="palette-grid">
+        <article class="pal-card active" data-pick-palette="p1">
+          <div class="swatches">
+            <div class="sw"><div class="sw-sq" style="background:#FDF7F8"></div><span class="sw-code">#FDF7F8</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#F7E8EC"></div><span class="sw-code">#F7E8EC</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#2E1E24"></div><span class="sw-code">#2E1E24</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#B85A72"></div><span class="sw-code">#B85A72</span></div>
+          </div>
+          <h3 class="pal-title">1. Пудровый шёлк</h3>
+          <p class="pal-desc">Нежный фон слоновой розы и мягкий акцент пыльной розы. Спокойно, дорого и попадает точно в пастель ВК.</p>
+        </article>
+
+        <article class="pal-card" data-pick-palette="p2">
+          <div class="swatches">
+            <div class="sw"><div class="sw-sq" style="background:#FEF9F9"></div><span class="sw-code">#FEF9F9</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#F5DADF"></div><span class="sw-code">#F5DADF</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#2B1B20"></div><span class="sw-code">#2B1B20</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#A83244"></div><span class="sw-code">#A83244</span></div>
+          </div>
+          <h3 class="pal-title">2. Кварц и рубин логотипа</h3>
+          <p class="pal-desc">Поверхность точно в цвет круга логотипа (#F5DADF) + благородный приглушённый рубин розы из эмблемы.</p>
+        </article>
+
+        <article class="pal-card" data-pick-palette="p3">
+          <div class="swatches">
+            <div class="sw"><div class="sw-sq" style="background:#FCF8F5"></div><span class="sw-code">#FCF8F5</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#F5E6E7"></div><span class="sw-code">#F5E6E7</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#322424"></div><span class="sw-code">#322424</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#BD7280"></div><span class="sw-code">#BD7280</span></div>
+          </div>
+          <h3 class="pal-title">3. Крем-брюле и пудра</h3>
+          <p class="pal-desc">Тёплый сливочный подтон, как на их букетах «Сливочные мечты» и «Крем-брюле», плюс мягкий румянец.</p>
+        </article>
+
+        <article class="pal-card" data-pick-palette="p4">
+          <div class="swatches">
+            <div class="sw"><div class="sw-sq" style="background:#FFFBFB"></div><span class="sw-code">#FFFBFB</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#FBE9F0"></div><span class="sw-code">#FBE9F0</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#291E25"></div><span class="sw-code">#291E25</span></div>
+            <div class="sw"><div class="sw-sq" style="background:#C76282"></div><span class="sw-code">#C76282</span></div>
+          </div>
+          <h3 class="pal-title">4. Фарфор и пион</h3>
+          <p class="pal-desc">Самый светлый, почти воздушный фарфоровый фон и свежий пионово-розовый акцент в духе розовой вывески.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 3: ЛИСТ 5 ШРИФТОВ НА ПАЛИТРЕ -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">5 шрифтов для заголовков</h2>
+          <p class="sec-sub">Все 5 свежие с чистой кириллицей, буквой Ё и ровными цифрами (без Prata, Cormorant и Noto Serif)</p>
+        </div>
+        <span class="sec-note">Клик примеряет шрифт прямо на главном экране</span>
+      </div>
+
+      <div class="fonts-list">
+        <article class="font-card active" data-pick-font="playfair">
+          <span class="font-name">1. Playfair Display</span>
+          <div class="font-sample" style="font-family:'Playfair Display',serif;font-weight:500;">Свежие букеты и 101 роза</div>
+          <div class="font-check">Букеты, Тёплый кашемир, Ёлка, 5 500 Р. Парижская классика цветочного бутика.</div>
+        </article>
+
+        <article class="font-card" data-pick-font="tenor">
+          <span class="font-name">2. Tenor Sans</span>
+          <div class="font-sample" style="font-family:'Tenor Sans',sans-serif;font-weight:400;">Свежие букеты и 101 роза</div>
+          <div class="font-check">Букеты, Тёплый кашемир, Ёлка, 5 500 Р. Лёгкий журнальный гротеск, очень воздушный.</div>
+        </article>
+
+        <article class="font-card" data-pick-font="forum">
+          <span class="font-name">3. Forum</span>
+          <div class="font-sample" style="font-family:'Forum',serif;font-weight:400;">Свежие букеты и 101 роза</div>
+          <div class="font-check">Букеты, Тёплый кашемир, Ёлка, 5 500 Р. Утончённая антиква без утяжеления, полюбилась на Скворцовой.</div>
+        </article>
+
+        <article class="font-card" data-pick-font="bona">
+          <span class="font-name">4. Bona Nova</span>
+          <div class="font-sample" style="font-family:'Bona Nova',serif;font-weight:400;">Свежие букеты и 101 роза</div>
+          <div class="font-check">Букеты, Тёплый кашемир, Ёлка, 5 500 Р. Современная мягкая антиква с высокой чёткостью.</div>
+        </article>
+
+        <article class="font-card" data-pick-font="jost">
+          <span class="font-name">5. Jost</span>
+          <div class="font-sample" style="font-family:'Jost',sans-serif;font-weight:500;">Свежие букеты и 101 роза</div>
+          <div class="font-check">Букеты, Тёплый кашемир, Ёлка, 5 500 Р. Чистая геометрия без засечек, свежо и современно.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ 4: ОРИЕНТИР КЛИЕНТКИ + 3 СВЕЖИХ ВНЕШНИХ РЕФЕРЕНСА -->
+  <section class="sec" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Ориентир клиентки и 3 свежих референса</h2>
+          <p class="sec-sub">Ни один из сайтов не повторяет Lotus Flowers или AB Flowers - полностью свежие цветочные бутики</p>
+        </div>
+      </div>
+
+      <div class="refs-grid">
+        <!-- 0. Ориентир клиентки ПЕРВЫМ -->
+        <article class="ref-card client-ref">
+          <div class="client-ref-shots">
+            <div class="ref-shot"><img src="_refs/client_vk.png" alt="Страница ВКонтакте Студия цветов 101 роза"></div>
+            <div class="ref-shot"><img src="_refs/client_posiflora_hero.jpg" alt="Витрина Posiflora Студия цветов 101 роза"></div>
+          </div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <h3>0. Ориентир клиентки: ВК и витрина Posiflora</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="ref-link" href="https://vk.ru/studio_101roses" target="_blank" rel="noopener">vk.ru/studio_101roses</a>
+                <a class="ref-link" href="https://101roses.posiflora.com/studio101roses" target="_blank" rel="noopener">101roses.posiflora.com</a>
+              </div>
+            </div>
+            <p>Запрос клиентки от 01.12: «Можете посмотреть инстаграм наш и ВК страницу в похожем цвете - пудровые и розовые пастельные тона». Берём её круглый логотип 101 ROSES, пудрово-розовую гамму обложки и живые фото букетов с реальными ценами из Posiflora (при этом уходим от тёмного шаблона Posiflora в светлый воздушный бутик).</p>
+          </div>
+        </article>
+
+        <!-- 1. Ode a la Rose -->
+        <article class="ref-card">
+          <div class="ref-shot"><img src="_refs/ref1_odealarose_hero.jpg" alt="Ode a la Rose"></div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <h3>1. Ode a la Rose (Парижский бутик роз)</h3>
+              <a class="ref-link" href="https://www.odealarose.com/" target="_blank" rel="noopener">odealarose.com</a>
+            </div>
+            <p>Пастельная пудровая шапка, полноширинный букет на главном экране и аккуратная светлая карточка оффера поверх фото слева. Ниже - чистая витрина бестселлеров 4:5 с воздухом и ценами.</p>
+          </div>
+        </article>
+
+        <!-- 2. Venus et Fleur -->
+        <article class="ref-card">
+          <div class="ref-shot"><img src="_refs/ref2_venusetfleur_hero.jpg" alt="Venus et Fleur"></div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <h3>2. Venus et Fleur (Люксовое ателье роз)</h3>
+              <a class="ref-link" href="https://www.venusetfleur.com/" target="_blank" rel="noopener">venusetfleur.com</a>
+            </div>
+            <p>Разделённый полноэкранный герой для контраста двух линеек (нежные кремовые и фирменные алые розы в коробках), редакционная антиква и сдержанная подача без перегруза.</p>
+          </div>
+        </article>
+
+        <!-- 3. Lacy Bird -->
+        <article class="ref-card" style="grid-column: 1 / -1;">
+          <div class="ref-shot" style="aspect-ratio: 21 / 9;"><img src="_refs/ref5_lacybird_hero.jpg" alt="Lacy Bird Москва"></div>
+          <div class="ref-body">
+            <div class="ref-head">
+              <h3>3. Lacy Bird (Авторский бутик, Москва)</h3>
+              <a class="ref-link" href="https://lacybird.ru/" target="_blank" rel="noopener">lacybird.ru</a>
+            </div>
+            <p>Панорамный триптих из трёх крупных вертикальных фото прямо на первом экране. Для «101 розы» это сильный ход: все фото студии в 2ГИС вертикальные (3:4), поэтому в триптихе Варианта Б они встают на главный экран вообще без стока и без потери резкости.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const palNames = { p1: 'Палитра 1 (Пудровый шёлк)', p2: 'Палитра 2 (Кварц и рубин)', p3: 'Палитра 3 (Крем-брюле)', p4: 'Палитра 4 (Фарфор и пион)' };
+    const fontNames = { playfair: 'Playfair Display', tenor: 'Tenor Sans', forum: 'Forum', bona: 'Bona Nova', jost: 'Jost' };
+    const heroNames = { a: 'Герой А (Панорама)', b: 'Герой Б (Триптих студии)' };
+
+    function syncUI() {
+      const p = document.body.dataset.palette;
+      const f = document.body.dataset.font;
+      const h = document.body.dataset.hero;
+      document.getElementById('selection-text').textContent = `${palNames[p]} + ${fontNames[f]} + ${heroNames[h]}`;
+      document.querySelectorAll('[data-set-palette]').forEach(b => b.classList.toggle('active', b.dataset.setPalette === p));
+      document.querySelectorAll('[data-pick-palette]').forEach(c => c.classList.toggle('active', c.dataset.pickPalette === p));
+      document.querySelectorAll('[data-set-font]').forEach(b => b.classList.toggle('active', b.dataset.setFont === f));
+      document.querySelectorAll('[data-pick-font]').forEach(c => c.classList.toggle('active', c.dataset.pickFont === f));
+      document.querySelectorAll('[data-set-hero]').forEach(b => b.classList.toggle('active', b.dataset.setHero === h));
+    }
+
+    document.querySelectorAll('[data-set-palette], [data-pick-palette]').forEach(el => {
+      el.addEventListener('click', () => {
+        document.body.dataset.palette = el.dataset.setPalette || el.dataset.pickPalette;
+        syncUI();
+      });
+    });
+    document.querySelectorAll('[data-set-font], [data-pick-font]').forEach(el => {
+      el.addEventListener('click', () => {
+        document.body.dataset.font = el.dataset.setFont || el.dataset.pickFont;
+        syncUI();
+      });
+    });
+    document.querySelectorAll('[data-set-hero]').forEach(el => {
+      el.addEventListener('click', () => {
+        document.body.dataset.hero = el.dataset.setHero;
+        syncUI();
+      });
+    });
+    document.getElementById('copy-choice').addEventListener('click', async () => {
+      const txt = document.getElementById('selection-text').textContent;
+      try { await navigator.clipboard.writeText(txt); } catch (e) {}
+      const btn = document.getElementById('copy-choice');
+      btn.textContent = 'Скопировано';
+      setTimeout(() => { btn.textContent = 'Скопировать выбор'; }, 1600);
+    });
+    syncUI();
+  </script>
+</body>
+</html>
