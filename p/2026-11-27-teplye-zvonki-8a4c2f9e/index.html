@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>VSKA План РОПа v21 - ВС 06.12.2026 (Apex S1 + Здесь И Сейчас)</title>
+  <title>VSKA План РОПа v22 - ВС 06.12.2026 (осталось 14 касаний)</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -82,7 +82,7 @@
       color: #334155;
       user-select: none;
     }
-    #copy-results, #copy-irina-bundle {
+    #copy-results {
       border: 1px solid var(--line);
       background: #ffffff;
       color: var(--ink);
@@ -93,16 +93,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-    }
-    #copy-irina-bundle {
-      background: #fdf2f8;
-      border-color: #f9a8d4;
-      color: #9d174d;
-    }
-    #copy-irina-bundle.copied {
-      background: #15803d;
-      border-color: #166534;
-      color: #ffffff;
     }
     #copy-results:hover { background: #f8fafc; }
     nav {
@@ -137,7 +127,6 @@
     }
     nav a.nav-hot { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
     nav a.nav-call { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
-    nav a.nav-irina { background: #fdf2f8; border-color: #fbcfe8; color: #9d174d; }
     nav a.nav-deal { background: #f0fdfa; border-color: #99f6e4; color: #0f766e; }
     main {
       max-width: 840px;
@@ -166,15 +155,6 @@
       margin-bottom: 12px;
       box-shadow: 0 1px 2px rgba(15,23,42,0.03);
       transition: opacity .15s ease, background .15s ease;
-    }
-    .card.card-hold {
-      background: #f9fafb;
-      border-style: dashed;
-      border-color: #cbd5e1;
-    }
-    .card.card-logged {
-      background: #f3fbf6;
-      border-color: #bbf7d0;
     }
     .card.is-done {
       opacity: .56;
@@ -265,31 +245,6 @@
       border-radius: 4px;
       word-break: break-all;
     }
-    .history-box {
-      margin: 8px 0 10px;
-      padding: 10px 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-    }
-    .history-title {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .05em;
-      color: #64748b;
-      margin-bottom: 6px;
-    }
-    .history-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-      line-height: 1.48;
-      color: #334155;
-    }
-    .history-list li { margin-bottom: 4px; }
-    .history-list li:last-child { margin-bottom: 0; }
-    .history-list b { color: #0f172a; }
     .msg-label {
       font-size: 12px;
       font-weight: 700;
@@ -310,11 +265,6 @@
       font-size: 15px;
       line-height: 1.5;
       color: #111827;
-    }
-    .message.irina-msg {
-      background: #fff7fb;
-      border-color: #fbcfe8;
-      border-left-color: #db2777;
     }
     .message.call-script {
       border-left-color: #16a34a;
@@ -449,14 +399,13 @@
 <body>
 <header>
   <div class="header-inner">
-    <h1>VSKA План РОПа v21 - Воскресенье 06.12.2026</h1>
-    <p class="subtitle">В реестре уже 5 итогов дня: 101 Роза (#189), Apex Detailing (#209 -> в очереди макетов S1 на ВТ 08.12!), АндерСан (#210), Маки (#212) и отказ Cinema Horror Hall (#211). #180 Здесь И Сейчас поднята в S0 Горит (WhatsApp с ЧТ тишина).</p>
+    <h1>VSKA План РОПа v22 - Воскресенье 06.12.2026 (чистый остаток)</h1>
+    <p class="subtitle">Все 14 отработанных и внесённых в реестр лидов (весь S0 и весь блок Ирины) убраны со страницы. Остались только 14 неотработанных касаний + очередь макетов S1 и сделки S7.</p>
     <div class="summary-bar">
       <div class="summary-stats">
-        <span class="stat-pill">Осталось: <b id="stat-total">0</b></span>
+        <span class="stat-pill">Карточек осталось: <b id="stat-total">0</b></span>
         <span class="stat-pill">В работе: <b id="stat-wrote">0</b></span>
-        <span class="stat-pill">Готово (чекбоксы): <b id="stat-done">0</b></span>
-        <span class="stat-pill">В реестре сегодня: <b>5</b></span>
+        <span class="stat-pill">Готово: <b id="stat-done">0</b></span>
       </div>
       <div class="summary-controls">
         <label class="toggle-hide"><input type="checkbox" id="toggle-hide-done"> Скрыть готовые</label>
@@ -468,292 +417,94 @@
 
 <nav>
   <div class="nav-inner">
-    <a href="#sec-today" class="nav-hot">1. S0 Горит (2)</a>
-    <a href="#sec-irina" class="nav-irina">2. Ирина (8)</a>
-    <a href="#sec-s3" class="nav-hot">3. S3 Макеты (4)</a>
-    <a href="#sec-calls" class="nav-call">4. Звонки S4 (3)</a>
-    <a href="#sec-s2">5. S2/S5 (8)</a>
-    <a href="#sec-makety">6. Очередь S1 (5)</a>
-    <a href="#sec-deals" class="nav-deal">7. Сделки S7 (4)</a>
-    <a href="#sec-done-today" class="nav-call">8. Готово (5)</a>
+    <a href="#sec-calls" class="nav-call">1. Звонки S4 (3)</a>
+    <a href="#sec-s3" class="nav-hot">2. S3 Макеты (4)</a>
+    <a href="#sec-s2">3. S2/S5 (7)</a>
+    <a href="#sec-makety">4. Очередь S1 (5)</a>
+    <a href="#sec-deals" class="nav-deal">5. Сделки S7 (4)</a>
   </div>
 </nav>
 
 <main>
-  <section id="sec-today">
-    <h2>1. S0 Горит сегодня ВС 06.12 - обещания и свежие ответы (2)</h2>
-    <p class="sec-note">101 Роза, Apex (ушёл в S1 на ВТ 08.12!), АндерСан, Маки и отказ Cinema уже в реестре (блок «8. Готово»). В S0 остались: Догкласс (ещё не звонили, Хабаровск ~18:00) и поднятая из S5 #180 Здесь И Сейчас (WhatsApp с ЧТ тишина -> пинг/звонок до 18:00 ЕКБ).</p>
-    <article class="card" data-id="s0-dogclass-new" data-name="1. Догкласс, зоосалон (руководитель Татьяна) - ЕЩЁ НЕ ЗВОНИЛИ (Хабаровск +5 ч)">
+  <section id="sec-calls">
+    <h2>1. Звонки Роберта S4 - горят окна по часовым поясам (3)</h2>
+    <p class="sec-note">Поставлены наверх: Благовещенск (V-Arena) до 14:00 ЕКБ, Иркутск (Тим38) до 15:00 ЕКБ, Томск (Басс70) до 16:00 ЕКБ.</p>
+    <article class="card" data-id="call-205-varena" data-name="1. V-Arena (#205) - ГОРИТ ОКНО ДО 14:00 ЕКБ! (Благовещенск +4 ч)">
   <div class="card-top">
     <div>
-      <h3>1. Догкласс, зоосалон (руководитель Татьяна) - ЕЩЁ НЕ ЗВОНИЛИ (Хабаровск +5 ч)</h3>
-      <div class="meta-line">Уход за животными | Хабаровск (+5 ч) | Админ <button type="button" class="tg-chip" data-copy="@dog_class" title="Скопировать @dog_class">@dog_class</button> | Руководитель +7 909 803-99-11</div>
+      <h3>1. V-Arena (#205) - ГОРИТ ОКНО ДО 14:00 ЕКБ! (Благовещенск +4 ч)</h3>
+      <div class="meta-line">VR-арена | Благовещенск (+4 ч) | <button type="button" class="tg-chip" data-copy="@varenablg" title="Скопировать @varenablg">@varenablg</button> | +7 996 526-64-64</div>
     </div>
-    <div class="badges"><span class="badge badge-call">S0 КОНТАКТ ЛПР</span> <span class="badge badge-tz">Хабаровск (+5 ч)</span></div>
+    <div class="badges"><span class="badge badge-hot">S5 ЗВОНОК ДО 14:00</span> <span class="badge badge-tz">Благовещенск (+4 ч)</span></div>
   </div>
-  <div class="context">В реестре их ещё нет и звонков не было! Партия 04.12 -&gt; вчера 05.12 в 07:56 админ (<button type="button" class="tg-chip" data-copy="@dog_class" title="Скопировать @dog_class">@dog_class</button>) дала прямой номер руководителя Татьяны: 89098039911. Сейчас в Хабаровске уже ~18:00: можно либо сразу написать Татьяне в TG/WA, либо позвонить завтра ПН 07.12 с 05:00 до 13:00 ЕКБ.</div>
-  <div class="msg-label">Окно звонка: сейчас ~18:00 Хабаровск (лучше написать в TG/WA или звонить ПН 07.12 05:00-13:00 ЕКБ)</div>
-  <div class="message call-script">Татьяна, добрый день! Меня зовут Тимур, делаю сайты для зоосалонов. Администратор Догкласс дала ваш номер - можем бесплатно собрать макет главной страницы для вашего салона без обязательств. Удобно, если скину вам пару вопросов в телеграм или ватсап?</div>
-  <div class="msg-label">Написать Татьяне в TG/WA на +7 909 803-99-11</div>
-  <div class="message">Татьяна, добрый день! Администратор зоосалона Догкласс передала ваш контакт по вопросу сайта.
-
-Можем бесплатно собрать для вас пример главной страницы без обязательств, чтобы вы посмотрели визуал. Подскажите, какие услуги и породы для вас сейчас в главном приоритете?</div>
+  <div class="context">03.12 ответили «Отправляйте», но вопрос про цвета и примеры висит на 1 галке 3 дня. В макет НЕ ставим без ответа! Короткий звонок прямо сейчас до 14:00 ЕКБ (18:00 Благовещенск) или 1 пинг в TG.</div>
+  <div class="msg-label">Окно звонка: ПРЯМО СЕЙЧАС до 14:00 ЕКБ (до 18:00 Благовещенск)</div>
+  <div class="message call-script">Добрый день! Это Тимур по бесплатному макету сайта для V-Arena. Уточнял в телеграме пару моментов по цветам и акцентам, вижу сообщение не прочитано - подскажите за минуту, делаем в вашем фирменном стиле из соцсетей?</div>
+  <div class="msg-label">Если недозвон - 1 мягкий пинг в TG</div>
+  <div class="message">Добрый день! Подскажите, собираем пример главной для V-Arena в цветах ваших соцсетей на моё усмотрение или есть конкретные пожелания?</div>
   <div class="btn-row">
-    <a class="action-link call-link call-primary" href="tel:+79098039911">Позвонить +7 909 803-99-11</a>
+    <a class="action-link call-link call-primary" href="tel:+79965266464">Позвонить +7 996 526-64-64</a>
     <button type="button" class="copy-btn">Скопировать текст</button>
-    <a class="action-link tg-link" href="https://t.me/+79098039911" target="_blank" rel="noopener">Открыть TG Татьяны (+7 909 803-99-11)</a>
-    <a class="action-link tg-link" href="https://t.me/dog_class" target="_blank" rel="noopener">Открыть @dog_class</a>
-    <button type="button" class="copy-tg-btn" data-copy="@dog_class">Копировать @dog_class</button>
+    <a class="action-link tg-link" href="https://t.me/varenablg" target="_blank" rel="noopener">Открыть @varenablg</a>
+    <button type="button" class="copy-tg-btn" data-copy="@varenablg">Копировать @varenablg</button>
   </div>
   <div class="card-footer">
     <label class="sub-check"><input type="checkbox" class="wrote-box"> Недозвон</label>
     <label class="done-check"><input type="checkbox" class="done-box"> Дозвонился / Готово</label>
     <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
   </div>
-</article><article class="card" data-id="s5-180-zdes" data-name="2. Здесь И Сейчас - Александровна (#180) - КОСНУТЬСЯ СЕГОДНЯ (WhatsApp с ЧТ тишина!)">
+</article><article class="card" data-id="call-182-tim38" data-name="2. Тим38 - Зимник Евгений (#182) - ОКНО ДО 15:00 ЕКБ (Иркутск +3 ч)">
   <div class="card-top">
     <div>
-      <h3>2. Здесь И Сейчас - Александровна (#180) - КОСНУТЬСЯ СЕГОДНЯ (WhatsApp с ЧТ тишина!)</h3>
-      <div class="meta-line">Гостевой дом и баня | Оренбург (+0 ч) | <button type="button" class="tg-chip" data-copy="@zdec_i_cheichas" title="Скопировать @zdec_i_cheichas">@zdec_i_cheichas</button> | WhatsApp +7 932 551-98-88</div>
+      <h3>2. Тим38 - Зимник Евгений (#182) - ОКНО ДО 15:00 ЕКБ (Иркутск +3 ч)</h3>
+      <div class="meta-line">Тимбилдинг и мероприятия | Иркутск (+3 ч) | <button type="button" class="tg-chip" data-copy="@zimnik_e" title="Скопировать @zimnik_e">@zimnik_e</button> | +7 950 060-50-98</div>
     </div>
-    <div class="badges"><span class="badge badge-hot">S0 КАСАНИЕ СЕГОДНЯ</span> <span class="badge badge-tz">Оренбург (+0 ч)</span></div>
+    <div class="badges"><span class="badge badge-call">S2 ЗВОНОК (1 галка)</span> <span class="badge badge-tz">Иркутск (+3 ч)</span></div>
   </div>
-  <div class="context">В реестре (#180)! В четверг 03.12 в 16:15 после звонка отправлена ссылка dolzha.ru в WhatsApp - с четверга ответа всё ещё нет. Сегодня (до 18:00 ЕКБ) пишем короткий пинг в WhatsApp или делаем перезвон!</div>
-  <div class="msg-label">Перезвон сегодня до 18:00 ЕКБ (Оренбург +0 ч)</div>
-  <div class="message call-script">Добрый день! Это Тимур, мы созванивались в четверг, я отправлял вам в ватсап ссылку на наши работы dolzha.ru. Удалось посмотреть? Могу бесплатно накидать пример главной под ваш гостевой дом.</div>
-  <div class="msg-label">Короткий пинг в WhatsApp на +7 932 551-98-88</div>
-  <div class="message">Добрый день! Подскажите, пожалуйста, удалось ли посмотреть примеры работ по ссылке dolzha.ru? Если тема сайта актуальна, могу бесплатно собрать для вас пример главной страницы под «Здесь И Сейчас».</div>
+  <div class="context">Сам спросил цену 02.12, но и цена (24к/40к), и Д2 про договор/этапы 04.12 висят на 1 ГАЛКЕ (был в сети 6 мин назад!). Смена канала на короткий звонок.</div>
+  <div class="msg-label">Окно звонка: до 15:00 ЕКБ (до 18:00 Иркутск)</div>
+  <div class="message call-script">Евгений, добрый день! Это Тимур по макету сайта для Тим38. Вы спрашивали стоимость в телеграме, я расписал варианты и поэтапную оплату по договору, но сообщения так и остались непрочитанными. Удобно сейчас за пару минут проговорить, какой формат вам ближе?</div>
   <div class="btn-row">
-    <a class="action-link call-link call-primary" href="tel:+79325519888">Позвонить +7 932 551-98-88</a>
-    <button type="button" class="copy-btn">Скопировать текст</button>
-    <a class="action-link tg-link" href="https://t.me/zdec_i_cheichas" target="_blank" rel="noopener">Открыть @zdec_i_cheichas</a>
-    <button type="button" class="copy-tg-btn" data-copy="@zdec_i_cheichas">Копировать @zdec_i_cheichas</button>
+    <a class="action-link call-link call-primary" href="tel:+79500605098">Позвонить +7 950 060-50-98</a>
+    <a class="action-link tg-link" href="https://t.me/zimnik_e" target="_blank" rel="noopener">Открыть @zimnik_e</a>
+    <button type="button" class="copy-tg-btn" data-copy="@zimnik_e">Копировать @zimnik_e</button>
   </div>
   <div class="card-footer">
     <label class="sub-check"><input type="checkbox" class="wrote-box"> Недозвон</label>
     <label class="done-check"><input type="checkbox" class="done-box"> Дозвонился / Готово</label>
     <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
   </div>
-</article>
-  </section>
-
-  <section id="sec-irina">
-    <h2>2. Лиды Ирины - звонки по часовым поясам + тексты v5.2 (8)</h2>
-    <p class="sec-note">По свежим скринам 06.12: горячих #190 Стиль собачки, #201 Кролик Холл и #178 Lotus Flowers прозваниваем по окнам + Ирина поднимает #190 и #201 в TG. #140 Портнягину (2 галки) и Ольгу Семёнову (отказ) закрываем без касаний.</p>
-    <div style="margin-bottom:12px">
-      <button type="button" id="copy-irina-bundle">Скопировать всю памятку Ирине на ВС 06.12</button>
-    </div>
-    <article class="card" data-id="irina-190-stil" data-name="1. Стиль собачки - Анастасия (#190) - ЗВОНОК СЕГОДНЯ + ПИСЬМО ИРИНЫ!">
+</article><article class="card" data-id="call-195-bass70" data-name="3. Басс70 - BASS70 STUDIO (#195) - ОКНО ДО 16:00 ЕКБ (Томск +2 ч)">
   <div class="card-top">
     <div>
-      <h3>1. Стиль собачки - Анастасия (#190) - ЗВОНОК СЕГОДНЯ + ПИСЬМО ИРИНЫ!</h3>
-      <div class="meta-line">Груминг | Кемерово (+2 ч) | <button type="button" class="tg-chip" data-copy="@stilsobachki42" title="Скопировать @stilsobachki42">@stilsobachki42</button> | +7 923 515-58-21</div>
+      <h3>3. Басс70 - BASS70 STUDIO (#195) - ОКНО ДО 16:00 ЕКБ (Томск +2 ч)</h3>
+      <div class="meta-line">Автозвук (5.0 / 104 отз.) | Томск (+2 ч) | <button type="button" class="tg-chip" data-copy="@bass70work" title="Скопировать @bass70work">@bass70work</button> | +7 952 157-19-14</div>
     </div>
-    <div class="badges"><span class="badge badge-hot">S2 ГОРЯЧАЯ (1 галка)</span> <span class="badge badge-tz">Кемерово (+2 ч)</span></div>
+    <div class="badges"><span class="badge badge-call">S2 ЗВОНОК + МАКЕТ</span> <span class="badge badge-tz">Томск (+2 ч)</span></div>
   </div>
-  <div class="context">САМЫЙ ГОРЯЧИЙ ЛИД ИРИНЫ! 03.12 похвалила макет («Да, выглядит прикольно)») и сама спросила цену. Ответ Ирины 24 000 + Прайс лист.pdf висит на 1 ГАЛКЕ 3 дня (была недавно). Сначала звоним сегодня до 16:00 ЕКБ, и параллельно Ирина поднимает чат тёплым сообщением про поэтапную оплату.</div>
-  <div class="history-box">
-    <div class="history-title">История по датам</div>
-    <ul class="history-list">
-      <li><b>03.12 12:04</b> - Анастасия: «Да, выглядит прикольно) Сколько это стоит?)»</li>
-      <li><b>03.12 12:09-12:10</b> - Ирина назвала 24 000 р, скинула Прайс лист.pdf и договор -&gt; 1 галка</li>
-      <li><b>06.12 скрин</b> - Всё ещё 1 галка (не открывала чат 3 дня), статус «была недавно»</li>
-    </ul>
-  </div>
-  <div class="msg-label">ЗВОНИМ СЕГОДНЯ: прямо сейчас до 16:00 ЕКБ (до 18:00 Кемерово)</div>
-  <div class="message call-script">Анастасия, добрый день! Это Тимур из команды Ирины по макету сайта для «Стиль собачки». Вижу в телеграме, что вы спрашивали цену, а наше сообщение с расчётом и договором так и осталось непрочитанным. Подскажите, удобно сейчас за пару минут проговорить условия и поэтапную оплату?</div>
-  <div class="msg-label">Текст в подаче Ирины v5.2 (отправить в TG, чтобы чат всплыл наверх)</div>
-  <div class="message irina-msg">Анастасия, добрый день 😊
-
-Вижу прошлое сообщение с ценой могло потеряться в чатах. По оплате у нас всё спокойно по договору и частями без полной предоплаты сразу.
-
-Подскажите вам удобно сейчас вернуться к макету или лучше позже? 🤗</div>
+  <div class="context">Живой сильный клиент (104 отзыва 5.0). 03.12 спросил «Gpt делает?» -&gt; ответ про чистый HTML висит на 1 галке (был в сети 3 мин назад!). Лучший ход: позвонить и предложить бесплатный макет именно под Басс70.</div>
+  <div class="path-box"><b>Где лежат файлы:</b> <code>Примеры автозвука (если писать в TG): D:\VSKA\Макеты\demo-installaudio\_показ\ и D:\VSKA\Макеты\demo-soundhub\_показ\ </code></div>
+  <div class="msg-label">Окно звонка: до 16:00 ЕКБ (до 18:00 Томск)</div>
+  <div class="message call-script">Добрый день! Это Тимур, мы с вами переписывались в телеграме по сайту для Басс70. Чтобы вы не выбирали вслепую по чужим примерам, могу бесплатно собрать макет главной страницы именно под вашу студию с вашими работами, без обязательств. Подскажите, какие услуги у вас сейчас самые ходовые?</div>
+  <div class="msg-label">Если недозвон - отправить в TG</div>
+  <div class="message">Добрый день! Чтобы вам не выбирать вслепую по чужим примерам, могу бесплатно собрать макет главной страницы именно под Басс70 с вашими работами. По стоимости работаем по договору и без полной предоплаты (этапами 50/25/25 после просмотра). Скинуть такой вариант на оценку?</div>
   <div class="btn-row">
+    <a class="action-link call-link call-primary" href="tel:+79521571914">Позвонить +7 952 157-19-14</a>
     <button type="button" class="copy-btn">Скопировать текст</button>
-    <a class="action-link call-link" href="tel:+79235155821">Позвонить +7 923 515-58-21</a>
-    <a class="action-link tg-link" href="https://t.me/stilsobachki42" target="_blank" rel="noopener">Открыть @stilsobachki42</a>
-    <button type="button" class="copy-tg-btn" data-copy="@stilsobachki42">Копировать @stilsobachki42</button>
-  </div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Написал от Ирины</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
-</article><article class="card" data-id="irina-201-krolik" data-name="2. Кролик Холл (#201) - СРОЧНЫЙ ЗВОНОК ДО 13:00 ЕКБ + ПИСЬМО ИРИНЫ!">
-  <div class="card-top">
-    <div>
-      <h3>2. Кролик Холл (#201) - СРОЧНЫЙ ЗВОНОК ДО 13:00 ЕКБ + ПИСЬМО ИРИНЫ!</h3>
-      <div class="meta-line">Детские праздники | Владивосток (+5 ч) | <button type="button" class="tg-chip" data-copy="@krolik_holl_vl" title="Скопировать @krolik_holl_vl">@krolik_holl_vl</button> | +7 924 242-86-23</div>
-    </div>
-    <div class="badges"><span class="badge badge-call">S2 ЗВОНОК ДО 13:00</span> <span class="badge badge-tz">Владивосток (+5 ч)</span></div>
-  </div>
-  <div class="context">03.12 сами спросили «Интересно. Подскажите стоимость и условия». В TG НЕ заходили с 04.12 (1 галка на прайсе и dolzha.ru). Окно по Владивостоку горит прямо сейчас до 13:00 ЕКБ (18:00 местн.) - звоним! Если не успели сегодня -&gt; звонок завтра ПН 07.12 с 05:00 до 13:00 ЕКБ.</div>
-  <div class="history-box">
-    <div class="history-title">История по датам</div>
-    <ul class="history-list">
-      <li><b>03.12 10:46</b> - Клиент: «Добрый день. Интересно. Подскажите стоимость и условия»</li>
-      <li><b>03.12 11:20</b> - Ирина отправила dolzha.ru + Прайс лист.pdf + вопрос про пожелания -&gt; 1 галка</li>
-      <li><b>06.12 скрин</b> - В сети последний раз 04.12.2026 - сообщение в TG просто не видели</li>
-    </ul>
-  </div>
-  <div class="msg-label">ЗВОНИМ СЕГОДНЯ: срочно до 13:00 ЕКБ (или ПН 07.12 05:00-13:00 ЕКБ)</div>
-  <div class="message call-script">Добрый день! Это Тимур, работаю вместе с Ириной. Вы спрашивали в телеграме про стоимость и условия сайта для Кролик Холл, а туда не заходили с 4 декабря. Решил коротко набрать - прайс и примеры ждут вас в чате, можем бесплатно собрать макет под ваш зал. Куда удобнее продублировать, в телеграм или ватсап?</div>
-  <div class="msg-label">Текст в подаче Ирины v5.2 (продублировать в TG)</div>
-  <div class="message irina-msg">Добрый день 😊
-
-На всякий случай дублирую про прайс и примеры работ. Если удобно посмотрите ссылку и напишите пару пожеланий по вашему залу.
-
-Соберём для вас бесплатный пример главной страницы без обязательств 🤗</div>
-  <div class="btn-row">
-    <button type="button" class="copy-btn">Скопировать текст</button>
-    <a class="action-link call-link" href="tel:+79242428623">Позвонить +7 924 242-86-23</a>
-    <a class="action-link tg-link" href="https://t.me/krolik_holl_vl" target="_blank" rel="noopener">Открыть @krolik_holl_vl</a>
-    <button type="button" class="copy-tg-btn" data-copy="@krolik_holl_vl">Копировать @krolik_holl_vl</button>
-  </div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Написал от Ирины</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
-</article><article class="card" data-id="irina-178-lotus" data-name="3. Lotus Flowers (#178) - ЗВОНОК 12:00-19:00 ЕКБ (в TG не спамить до звонка!)">
-  <div class="card-top">
-    <div>
-      <h3>3. Lotus Flowers (#178) - ЗВОНОК 12:00-19:00 ЕКБ (в TG не спамить до звонка!)</h3>
-      <div class="meta-line">Цветы | Казань (-2 ч) | <button type="button" class="tg-chip" data-copy="@lotus_flowers" title="Скопировать @lotus_flowers">@lotus_flowers</button> | +7 987 275-62-63</div>
-    </div>
-    <div class="badges"><span class="badge badge-call">S3 ЗВОНОК 12-19 ЕКБ</span> <span class="badge badge-tz">Казань (-2 ч)</span></div>
-  </div>
-  <div class="context">Макет уже собран и передан руководителю, но пинг Ирины от 03.12 18:42 висит на 1 ГАЛКЕ 3 дня (была в сети 18 минут назад!). Сначала звоним сегодня с 12:00 до 19:00 ЕКБ (10:00-17:00 Казань). Текст Ирины ниже - ТОЛЬКО если недозвон.</div>
-  <div class="history-box">
-    <div class="history-title">История по датам</div>
-    <ul class="history-list">
-      <li><b>Ранее</b> - Макет отправлен; администратор: «Передали руководителю, он все видит, ответим как посмотрит»</li>
-      <li><b>03.12 18:42</b> - Ирина спросила, удалось ли руководителю посмотреть макет -&gt; 1 галка</li>
-      <li><b>06.12 скрин</b> - Всё ещё 1 галка, при этом «была 18 минут назад»</li>
-    </ul>
-  </div>
-  <div class="msg-label">ЗВОНИМ СЕГОДНЯ: 12:00 - 19:00 ЕКБ (10:00 - 17:00 Казань)</div>
-  <div class="message call-script">Добрый день! Меня зовут Тимур, мы с Ириной делали макет сайта для Lotus Flowers, вы передавали его руководителю. Подскажите, удалось ли ему уже взглянуть на вариант, или пока не до этого?</div>
-  <div class="msg-label">Текст Ирины v5.2 (ТОЛЬКО если недозвон!)</div>
-  <div class="message irina-msg">Добрый день 😊
-
-Подскажите удалось ли руководителю взглянуть на готовый макет?
-
-Если сейчас вопрос сайта не в приоритете просто напишите пару слов 🙏</div>
-  <div class="btn-row">
-    <button type="button" class="copy-btn">Скопировать текст</button>
-    <a class="action-link call-link" href="tel:+79872756263">Позвонить +7 987 275-62-63</a>
-    <a class="action-link tg-link" href="https://t.me/lotus_flowers" target="_blank" rel="noopener">Открыть @lotus_flowers</a>
-    <button type="button" class="copy-tg-btn" data-copy="@lotus_flowers">Копировать @lotus_flowers</button>
-  </div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Написал от Ирины</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
-</article><article class="card" data-id="irina-185-magura" data-name="4. Ксения Магура (#185) - 1 КОНТРОЛЬНЫЙ ЗВОНОК ДО 16:00 ЕКБ (или в S8)">
-  <div class="card-top">
-    <div>
-      <h3>4. Ксения Магура (#185) - 1 КОНТРОЛЬНЫЙ ЗВОНОК ДО 16:00 ЕКБ (или в S8)</h3>
-      <div class="meta-line">Психология тела | Сибирь (+2 ч) | <button type="button" class="tg-chip" data-copy="@magura_ksenia_doc" title="Скопировать @magura_ksenia_doc">@magura_ksenia_doc</button> | +7 905 968-88-89</div>
-    </div>
-    <div class="badges"><span class="badge badge-warm">S5 ЗВОНОК / S8</span> <span class="badge badge-tz">Сибирь (+2 ч)</span></div>
-  </div>
-  <div class="context">Даже скрины примеров психологов и пинг 03.12 18:38 висят на 1 ГАЛКЕ 3 дня (была недавно). В TG писать больше смысла нет: 1 короткий звонок на 30 сек сегодня до 16:00 ЕКБ (18:00 местн.). Если не берёт или неактуально - закрываем в S8.</div>
-  <div class="msg-label">ЗВОНОК СЕГОДНЯ: до 16:00 ЕКБ (проверка за 30 сек, потом S8)</div>
-  <div class="message call-script">Ксения, добрый день! Это Тимур из команды Ирины. Она отправляла вам в телеграм примеры сайтов психологов, но сообщения так и не открыты. Подскажите коротко, тема сайта вам ещё интересна или закрываем задачу?</div>
-  <div class="btn-row">
-    <a class="action-link call-link call-primary" href="tel:+79059688889">Позвонить +7 905 968-88-89</a>
-    <a class="action-link tg-link" href="https://t.me/magura_ksenia_doc" target="_blank" rel="noopener">Открыть @magura_ksenia_doc</a>
-    <button type="button" class="copy-tg-btn" data-copy="@magura_ksenia_doc">Копировать @magura_ksenia_doc</button>
+    <a class="action-link tg-link" href="https://t.me/bass70work" target="_blank" rel="noopener">Открыть @bass70work</a>
+    <button type="button" class="copy-tg-btn" data-copy="@bass70work">Копировать @bass70work</button>
   </div>
   <div class="card-footer">
     <label class="sub-check"><input type="checkbox" class="wrote-box"> Недозвон</label>
     <label class="done-check"><input type="checkbox" class="done-box"> Дозвонился / Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
-</article><article class="card" data-id="irina-202-teddy" data-name="5. TeddyBalloons.nv - Марина (#202) - 1 ЗВОНОК ДО 18:00 ЕКБ (или в S8)">
-  <div class="card-top">
-    <div>
-      <h3>5. TeddyBalloons.nv - Марина (#202) - 1 ЗВОНОК ДО 18:00 ЕКБ (или в S8)</h3>
-      <div class="meta-line">Воздушные шары | Нижневартовск (+0 ч) | <button type="button" class="tg-chip" data-copy="@marinateddyballoons" title="Скопировать @marinateddyballoons">@marinateddyballoons</button> | +7 912 080-19-00</div>
-    </div>
-    <div class="badges"><span class="badge badge-warm">S5 ЗВОНОК / S8</span> <span class="badge badge-tz">Нижневартовск (+0 ч)</span></div>
-  </div>
-  <div class="context">02.12 спросила «Что от меня требуется?», но не открыла ни ответ 02.12, ни пинг 03.12 18:40 (1 галка 4 дня). Макет НЕ делаем! 1 короткий звонок сегодня до 18:00 ЕКБ; если тишина -&gt; закрываем в S8.</div>
-  <div class="msg-label">ЗВОНОК СЕГОДНЯ: до 18:00 ЕКБ (проверка за 30 сек, потом S8)</div>
-  <div class="message call-script">Марина, добрый день! Это Тимур из команды Ирины. Вы интересовались в телеграме макетом сайта для студии шаров, но наши ответы там не открылись. Подскажите, актуально ещё посмотреть пример или пока не до сайта?</div>
-  <div class="btn-row">
-    <a class="action-link call-link call-primary" href="tel:+79120801900">Позвонить +7 912 080-19-00</a>
-    <a class="action-link tg-link" href="https://t.me/marinateddyballoons" target="_blank" rel="noopener">Открыть @marinateddyballoons</a>
-    <button type="button" class="copy-tg-btn" data-copy="@marinateddyballoons">Копировать @marinateddyballoons</button>
-  </div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Недозвон</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Дозвонился / Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
-</article><article class="card" data-id="irina-191-adelya" data-name="6. Дом Шаров - Аделя (#191) - ФИНАЛЬНОЕ ПИСЬМО ИРИНЫ ИЛИ СРАЗУ В S8 (НЕ звонить)">
-  <div class="card-top">
-    <div>
-      <h3>6. Дом Шаров - Аделя (#191) - ФИНАЛЬНОЕ ПИСЬМО ИРИНЫ ИЛИ СРАЗУ В S8 (НЕ звонить)</h3>
-      <div class="meta-line">Аэродизайн | Набережные Челны (-2 ч) | <button type="button" class="tg-chip" data-copy="@adelyamrr" title="Скопировать @adelyamrr">@adelyamrr</button> | +7 987 182-89-88</div>
-    </div>
-    <div class="badges"><span class="badge badge-soft">S5 ФИНАЛ / S8</span> <span class="badge badge-tz">Челны (-2 ч)</span></div>
-  </div>
-  <div class="context">Скрины и пинг 03.12 18:39 на 1 галке, S5 уже 2 касания. Звонить не нужно! Либо сразу закрываем в S8, либо Ирина отправляет 1 короткое закрывающее сообщение и ставим точку.</div>
-  <div class="msg-label">Закрывающее сообщение Ирины v5.2 (по желанию, потом в S8)</div>
-  <div class="message irina-msg">Аделя, добрый день 😊
-
-Не хочу вас отвлекать лишними сообщениями. Если тема сайта сейчас не в приоритете просто дайте знать 🙏</div>
-  <div class="btn-row">
-    <button type="button" class="copy-btn">Скопировать текст</button>
-    <a class="action-link tg-link" href="https://t.me/adelyamrr" target="_blank" rel="noopener">Открыть @adelyamrr</a>
-    <button type="button" class="copy-tg-btn" data-copy="@adelyamrr">Копировать @adelyamrr</button>
-  </div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Написал от Ирины</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
-</article><article class="card card-hold" data-id="irina-140-portnyagina" data-name="7. Наталья Портнягина (#140) - НЕ ТРОГАТЬ! ЗАКРЫТЬ В S8 АРХИВ">
-  <div class="card-top">
-    <div>
-      <h3>7. Наталья Портнягина (#140) - НЕ ТРОГАТЬ! ЗАКРЫТЬ В S8 АРХИВ</h3>
-      <div class="meta-line">Психолог | Чита (+4 ч) | <button type="button" class="tg-chip" data-copy="@nataliport21" title="Скопировать @nataliport21">@nataliport21</button> | +7 914 488-55-02</div>
-    </div>
-    <div class="badges"><span class="badge badge-soft">S8 ЗАКРЫТЬ (2 галки)</span> <span class="badge badge-tz">Чита (+4 ч)</span></div>
-  </div>
-  <div class="context">На свежем скрине чётко видны 2 СИНИЕ ГАЛКИ на финальном сообщении Ирины 04.12 10:37 («актуальна ли тема или лучше отложить?»), была 42 мин назад и молчит 2 суток. Это тихий отказ - НЕ звоним и НЕ пишем, спокойно закрываем в S8.</div>
-  <div class="btn-row">
-    <a class="action-link tg-link" href="https://t.me/nataliport21" target="_blank" rel="noopener">Открыть @nataliport21</a>
-    <button type="button" class="copy-tg-btn" data-copy="@nataliport21">Копировать @nataliport21</button>
-  </div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Написал от Ирины</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
-</article><article class="card card-hold" data-id="irina-new-olga-semenova" data-name="8. Ольга Семёнова (декор свадеб, новая) - ОТКАЗ -&gt; S8 ЗАКРЫТ">
-  <div class="card-top">
-    <div>
-      <h3>8. Ольга Семёнова (декор свадеб, новая) - ОТКАЗ -&gt; S8 ЗАКРЫТ</h3>
-      <div class="meta-line">Свадебный декор | Канал Ирины | Закрыто 05.12</div>
-    </div>
-    <div class="badges"><span class="badge badge-soft">S8 ОТКАЗ</span></div>
-  </div>
-  <div class="context">Причина отказа зафиксирована: в первом письме было «Набросали изящный сайт / готовый вариант», а во втором «Сейчас приступим» -&gt; клиентка поймала противоречие («Вы написали что уже набросан?)») и отказала («Не надо, спасибо)»). Не пишем, разберём этот кейс при запуске писем v6.0!</div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Написал от Ирины</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Готово</label>
     <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
   </div>
 </article>
   </section>
 
   <section id="sec-s3">
-    <h2>3. S3 После макета - выход на цену и обратная связь (4)</h2>
-    <p class="sec-note">Ренату (#194) мягко предлагаем созвон завтра в 14:00, Вадиму (#133) прямой вопрос по v3, Ринату (#96 ОмскШоу) звоним (не был в TG с 03.12!), Марине (#117) последний лёгкий шанс.</p>
+    <h2>2. S3 После макета - выход на цену и обратная связь (4)</h2>
+    <p class="sec-note">Ренату (#194) мягко предлагаем созвон завтра в 14:00, Вадиму (#133) прямой вопрос по v3, Ринату (#96 ОмскШоу) звоним до 17:00 ЕКБ, Марине (#117) последний лёгкий шанс.</p>
     <article class="card" data-id="s3-srvision-194" data-name="1. Sr Vision - Ренат (#194) - ПЛАВНЫЙ ВЫХОД НА СОЗВОН И ЦЕНУ">
   <div class="card-top">
     <div>
@@ -762,7 +513,7 @@
     </div>
     <div class="badges"><span class="badge badge-hot">S3 ПОХВАЛИЛ МАКЕТ</span> <span class="badge badge-tz">Сургут (+0 ч)</span></div>
   </div>
-  <div class="context">04.12 22:34 Ренат оценил макет («Классно!»). Вчера 05.12 21:20 ты спросил про правки (1 галка, был 46 мин назад). Отправляем твой плавный заход на 10-минутный созвон завтра в 14:00 (у него Сургут +0ч) - там спокойно назовёшь цену.</div>
+  <div class="context">04.12 22:34 Ренат оценил макет («Классно!»). Вчера 05.12 21:20 ты спросил про правки (1 галка, был 46 мин назад). Отправляем плавный заход на 10-минутный созвон завтра в 14:00 (у него Сургут +0ч) - там спокойно назовёшь цену.</div>
   <div class="path-box"><b>Где лежат файлы:</b> <code>Сданные слайды: D:\AntiGravity\Макеты\demo-srvision\_показ\ </code></div>
   <div class="msg-label">Готовый текст (Тимур - плавный выход на созвон завтра)</div>
   <div class="message">Ренат, добрый день! Если правок нет, предлагаю завтра созвониться в 14:00 буквально на 10 минут - обсудим детали и сможете задать мне все вопросы. Если в это время неудобно, напишите, во сколько лучше.</div>
@@ -806,7 +557,7 @@
       <h3>3. ОмскШоу - Ринат (#96) - НЕ ЗАХОДИЛ В TG С 03.12 (МАКЕТ НЕ ВИДЕЛ!)</h3>
       <div class="meta-line">Лофт и шоу-программы | Омск (+1 ч) | <button type="button" class="tg-chip" data-copy="@omsk_show" title="Скопировать @omsk_show">@omsk_show</button> | +7 923 670-92-92</div>
     </div>
-    <div class="badges"><span class="badge badge-call">S3 ЗВОНОК (1 галка)</span> <span class="badge badge-tz">Омск (+1 ч)</span></div>
+    <div class="badges"><span class="badge badge-call">S3 ЗВОНОК ДО 17:00</span> <span class="badge badge-tz">Омск (+1 ч)</span></div>
   </div>
   <div class="context">Макет отправлен 04.12 18:02, но Ринат не заходил в Telegram с 03.12 21:11 (1 галка)! Короткий звонок до 17:00 ЕКБ (18:00 Омск), чтобы просто заглянул в TG.</div>
   <div class="path-box"><b>Где лежат файлы:</b> <code>Сданные слайды: D:\AntiGravity\Макеты\demo-omskshow\_показ\ </code></div>
@@ -846,85 +597,9 @@
 </article>
   </section>
 
-  <section id="sec-calls">
-    <h2>4. Звонки Роберта S4 сегодня - строгие окна (3)</h2>
-    <p class="sec-note">Октябрьский мусор и «НЕ звонить» отсечены. Остались ровно 3 живых звонка на 1 галке: Благовещенск до 14:00 ЕКБ, Иркутск до 15:00 ЕКБ, Томск до 16:00 ЕКБ.</p>
-    <article class="card" data-id="call-182-tim38" data-name="1. Тим38 - Зимник Евгений (#182) - ОКНО ДО 15:00 ЕКБ">
-  <div class="card-top">
-    <div>
-      <h3>1. Тим38 - Зимник Евгений (#182) - ОКНО ДО 15:00 ЕКБ</h3>
-      <div class="meta-line">Тимбилдинг и мероприятия | Иркутск (+3 ч) | <button type="button" class="tg-chip" data-copy="@zimnik_e" title="Скопировать @zimnik_e">@zimnik_e</button> | +7 950 060-50-98</div>
-    </div>
-    <div class="badges"><span class="badge badge-call">S2 ЗВОНОК (1 галка)</span> <span class="badge badge-tz">Иркутск (+3 ч)</span></div>
-  </div>
-  <div class="context">Сам спросил цену 02.12, но и цена (24к/40к), и Д2 про договор/этапы 04.12 висят на 1 ГАЛКЕ (был в сети 6 мин назад!). Смена канала на короткий звонок.</div>
-  <div class="msg-label">Окно звонка: прямо сейчас до 15:00 ЕКБ (до 18:00 Иркутск)</div>
-  <div class="message call-script">Евгений, добрый день! Это Тимур по макету сайта для Тим38. Вы спрашивали стоимость в телеграме, я расписал варианты и поэтапную оплату по договору, но сообщения так и остались непрочитанными. Удобно сейчас за пару минут проговорить, какой формат вам ближе?</div>
-  <div class="btn-row">
-    <a class="action-link call-link call-primary" href="tel:+79500605098">Позвонить +7 950 060-50-98</a>
-    <a class="action-link tg-link" href="https://t.me/zimnik_e" target="_blank" rel="noopener">Открыть @zimnik_e</a>
-    <button type="button" class="copy-tg-btn" data-copy="@zimnik_e">Копировать @zimnik_e</button>
-  </div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Недозвон</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Дозвонился / Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
-</article><article class="card" data-id="call-195-bass70" data-name="2. Басс70 - BASS70 STUDIO (#195) - ОКНО ДО 16:00 ЕКБ">
-  <div class="card-top">
-    <div>
-      <h3>2. Басс70 - BASS70 STUDIO (#195) - ОКНО ДО 16:00 ЕКБ</h3>
-      <div class="meta-line">Автозвук (5.0 / 104 отз.) | Томск (+2 ч) | <button type="button" class="tg-chip" data-copy="@bass70work" title="Скопировать @bass70work">@bass70work</button> | +7 952 157-19-14</div>
-    </div>
-    <div class="badges"><span class="badge badge-call">S2 ЗВОНОК + МАКЕТ</span> <span class="badge badge-tz">Томск (+2 ч)</span></div>
-  </div>
-  <div class="context">Живой сильный клиент (104 отзыва 5.0). 03.12 спросил «Gpt делает?» -&gt; ответ про чистый HTML висит на 1 галке (был в сети 3 мин назад!). Лучший ход: позвонить и предложить бесплатный макет именно под Басс70.</div>
-  <div class="path-box"><b>Где лежат файлы:</b> <code>Примеры автозвука (если писать в TG): D:\VSKA\Макеты\demo-installaudio\_показ\ и D:\VSKA\Макеты\demo-soundhub\_показ\ </code></div>
-  <div class="msg-label">Окно звонка: до 16:00 ЕКБ (до 18:00 Томск)</div>
-  <div class="message call-script">Добрый день! Это Тимур, мы с вами переписывались в телеграме по сайту для Басс70. Чтобы вы не выбирали вслепую по чужим примерам, могу бесплатно собрать макет главной страницы именно под вашу студию с вашими работами, без обязательств. Подскажите, какие услуги у вас сейчас самые ходовые?</div>
-  <div class="msg-label">Если недозвон - отправить в TG</div>
-  <div class="message">Добрый день! Чтобы вам не выбирать вслепую по чужим примерам, могу бесплатно собрать макет главной страницы именно под Басс70 с вашими работами. По стоимости работаем по договору и без полной предоплаты (этапами 50/25/25 после просмотра). Скинуть такой вариант на оценку?</div>
-  <div class="btn-row">
-    <a class="action-link call-link call-primary" href="tel:+79521571914">Позвонить +7 952 157-19-14</a>
-    <button type="button" class="copy-btn">Скопировать текст</button>
-    <a class="action-link tg-link" href="https://t.me/bass70work" target="_blank" rel="noopener">Открыть @bass70work</a>
-    <button type="button" class="copy-tg-btn" data-copy="@bass70work">Копировать @bass70work</button>
-  </div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Недозвон</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Дозвонился / Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
-</article><article class="card" data-id="call-205-varena" data-name="3. V-Arena (#205) - ОКНО ДО 14:00 ЕКБ (пожелания до макета)">
-  <div class="card-top">
-    <div>
-      <h3>3. V-Arena (#205) - ОКНО ДО 14:00 ЕКБ (пожелания до макета)</h3>
-      <div class="meta-line">VR-арена | Благовещенск (+4 ч) | <button type="button" class="tg-chip" data-copy="@varenablg" title="Скопировать @varenablg">@varenablg</button> | +7 996 526-64-64</div>
-    </div>
-    <div class="badges"><span class="badge badge-warm">S5 ЗВОНОК (1 галка)</span> <span class="badge badge-tz">Благовещенск (+4 ч)</span></div>
-  </div>
-  <div class="context">03.12 ответили «Отправляйте», но вопрос про цвета и примеры висит на 1 галке 3 дня. В макет НЕ ставим без ответа! Короткий звонок до 14:00 ЕКБ (18:00 Благовещенск) или 1 пинг в TG.</div>
-  <div class="msg-label">Окно звонка: до 14:00 ЕКБ (до 18:00 Благовещенск)</div>
-  <div class="message call-script">Добрый день! Это Тимур по бесплатному макету сайта для V-Arena. Уточнял в телеграме пару моментов по цветам и акцентам, вижу сообщение не прочитано - подскажите за минуту, делаем в вашем фирменном стиле из соцсетей?</div>
-  <div class="msg-label">Если недозвон - 1 мягкий пинг в TG</div>
-  <div class="message">Добрый день! Подскажите, собираем пример главной для V-Arena в цветах ваших соцсетей на моё усмотрение или есть конкретные пожелания?</div>
-  <div class="btn-row">
-    <a class="action-link call-link call-primary" href="tel:+79965266464">Позвонить +7 996 526-64-64</a>
-    <button type="button" class="copy-btn">Скопировать текст</button>
-    <a class="action-link tg-link" href="https://t.me/varenablg" target="_blank" rel="noopener">Открыть @varenablg</a>
-    <button type="button" class="copy-tg-btn" data-copy="@varenablg">Копировать @varenablg</button>
-  </div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Недозвон</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Дозвонился / Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
-</article>
-  </section>
-
   <section id="sec-s2">
-    <h2>5. S2 После цены и S5 Квалификация (8)</h2>
-    <p class="sec-note">Без пережима: Ека форм (Д5 до вторника), проверка ВК Евгении, короткие пинги S5 (в макеты не ставим!) и спокойная пауза для #186 и #187.</p>
+    <h2>3. S2 После цены и S5 Квалификация (7)</h2>
+    <p class="sec-note">Без пережима: Ека форм (Д5 до вторника), проверка ВК Евгении, короткие пинги S5 (в макеты без ответа не ставим!).</p>
     <article class="card" data-id="s2-172-ekaform" data-name="1. Ека форм - Екатерина (#172) - Д5 польза до вторника 08.12">
   <div class="card-top">
     <div>
@@ -978,7 +653,7 @@
     </div>
     <div class="badges"><span class="badge badge-soft">S5 Д2 (1 галка)</span> <span class="badge badge-tz">Воронеж (-2 ч)</span></div>
   </div>
-  <div class="context">04.12 10:07 спросили палитру и первый экран (1 галка). Макет без ответа НЕ собираем! 1 мягкий пинг после 12:00 ЕКБ.</div>
+  <div class="context">04.12 10:07 спросили палитру и первый экран (1 галка). Макет без ответа НЕ собираем! 1 мягкий пинг.</div>
   <div class="msg-label">Готовый текст (Тимур)</div>
   <div class="message">Елизавета, добрый день! Чтобы собрать макет именно под Gussy, подскажите, пожалуйста, какие цвета вам ближе и какие фото вынести на первый экран?</div>
   <div class="btn-row">
@@ -1076,32 +751,12 @@
     <label class="done-check"><input type="checkbox" class="done-box"> Готово</label>
     <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
   </div>
-</article><article class="card card-hold" data-id="hold-186-187" data-name="НЕ ТРОГАТЬ СЕГОДНЯ: #186 FACTORIAL (Антон) и #187 Ведущая Анастасия">
-  <div class="card-top">
-    <div>
-      <h3>НЕ ТРОГАТЬ СЕГОДНЯ: #186 FACTORIAL (Антон) и #187 Ведущая Анастасия</h3>
-      <div class="meta-line"><button type="button" class="tg-chip" data-copy="@antonmarkiz" title="Скопировать @antonmarkiz">@antonmarkiz</button> (контроль 07.12) | <button type="button" class="tg-chip" data-copy="@nestim99" title="Скопировать @nestim99">@nestim99</button> (вчера отправлено ГС)</div>
-    </div>
-    <div class="badges"><span class="badge badge-soft">ПАУЗА ДО 07.12</span></div>
-  </div>
-  <div class="context">Антон (#186) ответил «Хорошо» 04.12 -&gt; ждём плановый Д5 завтра 07.12. Анастасия (#187) поблагодарила 05.12 11:53, а в 21:36 ты скинул ей ГС 0:05 -&gt; ждём прослушивания.</div>
-  <div class="btn-row">
-    <a class="action-link tg-link" href="https://t.me/antonmarkiz" target="_blank" rel="noopener">Открыть @antonmarkiz</a>
-    <button type="button" class="copy-tg-btn" data-copy="@antonmarkiz">Копировать @antonmarkiz</button>
-    <a class="action-link tg-link" href="https://t.me/nestim99" target="_blank" rel="noopener">Открыть @nestim99</a>
-    <button type="button" class="copy-tg-btn" data-copy="@nestim99">Копировать @nestim99</button>
-  </div>
-  <div class="card-footer">
-    <label class="sub-check"><input type="checkbox" class="wrote-box"> Написал</label>
-    <label class="done-check"><input type="checkbox" class="done-box"> Готово</label>
-    <input type="text" class="note-input" placeholder="Итог ответа или звонка...">
-  </div>
 </article>
   </section>
 
   <section id="sec-makety">
-    <h2>6. Реальная очередь макетов S1 (06.12 - 08.12) (5)</h2>
-    <p class="sec-note">Сегодня: #200 Solidarity Tinting. Завтра ПН 07.12: 3 макета (#208, Epifana Club, #206 Pixel Quest). Вторник 08.12 вечер: #209 Apex Detailing (пожелания получены 06.12!).</p>
+    <h2>4. Реальная очередь макетов S1 (06.12 - 08.12) (5)</h2>
+    <p class="sec-note">Сегодня: #200 Solidarity Tinting. Завтра ПН 07.12: 3 макета (#208, Epifana Club, #206 Pixel Quest). Вторник 08.12 вечер: #209 Apex Detailing (подтвердил «Делаем)»!).</p>
     <article class="card" data-id="m-200-solidarity" data-name="СЕГОДНЯ: #200 Solidarity Tinting (тонирование, Иркутск)">
   <div class="card-top">
     <div>
@@ -1110,7 +765,7 @@
     </div>
     <div class="badges"><span class="badge badge-hot">S1 ГОРИТ СЕГОДНЯ</span> <span class="badge badge-tz">Срок был СБ 05.12</span></div>
   </div>
-  <div class="context">Единственный оставшийся макет на сегодня! Пожелание клиента: «Строгий и привлекательный с сочетанием логотипа». #96 ОмскШоу и #194 Sr Vision уже сданы 04.12 и перенесены в S3.</div>
+  <div class="context">Единственный оставшийся макет на сегодня! Пожелание клиента: «Строгий и привлекательный с сочетанием логотипа».</div>
   <div class="btn-row">
     <a class="action-link tg-link" href="https://t.me/solidarity_tinting" target="_blank" rel="noopener">Открыть @solidarity_tinting</a>
     <button type="button" class="copy-tg-btn" data-copy="@solidarity_tinting">Копировать @solidarity_tinting</button>
@@ -1144,7 +799,7 @@
       <h3>ЗАВТРА ПН 07.12 ВЕЧЕР: Epifana Club (творческое пространство, Иркутск)</h3>
       <div class="meta-line">Лофт / кофейня | Иркутск (+3 ч) | <button type="button" class="tg-chip" data-copy="@epifanaclub" title="Скопировать @epifanaclub">@epifanaclub</button> | +7 395 243-54-64</div>
     </div>
-    <div class="badges"><span class="badge badge-warm">S1 ЗАВТРА ВЕЧЕР</span> <span class="badge badge-tz">Нет в CSV (поймал Сторож!)</span></div>
+    <div class="badges"><span class="badge badge-warm">S1 ЗАВТРА ВЕЧЕР</span> <span class="badge badge-tz">Вечер ПН 07.12</span></div>
   </div>
   <div class="context">Пожелание из живого чата 04.12 13:46: «Кофейня, что-то в цвете тёмно-зелёного с нашим лого». Срок обещан на вечер понедельника 07.12.</div>
   <div class="btn-row">
@@ -1162,9 +817,9 @@
       <h3>ЗАВТРА ПН 07.12: #206 Pixel Quest (игровые залы, Хабаровск)</h3>
       <div class="meta-line">Детские игровые залы | Хабаровск (+5 ч) | <button type="button" class="tg-chip" data-copy="@pixelquest_khv" title="Скопировать @pixelquest_khv">@pixelquest_khv</button> | +7 924 374-22-79</div>
     </div>
-    <div class="badges"><span class="badge badge-warm">S1 ЗАВТРА 07.12</span> <span class="badge badge-tz">Обнаружен в живом TG!</span></div>
+    <div class="badges"><span class="badge badge-warm">S1 ЗАВТРА 07.12</span> <span class="badge badge-tz">Срок подтверждён</span></div>
   </div>
-  <div class="context">В чате 04.12 15:56 ответили «Нет ваше видение», ты пообещал макет в понедельник 07.12 и клиент подтвердил «Сюда» -&gt; «Да да». В CSV ещё висел как S5, переносим в S1!</div>
+  <div class="context">В чате 04.12 15:56 ответили «Нет ваше видение», ты пообещал макет в понедельник 07.12 и клиент подтвердил «Сюда» -&gt; «Да да».</div>
   <div class="btn-row">
     <a class="action-link tg-link" href="https://t.me/pixelquest_khv" target="_blank" rel="noopener">Открыть @pixelquest_khv</a>
     <button type="button" class="copy-tg-btn" data-copy="@pixelquest_khv">Копировать @pixelquest_khv</button>
@@ -1180,9 +835,9 @@
       <h3>ВТОРНИК 08.12 ВЕЧЕР: #209 Apex Detailing (детейлинг, Красноярск)</h3>
       <div class="meta-line">Детейлинг, оклейка оптики | Красноярск (+2 ч) | <button type="button" class="tg-chip" data-copy="@plenkaapex" title="Скопировать @plenkaapex">@plenkaapex</button> | +7 923 309-80-11</div>
     </div>
-    <div class="badges"><span class="badge badge-warm">S1 ВТОРНИК 08.12</span> <span class="badge badge-tz">Пожелания получены 06.12!</span></div>
+    <div class="badges"><span class="badge badge-warm">S1 ВТОРНИК 08.12</span> <span class="badge badge-tz">Подтвердил «Делаем)»!</span></div>
   </div>
-  <div class="context">06.12 12:46 клиент дал пожелания: тонировка, оклейка плёнками, бронирование, полировка кузова и стёкол, защитные составы; тёмные оттенки, серый и оранжевый как в логотипе (материалы из соцсетей и 2ГИС). В 12:53 назначена сдача на вторник вечер 08.12.</div>
+  <div class="context">06.12 12:46 клиент дал пожелания: тонировка, оклейка плёнками, бронирование, полировка кузова и стёкол, защитные составы; тёмные оттенки, серый и оранжевый как в логотипе (фото/лого из соцсетей и 2ГИС). В 12:55 подтвердил срок «Делаем)» на вторник вечер 08.12.</div>
   <div class="btn-row">
     <a class="action-link call-link" href="tel:+79233098011">Позвонить +7 923 309-80-11</a>
     <a class="action-link tg-link" href="https://t.me/plenkaapex" target="_blank" rel="noopener">Открыть @plenkaapex</a>
@@ -1197,89 +852,12 @@
   </section>
 
   <section id="sec-deals">
-    <h2>7. Все 4 текущие сделки S7 и техзаметки (4)</h2>
+    <h2>5. Все 4 текущие сделки S7 и заметки (4)</h2>
     <p class="sec-note">Приоритет сервиса, дожима индексации GSC/Вебмастера и сбора отзывов.</p>
     <div class="list-compact">
       <div class="info-item"><b>#61 LolliPolli38 (Полина, <button type="button" class="tg-chip" data-copy="@lollipolli_38" title="Скопировать @lollipolli_38">@lollipolli_38</button>, Иркутск)</b> - Контроль СЕГОДНЯ 06.12: проверить ссылку lollipolli38.ru в Яндекс.Картах, дожать 2 оставшихся URL в GSC (/shou-programmy-irkutsk/, /vypusknoj-irkutsk/), включить обход по счётчику в Вебмастере и мягко попросить отзыв.</div><div class="info-item"><b>#44 Install Audio (Дмитрий, <button type="button" class="tg-chip" data-copy="@installaudio_tmn" title="Скопировать @installaudio_tmn">@installaudio_tmn</button>, Тюмень)</b> - 04.12 16:36 написал «Спасибо большое». Долить SEO-пакет v2.1 (после кода доступа), дожать 6 URL в GSC, прислать короткий отчёт по индексу (греет допродажу 12.01) и проверить чек 2 000 р.</div><div class="info-item"><b>#49 Ива (Ирина Кужина, <button type="button" class="tg-chip" data-copy="@kuzhina_irina" title="Скопировать @kuzhina_irina">@kuzhina_irina</button>, Екатеринбург)</b> - Новые страницы уже индексируются в Google! Проверить индекс Яндекса + ссылку филиала на Кировградской 4/2; завтра 07.12 - отчёт по Метрике 114772601 и мягко забрать обещанный отзыв.</div><div class="info-item"><b>#50 Ледавто (мастер Влад, <button type="button" class="tg-chip" data-copy="@ledavtoekb" title="Скопировать @ledavtoekb">@ledavtoekb</button>, Екатеринбург)</b> - 04.12 11:46 ты спросил про удобство админки (1 галка). Проверить заполнение прайса -&gt; согласовать переезд с GitHub Pages на свой домен/хостинг + PHP-панель + SEO по Вордстату ЕКБ + отзыв.</div>
-      <div class="info-item"><b>Новые диалоги 04.12 вне CSV (занести в реестр)</b> - Уже занесены: Apex Detailing (#209 -&gt; S1 ВТ 08.12), АндерСан (#210), Cinema Horror Hall (#211 -&gt; S8 отказ), Маки (#212). Осталось занести: АвтоВелес (<button type="button" class="tg-chip" data-copy="@autoveles" title="Скопировать @autoveles">@autoveles</button> -&gt; контроль 07.12), Epifana Club (<button type="button" class="tg-chip" data-copy="@epifanaclub" title="Скопировать @epifanaclub">@epifanaclub</button> -&gt; S1 ПН 07.12), Догкласс (<button type="button" class="tg-chip" data-copy="@dog_class" title="Скопировать @dog_class">@dog_class</button>, после звонка/письма Татьяне).</div><div class="info-item"><b>Отсеять в игнор / S8 Архив</b> - Cinema Horror Hall (#211, отказ маркетолога <button type="button" class="tg-chip" data-copy="@cozirewa" title="Скопировать @cozirewa">@cozirewa</button>), Ольга Семёнова (отказ у Ирины), #140 Наталья Портнягина (2 галки тишина), Хонда Сервис Плюс (<button type="button" class="tg-chip" data-copy="@artem_merk" title="Скопировать @artem_merk">@artem_merk</button> - отказ), Любимый грумер (<button type="button" class="tg-chip" data-copy="@groomer159" title="Скопировать @groomer159">@groomer159</button> - бот), Prestige Sound (<button type="button" class="tg-chip" data-copy="@raynezo" title="Скопировать @raynezo">@raynezo</button> - негатив), октябрьские 2-галочники (#130 Чудо Дино, #45 Музыка и Речь, #107 Сафонова).</div><div class="info-item"><b>Обновление v21 (06.12 13:02)</b> - 1) В реестр занесены #209 Apex Detailing (в очереди S1 на ВТ 08.12 вечер!), #210 АндерСан, #211 Cinema Horror Hall (отказ S8), #212 Маки, #180 Здесь И Сейчас; 2) #180 Здесь И Сейчас поднята в блок «1. S0 Горит» (с ЧТ тишина в WhatsApp -&gt; пинг/звонок до 18:00 ЕКБ).</div>
+      <div class="info-item"><b>Напоминание на вечер сегодня и завтра</b> - Вечером 06.12 при тишине в WhatsApp набрать #180 Здесь И Сейчас (+7 932 551-98-88). Завтра 07.12: перезвонить #202 TeddyBalloons (+7 912 080-19-00, усыпляла ребёнка), плановый Д5 #186 FACTORIAL (<button type="button" class="tg-chip" data-copy="@antonmarkiz" title="Скопировать @antonmarkiz">@antonmarkiz</button>) и проверить ГС #187 Анастасии (<button type="button" class="tg-chip" data-copy="@nestim99" title="Скопировать @nestim99">@nestim99</button>).</div><div class="info-item"><b>Уже отработано сегодня и убрано со страницы (14 лидов)</b> - В реестре: #189 101 Роза (08.12), #209 Apex Detailing (S1 ВТ 08.12), #210 АндерСан (08.12), #211 Cinema (S8 отказ), #212 Маки (S8 отказ), #213 Догкласс (S6 12.01), #180 Здесь И Сейчас (WhatsApp 13:21), #190 Стиль собачки (S8 отказ), #201 Кролик Холл (дубль -&gt; 08.12), #178 Lotus Flowers (08.12), #185 Ксения Магура (S8 закрыт), #202 TeddyBalloons (07.12), #191 Аделя (финал 13:38 -&gt; 08.12), плюс закрытые #140 Портнягина и Ольга Семёнова.</div>
     </div>
-  </section>
-
-  <section id="sec-done-today">
-    <h2>8. Выполнено сегодня 06.12 - занесено в реестр (5)</h2>
-    <p class="sec-note">Сюда переносятся лиды после твоей обратной связи и записи в боевой реестр.</p>
-    <article class="card card-logged" data-id="done-189-101roza" data-name="1. Студия цветов 101 Роза (#189) - НАПИСАНО 06.12 12:20-12:22 (в реестре)">
-  <div class="card-top">
-    <div>
-      <h3>1. Студия цветов 101 Роза (#189) - НАПИСАНО 06.12 12:20-12:22 (в реестре)</h3>
-      <div class="meta-line">Цветы | Оренбург (+0 ч) | <button type="button" class="tg-chip" data-copy="@studio_101rosa" title="Скопировать @studio_101rosa">@studio_101rosa</button> | +7 986 785-93-80</div>
-    </div>
-    <div class="badges"><span class="badge badge-call">ГОТОВО 06.12</span> <span class="badge badge-tz">Контроль 08.12</span></div>
-  </div>
-  <div class="context">Занесено в реестр (#189): отправлены 2 скрина выдачи Яндекса («101 Роза оренбург» и «студия цветов 101 Роза оренбург», в топе конкуренты flower56.ru, rose25.ru, florrida.ru, складроз.рф, а Posiflora нет), отработано возражение по Posiflora (индексация, авторская витрина, настройка авторасчёта цен и наличия). Сейчас 1 галка -&gt; ждём ответ, контроль Д2 08.12.</div>
-  <div class="btn-row">
-    <a class="action-link call-link" href="tel:+79867859380">Позвонить +7 986 785-93-80</a>
-    <a class="action-link tg-link" href="https://t.me/studio_101rosa" target="_blank" rel="noopener">Открыть @studio_101rosa</a>
-    <button type="button" class="copy-tg-btn" data-copy="@studio_101rosa">Копировать @studio_101rosa</button>
-  </div>
-</article><article class="card card-logged" data-id="done-209-apex" data-name="2. Apex Detailing (#209) - ПОЛУЧЕНЫ ПОЖЕЛАНИЯ -&gt; В ОЧЕРЕДИ S1 НА ВТ 08.12!">
-  <div class="card-top">
-    <div>
-      <h3>2. Apex Detailing (#209) - ПОЛУЧЕНЫ ПОЖЕЛАНИЯ -&gt; В ОЧЕРЕДИ S1 НА ВТ 08.12!</h3>
-      <div class="meta-line">Детейлинг | Красноярск (+2 ч) | <button type="button" class="tg-chip" data-copy="@plenkaapex" title="Скопировать @plenkaapex">@plenkaapex</button> | +7 923 309-80-11</div>
-    </div>
-    <div class="badges"><span class="badge badge-call">В ОЧЕРЕДИ S1 (08.12)</span> <span class="badge badge-tz">Сдача ВТ 08.12 вечер</span></div>
-  </div>
-  <div class="context">Занесено в реестр (#209): в 12:46 клиент дал пожелания (тонировка, оклейка плёнками, бронирование, полировка кузова и стёкол, защитные составы; тёмные оттенки, серый и оранжевый как в логотипе). В 12:53 Роберт подтвердил сбор фото/лого из соцсетей и 2ГИС и назначил сдачу макета на вторник вечер 08.12 -&gt; добавлен в блок «6. Очередь S1».</div>
-  <div class="btn-row">
-    <a class="action-link call-link" href="tel:+79233098011">Позвонить +7 923 309-80-11</a>
-    <a class="action-link tg-link" href="https://t.me/plenkaapex" target="_blank" rel="noopener">Открыть @plenkaapex</a>
-    <button type="button" class="copy-tg-btn" data-copy="@plenkaapex">Копировать @plenkaapex</button>
-  </div>
-</article><article class="card card-logged" data-id="done-210-andersan" data-name="3. АндерСан / Nadi SN (#210, НОВЫЙ) - НАПИСАНО 06.12 12:55 (в реестре)">
-  <div class="card-top">
-    <div>
-      <h3>3. АндерСан / Nadi SN (#210, НОВЫЙ) - НАПИСАНО 06.12 12:55 (в реестре)</h3>
-      <div class="meta-line">Шторы и жалюзи | Томск (+2 ч) | <button type="button" class="tg-chip" data-copy="@nadun_nsk" title="Скопировать @nadun_nsk">@nadun_nsk</button> | +7 913 801-64-80</div>
-    </div>
-    <div class="badges"><span class="badge badge-call">ГОТОВО 06.12</span> <span class="badge badge-tz">Контроль 08.12</span></div>
-  </div>
-  <div class="context">Занесено в реестр (#210): 04.12 14:00 ответили «Доброго дня . Пришлите»; сегодня в 12:55 Роберт спросил про главный упор (рулонные шторы, выезд дизайнера и др.) и пожелания по цветам и дизайну (1 галка). Макет в сборку после ответа -&gt; контроль Д2 08.12.</div>
-  <div class="btn-row">
-    <a class="action-link call-link" href="tel:+79138016480">Позвонить +7 913 801-64-80</a>
-    <a class="action-link tg-link" href="https://t.me/nadun_nsk" target="_blank" rel="noopener">Открыть @nadun_nsk</a>
-    <button type="button" class="copy-tg-btn" data-copy="@nadun_nsk">Копировать @nadun_nsk</button>
-  </div>
-</article><article class="card card-logged" data-id="done-212-maki" data-name="4. Маки, цветочная лавка (#212, НОВЫЙ) - НАПИСАНО 06.12 12:56 (в реестре)">
-  <div class="card-top">
-    <div>
-      <h3>4. Маки, цветочная лавка (#212, НОВЫЙ) - НАПИСАНО 06.12 12:56 (в реестре)</h3>
-      <div class="meta-line">Цветы | Калуга (-2 ч) | <button type="button" class="tg-chip" data-copy="@lavka_maki" title="Скопировать @lavka_maki">@lavka_maki</button> | +7 980 715-74-54</div>
-    </div>
-    <div class="badges"><span class="badge badge-call">ГОТОВО 06.12</span> <span class="badge badge-tz">Контроль 08.12</span></div>
-  </div>
-  <div class="context">Занесено в реестр (#212): 04.12 13:49 передали информацию менеджеру; сегодня в 12:56 Роберт уточнил, удалось ли менеджеру посмотреть или удобнее написать напрямую (1 галка) -&gt; контроль Д2 08.12.</div>
-  <div class="btn-row">
-    <a class="action-link call-link" href="tel:+79807157454">Позвонить +7 980 715-74-54</a>
-    <a class="action-link tg-link" href="https://t.me/lavka_maki" target="_blank" rel="noopener">Открыть @lavka_maki</a>
-    <button type="button" class="copy-tg-btn" data-copy="@lavka_maki">Копировать @lavka_maki</button>
-  </div>
-</article><article class="card card-logged" data-id="done-211-cinema" data-name="5. Cinema Horror Hall (#211) - ОТКАЗ -&gt; S8 ЗАКРЫТ (в реестре)">
-  <div class="card-top">
-    <div>
-      <h3>5. Cinema Horror Hall (#211) - ОТКАЗ -&gt; S8 ЗАКРЫТ (в реестре)</h3>
-      <div class="meta-line">Хоррор-кинотеатр | Иркутск (+3 ч) | <button type="button" class="tg-chip" data-copy="@cinemahorrorhall" title="Скопировать @cinemahorrorhall">@cinemahorrorhall</button> | Маркетолог <button type="button" class="tg-chip" data-copy="@cozirewa" title="Скопировать @cozirewa">@cozirewa</button> (+7 929 436-66-69)</div>
-    </div>
-    <div class="badges"><span class="badge badge-soft">S8 ОТКАЗ</span> <span class="badge badge-tz">Не трогать</span></div>
-  </div>
-  <div class="context">Занесено в реестр (#211) как отказ: 04.12 15:24 маркетолог Марина Козырева (<button type="button" class="tg-chip" data-copy="@cozirewa" title="Скопировать @cozirewa">@cozirewa</button>) спросила «Вы сами с Иркутска?», на ответ «из Екатеринбурга» в 15:25 ответила «Поняла, спасибо, нам не актуально». Закрыто в S8.</div>
-  <div class="btn-row">
-    <a class="action-link tg-link" href="https://t.me/cinemahorrorhall" target="_blank" rel="noopener">Открыть @cinemahorrorhall</a>
-    <button type="button" class="copy-tg-btn" data-copy="@cinemahorrorhall">Копировать @cinemahorrorhall</button>
-    <a class="action-link tg-link" href="https://t.me/cozirewa" target="_blank" rel="noopener">Открыть @cozirewa</a>
-    <button type="button" class="copy-tg-btn" data-copy="@cozirewa">Копировать @cozirewa</button>
-  </div>
-</article>
   </section>
 </main>
 
@@ -1287,7 +865,6 @@
 <script>
 (function() {
   var KEY = 'vska_teplye_06_12_v19';
-  var IRINA_BUNDLE = "Ирина, привет! План по твоим 7 лидам на сегодня 06.12 (Роберт прозвонит горячих, тебе 3 коротких сообщения):\n\n1) #190 Стиль собачки (@stilsobachki42, Анастасия) - Роберт звонит сегодня до 16:00 ЕКБ, а ты отправь в TG:\nАнастасия, добрый день 😊\n\nВижу прошлое сообщение с ценой могло потеряться в чатах. По оплате у нас всё спокойно по договору и частями без полной предоплаты сразу.\n\nПодскажите вам удобно сейчас вернуться к макету или лучше позже? 🤗\n\n2) #201 Кролик Холл (@krolik_holl_vl) - Роберт звонит срочно до 13:00 ЕКБ, а ты продублируй в TG:\nДобрый день 😊\n\nНа всякий случай дублирую про прайс и примеры работ. Если удобно посмотрите ссылку и напишите пару пожеланий по вашему залу.\n\nСоберём для вас бесплатный пример главной страницы без обязательств 🤗\n\n3) #191 Дом Шаров (@adelyamrr, Аделя) - финальное прощальное (звонить не будем):\nАделя, добрый день 😊\n\nНе хочу вас отвлекать лишними сообщениями. Если тема сайта сейчас не в приоритете просто дайте знать 🙏\n\n4) #178 Lotus Flowers (@lotus_flowers) - ПОКА НЕ ПИШИ, сначала Роберт позвонит 12:00-19:00 ЕКБ.\n5) #185 Ксения Магура (@magura_ksenia_doc) и #202 TeddyBalloons (@marinateddyballoons) - НЕ ПИШИ, Роберт сделает 1 короткий звонок и при тишине закрываем.\n6) #140 Наталья Портнягина (@nataliport21, 2 синие галки на финале) и Ольга Семёнова (отказ) - НЕ ТРОГАЕМ, закрыты в архив.";
   var state = {};
   try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
@@ -1331,7 +908,7 @@
       document.body.removeChild(ta);
     }
   }
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card:not(.card-logged)'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   function updateStats() {
     var wrote = 0, done = 0;
     cards.forEach(function(c) {
@@ -1368,10 +945,8 @@
   });
   var hideToggle = document.getElementById('toggle-hide-done');
   hideToggle.addEventListener('change', function() { document.body.classList.toggle('hide-done', hideToggle.checked); });
-  var irBtn = document.getElementById('copy-irina-bundle');
-  if (irBtn) irBtn.addEventListener('click', function() { copyText(IRINA_BUNDLE, irBtn); });
   document.getElementById('copy-results').addEventListener('click', function() {
-    var lines = ['Итоги ВС 06.12 (v21):'];
+    var lines = ['Итоги ВС 06.12 (v22):'];
     cards.forEach(function(c) {
       var name = c.getAttribute('data-name');
       var wb = c.querySelector('.wrote-box');
