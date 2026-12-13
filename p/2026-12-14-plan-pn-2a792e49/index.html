@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<title>План на понедельник 14.12.2026 (Сверено с реестром) | VSKA</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --soft-bg: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --line: #dbe3ec;
+    --accent: #0f766e;
+    --accent-soft: #e6f7f4;
+    --urgent: #b91c1c;
+    --urgent-soft: #fee2e2;
+    --hot: #b45309;
+    --hot-soft: #fef3c7;
+    --irina: #6d28d9;
+    --irina-soft: #f3e8ff;
+    --deal: #166534;
+    --deal-soft: #dcfce7;
+    --blue: #0369a1;
+    --blue-soft: #e0f2fe;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 16px 14px 72px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  h1 { font-size: clamp(1.35rem, 3.6vw, 1.95rem); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 8px; }
+  .lead { font-size: 14px; color: var(--muted); }
+  .lead strong { color: var(--ink); }
+  .sync-note {
+    margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+    background: var(--deal-soft); color: var(--deal); font-size: 13px; font-weight: 600;
+  }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+    gap: 8px; margin-bottom: 14px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+  }
+  .stat-num { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .c-urg { color: var(--urgent); }
+  .c-hot { color: var(--hot); }
+  .c-ir { color: var(--irina); }
+  .c-bl { color: var(--blue); }
+  .c-ok { color: var(--deal); }
+
+  .progress-bar {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font-size: 13px; color: var(--muted);
+  }
+  .p-track { flex: 1; min-width: 140px; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .p-fill { height: 100%; background: var(--accent); width: 0%; transition: width .25s ease; }
+
+  .filters {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(244, 246, 249, 0.94);
+    backdrop-filter: blur(8px);
+    padding: 10px 0; margin-bottom: 10px;
+  }
+  .fbtn {
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all .15s;
+  }
+  .fbtn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .sec-title {
+    font-size: 16.5px; font-weight: 800; margin: 22px 0 10px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .sec-badge { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+
+  .grid { display: grid; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    transition: opacity .2s;
+  }
+  .card.done { opacity: 0.5; border-color: #86efac; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .client-name { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .t-urg { background: var(--urgent-soft); color: var(--urgent); }
+  .t-hot { background: var(--hot-soft); color: var(--hot); }
+  .t-ir { background: var(--irina-soft); color: var(--irina); }
+  .t-deal { background: var(--deal-soft); color: var(--deal); }
+  .t-bl { background: var(--blue-soft); color: var(--blue); }
+  .t-soft { background: #e2e8f0; color: #334155; }
+
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .meta a { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+  .done-check {
+    display: inline-flex; align-items: center; gap: 6px;
+    cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--muted);
+    background: var(--soft-bg); padding: 6px 10px; border-radius: 9px;
+    border: 1px solid var(--line); user-select: none;
+  }
+  .done-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+  .quote {
+    background: var(--soft-bg); border-left: 3px solid var(--hot);
+    padding: 8px 12px; border-radius: 0 10px 10px 0;
+    font-size: 13px; color: var(--ink); margin: 8px 0;
+  }
+  .strategy { font-size: 13px; color: var(--muted); margin: 6px 0 10px; }
+  .strategy strong { color: var(--ink); }
+
+  .msg-box {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 12px;
+  }
+  .msg-text { white-space: pre-wrap; font-size: 13.5px; color: var(--ink); line-height: 1.48; }
+  .msg-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 9px 13px; min-height: 40px; border-radius: 10px;
+    font-size: 13px; font-weight: 700; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-call { background: var(--deal-soft); color: var(--deal); border-color: #bbf7d0; }
+  .btn.copied { background: #16a34a; color: #fff; border-color: #16a34a; }
+
+  .note-input {
+    width: 100%; margin-top: 8px; background: var(--soft-bg);
+    border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px;
+    color: var(--ink); font-size: 13px; font-family: inherit;
+  }
+
+  .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 800; font-size: 11.5px; text-transform: uppercase; background: var(--soft-bg); }
+  tr:last-child td { border-bottom: none; }
+  td a { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(10px); z-index: 99;
+    background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px;
+    font-weight: 700; font-size: 13px; opacity: 0; pointer-events: none; transition: all .2s;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Понедельник 14.12.2026 - Сверено с боевым реестром</div>
+    <h1>План пингов и дожима на понедельник</h1>
+    <p class="lead">
+      Объединены боевой реестр <strong>ТЁПЛЫЕ_НОВАЯ_ЦЕНА.csv</strong> (235 строк), план РОПа v37 (12.12) и живой обход Telegram Web (13.12).
+      <strong>Макеты в понедельник не делаем</strong> (#120 Евгения и #187 Анастасия отложены) - только ответы, звонки и дожим на кэш до Нового года.
+    </p>
+    <div class="sync-note">
+      Вычищено по реестру: убраны закрытые по звонкам в S8 (Ренат Sr Vision, Александровна, Pixel Quest, Догкласс, Грац, Вадим Ежергин, Alla Filatova и 5 закрытых макетов); Николай #208 на ВТ 15.12; Solidarity #200 на ЧТ 17.12; Backrooms обновлён по скрину @sodavayaa.
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num c-urg">4</div><div class="stat-lbl">Срочно утром (Тимур)</div></div>
+    <div class="stat"><div class="stat-num c-hot">9</div><div class="stat-lbl">Пинги ПН (Тимур)</div></div>
+    <div class="stat"><div class="stat-num c-ir">7</div><div class="stat-lbl">Канал Ирины (ПН)</div></div>
+    <div class="stat"><div class="stat-num c-ok">4</div><div class="stat-lbl">Сделки S7 (контроль)</div></div>
+    <div class="stat"><div class="stat-num c-bl">12</div><div class="stat-lbl">Реестр «После НГ»</div></div>
+  </div>
+
+  <div class="progress-bar">
+    <span id="progText">Выполнено по активным задачам: 0 / 24</span>
+    <div class="p-track"><div class="p-fill" id="progFill"></div></div>
+    <button class="btn" onclick="resetDone()">Сбросить</button>
+  </div>
+
+  <div class="filters">
+    <button class="fbtn active" data-filter="all">Всё</button>
+    <button class="fbtn" data-filter="urgent">1. Срочно (4)</button>
+    <button class="fbtn" data-filter="timur">2. Тимур ПН (9)</button>
+    <button class="fbtn" data-filter="irina">3. Ирина ПН (7)</button>
+    <button class="fbtn" data-filter="deals">4. Сделки S7 (4)</button>
+    <button class="fbtn" data-filter="week">5. ВТ-ЧТ (5)</button>
+    <button class="fbtn" data-filter="ny">6. После НГ (12)</button>
+    <button class="fbtn" data-filter="hold">7. Макеты S1 (2)</button>
+    <button class="fbtn" data-filter="stop">8. Стоп S8 (16)</button>
+  </div>
+
+  <div id="content"></div>
+</div>
+<div class="toast" id="toast">Скопировано!</div>
+
+<script>
+const ITEMS = [
+  // 1. URGENT (TIMUR)
+  {
+    id: 'raspil_se', cat: 'urgent', tag: 'СРОЧНО - СПРОСИЛ ЦЕНУ 11.12', tagClass: 't-urg',
+    name: 'NEW Распил SE (Волгоград)', handle: 'raspil_se', phone: '+7 927 501-52-97', tel: '+79275015297',
+    meta: 'Партия 11.12 №24 | Мебель / распил ЛДСП | Уровень 3 | -2ч к ЕКБ',
+    quote: '11.12 20:58 (@raspil_se): «Здравствуйте, смотря какая стоимость» (без ответа!)',
+    strategy: 'Дать ясную вилку 24 000 р / от 40 000 р, прикрепить Прайс лист.pdf и мебельные работы (Sofa Concept, Олеся Бондарева, Ажур Декор). Исключить из Д4/Д9.',
+    msg: `Добрый день!\n\nСтоимость зависит от объёма сайта под ваши задачи:\n- Одностраничный сайт (услуги распила и кромления, фото цеха и работ, прайс, форма приёма заявок с размерами, мобильная версия и настройка под поиск Яндекса и Google по Волгограду) - 24 000 р. По срокам от 12 рабочих дней, оплата 50/50.\n- Многостраничный сайт с отдельными разделами под распил, кромление, кухни и шкафы - от 40 000 р. По срокам от 18 рабочих дней, оплата поэтапно 40/30/30.\n\nРаботаем по договору, первый месяц мелкие правки бесплатно. Прикрепил прайс-лист и пару наших работ по мебельной и интерьерной теме, ещё примеры есть на https://dolzha.ru\n\nПодскажите, вам сейчас актуальнее компактный сайт под распил или сразу разделить услуги по страницам вместе с кухнями и шкафами?`
+  },
+  {
+    id: 'automax702', cat: 'urgent', tag: 'СРОЧНО - ВОЗРАЖЕНИЕ ПРО ИИ', tagClass: 't-urg',
+    name: 'AutoMax702 (Уфа)', handle: 'AutoMax702', phone: '', tel: '',
+    meta: 'Партия 10.12 №12 | Установка автозапуска | +0ч ЕКБ',
+    quote: '13.12 16:31 (@AutoMax702): «Здравствуйте» / «В смысл если мне ии может бесплатно сайт сделать за пару минут»',
+    strategy: 'Снять свежий скрин Метрики ЛедАвто (счётчик 114968865), приложить его + ссылки на ledauto-ekb.ru (Екатеринбург!) и installaudio.ru (автозапуск Pandora).',
+    msg: `Здравствуйте!\n\nПонимаю вас, и вы в этом правы. Собрать красивую картинку или простую страницу через ИИ сегодня правда можно за пару минут.\n\nНо между страницей из нейросети и сайтом, который реально приводит клиентов из поиска, большая разница. ИИ не соберёт правильную SEO-структуру под живые запросы водителей в Уфе, не пропишет всё грамотно под Яндекс и Google, не настроит быструю мобильную версию, домен, Вебмастер, Метрику с целями, стабильную отправку заявок в Telegram и удобную панель, где вы сами сможете менять цены без программиста. В итоге такая страница просто лежит мёртвым грузом и в поиске её никто не видит.\n\nДля примера, меньше недели назад мы запустили сайт для студии автосвета ЛедАвто в Екатеринбурге: https://ledauto-ekb.ru/\nСразу проработали SEO-структуру под Яндекс и Google, подключили аналитику - прикрепил скрин из Яндекс.Метрики, первые переходы и визиты уже пошли буквально в стартовые дни. И ещё делали сайт для установочного центра по автозвуку и сигнализациям с автозапуском в Тюмени: https://installaudio.ru/ - там страницы тоже уже выходят в поиске по коммерческим запросам.\n\nЕсли захотите посмотреть, как может выглядеть нормальный рабочий сайт именно под ваш центр автозапуска в Уфе, можем бесплатно набросать макет главной на ваших фото. Посмотрите и уже сами решите, есть ли в этом смысл.`
+  },
+  {
+    id: 'alexlimo82', cat: 'urgent', tag: 'СРОЧНО - ОТВЕТИЛ 13.12', tagClass: 't-urg',
+    name: 'Александр Александров / Party House', handle: 'Alexlimo82', phone: '', tel: '',
+    meta: 'Петропавловск-Камчатский | Баня / парная с бассейном | Автоудаление 1 мес',
+    quote: '13.12 09:10 (@Alexlimo82): «Здравствуйте. Допустим.)»',
+    strategy: 'Не обещать макет в понедельник вслепую. Показать примеры площадок для отдыха компаний (ОмскШоу, игРРай, dolzha.ru) и задать 2 коротких вопроса.',
+    msg: `Здравствуйте, Александр!\n\nХорошо, договорились) Чтобы предметно понимать наш уровень, прикрепил пару примеров, как мы упаковываем площадки для отдыха компаний и праздников: с живыми фото залов, понятным прайсом по часам, условиями и быстрым бронированием в мессенджер. Ещё больше наших работ можно глянуть на сайте: https://dolzha.ru\n\nПеред тем как думать про вариант под ваш комплекс, подскажите пару моментов, чтобы не гадать вслепую:\n1. На что сейчас делаете основной упор - семейный отдых в парной с бассейном или больше компании, дни рождения и корпоративы?\n2. По атмосфере вам ближе тёплое уютное дерево или более современный тёмный стиль?\n\nОтталкиваясь от этого, уже поймём, какой формат лучше всего сработает для вас.`
+  },
+  {
+    id: 'bani_podbornom', cat: 'urgent', tag: 'СРОЧНО - РЕАКЦИЯ 11.12', tagClass: 't-urg',
+    name: 'NEW Бани в Подборном (Йошкар-Ола)', handle: 'banivpodbornomm', phone: '+7 937 111-99-66', tel: '+79371119966',
+    meta: 'Партия 11.12 №34 | Банный комплекс (5 отз., 5.0) | -2ч к ЕКБ',
+    quote: '11.12 17:37 (@banivpodbornomm): реакция «🙂↔️» (без ответа)',
+    strategy: 'Спокойно и коротко перевести реакцию в живой диалог. Исключить из Д4/Д9.',
+    msg: `Добрый день! Правильно понял, интересно посмотреть примеры наших работ под банный комплекс и цены?`
+  },
+
+  // 2. TIMUR MONDAY PINGS (VERIFIED BY CRM + v37)
+  {
+    id: 'rusdveri', cat: 'timur', tag: 'Д1 -> БЫЛ В СЕТИ', tagClass: 't-hot',
+    name: '#234 Русские Двери (Оренбург)', handle: 'RUSdveri56', phone: '+7 986 781-92-11', tel: '+79867819211',
+    meta: '2 филиала | Входные двери | Примеры + Прайс 10.12 20:20 (1 галка) | +0ч ЕКБ',
+    quote: '09.12 (@RUSdveri56): «Здравствуйте! Пришлите свои работы / И прайс если есть»',
+    strategy: 'Отправить аккуратный Д1 в Telegram. Если до вечера 1 галка сохранится - 1 короткий звонок на +7 986 781-92-11.',
+    msg: `Добрый день! Подскажите, получилось открыть примеры и прайс-лист? Если уровень работ подходит, можем обсудить ваш формат и позже накидать пробный макет главной под «Русские Двери» в Оренбурге, чтобы вы увидели концепцию вживую.`
+  },
+  {
+    id: 'daniil_ct', cat: 'timur', tag: 'Д1 - 4 АВТОСАЙТА 11.12', tagClass: 't-hot',
+    name: 'NEW Даниил / Crystal Touch (Уфа)', handle: 'danilabaranov300', phone: '+7 987 484-97-47', tel: '+79874849747',
+    meta: 'Автооптика / автостудия | Партия 08.12 №10 | Подборка 11.12 14:32 (1 галка)',
+    quote: '09.12 (@danilabaranov300): «Добрый день / Пришлите» (11.12 скинули installaudio.ru, ledauto-ekb.ru, gurumotors.ru, norden)',
+    strategy: 'Свежий профильный автолид, видел наши сильнейшие автосайты. Отправляем Д1 с вопросом по впечатлениям и ориентиру по задаче.',
+    msg: `Даниил, добрый день! Подскажите, удалось глянуть примеры наших автосайтов и статистику выше? Как вам подача и стиль? Если по уровню всё откликается, напишите пару слов по задачам - сориентирую по стоимости и срокам под Crystal Touch в Уфе.`
+  },
+  {
+    id: 'epifana', cat: 'timur', tag: 'МАКЕТ V3 -> ЛЁГКИЙ ЧЕК', tagClass: 't-hot',
+    name: '#216 Эпифана Club (Иркутск)', handle: 'epifanaclub', phone: '+7 395 243-54-64', tel: '+73952435464',
+    meta: 'Бутик-кафе | Макет v3 07.12 | +3ч к ЕКБ',
+    quote: '08.12 (@epifanaclub): «Здравствуйте, выглядит не плохо позже с вами свяжемся» (наше последнее 08.12, 1 галка)',
+    strategy: 'Короткое вежливое касание без давления и без цены.',
+    msg: `Добрый день! Не тороплю, просто держу макет Эпифана Club под рукой - как появится минутка, напишите пару слов, я на связи)`
+  },
+  {
+    id: 'bereg', cat: 'timur', tag: 'ОТВЕТИЛ «ДУМАЕМ» 11.12', tagClass: 't-hot',
+    name: '#225 Кафе Берег / Руслан (Красноярск)', handle: 'Iedjrjfirjjfrididjej', phone: '', tel: '',
+    meta: 'Банкетные залы с видом на Енисей | 11.12 13:50 «Думаем» -> наше «Вас понял» | +2ч к ЕКБ',
+    quote: '11.12 13:50 (@Iedjrjfirjjfrididjej): «Удалось / Думке пока / Думаем»',
+    strategy: 'Узнать, что именно смущает, или предложить прикинуть понятную вилку по стоимости и срокам без обязательств.',
+    msg: `Руслан, добрый день! Подскажите по сайту для Кафе Берег - есть какой-то момент, который сейчас смущает, или просто присматриваете варианты уже на январь? Если проще ориентироваться по цифрам, могу в двух словах скинуть расчёт по стоимости и срокам.`
+  },
+  {
+    id: 'backrooms_d3', cat: 'timur', tag: 'Д3 (Д1 БЫЛ 11.12 НА 1 ГАЛКЕ)', tagClass: 't-hot',
+    name: '#235 Backrooms, квест (sodavaya, Уфа)', handle: 'sodavayaa', phone: '+7 917 353-29-96', tel: '+79173532996',
+    meta: 'Квест | 10.12 ушли примеры + GSC/Метрика -> 11.12 13:45 ушёл Д1 (1 галка) | +0ч ЕКБ',
+    quote: 'Сверено по скрину 13.12 (@sodavayaa): Д1 «Удалось глянуть вчерашние примеры?» висит на 1 галке с 11.12 13:45',
+    strategy: 'Спокойный Д3 в чат @sodavayaa (или 1 короткий звонок на +7 917 353-29-96, если снова не откроют).',
+    msg: `Добрый день! Вижу, сообщения выше пока не открылись. Если по уровню работ и статистике всё откликается, можем обсудить ваш квест Backrooms в Уфе и прикинуть понятные сроки и стоимость. Актуально сейчас?`
+  },
+  {
+    id: 'paranoia', cat: 'timur', tag: 'КОНТРОЛЬ МАРКЕТОЛОГА', tagClass: 't-hot',
+    name: '#231 Паранойя, квест (СПб)', handle: 'paranoia_78', phone: '+7 950 091-71-59', tel: '+79500917159',
+    meta: 'Квест-пространство | 10.12 передали контакты маркетологу | -2ч к ЕКБ',
+    quote: '10.12 (@paranoia_78): «Передали, с вами свяжутся»',
+    strategy: 'Если маркетолог не вышел на связь - днём коротко уточнить в этом чате.',
+    msg: `Добрый день! Подскажите пожалуйста, получилось передать мои контакты вашему маркетологу? Пока никто не выходил на связь, решил коротко уточнить. Если удобно, могу прямо сюда скинуть пару наших свежих примеров под квесты и пространства.`
+  },
+  {
+    id: 'igrrai', cat: 'timur', tag: 'ФИНАЛ ПО МАКЕТУ (1 ГАЛКА)', tagClass: 't-hot',
+    name: '#177 игРРай / Светлана Радченко', handle: 'Svetlana_igrrai', phone: '+7 923 190-52-00', tel: '+79231905200',
+    meta: 'Новосибирск | Клуб НРИ + выездные | 11.12 13:46 на 1 галке | +2ч к ЕКБ',
+    quote: '27.11 (@Svetlana_igrrai): «Как раз на следующей неделе займусь этим вопросом» (10.12 недозвон, 11.12 пинг 1 галка)',
+    strategy: 'Последний спокойный прямой вопрос - либо оживёт, либо закрываем петлю без дожима.',
+    msg: `Светлана, добрый день! Подскажите прямо по макету игРРай - сейчас перед праздниками просто нет времени смотреть или тема сайта уже не актуальна? Если пока не до этого, напишите в двух словах, не буду больше отвлекать)`
+  },
+  {
+    id: 'nezhnost', cat: 'timur', tag: 'ВОЗВРАТ С ИВА / ИНАЧЕ S8', tagClass: 't-soft',
+    name: '#149 Нежность, цветы (Чебоксары)', handle: 'nezhnost_cvett', phone: '', tel: '',
+    meta: 'Цветочный магазин | Последнее 07.11 (спрашивали цену) | -2ч к ЕКБ',
+    quote: 'Реестр: 1 касание с новым поводом (живой цветочный сайт iva-ekb.ru), иначе закрываем в S8',
+    strategy: 'Одно короткое сообщение с сильным козырем iva-ekb.ru - если тишина, вычёркиваем.',
+    msg: `Добрый день! Мы общались с вами в ноябре по сайту для цветочного магазина. За это время запустили живой цветочный сайт https://iva-ekb.ru/ с каталогом букетов, онлайн-оплатой и заказами прямо в Telegram. Подскажите, к новогодним праздникам или на январь тема своего сайта для «Нежности» актуальна?`
+  },
+  {
+    id: 'autofox', cat: 'timur', tag: 'РЕШЕНИЕ: T-PARTS ИЛИ S8', tagClass: 't-soft',
+    name: '#41 АвтоФокс (Саратов)', handle: 'avtofox64', phone: '+7 927 225-00-20', tel: '+79272250020',
+    meta: 'Автозапчасти | Созвон 10.12 (бюджет Росско ~600-700к, высокий риск слива)',
+    quote: 'Реестр 10.12: просил глянуть T-Parts (на чём стоит подбор VIN). По оценке Роберта, вероятнее всего не вернётся - готовы вычеркнуть в S8.',
+    strategy: 'Не тратить много времени: либо быстро глянуть T-Parts и решить, либо спокойно закрыть в S8.',
+    msg: `(Решение без спама: если решаем не тратить время на формат Росско - просто закрываем #41 в S8)`
+  },
+
+  // 3. IRINA CHANNEL MONDAY (FROM v37)
+  {
+    id: 'sigma_kids', cat: 'irina', tag: 'ИРИНА | УРОВЕНЬ 3 (24 000 Р)', tagClass: 't-ir',
+    name: '#215 SIGMA KIDS / Карина (Улан-Удэ)', handle: 'SKarina_369', phone: '+7 951 625-98-65', tel: '+79516259865',
+    meta: 'Канал Ирины | 11.12 «еще думаем» -> 12.12 01:11 ушёл мягкий ответ Ирины | +3ч к ЕКБ',
+    quote: '11.12 16:09 (@SKarina_369): «еще думаем» (макет v6 похвалила «очень здорово получилось», знает 24 000 р)',
+    strategy: 'Если Карина молчит в ПН - предложить скинуть типовой договор и зафиксировать цену 24 000 р (до НГ или на январь). Запасной вариант - 1 спокойный звонок.',
+    msg: `Карина, добрый день! 😊 Если есть сомнения по условиям или этапам - могу скинуть наш типовой договор, там всё прозрачно прописано. Цену 24 000 р под ваш макет держу за вами - можем запустить до Нового года или спокойно зафиксировать старт на январь, как удобнее)`
+  },
+  {
+    id: 'livi_olivi', cat: 'irina', tag: 'ИРИНА | УРОВЕНЬ 3 (24 000 Р)', tagClass: 't-ir',
+    name: 'NEW Livi Olivi / Елена Кирьянова (СПб)', handle: 'lena_kiryanova', phone: '', tel: '',
+    meta: 'Канал Ирины | Партия 11.12 №2 | 12.12 01:15 ушли примеры + Метрика | -2ч к ЕКБ',
+    quote: '11.12 (@lena_kiryanova): спросила цену (видела 24 000 р и прайс) -> «Давайте)» на примеры',
+    strategy: 'Проверить ответ Елены; если тишина - лёгкий Д1 от Ирины в ПН днём.',
+    msg: `Елена, добрый день! 😊 Подскажите, получилось глянуть примеры для детских игровых выше? Если какой-то стиль откликнулся, напишите пару слов - обсудим формат и сроки под Livi Olivi`
+  },
+  {
+    id: 'arlekino', cat: 'irina', tag: 'ИРИНА -> ЛЁГКИЙ ЧЕК', tagClass: 't-ir',
+    name: '#223 Арлекино / Кет Соколова (Кострома)', handle: 'sokolovaarlekino', phone: '+7 953 652-65-84', tel: '+79536526584',
+    meta: 'Канал Ирины | 11.12 «Нет пока» -> «загляните как будет минутка» | -2ч к ЕКБ',
+    quote: '11.12 (@sokolovaarlekino): «Нет пока»',
+    strategy: 'Лёгкий чек от Ирины в ПН-ВТ.',
+    msg: `Добрый день! 😊 Подскажите, появилась ли свободная минутка заглянуть на lollipolli38.ru? Если удобнее, могу прямо сюда скинуть пару скринов с телефона, чтобы не переходить по ссылке`
+  },
+  {
+    id: 'begemot', cat: 'irina', tag: 'ИРИНА -> Д3', tagClass: 't-ir',
+    name: '#224 Бегемот&Бантик / Кирилл (Калининград)', handle: 'kirillas39', phone: '+7 911 473-64-98', tel: '+79114736498',
+    meta: 'Канал Ирины | Цветы | 10.12 «Спасибо, пока изучим эти))» -> 11.12 ушёл Д1 | -3ч к ЕКБ',
+    quote: '10.12 (@kirillas39): «Спасибо, пока изучим эти))»',
+    strategy: 'Д3 от Ирины с простым вопросом по стилю.',
+    msg: `Кирилл, добрый день! 😊 Подскажите, какой стиль из цветочных примеров выше вам ближе - светлый нежный или контрастный премиальный? Как будете готовы, с радостью обсудим формат под «Бегемот&Бантик»`
+  },
+  {
+    id: 'andromeda', cat: 'irina', tag: 'ИРИНА -> ФИНАЛ Д4', tagClass: 't-ir',
+    name: '#230 Андромеда Баллунз / Анастасия', handle: 'nasteno4ka18', phone: '+7 902 578-81-46', tel: '+79025788146',
+    meta: 'Иркутск | Канал Ирины | 11.12 ушёл Д2 (1 галка с 09.12) | +3ч к ЕКБ',
+    quote: '09.12 (@nasteno4ka18): запросила примеры, далее 1 галка',
+    strategy: 'Финальное мягкое сообщение от Ирины или 1 короткий звонок +7 902 578-81-46.',
+    msg: `Анастасия, добрый день! 😊 Подскажите прямо, актуальна ли сейчас тема сайта для «Андромеда Баллунз»? Если перед праздниками пока не до этого - без проблем, просто дайте знать, чтобы я вас не отвлекала)`
+  },
+  {
+    id: 'stroykin', cat: 'irina', tag: 'ИРИНА -> ЗВОНОК ИЛИ S8', tagClass: 't-ir',
+    name: '#218 Стройкин KLP (Новосибирск)', handle: 'stroykin_klp', phone: '+7 923 122-94-48', tel: '+79231229448',
+    meta: 'Канал Ирины | 11.12 ушёл Д3 (1 галка) | +2ч к ЕКБ',
+    quote: '08.12 примеры lollipolli38.ru + скрины на 1 галке',
+    strategy: '1 контрольный звонок на +7 923 122-94-48 (если не берут - закрываем в S8).',
+    msg: `Шпаргалка звонка: «Добрый день! Это Тимур, коллега Ирины по сайту для Стройкин KLP. Отправляли вам в Телеграм примеры сайтов детских игровых залов, вижу что сообщения не открылись. Подскажите, тема сайта сейчас актуальна?»`
+  },
+  {
+    id: 'bloom_room', cat: 'irina', tag: 'ИРИНА -> КОНТРОЛЬ / S8', tagClass: 't-soft',
+    name: '#233 The Bloom Room (СПб)', handle: 'bloomroomchat', phone: '+7 931 320-28-79', tel: '+79313202879',
+    meta: 'Канал Ирины | Цветы | 10.12 отработка возражения -> 11.12 ушёл Д1 | -2ч к ЕКБ',
+    quote: '10.12 (@bloomroomchat): «Потребности создавать сайт пока не видим, нам достаточно ВК и Авито»',
+    strategy: 'Не давим: если сами не ответили до ПН - спокойно закрываем в S8.',
+    msg: `(Не писать - если не ответили сами, закрываем в S8)`
+  },
+
+  // 4. ACTIVE DEALS S7
+  {
+    id: 'deal_iva', cat: 'deals', tag: 'S7 | КОНТРОЛЬ ЮKASSA', tagClass: 't-deal',
+    name: '#49 ИВА (Ирина Кужина, Екатеринбург)', handle: 'kuzhina_irina', phone: '+7 904 176-01-66', tel: '+79041760166',
+    meta: 'https://iva-ekb.ru/ | ShopID 1559995',
+    quote: '10.12 (@kuzhina_irina): «Да» (перевели ЮKassa на новый ShopID)',
+    strategy: 'Проверить в ЛК ЮKassa первую живую оплату через ShopID 1559995 и способы SberPay / Alfa Pay. Саму Ирину без повода не дёргаем.',
+    msg: `(Контроль в ЛК https://yookassa.ru/my/ без лишнего сообщения клиенту)`
+  },
+  {
+    id: 'deal_install', cat: 'deals', tag: 'S7 | SPRINTHOST', tagClass: 't-deal',
+    name: '#44 Install Audio (Дмитрий, Тюмень)', handle: 'InstallAudio_tmn', phone: '+7 922 196-77-77', tel: '+79221967777',
+    meta: 'https://installaudio.ru/ | 10.12 16:42 «Да хорошо»',
+    quote: '10.12 (@InstallAudio_tmn): «Да хорошо»',
+    strategy: 'Проверить паспортную верификацию UNVERIFIED в Sprinthost и отписаться Дмитрию по факту.',
+    msg: `Дмитрий, добрый день! Проверил статус домена installaudio.ru в Sprinthost - [дописать статус верификации]. Всё держу на контроле!`
+  },
+  {
+    id: 'deal_ledavto', cat: 'deals', tag: 'S7 | МЕТРИКА + КАРТЫ', tagClass: 't-deal',
+    name: '#50 ЛедАвто (Влад, Екатеринбург)', handle: 'Ledavtoekb', phone: '+7 950 551-62-40', tel: '+79505516240',
+    meta: 'https://ledauto-ekb.ru/ | Счётчик Метрики 114968865',
+    quote: '09.12 ГС: выдали доступы к админке, обещали доступ к Метрике и поправить пару ссылок TG',
+    strategy: 'Заодно снять скрин Метрики 114968865 для ответа AutoMax702 и запросить у Влада Яндекс-почту под гостевой доступ + ссылки в Картах и 2ГИС.',
+    msg: `Влад, добрый день! Подскажите, удалось зайти в админку сайта? И скиньте пожалуйста вашу Яндекс-почту - открою гостевой доступ в Яндекс.Метрику, чтобы вы с телефона видели статистику. Сайт уже залетел и в Яндекс, и в Google (все 6 страниц), осталось только добавить ссылку https://ledauto-ekb.ru/ в Яндекс Карты, 2ГИС и описание Telegram, чтобы органика росла ещё быстрее.`
+  },
+  {
+    id: 'deal_lollipop', cat: 'deals', tag: 'S7 | РОСТ GOOGLE 6/6', tagClass: 't-deal',
+    name: '#61 LolliPolli38 (Полина, Иркутск)', handle: 'lollipolli_38', phone: '+7 950 056-10-81', tel: '+79500561081',
+    meta: 'https://lollipolli38.ru/ | 04.12 «Поняла Сделаю»',
+    quote: '04.12 (@lollipolli_38): «Поняла / Сделаю»',
+    strategy: 'Приятный повод написать про рост в Google (6/6, 64 показа) и напомнить про ссылки в Картах и 2ГИС.',
+    msg: `Полина, добрый день! Глянул статистику по lollipolli38.ru - сайт отлично разгоняется в Google (все 6 основных страниц в поиске, уже 64 показа и средняя позиция 14,3). Подскажите, получилось добавить ссылку https://lollipolli38.ru/ в Яндекс Карты, 2ГИС и ВК? Это сильно ускорит выход и в Яндексе.`
+  }
+];
+
+const WEEK_LIST = [
+  { when: 'ВТ 15.12', name: '#208 Гильдия&co (Николай)', handle: 'r7_nnk', phone: '+7 999 057-12-37', note: 'САМ ПЕРЕЗВОНИЛ 11.12! Запара всё ещё идёт, знает цену 24 000 р и договор. В ПН не трогать, спокойный чек во ВТ 15.12.' },
+  { when: 'ВТ 15.12', name: '#217 Планета шаров (Лина)', handle: 'planeta_sharov25', phone: '+7 984 197-97-23', note: 'Дозвонились 11.12, болеют дети, обещала скинуть референсы и ссылку. Если сама не пришлёт - мягкий чек от Ирины во ВТ.' },
+  { when: 'ВТ 15.12', name: '#229 Мне букет (Москва)', handle: 'mnebuketflowers', phone: '+7 969 069-96-09', note: '11.12 ответили: руководителя не будет до понедельника, сама свяжется. В ПН ждём, чек во ВТ от Ирины.' },
+  { when: 'ВТ-СР 15-16.12', name: 'NEW ABT Контрактные Запчасти (Челябинск)', handle: 'ABT174', phone: '', note: '12.12 (@ABT174): «Пообщаемся позже, ок? Сейчас на закупе». Написать во вторник-среду.' },
+  { when: 'ЧТ 17.12', name: '#200 Solidarity Tinting (Иркутск)', handle: 'solidarity_tinting', phone: '+7 952 624-85-52', note: 'Созвон 10.12: предварительно на сайт согласен, целится в середину-конец декабря. Контрольный пинг/звонок в ЧТ 17.12.' }
+];
+
+const AFTER_NY = [
+  { date: '08-09.01', name: '#209 Apex Detailing', handle: 'plenkaapex', phone: '+7 923 309-80-11', check: '24 000 р + договор', note: '11.12 (@plenkaapex): подтвердил «Да» на 8-9 января!' },
+  { date: '08-09.01', name: '#107 Ольга Сафонова (ТАШКА)', handle: 'Safonova_olay', phone: '+7 983 319-76-57', check: 'Кожевенная мастерская', note: 'Дозвон 09.12: перенос на январь, согласовали возврат 8-9 января.' },
+  { date: '11.01', name: '#172 Ека форм (Екатерина)', handle: 'eka_terina_36106', phone: '+7 950 513-61-06', check: '24 000 р (мебель, Когалым)', note: 'Дозвон 09.12: тёплый лид, переносит на январь.' },
+  { date: '12.01', name: '#131 Тимур (Монте-Карло)', handle: 'timurmontecarlo', phone: '8-937-575-13-13', check: 'Pokerchelny.ru (Наб. Челны)', note: '28.11 (@timurmontecarlo): «Покер только пока интересе / После нового Голда / Спишемся».' },
+  { date: '12.01', name: '#159 Павел Порошин (Лучший День)', handle: 'poroshinpro', phone: '+7 923 215-95-79', check: 'Оформление Авито', note: '10.12 (@poroshinpro): «Давайте в 2027-м году. Пока загруз.»' },
+  { date: '12.01', name: '#160 Жмурки (Новосибирск)', handle: 'zhmurki_nsk', phone: '+7 913 002 0713', check: '24 000 р (детские праздники)', note: '16.11 (@zhmurki_nsk): «в январе у нас ребрендинг, тогда будет актуально».' },
+  { date: '12.01', name: '#146 Сила Химии', handle: 'maxim576', phone: '+7 928 852 4746', check: '70 000 р (магазин автохимии)', note: 'Дозвон 30.11: договорились списаться после Нового года.' },
+  { date: '12.01', name: '#186 factorial (Антон)', handle: 'antonmarkiz', phone: '', check: '24 000 р (тонирование)', note: '05.12 (@antonmarkiz): макет понравился, вернёмся после НГ.' },
+  { date: '12-15.01', name: '#44 Install Audio (Дмитрий)', handle: 'InstallAudio_tmn', phone: '+7 922 196-77-77', check: 'Доп. услуги / продвижение', note: '02.12 (@InstallAudio_tmn): действующий клиент, вернуться после НГ.' },
+  { date: '15.01', name: '#96 ОмскШоу (Ринат)', handle: 'omsk_show', phone: '+7 923 670 9292', check: '24 000 р (лофт и шоу)', note: '08.12: сильный новогодний загруз, перенос на середину января.' },
+  { date: '15.02', name: '#19 A-Lab (Альба)', handle: 'albaoutlaw', phone: '+7 908 335-09-79', check: '40 000 р (автозапчасти)', note: '02.12 (@albaoutlaw): сезонный спад до февраля.' },
+  { date: '01.04', name: '#182 Тим38 (Зимник Евгений)', handle: 'zimnik_e', phone: '+7 950 060 5098', check: '24-40к (Иркутск)', note: '08.12 (@zimnik_e): «Актуально будет перед летним сезоном».' }
+];
+
+const HOLD_S1 = [
+  { name: '#120 Евгения Лукьяненко (Новокузнецк)', handle: 'EvgeniyaMC', phone: '+7 904 373-15-50', note: 'Уровень 3 (24 000 р). 11.12 прислала ~25 фото и 2 визитки в ВК. В ПН не делаем - на другой день.' },
+  { name: '#187 Анастасия «Счастья полные штаны» (Ноябрьск)', handle: 'nestim99', phone: '+7 908 861-93-22', note: '10.12 прислала 8 SVG и логотип в TG. В ПН не делаем - на другой день.' }
+];
+
+const STOP_S8 = [
+  { name: '#194 Sr Vision / Ренат', handle: 'mmmeeeooooowwwwwww', note: 'Закрыт в S8 08.12 (дозвон - нет финансов, от поэтапной отказался).' },
+  { name: '#180 Здесь И Сейчас / Александровна', handle: 'zdec_i_cheichas', note: 'Закрыта в S8 08.12 (отказ по звонку - нет примеров бань/домов).' },
+  { name: '#206 Pixel Quest', handle: 'pixelquest_khv', note: 'Закрыт в S8 (франшиза).' },
+  { name: '#213 Догкласс (Татьяна)', handle: 'dog_class', note: 'Отказ на этот год (дозвон 06.12).' },
+  { name: 'Грац', handle: 'Gr4ts', note: 'Отказ / в стоп-листе.' },
+  { name: '#133 Sofa Concept / Вадим Ежергин', handle: 'vezhergin', note: 'Повторный недозвон 09.12 - закрытие в S8.' },
+  { name: '#197 Apriori Flower / Alla Filatova', handle: 'apriori14', note: 'Закрыт в S8 09.12 по решению Роберта.' },
+  { name: '#189 101 Роза', handle: 'studio_101rosa', note: 'Жёсткий отказ 09.12 (Posiflora).' },
+  { name: '#158 Илья Shark 7.62', handle: 'ilya_7_62', note: 'Попрощались 11.12 («Пока не до сайта»).' },
+  { name: '#184 Втт Сервис / David', handle: 'vtt70', note: 'Закрыт в S8 06.12 (удалил переписку).' },
+  { name: '#196 Фиджитал-центр', handle: 'phgtl_booking', note: 'Закрыт в S8 08.12.' },
+  { name: '#205 V-Arena', handle: 'varenablg', note: 'Закрыт в S8 07.12.' },
+  { name: '#207 Gussy / Елизавета', handle: 'wet_ta', note: 'Закрыт в S8 09.12.' },
+  { name: '#210 АндерСан / Nadi SN', handle: 'Nadun_NSK', note: 'Закрыт в S8 09.12.' },
+  { name: 'Лист (пространство)', handle: 'listeventkvh', note: 'Отказ руководства 29.11.' },
+  { name: 'Татьяна Козлова (ателье)', handle: 'kotbor77', note: 'Отказ 29.11 после макета.' }
+];
+
+let doneState = JSON.parse(localStorage.getItem('vska_plan_1412_v2_done') || '{}');
+let notesState = JSON.parse(localStorage.getItem('vska_plan_1412_v2_notes') || '{}');
+let activeFilter = 'all';
+
+function saveState() {
+  localStorage.setItem('vska_plan_1412_v2_done', JSON.stringify(doneState));
+  localStorage.setItem('vska_plan_1412_v2_notes', JSON.stringify(notesState));
+  updateProgress();
+}
+function updateProgress() {
+  const doneCount = ITEMS.filter(i => doneState[i.id]).length;
+  document.getElementById('progText').textContent = `Выполнено по активным задачам: ${doneCount} / ${ITEMS.length}`;
+  document.getElementById('progFill').style.width = `${Math.round((doneCount / ITEMS.length) * 100)}%`;
+}
+function showToast(text) {
+  const t = document.getElementById('toast');
+  t.textContent = text; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1600);
+}
+function copyText(id, btn) {
+  const item = ITEMS.find(x => x.id === id);
+  if (!item) return;
+  navigator.clipboard.writeText(item.msg).then(() => {
+    const old = btn.textContent;
+    btn.classList.add('copied'); btn.textContent = 'Скопировано!';
+    showToast('Текст скопирован');
+    setTimeout(() => { btn.classList.remove('copied'); btn.textContent = old; }, 1300);
+  });
+}
+function copyHandle(h) {
+  navigator.clipboard.writeText('@' + h).then(() => showToast('Скопировано @' + h));
+}
+function toggleDone(id) {
+  doneState[id] = !doneState[id]; saveState();
+  const el = document.getElementById('card-' + id);
+  if (el) el.classList.toggle('done', !!doneState[id]);
+}
+function updateNote(id, val) { notesState[id] = val; saveState(); }
+function resetDone() { if (!confirm('Сбросить все отметки?')) return; doneState = {}; saveState(); render(); }
+function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderCards(list) {
+  return `<div class="grid">${list.map(i => `
+    <article class="card ${doneState[i.id] ? 'done' : ''}" id="card-${i.id}">
+      <div class="card-top">
+        <div>
+          <div class="client-name">${esc(i.name)} <span class="tag ${i.tagClass}">${esc(i.tag)}</span></div>
+          <div class="meta">
+            ${i.handle ? `<a href="https://t.me/${esc(i.handle)}" target="_blank">@${esc(i.handle)}</a>` : ''}
+            ${i.phone ? `<span>${esc(i.phone)}</span>` : ''}
+            <span>${esc(i.meta)}</span>
+          </div>
+        </div>
+        <label class="done-check"><input type="checkbox" ${doneState[i.id] ? 'checked' : ''} onchange="toggleDone('${i.id}')"> Готово</label>
+      </div>
+      <div class="quote">${esc(i.quote)}</div>
+      <div class="strategy"><strong>План:</strong> ${esc(i.strategy)}</div>
+      <div class="msg-box">
+        <div class="msg-text">${esc(i.msg)}</div>
+        <div class="msg-actions">
+          <button class="btn btn-primary" onclick="copyText('${i.id}', this)">Скопировать текст</button>
+          ${i.handle ? `<a class="btn" href="https://t.me/${esc(i.handle)}" target="_blank">Открыть TG</a>` : ''}
+          ${i.handle ? `<button class="btn" onclick="copyHandle('${esc(i.handle)}')">@${esc(i.handle)}</button>` : ''}
+          ${i.tel ? `<a class="btn btn-call" href="tel:${esc(i.tel)}">Позвонить</a>` : ''}
+        </div>
+      </div>
+      <input class="note-input" type="text" placeholder="Заметка по итогу..." value="${esc(notesState[i.id] || '')}" oninput="updateNote('${i.id}', this.value)">
+    </article>
+  `).join('')}</div>`;
+}
+
+function render() {
+  const c = document.getElementById('content');
+  let html = '';
+  if (activeFilter === 'all' || activeFilter === 'urgent') {
+    html += `<h2 class="sec-title">1. Срочно с утра - канал Тимура <span class="sec-badge t-urg">4 контакта</span></h2>` + renderCards(ITEMS.filter(x => x.cat === 'urgent'));
+  }
+  if (activeFilter === 'all' || activeFilter === 'timur') {
+    html += `<h2 class="sec-title">2. Пинги понедельника - канал Тимура <span class="sec-badge t-hot">9 контактов</span></h2>` + renderCards(ITEMS.filter(x => x.cat === 'timur'));
+  }
+  if (activeFilter === 'all' || activeFilter === 'irina') {
+    html += `<h2 class="sec-title">3. Пинги понедельника - канал Ирины <span class="sec-badge t-ir">7 контактов</span></h2>` + renderCards(ITEMS.filter(x => x.cat === 'irina'));
+  }
+  if (activeFilter === 'all' || activeFilter === 'deals') {
+    html += `<h2 class="sec-title">4. Действующие сделки S7 (контроль) <span class="sec-badge t-deal">4 сделки</span></h2>` + renderCards(ITEMS.filter(x => x.cat === 'deals'));
+  }
+  if (activeFilter === 'all' || activeFilter === 'week') {
+    html += `<h2 class="sec-title">5. Календарь ВТ 15.12 - ЧТ 17.12 (не трогать в ПН!) <span class="sec-badge t-bl">5 контактов</span></h2>`;
+    html += `<div class="table-wrap"><table><thead><tr><th>Когда</th><th>Клиент</th><th>Контакт</th><th>Статус по реестру</th></tr></thead><tbody>` +
+      WEEK_LIST.map(r => `<tr><td><strong>${esc(r.when)}</strong></td><td><strong>${esc(r.name)}</strong></td><td><a href="https://t.me/${esc(r.handle)}" target="_blank">@${esc(r.handle)}</a>${r.phone ? '<br>'+esc(r.phone) : ''}</td><td>${esc(r.note)}</td></tr>`).join('') + `</tbody></table></div>`;
+  }
+  if (activeFilter === 'all' || activeFilter === 'ny') {
+    html += `<h2 class="sec-title">6. Реестр «После Нового года» (январь-весна 2027) <span class="sec-badge t-bl">12 лидов</span></h2>`;
+    html += `<div class="table-wrap"><table><thead><tr><th>Дата</th><th>Клиент</th><th>Контакт</th><th>Чек / Ниша</th><th>Договорённость</th></tr></thead><tbody>` +
+      AFTER_NY.map(r => `<tr><td><strong>${esc(r.date)}</strong></td><td><strong>${esc(r.name)}</strong></td><td><a href="https://t.me/${esc(r.handle)}" target="_blank">@${esc(r.handle)}</a>${r.phone ? '<br>'+esc(r.phone) : ''}</td><td>${esc(r.check)}</td><td>${esc(r.note)}</td></tr>`).join('') + `</tbody></table></div>`;
+  }
+  if (activeFilter === 'all' || activeFilter === 'hold') {
+    html += `<h2 class="sec-title">7. Отложенные макеты S1 (НЕ на понедельник) <span class="sec-badge t-soft">2 клиента</span></h2>`;
+    html += `<div class="table-wrap"><table><thead><tr><th>Клиент</th><th>Контакт</th><th>Детали</th></tr></thead><tbody>` +
+      HOLD_S1.map(r => `<tr><td><strong>${esc(r.name)}</strong></td><td><a href="https://t.me/${esc(r.handle)}" target="_blank">@${esc(r.handle)}</a><br>${esc(r.phone)}</td><td>${esc(r.note)}</td></tr>`).join('') + `</tbody></table></div>`;
+  }
+  if (activeFilter === 'all' || activeFilter === 'stop') {
+    html += `<h2 class="sec-title">8. Стоп S8 / Отказы (сверено с реестром - НЕ писать!) <span class="sec-badge t-urg">16 контактов</span></h2>`;
+    html += `<div class="table-wrap"><table><thead><tr><th>Клиент</th><th>TG</th><th>Причина</th></tr></thead><tbody>` +
+      STOP_S8.map(r => `<tr><td><strong>${esc(r.name)}</strong></td><td>@${esc(r.handle)}</td><td>${esc(r.note)}</td></tr>`).join('') + `</tbody></table></div>`;
+  }
+  c.innerHTML = html;
+  updateProgress();
+}
+
+document.querySelectorAll('.fbtn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.fbtn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); activeFilter = b.dataset.filter; render();
+  });
+});
+render();
+</script>
+</body>
+</html>

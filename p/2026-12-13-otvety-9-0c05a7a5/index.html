@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ответы лидам VSKA - 13.12.2026 (9 диалогов)</title>
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-soft: #F9FAFB;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --text: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --timur-bg: #EEF2FF;
+      --timur-text: #1E3A8A;
+      --timur-border: #C7D2FE;
+      --irina-bg: #FFF1F2;
+      --irina-text: #9F1239;
+      --irina-border: #FECDD3;
+      --accent: #0F766E;
+      --accent-hover: #115E59;
+      --accent-soft: #F0FDFA;
+      --warn-bg: #FFFBEB;
+      --warn-border: #FCD34D;
+      --warn-text: #92400E;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FCA5A5;
+      --danger-text: #991B1B;
+      --ok-bg: #ECFDF5;
+      --ok-border: #6EE7B7;
+      --ok-text: #065F46;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(17, 24, 39, 0.06), 0 4px 14px rgba(17, 24, 39, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .counter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    .alerts-card {
+      background: var(--surface);
+      border: 1px solid var(--warn-border);
+      border-left: 4px solid #D97706;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .alerts-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--warn-text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .alerts-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .alerts-list li strong { color: var(--text); }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #FFFFFF;
+      border-color: var(--text);
+    }
+
+    .cards {
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card.is-sent {
+      opacity: 0.62;
+      border-color: var(--ok-border);
+    }
+
+    .card-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-soft);
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #E5E7EB;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-timur {
+      background: var(--timur-bg);
+      color: var(--timur-text);
+      border-color: var(--timur-border);
+    }
+
+    .badge-irina {
+      background: var(--irina-bg);
+      color: var(--irina-text);
+      border-color: var(--irina-border);
+    }
+
+    .badge-hot {
+      background: #FEF3C7;
+      color: #92400E;
+      border-color: #FDE68A;
+    }
+
+    .badge-dialog {
+      background: #E0F2FE;
+      color: #075985;
+      border-color: #BAE6FD;
+    }
+
+    .badge-soft {
+      background: #F3F4F6;
+      color: #4B5563;
+      border-color: #E5E7EB;
+    }
+
+    .meta-line {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .sent-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .sent-toggle input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .ctx-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+
+    .ctx-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .note-box {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .note-box.danger {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .variant-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: -6px;
+    }
+
+    .variant-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .variant-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .reply-box {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .reply-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #F3F4F6;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .reply-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .copy-btn:hover { background: var(--accent-hover); }
+    .copy-btn:active { transform: scale(0.98); }
+    .copy-btn.copied { background: #059669; }
+
+    .reply-text {
+      margin: 0;
+      padding: 16px;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .attach-box {
+      background: var(--accent-soft);
+      border: 1px solid #CCFBF1;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+
+    .attach-title {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #115E59;
+    }
+
+    .attach-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .attach-item {
+      background: #FFFFFF;
+      border: 1px solid #D1FAE5;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+
+    .attach-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .attach-item-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .attach-desc {
+      margin: 4px 0 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .path-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .path-code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      background: #F3F4F6;
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: #1F2937;
+      word-break: break-all;
+      flex: 1 1 220px;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-btn:hover { background: #F3F4F6; }
+    .mini-btn.copied {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+      color: #065F46;
+    }
+
+    .live-link {
+      color: #0F766E;
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .live-link:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 12px 14px; }
+      .wrap { padding: 14px 12px 48px; }
+      .card-head { padding: 14px; }
+      .card-body { padding: 14px; }
+      .reply-text { padding: 13px; font-size: 14px; }
+      .card-name { font-size: 16.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Ответы лидам VSKA</h1>
+        <span class="brand-date">13.12.2026 | 9 диалогов (2 Тимур + 7 Ирина)</span>
+      </div>
+      <div class="counter-pill">
+        <span class="counter-dot"></span>
+        <span id="sentCounter">Отправлено: 0 из 9</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="alerts-card">
+      <h2 class="alerts-title">Важные находки с диска перед отправкой (проверено по факту)</h2>
+      <ul class="alerts-list">
+        <li><strong>ЛедАвто (#50) - это Екатеринбург, а не Тула!</strong> Живой домен <code>https://ledauto-ekb.ru/</code> (запуск 08-09 декабря). В тексте для AutoMax702 уже поправлено на Екатеринбург. Свежий скрин Метрики нужно снять в счётчике <code>114968865</code> (аккаунт <code>Dolshanski235</code>). Дополнительно есть профильный сайт по автозапуску и Pandora: <code>https://installaudio.ru/</code> (Тюмень).</li>
+        <li><strong>ИВА (#49) - готовые скрины Метрики и Google уже лежат в Загрузках!</strong> Метрика (01.12 - 10.12: 147 просмотров, 101 визит, 18 из поиска): <code>C:\Users\timyr\Downloads\photo_2026-12-10_16-47-21.jpg</code> и Google Search Console (390 показов, позиция 10): <code>C:\Users\timyr\Downloads\photo_2026-12-10_16-48-01.jpg</code>.</li>
+        <li><strong>Ирина из Иркутска («Развлекай Город»):</strong> наш живой сайт <code>https://lollipolli38.ru/</code> и проект Евгения Зимника <strong>Тим38</strong> (<code>demo-tim38</code>) оба из <strong>Иркутска</strong> (прямые конкуренты в одном городе!). В карточке №6 ниже подготовлены 2 вкладки на выбор: <strong>Вариант А</strong> (смело показать знание рынка Иркутска) и <strong>Вариант Б</strong> (безопасно, на проектах из других городов).</li>
+        <li><strong>Александр Александров («Party House», баня):</strong> отдельного макета чисто под баню-сауну на диске нет, поэтому прикладываем наши лучшие площадки для отдыха компаний с прайсом по часам и сначала проверяем серьёзность намерений 2 короткими вопросами (макет на понедельник не обещаем).</li>
+      </ul>
+    </section>
+
+    <nav class="filters" aria-label="Фильтры диалогов">
+      <button class="filter-btn active" data-filter="all">Все (9)</button>
+      <button class="filter-btn" data-filter="timur">От Тимура (2)</button>
+      <button class="filter-btn" data-filter="irina">От Ирины (7)</button>
+      <button class="filter-btn" data-filter="hot">Горячие: примеры и цены (4)</button>
+      <button class="filter-btn" data-filter="dialog">Вывод на диалог (2)</button>
+      <button class="filter-btn" data-filter="soft">Мягкий след / пауза (3)</button>
+    </nav>
+
+    <section class="cards" id="cardsList">
+
+      <!-- 1. AutoMax702 -->
+      <article class="card" data-id="automax702" data-sender="timur" data-group="hot">
+        <div class="card-head">
+          <div>
+            <div class="card-title-row">
+              <span class="card-num">#1</span>
+              <h2 class="card-name">AutoMax702</h2>
+              <span class="badge badge-timur">От Тимура</span>
+              <span class="badge badge-hot">Возражение про ИИ</span>
+            </div>
+            <div class="meta-line">
+              <span><strong>Ниша:</strong> Установка автосигнализаций и автозапуска</span>
+              <span><strong>Город:</strong> Уфа</span>
+              <span><strong>TG:</strong> @automax702</span>
+              <span><strong>2ГИС:</strong> 9 отз., 5.0</span>
+            </div>
+          </div>
+          <label class="sent-toggle">
+            <input type="checkbox" class="sent-cb" data-id="automax702">
+            Отправлено
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="context-grid">
+            <div class="ctx-box">
+              <div class="ctx-label">Ответ клиента (13.12, 16:31)</div>
+              «Здравствуйте / В смысл если мне ии может бесплатно сайт сделать за пару минут»
+            </div>
+            <div class="ctx-box">
+              <div class="ctx-label">Цель следующего сообщения</div>
+              Спокойно согласиться без спора, развести «страницу из ИИ» и рабочий сайт с SEO под Яндекс/Google, показать живой запуск ЛедАвто + скрин Метрики и мягко предложить бесплатный макет.
+            </div>
+          </div>
+
+          <div class="note-box">
+            <strong>Важно перед отправкой:</strong> ЛедАвто находится в <strong>Екатеринбурге</strong> (<code>https://ledauto-ekb.ru/</code>), не в Туле! Перед отправкой открой Метрику <code>114968865</code> (аккаунт <code>Dolshanski235</code>) и сделай свежий скрин графика визитов, чтобы приложить прямо к сообщению.
+          </div>
+
+          <div class="reply-box">
+            <div class="reply-head">
+              <span class="reply-title">Готовый ответ (мужской стиль Тимура, 0 эмодзи)</span>
+              <button class="copy-btn" data-copy-target="msg-1">Скопировать ответ</button>
+            </div>
+            <pre class="reply-text" id="msg-1">Здравствуйте!
+
+Понимаю вас, и вы в этом правы. Собрать красивую картинку или простую страницу через ИИ сегодня правда можно за пару минут.
+
+Но между страницей из нейросети и сайтом, который реально приводит клиентов из поиска, большая разница. ИИ не соберёт правильную SEO-структуру под живые запросы водителей в Уфе, не пропишет всё грамотно под Яндекс и Google, не настроит быструю мобильную версию, домен, Вебмастер, Метрику с целями, стабильную отправку заявок в Telegram и удобную панель, где вы сами сможете менять цены без программиста. В итоге такая страница просто лежит мёртвым грузом и в поиске её никто не видит.
+
+Для примера, меньше недели назад мы запустили сайт для студии автосвета ЛедАвто в Екатеринбурге: https://ledauto-ekb.ru/
+Сразу проработали SEO-структуру под Яндекс и Google, подключили аналитику - прикрепил скрин из Яндекс.Метрики, первые переходы и визиты уже пошли буквально в стартовые дни. И ещё делали сайт для установочного центра по автозвуку и сигнализациям с автозапуском в Тюмени: https://installaudio.ru/ - там страницы тоже уже выходят в поиске по коммерческим запросам.
+
+Если захотите посмотреть, как может выглядеть нормальный рабочий сайт именно под ваш центр автозапуска в Уфе, можем бесплатно набросать макет главной на ваших фото. Посмотрите и уже сами решите, есть ли в этом смысл.</pre>
+          </div>
+
+          <div class="attach-box">
+            <h3 class="attach-title">Какие скрины и ссылки приложить</h3>
+            <div class="attach-list">
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">1. ЛедАвто (живой сайт + снять свежий скрин Яндекс.Метрики)</span>
+                  <a class="live-link" href="https://ledauto-ekb.ru/" target="_blank" rel="noopener">https://ledauto-ekb.ru/</a>
+                </div>
+                <div class="attach-desc">Запущен 08-09 декабря 2026 (Екатеринбург). Счётчик Метрики ID 114968865 (аккаунт Dolshanski235) - снять свежий скрин на сегодня.</div>
+                <div class="path-row">
+                  <span class="path-code">https://metrika.yandex.ru/dashboard?id=114968865</span>
+                  <button class="mini-btn" data-copy-text="https://metrika.yandex.ru/dashboard?id=114968865">Скопировать URL</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\ledavto_seo_08_12\package\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\ledavto_seo_08_12\package\index.html">Скопировать путь</button>
+                </div>
+              </div>
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">2. Install Audio (профильный живой сайт по автозапуску и Pandora)</span>
+                  <a class="live-link" href="https://installaudio.ru/" target="_blank" rel="noopener">https://installaudio.ru/</a>
+                </div>
+                <div class="attach-desc">Тюмень. Все 6 страниц в индексе Google, есть живые переходы из Яндекса и Google (счётчик Метрики ID 114781625).</div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\installaudio_seo_04_12\package\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\installaudio_seo_04_12\package\index.html">Скопировать путь</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Александр Александров -->
+      <article class="card" data-id="alexandrov" data-sender="timur" data-group="dialog">
+        <div class="card-head">
+          <div>
+            <div class="card-title-row">
+              <span class="card-num">#2</span>
+              <h2 class="card-name">Александр Александров («Party House»)</h2>
+              <span class="badge badge-timur">От Тимура</span>
+              <span class="badge badge-dialog">Проверка интереса</span>
+            </div>
+            <div class="meta-line">
+              <span><strong>Ниша:</strong> Баня / парная с бассейном</span>
+              <span><strong>Город:</strong> Петропавловск-Камчатский</span>
+              <span><strong>TG:</strong> @alexlimo82</span>
+              <span><strong>2ГИС:</strong> 47 отз., 4.6 (автоудаление чата 1 мес.)</span>
+            </div>
+          </div>
+          <label class="sent-toggle">
+            <input type="checkbox" class="sent-cb" data-id="alexandrov">
+            Отправлено
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="context-grid">
+            <div class="ctx-box">
+              <div class="ctx-label">Ответ клиента (13.12, 09:10 - спустя 2 недели)</div>
+              «Здравствуйте. Допустим.)»
+            </div>
+            <div class="ctx-box">
+              <div class="ctx-label">Цель следующего сообщения</div>
+              Не брать макет в работу на понедельник! Показать релевантные площадки отдыха с прайсом по часам и задать 2 коротких вопроса, чтобы проверить реальную готовность к диалогу.
+            </div>
+          </div>
+
+          <div class="note-box">
+            <strong>На заметку:</strong> отдельного готового макета чисто под баню-сауну на диске нет, поэтому отправляем лучшие примеры пространств для отдыха компаний с фото залов, прайсом и бронированием (ОмскШоу, игРРай) + ссылку на портфолио.
+          </div>
+
+          <div class="reply-box">
+            <div class="reply-head">
+              <span class="reply-title">Готовый ответ (мужской стиль Тимура, 0 эмодзи)</span>
+              <button class="copy-btn" data-copy-target="msg-2">Скопировать ответ</button>
+            </div>
+            <pre class="reply-text" id="msg-2">Здравствуйте, Александр!
+
+Хорошо, договорились) Чтобы предметно понимать наш уровень, прикрепил пару примеров, как мы упаковываем площадки для отдыха компаний и праздников: с живыми фото залов, понятным прайсом по часам, условиями и быстрым бронированием в мессенджер. Ещё больше наших работ можно глянуть на сайте: https://dolzha.ru
+
+Перед тем как думать про вариант под ваш комплекс, подскажите пару моментов, чтобы не гадать вслепую:
+1. На что сейчас делаете основной упор - семейный отдых в парной с бассейном или больше компании, дни рождения и корпоративы?
+2. По атмосфере вам ближе тёплое уютное дерево или более современный тёмный стиль?
+
+Отталкиваясь от этого, уже поймём, какой формат лучше всего сработает для вас.</pre>
+          </div>
+
+          <div class="attach-box">
+            <h3 class="attach-title">Какие скрины и ссылки приложить</h3>
+            <div class="attach-list">
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">1. ОмскШоу (атмосферная площадка отдыха с прайсом и анкетой)</span>
+                </div>
+                <div class="attach-desc">Готовые слайды: выбрать <code>1_glavnyj.jpg</code>, <code>3_o_lofte.jpg</code>, <code>6_prajs.jpg</code>.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-omskshow\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-omskshow\_показ">Скопировать папку</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-omskshow\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-omskshow\index.html">Скопировать HTML</button>
+                </div>
+              </div>
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">2. игРРай (уютное пространство для компаний с фото залов и ценами по часам)</span>
+                </div>
+                <div class="attach-desc">Готовые слайды: выбрать <code>1_glavnyj.jpg</code>, <code>3_zaly_gogolya.jpg</code>, <code>5_ceny.jpg</code>.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-igrrai\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-igrrai\_показ">Скопировать папку</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-igrrai\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-igrrai\index.html">Скопировать HTML</button>
+                </div>
+              </div>
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">3. Опционально светлый вариант - Каникулы.Арт + Портфолио</span>
+                  <a class="live-link" href="https://dolzha.ru" target="_blank" rel="noopener">https://dolzha.ru</a>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-kanikuly\_показ\клиенту</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-kanikuly\_показ\клиенту">Скопировать папку</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. СВЕТ.ОМ -->
+      <article class="card" data-id="svetom" data-sender="irina" data-group="hot">
+        <div class="card-head">
+          <div>
+            <div class="card-title-row">
+              <span class="card-num">#3</span>
+              <h2 class="card-name">СВЕТ.ОМ цветочная мастерская</h2>
+              <span class="badge badge-irina">От Ирины</span>
+              <span class="badge badge-hot">Горячий: примеры + цена</span>
+            </div>
+            <div class="meta-line">
+              <span><strong>Ниша:</strong> Цветочная мастерская</span>
+              <span><strong>Город:</strong> Курган</span>
+              <span><strong>TG:</strong> @svetomflowers</span>
+              <span><strong>2ГИС:</strong> 19 отз., 5.0</span>
+            </div>
+          </div>
+          <label class="sent-toggle">
+            <input type="checkbox" class="sent-cb" data-id="svetom">
+            Отправлено
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="context-grid">
+            <div class="ctx-box">
+              <div class="ctx-label">Ответ клиента (13.12, 15:47)</div>
+              «Здравствуйте! Покажите пожалуйста примеры и сориентируйте по стоимости☺️🙏🏻»
+            </div>
+            <div class="ctx-box">
+              <div class="ctx-label">Цель следующего сообщения</div>
+              Вкусно и с гордостью презентовать флагман ИВА (40 000 р, онлайн-оплата, чеки, SEO, готовые скрины Метрики + Google), приложить подборку наших лучших цветочных макетов с красивыми описаниями и дать вилку цен от 24 000 до 40 000 р.
+            </div>
+          </div>
+
+          <div class="reply-box">
+            <div class="reply-head">
+              <span class="reply-title">Готовый ответ (тёплый стиль Ирины с эмодзи)</span>
+              <button class="copy-btn" data-copy-target="msg-3">Скопировать ответ</button>
+            </div>
+            <pre class="reply-text" id="msg-3">Здравствуйте! 😊 С удовольствием покажу наши цветочные проекты и сориентирую по стоимости.
+
+Наш главный живой проект в этой сфере - сайт для цветочного салона ИВА из Екатеринбурга: https://iva-ekb.ru/
+Мы делали его под ключ около месяца, стоимость составила 40 000 р. Это полностью рабочий интернет-магазин: там удобный каталог букетов и подарков, корзина с добавками и открытками, живая онлайн-оплата прямо на сайте с автоматическими чеками, моментальные заказы в мессенджер и простая панель управления, через которую флористы сами меняют фото, наличие и цены прямо с телефона без программиста.
+
+Отдельно гордимся настройкой под поиск: мы собрали полное SEO-ядро под Яндекс и Google. Прикрепила свежий скрин из Яндекс.Метрики за первые 10 дней декабря (уже больше 100 визитов и пошли первые живые переходы из поиска) и скрин из Google (сайт уже вышел на первую страницу по показам).
+
+Также прикрепила скрины ещё нескольких наших цветочных концептов в разных стилях, чтобы вы увидели варианты подачи:
+- «Авторские букеты и монобукеты 101 роза» - лёгкая воздушная витрина с акцентом на крупные живые фото, быстрый выбор букета и понятную доставку.
+- «Салон премиальной и свадебной флористики» - элегантная подача каталога по разделам (букеты, композиции, свадебные) с удобными карточками и акцентом на эстетику.
+- «Студия цветов, шаров и подарков» - тёплый уютный стиль, где в одном месте собраны букеты, подарочные наборы и оформление.
+- «Витрина с подбором букета по поводам» - чтобы клиент сразу находил нужный вариант на день рождения, свидание или в подарок близким из другого города.
+
+По стоимости всё зависит от того, какой формат вам сейчас нужнее:
+- Стильный одностраничный сайт-витрина (популярные букеты, цены, условия доставки, отзывы, заявки сразу вам в мессенджер и базовая настройка под поиск по Кургану) - от 24 000 р. По срокам от 12 рабочих дней, оплата поэтапно 50/50.
+- Полноценный интернет-магазин уровня салона ИВА (большой каталог с разделами, корзина, онлайн-оплата, удобная админка и глубокая SEO-настройка под Яндекс и Google) - от 40 000 р. По срокам около месяца, оплата поэтапно 40/30/30.
+
+Работаем по договору, все правки вносим до полного согласования. А чтобы вы не выбирали вслепую, можем сначала бесплатно собрать макет главной страницы на фото ваших букетов 🙏
+
+Подскажите, какой формат вам сейчас ближе - компактная витрина с заявками или полноценный каталог с онлайн-оплатой? 🌸</pre>
+          </div>
+
+          <div class="attach-box">
+            <h3 class="attach-title">Флагман ИВА (готовые скрины в Загрузках) + все цветочные макеты с путями и «обёртками»</h3>
+            <div class="attach-list">
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">Флагман: ИВА (Екатеринбург) - ссылка + 2 готовых скрина статистики</span>
+                  <a class="live-link" href="https://iva-ekb.ru/" target="_blank" rel="noopener">https://iva-ekb.ru/</a>
+                </div>
+                <div class="attach-desc">Метрика (01.12 - 10.12: 147 просмотров, 101 визит, 76 посетителей, 18 из поиска) и Google Search Console (390 показов, позиция 10) уже готовы!</div>
+                <div class="path-row">
+                  <span class="path-code">C:\Users\timyr\Downloads\photo_2026-12-10_16-47-21.jpg</span>
+                  <button class="mini-btn" data-copy-text="C:\Users\timyr\Downloads\photo_2026-12-10_16-47-21.jpg">Скрин Метрики</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">C:\Users\timyr\Downloads\photo_2026-12-10_16-48-01.jpg</span>
+                  <button class="mini-btn" data-copy-text="C:\Users\timyr\Downloads\photo_2026-12-10_16-48-01.jpg">Скрин Google</button>
+                </div>
+              </div>
+
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">Кейс 1: 101 роза (Оренбург) - 7 готовых слайдов</span>
+                </div>
+                <div class="attach-desc"><strong>Обёртка:</strong> «Авторские букеты и монобукеты 101 роза» - воздушная светлая витрина, крупные живые фото букетов, понятный блок доставки и заказ в один клик.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-101roza\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-101roza\_показ">Папка слайдов</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-101roza\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-101roza\index.html">Открыть HTML</button>
+                </div>
+              </div>
+
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">Кейс 2: Lotus Flowers (Казань) - 11 готовых слайдов</span>
+                </div>
+                <div class="attach-desc"><strong>Обёртка:</strong> «Салон премиальной и свадебной флористики» - элегантное деление каталога на букеты, композиции и свадебные, всплывающие карточки, акцент на вкус и эстетику.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-lotus-flowers\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-lotus-flowers\_показ">Папка слайдов</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-lotus-flowers\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-lotus-flowers\index.html">Открыть HTML</button>
+                </div>
+              </div>
+
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">Кейс 3: МЭРС (Тольятти) - 10 готовых слайдов</span>
+                </div>
+                <div class="attach-desc"><strong>Обёртка:</strong> «Уютная студия цветов, шаров и подарков» - тёплая кремовая гамма, объединяющая живые букеты, подарочные наборы и оформление.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-mers\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-mers\_показ">Папка слайдов</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-mers\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-mers\index.html">Открыть HTML</button>
+                </div>
+              </div>
+
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">Кейс 4: Ab flowers (Красноярск) - 8 готовых слайдов</span>
+                </div>
+                <div class="attach-desc"><strong>Обёртка:</strong> «Онлайн-витрина авторских букетов с подбором по поводам» - помогает гостю сразу выбрать букет под день рождения, свидание или свадьбу.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-abflowers\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-abflowers\_показ">Папка слайдов</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-abflowers\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-abflowers\index.html">Открыть HTML</button>
+                </div>
+              </div>
+
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">Кейс 5: Rosá (Юрга) - 5 готовых слайдов + резерв</span>
+                </div>
+                <div class="attach-desc"><strong>Обёртка:</strong> «Душевная студия доставки с блоком заказов из другого города» - продумано доверие для клиентов, которые дарят цветы близким на расстоянии.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-rosa\_показ\клиенту</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-rosa\_показ\клиенту">Папка слайдов</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-rosa\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-rosa\index.html">Открыть HTML</button>
+                </div>
+                <div class="attach-desc" style="margin-top:8px;margin-bottom:0;">В резерве также: <code>D:\VSKA\Макеты\demo-cvetdom\index.html</code> и <code>D:\VSKA\Макеты\demo-feya\index.html</code>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Alena Eseva -->
+      <article class="card" data-id="alenaeseva" data-sender="irina" data-group="hot">
+        <div class="card-head">
+          <div>
+            <div class="card-title-row">
+              <span class="card-num">#4</span>
+              <h2 class="card-name">Alena Eseva («ШароБум», #220)</h2>
+              <span class="badge badge-irina">От Ирины</span>
+              <span class="badge badge-hot">Уровень 3: спросила цену</span>
+            </div>
+            <div class="meta-line">
+              <span><strong>Ниша:</strong> Детская игровая комната, праздники, шары</span>
+              <span><strong>Город:</strong> Сыктывкар</span>
+              <span><strong>TG:</strong> @AlenaEseva</span>
+            </div>
+          </div>
+          <label class="sent-toggle">
+            <input type="checkbox" class="sent-cb" data-id="alenaeseva">
+            Отправлено
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="context-grid">
+            <div class="ctx-box">
+              <div class="ctx-label">Ответ клиента (13.12, 00:09)</div>
+              «Сколько стоимость ?» (ранее 07.12 уже получила ссылку <code>lollipolli38.ru</code> и скрины МЭРС + SIGMA KIDS)
+            </div>
+            <div class="ctx-box">
+              <div class="ctx-label">Цель следующего сообщения</div>
+              Дать чёткую понятную вилку по двум форматам (игровая отдельно 24 000 р vs игровая + каталог шаров от 40 000 р), расписать состав, сроки, этапы оплаты и мягко спросить, какой формат ближе.
+            </div>
+          </div>
+
+          <div class="reply-box">
+            <div class="reply-head">
+              <span class="reply-title">Готовый ответ (тёплый стиль Ирины с эмодзи)</span>
+              <button class="copy-btn" data-copy-target="msg-4">Скопировать ответ</button>
+            </div>
+            <pre class="reply-text" id="msg-4">Алёна, добрый день! 😊
+
+Стоимость зависит от того, какой объём вам сейчас нужнее:
+
+1. Одностраничный сайт для детской игровой и праздников (как в примерах выше: фото комнаты, готовые пакеты на день рождения, понятные цены, живые отзывы, форма бронирования в Telegram, мобильная версия и настройка под поиск в Яндексе и Google по Сыктывкару) - 24 000 р. По срокам от 12 рабочих дней (без учёта согласований), оплата в два этапа 50/50.
+
+2. Общий многостраничный сайт «игровая + каталог шаров и фотозон» (отдельные разделы под детские праздники и под композиции из шаров, чтобы оба направления приводили заказы из поиска) - от 40 000 р. По срокам от 18 рабочих дней, оплата в три этапа 40/30/30.
+
+Также первый месяц после запуска мелкие правки (поменять фото или цены) делаем бесплатно. А если захотите сами в любой момент добавлять новые композиции шаров и менять пакеты без программиста, подключим простую панель управления - это доп 5 000 р.
+
+Работаем по договору, правки по дизайну вносим, пока вам всё не понравится. И перед стартом можем бесплатно собрать макет главной страницы на ваших фото, чтобы вы заранее увидели результат 🙏
+
+Подскажите, вам сейчас ближе отдельно упаковать игровую или сразу объединить с шарами?</pre>
+          </div>
+
+          <div class="attach-box">
+            <h3 class="attach-title">Что приложить дополнительно</h3>
+            <div class="attach-list">
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">Прайс лист.pdf (опционально)</span>
+                </div>
+                <div class="attach-desc">Примеры работ уже отправлены в этом чате 7 декабря, повторять скрины не нужно.</div>
+                <div class="path-row">
+                  <span class="path-code">C:\Users\timyr\Downloads\Прайс лист.pdf</span>
+                  <button class="mini-btn" data-copy-text="C:\Users\timyr\Downloads\Прайс лист.pdf">Скопировать путь</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. ЖЕМЧУГ -->
+      <article class="card" data-id="zhemchug" data-sender="irina" data-group="dialog">
+        <div class="card-head">
+          <div>
+            <div class="card-title-row">
+              <span class="card-num">#5</span>
+              <h2 class="card-name">ЖЕМЧУГ (#232)</h2>
+              <span class="badge badge-irina">От Ирины</span>
+              <span class="badge badge-dialog">Вывод на разговор</span>
+            </div>
+            <div class="meta-line">
+              <span><strong>Ниша:</strong> Семейный лофт (100 кв.м, вид на Неву)</span>
+              <span><strong>Город:</strong> Санкт-Петербург</span>
+              <span><strong>TG:</strong> @zhem4ug_loft</span>
+            </div>
+          </div>
+          <label class="sent-toggle">
+            <input type="checkbox" class="sent-cb" data-id="zhemchug">
+            Отправлено
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="context-grid">
+            <div class="ctx-box">
+              <div class="ctx-label">Ответ клиента (12.12, 21:28)</div>
+              «Здравствуйте. Да.» (на вопрос, получилось ли посмотреть 3 тёмных примера: игРРай, ОмскШоу, Гильдия&co)
+            </div>
+            <div class="ctx-box">
+              <div class="ctx-label">Цель следующего сообщения</div>
+              Разговорить после короткого «Да.» и мягко предложить альтернативу: 10.12 им ушли 3 тёмных клубных лофта, а у них семейный лофт - спрашиваем, ближе ли им светлый уютный стиль.
+            </div>
+          </div>
+
+          <div class="reply-box">
+            <div class="reply-head">
+              <span class="reply-title">Готовый ответ (тёплый стиль Ирины с эмодзи)</span>
+              <button class="copy-btn" data-copy-target="msg-5">Скопировать ответ</button>
+            </div>
+            <pre class="reply-text" id="msg-5">Добрый день! 😊 Спасибо, что посмотрели.
+
+Подскажите, пожалуйста, как впечатления - приглянулся ли какой-то из этих вариантов, или для вашего семейного лофта ближе более светлый, воздушный и уютный стиль?
+
+Просто те три примера были больше под вечерние компании и шоу, а для семейных пространств мы делаем и совсем другую, светлую и тёплую подачу с акцентом на интерьер, вид и комфорт гостей. Если напишете, что вам ближе по настроению, сможем показать более точный ориентир или сразу прикинуть концепцию под ваш зал 🙏</pre>
+          </div>
+
+          <div class="attach-box">
+            <h3 class="attach-title">Держать наготове, если ответят «да, хотим светлый стиль»</h3>
+            <div class="attach-list">
+              <div class="attach-item">
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-kanikuly\_показ\клиенту</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-kanikuly\_показ\клиенту">Каникулы.Арт</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-sigmakids\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-sigmakids\_показ">SIGMA KIDS</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-mers\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-mers\_показ">МЭРС</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Ирина Иркутск -->
+      <article class="card" data-id="irina_irkutsk" data-sender="irina" data-group="hot">
+        <div class="card-head">
+          <div>
+            <div class="card-title-row">
+              <span class="card-num">#6</span>
+              <h2 class="card-name">Ирина («Развлекай Город»)</h2>
+              <span class="badge badge-irina">От Ирины</span>
+              <span class="badge badge-hot">Горячий: боль + примеры + цены</span>
+            </div>
+            <div class="meta-line">
+              <span><strong>Ниша:</strong> Агентство праздников</span>
+              <span><strong>Город:</strong> Иркутск</span>
+              <span><strong>TG:</strong> @irinka_rg</span>
+              <span><strong>2ГИС:</strong> 13 отз., 4.7</span>
+            </div>
+          </div>
+          <label class="sent-toggle">
+            <input type="checkbox" class="sent-cb" data-id="irina_irkutsk">
+            Отправлено
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="context-grid">
+            <div class="ctx-box">
+              <div class="ctx-label">Голосовое клиента (12.12, 14:26, 19 сек)</div>
+              «Сайта, да, у нас нет, но я планирую уже несколько лет, кто-то пытается начать, и всё никак не заканчивает. Поэтому сразу пришлите свои расценки и примеры, я посмотрю и отвечу вам в ближайшее время.»
+            </div>
+            <div class="ctx-box">
+              <div class="ctx-label">Цель следующего сообщения</div>
+              Закрыть боль «начинают и не заканчивают» (договор, этапы, доведение до живого домена и SEO), показать мощную подборку праздничных проектов и дать прозрачные расценки.
+            </div>
+          </div>
+
+          <div class="note-box danger">
+            <strong>ВНИМАНИЕ - КОНКУРЕНТЫ В ОДНОМ ГОРОДЕ (ИРКУТСК):</strong>
+            И <strong>LolliPolli38</strong> (<code>https://lollipolli38.ru/</code>), и проект Евгения Зимника <strong>Тим38</strong> (<code>demo-tim38</code>, в запросе упоминался как «Team24») находятся в <strong>Иркутске</strong>! Ниже есть переключатель: <strong>Вариант А</strong> (смело используем <code>lollipolli38.ru</code> как главный козырь «мы уже запускали сайт в Иркутске и доводим до конца») и <strong>Вариант Б</strong> (безопасный - только сильные праздничные работы из других городов без прямых конкурентов).
+          </div>
+
+          <div class="variant-tabs">
+            <button class="variant-tab active" data-tab-group="irina-irk" data-tab-target="msg-6a">Вариант А (смелый: с lollipolli38.ru и Тим38)</button>
+            <button class="variant-tab" data-tab-group="irina-irk" data-tab-target="msg-6b">Вариант Б (безопасный: без конкурентов Иркутска)</button>
+          </div>
+
+          <div class="reply-box" data-tab-panel="irina-irk" id="panel-msg-6a">
+            <div class="reply-head">
+              <span class="reply-title">Готовый ответ - Вариант А (тёплый стиль Ирины, с живым lollipolli38.ru)</span>
+              <button class="copy-btn" data-copy-target="msg-6a">Скопировать Вариант А</button>
+            </div>
+            <pre class="reply-text" id="msg-6a">Ирина, добрый день! 😊 Послушала ваше голосовое и очень хорошо вас понимаю - к сожалению, с недоделанными сайтами клиенты приходят к нам регулярно.
+
+У нас всё строится иначе, чтобы сайт гарантированно дошёл до запуска: работаем по договору и идём чёткими этапами. Сначала согласовываем дизайн до мелочей, потом собираем рабочую версию, подключаем заявки в мессенджер, панель управления, настраиваем SEO под Яндекс и Google и лично доводим проект до готового рабочего домена. Всю сумму сразу вы не платите, оплата тоже привязана к готовым этапам.
+
+Из живых запущенных работ по праздникам можете прямо сейчас открыть и покликать с телефона сайт, который мы недавно запустили под ключ (кстати, тоже в Иркутске, так что местный рынок праздников мы уже хорошо знаем): https://lollipolli38.ru/
+
+И прикрепила ещё несколько наших праздничных и ивент-проектов в разных форматах:
+- «Организация корпоративов и тимбилдингов» (Тим38) - сильная подача программ с интерактивным расчётом бюджета, этапами работы и живыми эмоциями команд.
+- «Лофт и яркие шоу-программы» (ОмскШоу) - сочная витрина шоу (крио, неон, пузыри), анкета подбора праздника, понятный прайс и фотогалерея.
+- «Агентство событий и ведущий мероприятий» (Лучший День / Павел Порошин) - стильный имиджевый сайт с акцентом на статус, форматы программ и доверие.
+- «Ведущая свадеб и корпоративов» (Евгения Лукьяненко) - тёплая живая подача с портфолио, опытом и удобной записью на дату.
+- «Детские дни рождения и игровые пространства» (SIGMA KIDS и Pixel Quest) - светлые и яркие примеры с готовыми пакетами праздников под ключ, чтобы родители сразу видели, что входит и сколько стоит.
+
+По расценкам у нас всё прозрачно:
+- Одностраничный сайт с программами, фото, ценами, отзывами, заявками в мессенджер и настройкой под поиск - от 24 000 р (от 12 рабочих дней, оплата 50/50).
+- Многостраничный сайт с отдельными страницами под разные форматы праздников (детские, шоу, корпоративы) и расширенным SEO под Яндекс и Google - от 40 000 р (от 18 рабочих дней, оплата в 3 этапа 40/30/30).
+- При необходимости подключаем удобную панель управления, чтобы вы сами меняли цены, акции и афиши без программиста (+5 000 р, либо первый месяц мелкие правки делаем бесплатно).
+
+Посмотрите в спокойном темпе 🙏 Если наш подход и уровень работ откликнутся, можем сначала бесплатно собрать макет главной именно для «Развлекай Город», чтобы вы увидели всё вживую ещё до старта работ.</pre>
+          </div>
+
+          <div class="reply-box hidden" data-tab-panel="irina-irk" id="panel-msg-6b">
+            <div class="reply-head">
+              <span class="reply-title">Готовый ответ - Вариант Б (безопасный, без иркутских конкурентов)</span>
+              <button class="copy-btn" data-copy-target="msg-6b">Скопировать Вариант Б</button>
+            </div>
+            <pre class="reply-text" id="msg-6b">Ирина, добрый день! 😊 Послушала ваше голосовое и очень хорошо вас понимаю - к сожалению, с недоделанными сайтами клиенты приходят к нам регулярно.
+
+У нас всё строится иначе, чтобы сайт гарантированно дошёл до запуска: работаем по договору и идём чёткими этапами. Сначала согласовываем дизайн до мелочей, потом собираем рабочую версию, подключаем заявки в мессенджер, удобную админку, настраиваем SEO под Яндекс и Google и лично доводим проект до готового рабочего домена. Всю сумму сразу вы не платите, оплата тоже привязана к готовым этапам.
+
+Прикрепила подборку наших праздничных и ивент-проектов в разных стилях:
+- «Лофт и яркие шоу-программы» (ОмскШоу) - сочная витрина шоу (крио, неон, пузыри), анкета подбора праздника, понятный прайс и фотогалерея.
+- «Агентство событий и ведущий мероприятий» (Лучший День) - стильный имиджевый сайт с акцентом на программы, эмоции и доверие.
+- «Ведущая свадеб и корпоративов» (Евгения Лукьяненко) - тёплая живая подача с портфолио, опытом и удобной записью на дату.
+- «Детские дни рождения и игровые праздники» (SIGMA KIDS и Pixel Quest) - понятные готовые пакеты праздников под ключ, чтобы родители сразу видели, что входит и сколько стоит.
+- Ещё больше наших живых запущенных сайтов в разных нишах можно посмотреть на нашем сайте: https://dolzha.ru
+
+По расценкам у нас всё прозрачно:
+- Одностраничный сайт с программами, фото, ценами, отзывами, заявками в мессенджер и настройкой под поиск - от 24 000 р (от 12 рабочих дней, оплата 50/50).
+- Многостраничный сайт с отдельными страницами под разные форматы праздников (детские, шоу, корпоративы) и расширенным SEO под Яндекс и Google - от 40 000 р (от 18 рабочих дней, оплата в 3 этапа 40/30/30).
+- При необходимости подключаем удобную панель управления, чтобы вы сами меняли цены, акции и афиши без программиста (+5 000 р, либо первый месяц мелкие правки делаем бесплатно).
+
+Посмотрите в спокойном темпе 🙏 Если наш подход и уровень работ откликнутся, можем сначала бесплатно собрать макет главной именно для вашего агентства, чтобы вы увидели всё вживую ещё до старта работ.</pre>
+          </div>
+
+          <div class="attach-box">
+            <h3 class="attach-title">Все праздничные проекты с путями к HTML и готовым слайдам _показ</h3>
+            <div class="attach-list">
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">1. LolliPolli38 (Иркутск - только для Варианта А!)</span>
+                  <a class="live-link" href="https://lollipolli38.ru/" target="_blank" rel="noopener">https://lollipolli38.ru/</a>
+                </div>
+                <div class="attach-desc">Живой запущенный сайт с админкой, афишами, шоу и 6 SEO-страницами в индексе Google (счётчик Метрики ID 114781678).</div>
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-lollipolli\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-lollipolli\_показ">Папка слайдов</button>
+                </div>
+              </div>
+
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">2. Тим38 / Евгений Зимник (Иркутск - только для Варианта А!)</span>
+                </div>
+                <div class="attach-desc">12 готовых слайдов. Корпоративы и тимбилдинги, интерактивный расчёт бюджета и этапы работы.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-tim38\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-tim38\_показ">Папка слайдов</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-tim38\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-tim38\index.html">Открыть HTML</button>
+                </div>
+              </div>
+
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">3. ОмскШоу (Омск) - 9 готовых слайдов</span>
+                </div>
+                <div class="attach-desc">Шоу-программы (крио, тесла, пузыри, неон), анкета подбора праздника, прайс.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-omskshow\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-omskshow\_показ">Папка слайдов</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-omskshow\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-omskshow\index.html">Открыть HTML</button>
+                </div>
+              </div>
+
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">4. Лучший День / Павел Порошин (агентство событий)</span>
+                </div>
+                <div class="attach-desc">Папки _показ нет - открыть в браузере и снять 2-3 скрина при необходимости.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-luchshiyden\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-luchshiyden\index.html">Открыть HTML</button>
+                </div>
+              </div>
+
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">5. Евгения Лукьяненко (Новокузнецк) - 14 готовых слайдов</span>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-lukyanenko\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-lukyanenko\_показ">Папка слайдов</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-lukyanenko\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-lukyanenko\index.html">Открыть HTML</button>
+                </div>
+              </div>
+
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">6. SIGMA KIDS (12 слайдов) + Pixel Quest (11 слайдов) + Прайс PDF</span>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-sigmakids\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-sigmakids\_показ">SIGMA KIDS</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\AntiGravity\Макеты\demo-pixelquest\_показ</span>
+                  <button class="mini-btn" data-copy-text="D:\AntiGravity\Макеты\demo-pixelquest\_показ">Pixel Quest</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">C:\Users\timyr\Downloads\Прайс лист.pdf</span>
+                  <button class="mini-btn" data-copy-text="C:\Users\timyr\Downloads\Прайс лист.pdf">Прайс PDF</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. ANGEL LINA -->
+      <article class="card" data-id="angellina" data-sender="irina" data-group="soft">
+        <div class="card-head">
+          <div>
+            <div class="card-title-row">
+              <span class="card-num">#7</span>
+              <h2 class="card-name">ANGEL LINA («Лайт Дуэт Шоу»)</h2>
+              <span class="badge badge-irina">От Ирины</span>
+              <span class="badge badge-soft">Мягкое закрытие</span>
+            </div>
+            <div class="meta-line">
+              <span><strong>Ниша:</strong> Шоу-проект</span>
+              <span><strong>Город:</strong> Тольятти</span>
+              <span><strong>TG:</strong> @angellina8485</span>
+              <span><strong>2ГИС:</strong> 5 отз., 5.0</span>
+            </div>
+          </div>
+          <label class="sent-toggle">
+            <input type="checkbox" class="sent-cb" data-id="angellina">
+            Отправлено
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="context-grid">
+            <div class="ctx-box">
+              <div class="ctx-label">Ответ клиента (12.12, 13:13)</div>
+              «Здравствуйте) возможно подумаем об этом позже / Но спасибо» (реакция ❤️ уже поставлена)
+            </div>
+            <div class="ctx-box">
+              <div class="ctx-label">Цель следующего сообщения</div>
+              По правилу 34л не дожимать и не выспрашивать причину - красиво и доброжелательно закрыть диалог с открытой дверью на будущее.
+            </div>
+          </div>
+
+          <div class="reply-box">
+            <div class="reply-head">
+              <span class="reply-title">Готовый ответ (тёплый стиль Ирины)</span>
+              <button class="copy-btn" data-copy-target="msg-7">Скопировать ответ</button>
+            </div>
+            <pre class="reply-text" id="msg-7">Конечно, без проблем! 😊 Как созреете и будет актуально - пишите, с радостью поможем. Ярких вам выступлений и классных заказов в декабре! ✨</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. Студия флористики Mone -->
+      <article class="card" data-id="mone" data-sender="irina" data-group="soft">
+        <div class="card-head">
+          <div>
+            <div class="card-title-row">
+              <span class="card-num">#8</span>
+              <h2 class="card-name">Студия флористики Mone</h2>
+              <span class="badge badge-irina">От Ирины</span>
+              <span class="badge badge-soft">Тёплый след / пауза</span>
+            </div>
+            <div class="meta-line">
+              <span><strong>Ниша:</strong> Доставка цветов</span>
+              <span><strong>Город:</strong> Ижевск</span>
+              <span><strong>TG:</strong> @mone_florist</span>
+              <span><strong>2ГИС:</strong> 10 отз., 4.4</span>
+            </div>
+          </div>
+          <label class="sent-toggle">
+            <input type="checkbox" class="sent-cb" data-id="mone">
+            Отправлено
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="context-grid">
+            <div class="ctx-box">
+              <div class="ctx-label">Ответ клиента (12.12, 13:12)</div>
+              «Здравствуйте, мы подумаем над этим, если что свяжемся с вами 🥰» (реакция ❤️ уже поставлена)
+            </div>
+            <div class="ctx-box">
+              <div class="ctx-label">Цель следующего сообщения</div>
+              Без давления оставить очень приятное послевкусие и мягкий крючок («захотите просто глянуть живые цветочные сайты для ориентира - маякните»), чтобы вспомнили нас к 14 февраля / 8 Марта.
+            </div>
+          </div>
+
+          <div class="reply-box">
+            <div class="reply-head">
+              <span class="reply-title">Готовый ответ (тёплый стиль Ирины)</span>
+              <button class="copy-btn" data-copy-target="msg-8">Скопировать ответ</button>
+            </div>
+            <pre class="reply-text" id="msg-8">Конечно, не торопитесь! 😊 Если вдруг позже захочется просто для ориентира глянуть, как сейчас выглядят живые цветочные сайты с онлайн-заказами - маякните, с радостью пришлю пару примеров. Хороших вам предновогодних заказов! 🌸</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. Кристина Киунова -->
+      <article class="card" data-id="kiunova" data-sender="irina" data-group="soft">
+        <div class="card-head">
+          <div>
+            <div class="card-title-row">
+              <span class="card-num">#9</span>
+              <h2 class="card-name">Кристина Киунова («Есть Идея!»)</h2>
+              <span class="badge badge-irina">От Ирины</span>
+              <span class="badge badge-soft">Ждём ответ (тёплый контакт)</span>
+            </div>
+            <div class="meta-line">
+              <span><strong>Ниша:</strong> Творческое пространство мастер-классов</span>
+              <span><strong>Город:</strong> Красноярск</span>
+              <span><strong>TG:</strong> @confidence_art</span>
+              <span><strong>2ГИС:</strong> 22 отз., 5.0</span>
+            </div>
+          </div>
+          <label class="sent-toggle">
+            <input type="checkbox" class="sent-cb" data-id="kiunova">
+            Отправлено
+          </label>
+        </div>
+        <div class="card-body">
+          <div class="context-grid">
+            <div class="ctx-box">
+              <div class="ctx-label">Ответ клиента (12.12, 13:12)</div>
+              «Доброго времени суток😊, спасибо что написали 🤗, как освобожусь отвечу 🤍» (реакция ❤️ уже поставлена)
+            </div>
+            <div class="ctx-box">
+              <div class="ctx-label">Цель следующего сообщения</div>
+              Не торопить и не грузить примерами раньше времени - коротко поддержать тёплый контакт. Если промолчит 2-3 дня (до 15-16.12), прислать пример творческой мастерской «Ананас».
+            </div>
+          </div>
+
+          <div class="reply-box">
+            <div class="reply-head">
+              <span class="reply-title">Готовый ответ сейчас (тёплый стиль Ирины)</span>
+              <button class="copy-btn" data-copy-target="msg-9">Скопировать ответ</button>
+            </div>
+            <pre class="reply-text" id="msg-9">Конечно, не торопитесь, как будет минутка - пишите 😊 Буду на связи!</pre>
+          </div>
+
+          <div class="attach-box">
+            <h3 class="attach-title">Козырь на случай, если напишет позже (или на мягкий пинг 15-16 декабря)</h3>
+            <div class="attach-list">
+              <div class="attach-item">
+                <div class="attach-item-head">
+                  <span class="attach-item-name">Мастерская «Ананас» (Омск - мастер-классы, сертификаты и праздники)</span>
+                  <a class="live-link" href="https://dolzha.github.io/ananas/" target="_blank" rel="noopener">https://dolzha.github.io/ananas/</a>
+                </div>
+                <div class="attach-desc">Идеальное попадание в нишу творческого пространства мастер-классов.</div>
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-ananas\_показ\клиенту</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-ananas\_показ\клиенту">Папка слайдов</button>
+                </div>
+                <div class="path-row">
+                  <span class="path-code">D:\VSKA\Макеты\demo-ananas\index.html</span>
+                  <button class="mini-btn" data-copy-text="D:\VSKA\Макеты\demo-ananas\index.html">Открыть HTML</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'vska_otvety_13_12_2026_sent';
+
+      function loadSent() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveSent(map) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function updateCounter() {
+        const cbs = document.querySelectorAll('.sent-cb');
+        let done = 0;
+        cbs.forEach(cb => {
+          const card = cb.closest('.card');
+          if (cb.checked) {
+            done++;
+            card.classList.add('is-sent');
+          } else {
+            card.classList.remove('is-sent');
+          }
+        });
+        document.getElementById('sentCounter').textContent = 'Отправлено: ' + done + ' из ' + cbs.length;
+      }
+
+      const sentMap = loadSent();
+      document.querySelectorAll('.sent-cb').forEach(cb => {
+        const id = cb.getAttribute('data-id');
+        if (sentMap[id]) cb.checked = true;
+        cb.addEventListener('change', () => {
+          sentMap[id] = cb.checked;
+          saveSent(sentMap);
+          updateCounter();
+        });
+      });
+      updateCounter();
+
+      // Filters
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.getAttribute('data-filter');
+          document.querySelectorAll('.card').forEach(card => {
+            const s = card.getAttribute('data-sender');
+            const g = card.getAttribute('data-group');
+            const show = (f === 'all') || (f === s) || (f === g);
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+
+      // Variant tabs (Card #6)
+      document.querySelectorAll('.variant-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const grp = tab.getAttribute('data-tab-group');
+          const tgt = tab.getAttribute('data-tab-target');
+          document.querySelectorAll('.variant-tab[data-tab-group="' + grp + '"]').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          document.querySelectorAll('[data-tab-panel="' + grp + '"]').forEach(p => {
+            p.classList.toggle('hidden', p.id !== 'panel-' + tgt);
+          });
+        });
+      });
+
+      // Copy helper with fallback for file://
+      function copyString(text, btn) {
+        const orig = btn.textContent;
+        const done = () => {
+          btn.textContent = 'Скопировано!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      document.querySelectorAll('[data-copy-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const el = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (el) copyString(el.textContent.trim(), btn);
+        });
+      });
+
+      document.querySelectorAll('[data-copy-text]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyString(btn.getAttribute('data-copy-text'), btn);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
