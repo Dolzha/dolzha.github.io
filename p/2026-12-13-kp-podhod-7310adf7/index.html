@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOLZHA - Витрина слайда «Подход» и новых 3D-иконок общения</title>
+<style>
+  @font-face { font-family: 'Geologica'; src: url('./assets/fonts/geologica-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Geologica'; src: url('./assets/fonts/geologica-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Onest'; src: url('./assets/fonts/onest-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Onest'; src: url('./assets/fonts/onest-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+  :root {
+    --bg: #F3F8F5;
+    --surface: #FFFFFF;
+    --slate-bg: #ECEFF1;
+    --ink: #0F2621;
+    --ink-soft: rgba(15, 38, 33, 0.78);
+    --muted: rgba(15, 38, 33, 0.56);
+    --line: rgba(15, 38, 33, 0.10);
+    --mint: #11998E;
+    --mint-dark: #0B7A6D;
+    --lime: #9EE54B;
+    --grad: linear-gradient(108deg, #88DF46 0%, #11998E 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  html, body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Onest', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(243, 248, 245, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: 1360px; margin: 0 auto; padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap;
+  }
+  .tb-brand { display: flex; align-items: baseline; gap: 12px; }
+  .tb-logo {
+    font-family: 'Geologica', sans-serif; font-weight: 800; font-size: 19px;
+    letter-spacing: 0.14em; color: var(--ink);
+  }
+  .tb-sub {
+    font-size: 13.5px; color: var(--muted); padding-left: 12px;
+    border-left: 1px solid rgba(15, 38, 33, 0.18);
+  }
+  .tb-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tb-nav a {
+    padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    color: var(--ink-soft); background: rgba(255, 255, 255, 0.80);
+    border: 1px solid var(--line); transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .tb-nav a:hover {
+    border-color: var(--mint); color: var(--mint-dark); background: #FFFFFF;
+  }
+
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 28px 24px 80px; }
+
+  /* Top Hero Banner */
+  .hero {
+    background: var(--ink); color: #F4F9F6;
+    border-radius: 26px; padding: 32px 36px;
+    position: relative; overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .hero::before {
+    content: ''; position: absolute; right: -100px; top: -140px; width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(181, 232, 83, 0.24) 0%, rgba(17, 153, 142, 0.12) 50%, transparent 72%);
+    pointer-events: none;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.10em;
+    color: var(--lime); margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: 'Geologica', sans-serif; font-size: clamp(22px, 3vw, 36px);
+    font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; max-width: 920px;
+    margin-bottom: 12px; position: relative; z-index: 1;
+  }
+  .hero-lead {
+    font-size: 15px; color: rgba(244, 249, 246, 0.80); max-width: 820px;
+    position: relative; z-index: 1;
+  }
+
+  /* Section Headings */
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin: 36px 0 18px;
+    scroll-margin-top: 84px;
+  }
+  .sec-kicker {
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.10em;
+    color: var(--mint); margin-bottom: 5px;
+  }
+  .sec-title {
+    font-family: 'Geologica', sans-serif; font-size: clamp(20px, 2.4vw, 30px);
+    font-weight: 800; letter-spacing: -0.025em; line-height: 1.18;
+  }
+
+  /* Stage Background Toggle */
+  .bg-toggle {
+    display: inline-flex; gap: 4px; background: #FFFFFF;
+    padding: 4px; border-radius: 999px; border: 1px solid var(--line);
+  }
+  .bg-toggle button {
+    border: none; background: transparent; padding: 7px 13px; border-radius: 999px;
+    font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+    transition: all 0.16s ease;
+  }
+  .bg-toggle button.active { background: var(--ink); color: #FFFFFF; }
+
+  /* Card Containers */
+  .cat-block {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 22px; padding: 20px 22px; margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(15, 38, 33, 0.04);
+  }
+  .cat-top {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .cat-name { font-size: 17.5px; font-weight: 800; letter-spacing: -0.015em; }
+  .cat-sub { font-size: 13px; color: var(--muted); }
+
+  .icon-row-3 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .ic-card {
+    border-radius: 18px; border: 1px solid var(--line);
+    background: #F8FBFA; padding: 14px; display: flex; flex-direction: column;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .ic-card:hover { transform: translateY(-2px); border-color: rgba(17, 153, 142, 0.36); }
+  .ic-card.is-picked {
+    border: 1.5px solid var(--mint);
+    background: linear-gradient(155deg, #F4FCF8 0%, #EDF8F3 100%);
+  }
+  .ic-card.is-old {
+    background: #F2F4F5; opacity: 0.88;
+  }
+
+  .ic-stage {
+    height: 188px; border-radius: 14px;
+    display: grid; place-items: center;
+    background: #FFFFFF; border: 1px solid rgba(15, 38, 33, 0.07);
+    margin-bottom: 12px; transition: background 0.2s ease;
+    cursor: zoom-in; position: relative;
+  }
+  body.dark-stage .ic-stage { background: #1D2427; border-color: rgba(255, 255, 255, 0.08); }
+  body.mint-stage .ic-stage { background: #E9F5EE; }
+
+  .ic-stage img {
+    width: 156px; height: 156px; object-fit: contain;
+    filter: drop-shadow(0 10px 14px rgba(15, 38, 33, 0.16));
+  }
+  .ic-badges {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;
+  }
+  .ic-badge {
+    display: inline-block;
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 3px 9px; border-radius: 999px;
+  }
+  .ic-badge.neg { background: #E3E8EA; color: #425055; }
+  .ic-badge.pos-new { background: var(--grad); color: var(--ink); }
+  .ic-badge.in-slide { background: rgba(17, 153, 142, 0.14); color: var(--mint-dark); }
+  .ic-badge.old { background: rgba(45, 58, 62, 0.14); color: #526066; }
+
+  .ic-title { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; color: var(--ink); line-height: 1.3; }
+  .ic-note { font-size: 13px; color: var(--ink-soft); line-height: 1.42; margin-bottom: 8px; }
+  .ic-file { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; color: var(--muted); margin-top: auto; }
+
+  /* Compact Approved Kit Strip */
+  .kit-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+  }
+  .kit-card {
+    background: #FFFFFF; border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    box-shadow: 0 4px 14px rgba(15, 38, 33, 0.03);
+  }
+  .kit-num {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--mint-dark);
+  }
+  .kit-pair {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #F5F9F7; border-radius: 12px; padding: 10px 8px;
+    border: 1px solid rgba(15, 38, 33, 0.05);
+  }
+  body.dark-stage .kit-pair { background: #1D2427; border-color: rgba(255, 255, 255, 0.08); }
+  body.mint-stage .kit-pair { background: #E9F5EE; }
+  .kit-pair img {
+    width: 58px; height: 58px; object-fit: contain;
+    filter: drop-shadow(0 6px 8px rgba(15, 38, 33, 0.14));
+    cursor: zoom-in;
+  }
+  .kit-arr {
+    font-size: 14px; font-weight: 800; color: var(--mint); flex-shrink: 0;
+  }
+  .kit-cap { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .kit-sub { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+  /* 3 Slide Variants Showcase */
+  .variant-block {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 24px; padding: 22px 24px 24px; margin-bottom: 26px;
+    box-shadow: 0 12px 32px rgba(15, 38, 33, 0.05);
+  }
+  .variant-block.recommended {
+    border: 2px solid var(--mint);
+    box-shadow: 0 16px 38px rgba(17, 153, 142, 0.10);
+  }
+  .var-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .var-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .var-title { font-family: 'Geologica', sans-serif; font-size: clamp(18px, 2vw, 22px); font-weight: 800; letter-spacing: -0.02em; }
+  .rec-pill {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+    padding: 4px 11px; border-radius: 999px; background: var(--grad); color: var(--ink);
+  }
+  .var-desc { font-size: 14px; color: var(--ink-soft); max-width: 820px; }
+
+  .var-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-open {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px; border-radius: 999px;
+    background: var(--ink); color: #FFFFFF; font-weight: 700; font-size: 13.5px;
+    white-space: nowrap; transition: opacity 0.18s ease;
+  }
+  .btn-open:hover { opacity: 0.88; }
+  .btn-zoom {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 16px; border-radius: 999px;
+    background: #EFF7F3; color: var(--mint-dark);
+    border: 1px solid rgba(17, 153, 142, 0.26);
+    font-family: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer;
+    white-space: nowrap; transition: background 0.18s ease;
+  }
+  .btn-zoom:hover { background: #E2F3EC; }
+
+  /* Crisp Click-to-Zoom 16:9 Slide Preview Image */
+  .preview-box {
+    position: relative; width: 100%; border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(15, 38, 33, 0.14);
+    background: #EAEFEF;
+    box-shadow: 0 12px 30px rgba(15, 38, 33, 0.07);
+    cursor: zoom-in;
+  }
+  .preview-box img {
+    width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+  .preview-box:hover img { transform: scale(1.006); }
+  .zoom-hint {
+    position: absolute; right: 14px; bottom: 14px;
+    background: rgba(15, 38, 33, 0.82); color: #FFFFFF;
+    font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .var-pros { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .pro-chip {
+    font-size: 12.5px; color: var(--ink-soft); background: #F3F8F5;
+    border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px;
+  }
+  .pro-chip b { color: var(--mint-dark); }
+
+  /* Fullscreen Lightbox Modal */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(12, 24, 21, 0.92);
+    backdrop-filter: blur(10px);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner {
+    position: relative; max-width: 96vw; max-height: 92vh;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .lb-img {
+    max-width: 96vw; max-height: 82vh; width: auto; height: auto;
+    border-radius: 14px; background: #FFFFFF;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .lb-img.is-icon {
+    background: radial-gradient(circle, #FFFFFF 0%, #EBF5F0 100%);
+    padding: 28px; max-width: min(86vw, 520px); max-height: 70vh;
+  }
+  .lb-cap {
+    color: rgba(244, 249, 246, 0.92); font-size: 14px; font-weight: 600; text-align: center;
+  }
+  .lb-close {
+    position: fixed; top: 16px; right: 16px; z-index: 110;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(15, 38, 33, 0.85); color: #FFFFFF;
+    font-size: 22px; line-height: 1; cursor: pointer;
+    display: grid; place-items: center;
+  }
+
+  /* Responsive Breakpoints (Tablet & Mobile 390px) */
+  @media (max-width: 1160px) {
+    .kit-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 820px) {
+    .icon-row-3 { grid-template-columns: 1fr; }
+    .kit-grid { grid-template-columns: repeat(2, 1fr); }
+    .tb-sub { display: none; }
+  }
+  @media (max-width: 520px) {
+    .topbar-in { padding: 10px 14px; gap: 10px; }
+    .tb-nav { width: 100%; gap: 6px; }
+    .tb-nav a { font-size: 12px; padding: 6px 11px; }
+    .wrap { padding: 16px 14px 56px; }
+    .hero { padding: 22px 18px; border-radius: 20px; margin-bottom: 20px; }
+    .hero-lead { font-size: 14px; }
+    .sec-head { margin: 26px 0 14px; }
+    .cat-block { padding: 16px 14px; border-radius: 18px; }
+    .ic-stage { height: 164px; }
+    .ic-stage img { width: 136px; height: 136px; }
+    .kit-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .kit-card { padding: 10px; }
+    .kit-pair { padding: 8px 6px; }
+    .kit-pair img { width: 48px; height: 48px; }
+    .variant-block { padding: 16px 14px 18px; border-radius: 18px; }
+    .var-actions { width: 100%; }
+    .btn-open, .btn-zoom { flex: 1; font-size: 12.5px; padding: 10px 12px; }
+    .zoom-hint { font-size: 11px; padding: 4px 9px; right: 8px; bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="tb-brand">
+      <span class="tb-logo">DOLZHA</span>
+      <span class="tb-sub">Обновление по правкам: новые 3D-иконки общения и 3 слайда</span>
+    </div>
+    <nav class="tb-nav">
+      <a href="#chat-updates">Новые иконки</a>
+      <a href="#approved-kit">Утверждённый комплект</a>
+      <a href="#slides">3 варианта слайда</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-kicker">Обновление витрины по твоим правкам</div>
+    <h1>5 новых чистых 3D-иконок общения + все 3 варианта слайда с твоим утверждённым комплектом</h1>
+    <p class="hero-lead">
+      Собрали с нуля 3 гладких студийных варианта негативной иконки «3 облачка с вопросиками» (без «рогов» и следов вырезки) и 2 новых варианта позитивного общения без «знака минус». Во всех трёх слайдах ниже уже стоят выбранные тобой иконки, включая новый кошелёк с падающими монетами.
+    </p>
+  </section>
+
+  <!-- TOP PRIORITY SECTION: NEW CHAT ICONS -->
+  <div class="sec-head" id="chat-updates">
+    <div>
+      <div class="sec-kicker">Обновление по твоим правкам</div>
+      <h2 class="sec-title">Новые 3D-иконки общения (600x600 RGBA)</h2>
+    </div>
+    <div class="bg-toggle" aria-label="Фон подложки иконок">
+      <button class="active" data-stage="light">Белый</button>
+      <button data-stage="mint">Мятный</button>
+      <button data-stage="dark">Тёмный</button>
+    </div>
+  </div>
+
+  <!-- A. 3 NEW NEGATIVE CHAT ICONS -->
+  <section class="cat-block">
+    <div class="cat-top">
+      <h3 class="cat-name">1. Три новых варианта негативной иконки «3 облачка с вопросиками»</h3>
+      <span class="cat-sub">Холодный сланцево-графитовый монохром, гладкий 3D clay, ноль артефактов вырезки</span>
+    </div>
+    <div class="icon-row-3">
+      <div class="ic-card is-picked">
+        <div class="ic-stage" data-zoom="./icons/06_chat_neg_q_1.png" data-caption="Негатив #1: Плотный каскад 3-х округлых облачков (стоит в слайдах)" data-is-icon="1">
+          <img src="./icons/06_chat_neg_q_1.png" alt="Плотный каскад 3-х облачков с вопросиками">
+        </div>
+        <div class="ic-badges">
+          <span class="ic-badge neg">Новый вариант #1</span>
+          <span class="ic-badge in-slide">Стоит в слайдах</span>
+        </div>
+        <div class="ic-title">Плотный каскад 3-х округлых облачков</div>
+        <p class="ic-note">Большое светлое слева сверху, среднее сланцевое справа и тёмно-графитовое снизу по центру. Все три знака вопроса полностью открыты.</p>
+        <div class="ic-file">icons/06_chat_neg_q_1.png</div>
+      </div>
+
+      <div class="ic-card">
+        <div class="ic-stage" data-zoom="./icons/06_chat_neg_q_2.png" data-caption="Негатив #2: Вертикальный завал из 3-х наслоенных пузырей-сообщений" data-is-icon="1">
+          <img src="./icons/06_chat_neg_q_2.png" alt="Вертикальный завал 3-х пузырей-сообщений">
+        </div>
+        <div class="ic-badges">
+          <span class="ic-badge neg">Новый вариант #2</span>
+        </div>
+        <div class="ic-title">Вертикальный «завал» входящих сообщений</div>
+        <p class="ic-note">Чередующийся наклон и разный размер знаков вопроса создают ощущение потока однотипных сообщений в мессенджере.</p>
+        <div class="ic-file">icons/06_chat_neg_q_2.png</div>
+      </div>
+
+      <div class="ic-card">
+        <div class="ic-stage" data-zoom="./icons/06_chat_neg_q_3.png" data-caption="Негатив #3: Компактная треугольная связка (максимум читаемости в 76px)" data-is-icon="1">
+          <img src="./icons/06_chat_neg_q_3.png" alt="Компактная треугольная связка из 3-х облачков">
+        </div>
+        <div class="ic-badges">
+          <span class="ic-badge neg">Новый вариант #3</span>
+        </div>
+        <div class="ic-title">Компактная треугольная связка</div>
+        <p class="ic-note">Плотно вписана в квадрат: крупные знаки вопроса уверенно читаются даже в маленькой миниатюре 76px на слайде.</p>
+        <div class="ic-file">icons/06_chat_neg_q_3.png</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B. 2 NEW POSITIVE CHAT ICONS VS OLD ORIGINAL -->
+  <section class="cat-block">
+    <div class="cat-top">
+      <h3 class="cat-name">2. Два новых варианта позитивного общения без «знака минус»</h3>
+      <span class="cat-sub">Сохранили 100% оригинальных облачков DOLZHA, заменили только полоску-минус на позитивный 3D-символ</span>
+    </div>
+    <div class="icon-row-3">
+      <div class="ic-card is-old">
+        <div class="ic-stage" data-zoom="./assets/orig/ic_step1_chat_3d.png" data-caption="Старый оригинал (полоска читалась как знак минус)" data-is-icon="1">
+          <img src="./assets/orig/ic_step1_chat_3d.png" alt="Старый оригинал с полоской-минусом">
+        </div>
+        <div class="ic-badges">
+          <span class="ic-badge old">Было (старый оригинал)</span>
+        </div>
+        <div class="ic-title">Полоска читалась как «минус»</div>
+        <p class="ic-note">Исходная иконка для сравнения: горизонтальная черта в правом тёмно-изумрудном облачке воспринималась как запрет или отсутствие диалога.</p>
+        <div class="ic-file">assets/orig/ic_step1_chat_3d.png</div>
+      </div>
+
+      <div class="ic-card is-picked">
+        <div class="ic-stage" data-zoom="./icons/06_chat_pos_new_1.png" data-caption="Новый позитив #1: Крупная 3D-галочка (стоит в слайдах)" data-is-icon="1">
+          <img src="./icons/06_chat_pos_new_1.png" alt="Позитивный чат с бирюзовой 3D-галочкой">
+        </div>
+        <div class="ic-badges">
+          <span class="ic-badge pos-new">Новый позитив #1</span>
+          <span class="ic-badge in-slide">Стоит в слайдах</span>
+        </div>
+        <div class="ic-title">Пухлая бирюзово-мятная 3D-галочка</div>
+        <p class="ic-note">Мгновенно считывается как «вопрос закрыт / готовая заявка подтверждена». Идеальное попадание в фирменный бирюзовый глянец.</p>
+        <div class="ic-file">icons/06_chat_pos_new_1.png</div>
+      </div>
+
+      <div class="ic-card">
+        <div class="ic-stage" data-zoom="./icons/06_chat_pos_new_2.png" data-caption="Новый позитив #2: 3D-бумажный самолётик отправки готовой заявки" data-is-icon="1">
+          <img src="./icons/06_chat_pos_new_2.png" alt="Позитивный чат с бирюзовым 3D-самолётиком">
+        </div>
+        <div class="ic-badges">
+          <span class="ic-badge pos-new">Новый позитив #2</span>
+        </div>
+        <div class="ic-title">Глянцевый 3D-самолётик «готовая заявка»</div>
+        <p class="ic-note">Прямой визуальный образ «клиент сам отправляет готовую заявку» без малейшего намёка на минус. Чётко читается в любом размере.</p>
+        <div class="ic-file">icons/06_chat_pos_new_2.png</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPACT STRIP: APPROVED KIT OF ALL 6 PAIRS -->
+  <div class="sec-head" id="approved-kit">
+    <div>
+      <div class="sec-kicker">Зафиксировано во всех 3 слайдах ниже</div>
+      <h2 class="sec-title">Твой утверждённый комплект иконок</h2>
+    </div>
+  </div>
+
+  <section class="kit-grid">
+    <div class="kit-card">
+      <div class="kit-num">01 - Поиск</div>
+      <div class="kit-pair">
+        <img src="./icons/01_lupa_neg_1.png" alt="Лупа негатив 1" data-zoom="./icons/01_lupa_neg_1.png" data-caption="01 Лупа негатив (Вариант 1)" data-is-icon="1">
+        <span class="kit-arr">-></span>
+        <img src="./assets/orig/ic_search_3d.png" alt="Лупа позитив" data-zoom="./assets/orig/ic_search_3d.png" data-caption="01 Лупа оригинал" data-is-icon="1">
+      </div>
+      <div class="kit-cap">Лупа: Вар. 1 -> Оригинал</div>
+      <div class="kit-sub">Падение -> Рост вверх</div>
+    </div>
+
+    <div class="kit-card">
+      <div class="kit-num">02 - Скорость</div>
+      <div class="kit-pair">
+        <img src="./icons/02_rocket_neg_1.png" alt="Ракета негатив 1" data-zoom="./icons/02_rocket_neg_1.png" data-caption="02 Ракета негатив (Вариант 1)" data-is-icon="1">
+        <span class="kit-arr">-></span>
+        <img src="./assets/orig/ic_rocket_3d_v2.png" alt="Ракета позитив" data-zoom="./assets/orig/ic_rocket_3d_v2.png" data-caption="02 Ракета оригинал" data-is-icon="1">
+      </div>
+      <div class="kit-cap">Ракета: Вар. 1 -> Оригинал</div>
+      <div class="kit-sub">Заглохла -> Турбо-старт</div>
+    </div>
+
+    <div class="kit-card">
+      <div class="kit-num">03 - Бюджет</div>
+      <div class="kit-pair">
+        <img src="./icons/03_wallet_neg_1.png" alt="Кошелёк негатив 1" data-zoom="./icons/03_wallet_neg_1.png" data-caption="03 Кошелёк негатив (Вариант 1 с молью)" data-is-icon="1">
+        <span class="kit-arr">-></span>
+        <img src="./icons/03_wallet_pos_new_1.png" alt="Кошелёк позитив новый 1" data-zoom="./icons/03_wallet_pos_new_1.png" data-caption="03 Кошелёк позитив новый (Вариант 1 - избыток монет)" data-is-icon="1">
+      </div>
+      <div class="kit-cap">Кошелёк: Вар. 1 -> Новый #1</div>
+      <div class="kit-sub">Моль -> Каскад монет</div>
+    </div>
+
+    <div class="kit-card">
+      <div class="kit-num">04 - Гарантии</div>
+      <div class="kit-pair">
+        <img src="./icons/04_shield_neg_1.png" alt="Щит негатив 1" data-zoom="./icons/04_shield_neg_1.png" data-caption="04 Щит негатив (Вариант 1 - разбитый щит)" data-is-icon="1">
+        <span class="kit-arr">-></span>
+        <img src="./assets/orig/ic_shield_3d.png" alt="Щит позитив" data-zoom="./assets/orig/ic_shield_3d.png" data-caption="04 Щит оригинал" data-is-icon="1">
+      </div>
+      <div class="kit-cap">Щит: Вар. 1 -> Оригинал</div>
+      <div class="kit-sub">Разбитый -> Защита</div>
+    </div>
+
+    <div class="kit-card">
+      <div class="kit-num">05 - Админка</div>
+      <div class="kit-pair">
+        <img src="./icons/05_sliders_neg_1.png" alt="Переключатели негатив 1" data-zoom="./icons/05_sliders_neg_1.png" data-caption="05 Переключатели негатив (Вариант 1 с замочком)" data-is-icon="1">
+        <span class="kit-arr">-></span>
+        <img src="./assets/orig/ic_sliders_3d.png" alt="Переключатели позитив" data-zoom="./assets/orig/ic_sliders_3d.png" data-caption="05 Переключатели оригинал" data-is-icon="1">
+      </div>
+      <div class="kit-cap">Тумблеры: Вар. 1 -> Оригинал</div>
+      <div class="kit-sub">Под замком -> Свобода</div>
+    </div>
+
+    <div class="kit-card">
+      <div class="kit-num">06 - Общение</div>
+      <div class="kit-pair">
+        <img src="./icons/06_chat_neg_q_1.png" alt="Общение негатив новый 1" data-zoom="./icons/06_chat_neg_q_1.png" data-caption="06 Общение негатив новый (#1 - 3 облачка с вопросиками)" data-is-icon="1">
+        <span class="kit-arr">-></span>
+        <img src="./icons/06_chat_pos_new_1.png" alt="Общение позитив новый 1" data-zoom="./icons/06_chat_pos_new_1.png" data-caption="06 Общение позитив новый (#1 - 3D-галочка)" data-is-icon="1">
+      </div>
+      <div class="kit-cap">Чат: Новый #1 -> Новый #1</div>
+      <div class="kit-sub">3 вопроса -> Галочка</div>
+    </div>
+  </section>
+
+  <!-- 3 SLIDE LAYOUT VARIANTS -->
+  <div class="sec-head" id="slides">
+    <div>
+      <div class="sec-kicker">Актуальные рендеры 1920x1080 (16:9) с утверждёнными иконками</div>
+      <h2 class="sec-title">3 варианта размещения по сетке</h2>
+    </div>
+  </div>
+
+  <!-- Variant 1 -->
+  <section class="variant-block">
+    <div class="var-head">
+      <div>
+        <div class="var-title-row">
+          <h3 class="var-title">Вариант 1 - Сетка 3x2: Карточки трансформации</h3>
+        </div>
+        <p class="var-desc">Бережная эволюция светлой сетки 3x2: спокойные серо-сланцевые шапки с монохромными 3D-иконками проблем сверху и крупная светлая зона решения DOLZHA снизу.</p>
+      </div>
+      <div class="var-actions">
+        <button class="btn-zoom" type="button" data-zoom="./previews/variant_1.png" data-caption="Вариант 1 - Сетка 3x2: Карточки трансформации (1920x1080)">Увеличить превью</button>
+        <a class="btn-open" href="./variant_1.html" target="_blank">Открыть живой HTML-слайд 16:9 -></a>
+      </div>
+    </div>
+    <div class="preview-box" data-zoom="./previews/variant_1.png" data-caption="Вариант 1 - Сетка 3x2: Карточки трансформации (1920x1080)">
+      <img src="./previews/variant_1.png" alt="Превью Варианта 1">
+      <span class="zoom-hint">Нажми, чтобы открыть во весь экран</span>
+    </div>
+    <div class="var-pros">
+      <span class="pro-chip"><b>Преемственность:</b> 100% единый ритм со светлыми слайдами презентации</span>
+      <span class="pro-chip"><b>Акцент:</b> Компактная проблема (76px) -> Крупное решение (144px)</span>
+    </div>
+  </section>
+
+  <!-- Variant 2 -->
+  <section class="variant-block recommended">
+    <div class="var-head">
+      <div>
+        <div class="var-title-row">
+          <h3 class="var-title">Вариант 2 - Горизонтальный мост 1:1 (2 колонки x 3 пары)</h3>
+          <span class="rec-pill">Рекомендация для B2B-продаж</span>
+        </div>
+        <p class="var-desc">Чтение слева направо в консалтинговом формате «Обычно (проблема) -> Как делаем мы». Серая зона боли (38%) через мятную стрелку мгновенно переходит в белую зону решения DOLZHA (62%).</p>
+      </div>
+      <div class="var-actions">
+        <button class="btn-zoom" type="button" data-zoom="./previews/variant_2.png" data-caption="Вариант 2 - Горизонтальный мост 1:1 (1920x1080)">Увеличить превью</button>
+        <a class="btn-open" href="./variant_2.html" target="_blank">Открыть живой HTML-слайд 16:9 -></a>
+      </div>
+    </div>
+    <div class="preview-box" data-zoom="./previews/variant_2.png" data-caption="Вариант 2 - Горизонтальный мост 1:1 (1920x1080)">
+      <img src="./previews/variant_2.png" alt="Превью Варианта 2">
+      <span class="zoom-hint">Нажми, чтобы открыть во весь экран</span>
+    </div>
+    <div class="var-pros">
+      <span class="pro-chip"><b>Скорость чтения:</b> Естественный F-паттерн, считывается за 3 секунды</span>
+      <span class="pro-chip"><b>Тон:</b> Чистая строгая геометрия, уверенная деловая подача</span>
+    </div>
+  </section>
+
+  <!-- Variant 3 -->
+  <section class="variant-block">
+    <div class="var-head">
+      <div>
+        <div class="var-title-row">
+          <h3 class="var-title">Вариант 3 - Журнальный сплит (Тёмный монохром vs Светлый DOLZHA)</h3>
+          <span class="rec-pill">Максимальный вау-контраст</span>
+        </div>
+        <p class="var-desc">Асимметричный макет 38/62: слева холодный графитовый монохром с 6 причинами потерь, справа светлая зона DOLZHA с соединительными линиями. Сильный визуальный переход сразу после тёмной обложки слайда 1.</p>
+      </div>
+      <div class="var-actions">
+        <button class="btn-zoom" type="button" data-zoom="./previews/variant_3.png" data-caption="Вариант 3 - Журнальный сплит: Тёмный монохром vs Светлый DOLZHA (1920x1080)">Увеличить превью</button>
+        <a class="btn-open" href="./variant_3.html" target="_blank">Открыть живой HTML-слайд 16:9 -></a>
+      </div>
+    </div>
+    <div class="preview-box" data-zoom="./previews/variant_3.png" data-caption="Вариант 3 - Журнальный сплит: Тёмный монохром vs Светлый DOLZHA (1920x1080)">
+      <img src="./previews/variant_3.png" alt="Превью Варианта 3">
+      <span class="zoom-hint">Нажми, чтобы открыть во весь экран</span>
+    </div>
+    <div class="var-pros">
+      <span class="pro-chip"><b>Драматургия:</b> Контраст «из тьмы в свет» без единого красного пикселя</span>
+      <span class="pro-chip"><b>Ритм КП:</b> Органичный мостик между тёмным слайдом 1 и светлой серединой</span>
+    </div>
+  </section>
+</div>
+
+<!-- FULLSCREEN LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Закрыть">&times;</button>
+  <div class="lb-inner">
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+// Background stage toggle for checking transparent PNG icons on light / mint / dark surfaces
+document.querySelectorAll('.bg-toggle button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.bg-toggle button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.body.classList.remove('dark-stage', 'mint-stage');
+    if (btn.dataset.stage === 'dark') document.body.classList.add('dark-stage');
+    if (btn.dataset.stage === 'mint') document.body.classList.add('mint-stage');
+  });
+});
+
+// Fullscreen lightbox on click for all slide previews and icons
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCap');
+const lbClose = document.getElementById('lbClose');
+
+function openLightbox(src, caption, isIcon) {
+  lbImg.src = src;
+  lbImg.classList.toggle('is-icon', !!isIcon);
+  lbCap.textContent = caption || '';
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-zoom]').forEach(el => {
+  el.addEventListener('click', () => {
+    openLightbox(el.dataset.zoom, el.dataset.caption, el.dataset.isIcon === '1');
+  });
+});
+
+lbClose.addEventListener('click', closeLightbox);
+lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOLZHA - Подход (Вариант 3: Асимметричный журнальный сплит - Тёмный монохром vs Светлый DOLZHA)</title>
+<style>
+  @font-face { font-family: 'Geologica'; src: url('./assets/fonts/geologica-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Geologica'; src: url('./assets/fonts/geologica-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Onest'; src: url('./assets/fonts/onest-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Onest'; src: url('./assets/fonts/onest-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+
+  :root {
+    --dark-slate: #1C2225;
+    --dark-card: #242B2F;
+    --dark-line: rgba(255, 255, 255, 0.09);
+    --dark-text: rgba(235, 240, 242, 0.90);
+    --dark-muted: rgba(210, 220, 224, 0.56);
+
+    --ink: #0F2621;
+    --ink-soft: rgba(15, 38, 33, 0.80);
+    --mint: #11998E;
+    --mint-dark: #0B7A6D;
+    --grad-text: linear-gradient(104deg, #7CD83A 0%, #24B97B 42%, #0D968B 100%);
+    --grad-num: linear-gradient(125deg, #98DF49 0%, #37C882 52%, #11998E 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #1C2225; font-family: 'Onest', sans-serif; color: var(--ink);
+    -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+  }
+
+  .slide {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    display: grid; grid-template-columns: 736px 1184px;
+  }
+
+  /* LEFT MONOCHROME GRAPHITE ZONE (38.3%) */
+  .zone-neg {
+    position: relative; background: linear-gradient(168deg, #21282C 0%, #171C1F 100%);
+    padding: 36px 44px 40px 64px;
+    display: flex; flex-direction: column;
+    color: var(--dark-text);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .neg-top {
+    display: flex; align-items: baseline; gap: 20px;
+    height: 64px; flex-shrink: 0;
+  }
+  .brand-name {
+    font-family: 'Geologica', sans-serif; font-weight: 800; font-size: 32px;
+    letter-spacing: 0.13em; color: #FFFFFF; line-height: 1;
+  }
+  .brand-sep { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.22); transform: translateY(3px); }
+  .doc-title { font-weight: 500; font-size: 22px; color: rgba(235, 240, 242, 0.62); line-height: 1; }
+
+  .neg-head {
+    margin: 12px 0 24px; height: 104px; flex-shrink: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .zone-kicker {
+    font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.10em;
+    color: var(--dark-muted); margin-bottom: 10px;
+  }
+  .neg-h2 {
+    font-family: 'Onest', sans-serif; font-weight: 800; font-size: 34px;
+    line-height: 1.12; letter-spacing: -0.025em; color: #DCE3E6;
+  }
+
+  .rows-6 {
+    flex: 1; display: grid; grid-template-rows: repeat(6, 1fr); gap: 14px;
+    min-height: 0;
+  }
+
+  .neg-row {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--dark-line);
+    border-radius: 18px;
+    padding: 10px 20px 10px 14px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .neg-ic-pod {
+    width: 82px; height: 82px; flex-shrink: 0; border-radius: 14px;
+    background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 72%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid; place-items: center;
+  }
+  .neg-ic-pod img {
+    width: 72px; height: 72px; object-fit: contain;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.38));
+  }
+  .neg-num {
+    font-family: 'Geologica', sans-serif; font-size: 13px; font-weight: 700;
+    color: var(--dark-muted); font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
+  }
+  .neg-q {
+    font-size: 20px; font-weight: 700; line-height: 1.22; letter-spacing: -0.015em;
+    color: var(--dark-text);
+  }
+
+  /* RIGHT VIBRANT DOLZHA ZONE (61.7%) */
+  .zone-pos {
+    position: relative;
+    background: linear-gradient(138deg, #FFFFFF 0%, #F5FCF8 56%, #ECF8F1 100%);
+    padding: 36px 64px 40px 52px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .pos-glow {
+    position: absolute; right: -120px; top: -120px; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(181, 232, 83, 0.24) 0%, rgba(17, 153, 142, 0.08) 52%, transparent 72%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .pos-top {
+    position: relative; z-index: 3;
+    display: flex; align-items: center; justify-content: flex-end;
+    height: 64px; flex-shrink: 0;
+  }
+  .page-num { display: flex; align-items: baseline; gap: 8px; line-height: 0.84; font-variant-numeric: tabular-nums; }
+  .page-num .cur {
+    font-family: 'Geologica', sans-serif; font-weight: 800; font-size: 76px; letter-spacing: -0.04em;
+    background: var(--grad-num); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .page-num .slash { font-weight: 400; font-size: 32px; color: rgba(15, 38, 33, 0.24); }
+  .page-num .tot { font-family: 'Geologica', sans-serif; font-weight: 700; font-size: 38px; color: var(--ink); }
+
+  .pos-head {
+    position: relative; z-index: 3;
+    margin: 12px 0 24px; height: 104px; flex-shrink: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .pos-kicker {
+    font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.10em;
+    color: var(--mint); margin-bottom: 10px;
+  }
+  .pos-h1 {
+    font-family: 'Onest', sans-serif; font-weight: 800; font-size: 40px;
+    line-height: 1.08; letter-spacing: -0.03em; color: var(--ink);
+  }
+  .h-grad {
+    background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .pos-row {
+    position: relative; z-index: 3;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(17, 153, 142, 0.20);
+    border-radius: 18px;
+    padding: 8px 28px 8px 18px;
+    display: flex; align-items: center; gap: 22px;
+    box-shadow: 0 8px 22px rgba(15, 38, 33, 0.04);
+  }
+  /* Visual connector bridge from dark problem border directly into bright solution card */
+  .pos-row::before {
+    content: '';
+    position: absolute; left: -52px; top: 50%; transform: translateY(-50%);
+    width: 52px; height: 2px;
+    background: linear-gradient(90deg, rgba(17, 153, 142, 0.25), rgba(17, 153, 142, 0.80));
+  }
+  .pos-row::after {
+    content: '';
+    position: absolute; left: -5px; top: 50%; transform: translateY(-50%);
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, #9EE54B, #11998E);
+    box-shadow: 0 0 0 4px rgba(17, 153, 142, 0.14);
+  }
+
+  .pos-ic-pod {
+    width: 96px; height: 96px; flex-shrink: 0;
+    display: grid; place-items: center; position: relative;
+  }
+  .pos-ic-pod::before {
+    content: ''; position: absolute; inset: 8px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(181, 232, 83, 0.24) 0%, rgba(17, 153, 142, 0.08) 60%, transparent 76%);
+  }
+  .pos-ic-pod img {
+    position: relative; z-index: 1;
+    width: 92px; height: 92px; object-fit: contain;
+    filter: drop-shadow(0 10px 14px rgba(15, 38, 33, 0.15));
+  }
+
+  .pos-text {
+    font-size: 19px; line-height: 1.38; color: var(--ink-soft); font-weight: 400;
+  }
+  .pos-text b { color: var(--mint-dark); font-weight: 800; }
+
+  @page { size: 1920px 1080px; margin: 0; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <!-- LEFT DARK MONOCHROME ZONE -->
+  <section class="zone-neg">
+    <div class="neg-top">
+      <span class="brand-name">DOLZHA</span>
+      <span class="brand-sep"></span>
+      <span class="doc-title">Подход</span>
+    </div>
+
+    <div class="neg-head">
+      <div class="zone-kicker">С чем приходят</div>
+      <h2 class="neg-h2">6 причин, почему сайт<br>не приносит заявки</h2>
+    </div>
+
+    <div class="rows-6">
+      <div class="neg-row">
+        <div class="neg-ic-pod"><img src="./icons/01_lupa_neg_1.png" alt=""></div>
+        <div>
+          <div class="neg-num">01</div>
+          <div class="neg-q">Невидимы в поиске?</div>
+        </div>
+      </div>
+
+      <div class="neg-row">
+        <div class="neg-ic-pod"><img src="./icons/02_rocket_neg_1.png" alt=""></div>
+        <div>
+          <div class="neg-num">02</div>
+          <div class="neg-q">Устаревший или медленный сайт?</div>
+        </div>
+      </div>
+
+      <div class="neg-row">
+        <div class="neg-ic-pod"><img src="./icons/03_wallet_neg_1.png" alt=""></div>
+        <div>
+          <div class="neg-num">03</div>
+          <div class="neg-q">Реклама, комиссии и подписки?</div>
+        </div>
+      </div>
+
+      <div class="neg-row">
+        <div class="neg-ic-pod"><img src="./icons/04_shield_neg_1.png" alt=""></div>
+        <div>
+          <div class="neg-num">04</div>
+          <div class="neg-q">Не хотите платить за кота в мешке?</div>
+        </div>
+      </div>
+
+      <div class="neg-row">
+        <div class="neg-ic-pod"><img src="./icons/05_sliders_neg_1.png" alt=""></div>
+        <div>
+          <div class="neg-num">05</div>
+          <div class="neg-q">Зависите от программиста по каждой мелочи?</div>
+        </div>
+      </div>
+
+      <div class="neg-row">
+        <div class="neg-ic-pod"><img src="./icons/06_chat_neg_q_1.png" alt=""></div>
+        <div>
+          <div class="neg-num">06</div>
+          <div class="neg-q">Устали отвечать на однотипные вопросы?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT LIGHT VIBRANT DOLZHA ZONE -->
+  <section class="zone-pos">
+    <div class="pos-glow"></div>
+
+    <div class="pos-top">
+      <div class="page-num">
+        <span class="cur">2</span>
+        <span class="slash">/</span>
+        <span class="tot">9</span>
+      </div>
+    </div>
+
+    <div class="pos-head">
+      <div class="pos-kicker">Как это решает DOLZHA</div>
+      <h1 class="pos-h1">Превращаем сайт в <span class="h-grad">стабильный источник заработка</span></h1>
+    </div>
+
+    <div class="rows-6">
+      <div class="pos-row">
+        <div class="pos-ic-pod"><img src="./assets/orig/ic_search_3d.png" alt=""></div>
+        <p class="pos-text"><b>Мы</b> выводим ваш сайт в Яндекс и Google по реальным запросам вашего города и помогаем ему стабильно расти.</p>
+      </div>
+
+      <div class="pos-row">
+        <div class="pos-ic-pod"><img src="./assets/orig/ic_rocket_3d_v2.png" alt=""></div>
+        <p class="pos-text"><b>Мы</b> пересоберём проект с нуля на чистом коде: обновим дизайн, добавим стиля и высокой скорости с телефона.</p>
+      </div>
+
+      <div class="pos-row">
+        <div class="pos-ic-pod"><img src="./icons/03_wallet_pos_new_1.png" alt=""></div>
+        <p class="pos-text"><b>Мы</b> создаём ваш собственный сайт без процентов площадкам - вы платите только за домен и хостинг.</p>
+      </div>
+
+      <div class="pos-row">
+        <div class="pos-ic-pod"><img src="./assets/orig/ic_shield_3d.png" alt=""></div>
+        <p class="pos-text"><b>Мы</b> сначала бесплатно показываем макет вашего будущего сайта, а разработку ведём по договору с поэтапной оплатой.</p>
+      </div>
+
+      <div class="pos-row">
+        <div class="pos-ic-pod"><img src="./assets/orig/ic_sliders_3d.png" alt=""></div>
+        <p class="pos-text"><b>Мы</b> делаем удобную мобильную админку и даём месяц бесплатных мелких правок после запуска.</p>
+      </div>
+
+      <div class="pos-row">
+        <div class="pos-ic-pod"><img src="./icons/06_chat_pos_new_1.png" alt=""></div>
+        <p class="pos-text"><b>Мы</b> упаковываем услуги, понятный прайс и ответы на частые вопросы так, чтобы клиент сам оставлял готовую заявку.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
