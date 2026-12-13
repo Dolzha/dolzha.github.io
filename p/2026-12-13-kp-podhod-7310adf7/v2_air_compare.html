@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DOLZHA - 3 воздушных варианта слайда «Подход» (база Варианта 2 без карточек)</title>
+<style>
+  @font-face { font-family: 'Geologica'; src: url('./assets/fonts/geologica-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Geologica'; src: url('./assets/fonts/geologica-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Onest'; src: url('./assets/fonts/onest-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Onest'; src: url('./assets/fonts/onest-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+  :root {
+    --bg: #F3F8F5;
+    --card: #FFFFFF;
+    --ink: #0F2621;
+    --muted: rgba(15, 38, 33, 0.68);
+    --line: rgba(15, 38, 33, 0.10);
+    --mint: #11998E;
+    --mint-dark: #0B7A6D;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--ink);
+    line-height: 1.5; padding: 24px 16px 72px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; }
+  header {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    padding: 24px 28px; margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(15, 38, 33, 0.05);
+  }
+  .kicker {
+    display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--mint-dark); background: #E6F7F1; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  h1 { font-family: 'Geologica', 'Onest', sans-serif; font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .lead { font-size: 15px; color: var(--muted); max-width: 900px; }
+  .lead strong { color: var(--ink); }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: 1px solid var(--line);
+    background: #F6FAF8; color: var(--ink); transition: all .15s;
+  }
+  .btn:hover { border-color: var(--mint); color: var(--mint-dark); }
+  .btn-primary { background: var(--mint); color: #fff; border-color: var(--mint); }
+  .btn-primary:hover { background: var(--mint-dark); color: #fff; }
+
+  .variant-list { display: grid; gap: 28px; }
+  .vcard {
+    background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+    padding: 22px; box-shadow: 0 10px 30px rgba(15, 38, 33, 0.05);
+  }
+  .vhead {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .vbadge {
+    display: inline-block; font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 4px 10px; border-radius: 999px; background: #E6F7F1; color: var(--mint-dark); margin-bottom: 6px;
+  }
+  .vtitle { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .vdesc { font-size: 14.5px; color: var(--muted); margin-top: 4px; max-width: 780px; }
+  .preview-box {
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+    cursor: zoom-in; background: #fff; position: relative;
+  }
+  .preview-box img { width: 100%; height: auto; display: block; }
+  .zoom-hint {
+    position: absolute; right: 12px; bottom: 12px;
+    background: rgba(15, 38, 33, 0.78); color: #fff; font-size: 12px; font-weight: 700;
+    padding: 6px 11px; border-radius: 999px; pointer-events: none;
+  }
+
+  .lb {
+    position: fixed; inset: 0; z-index: 100; background: rgba(10, 20, 18, 0.92);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .lb.open { display: flex; }
+  .lb img { max-width: 96vw; max-height: 94vh; border-radius: 10px; box-shadow: 0 24px 70px rgba(0,0,0,0.6); }
+  .lb-close {
+    position: fixed; top: 18px; right: 20px; width: 44px; height: 44px; border-radius: 50%;
+    border: none; background: rgba(255,255,255,0.16); color: #fff; font-size: 24px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">КП Должа - Слайд 2 «Подход» (База Варианта 2 без карточек)</div>
+    <h1>3 воздушных варианта с парящими иконками и мягким мылом на шариках</h1>
+    <p class="lead">
+      Убрали все карточки, рамки, подписи «Обычно / Как делаем мы» и подзаголовок. Заголовок выровнен <strong>слева</strong>, иконки увеличены и свободно парят в воздухе с твоими стрелочками, а фон - это актуальный слайд 2 КП с деликатно размытыми 3D-шариками. Нажми на любой слайд, чтобы открыть во весь экран.
+    </p>
+    <div class="nav-links">
+      <a class="btn" href="./index.html">Назад к витрине всех иконок и прошлых слайдов</a>
+    </div>
+  </header>
+
+  <main class="variant-list">
+    <section class="vcard">
+      <div class="vhead">
+        <div>
+          <span class="vbadge">Вариант 2A - Воздушная симметрия</span>
+          <h2 class="vtitle">2A. Крупные иконки парят сверху со стрелкой, подписи под ними</h2>
+          <p class="vdesc">Максимально чистый воздух: слева серая 3D-иконка (132px) и короткий вопрос проблемы под ней, в центре круглая стрелочка, справа крупная цветная иконка (150px) и живой текст решения с изумрудным акцентом.</p>
+        </div>
+        <a class="btn btn-primary" href="./v2_air_1.html" target="_blank">Открыть 16:9 HTML</a>
+      </div>
+      <div class="preview-box" onclick="openLb('./previews/v2_air_1.png')">
+        <img src="./previews/v2_air_1.png" alt="Вариант 2A">
+        <span class="zoom-hint">Нажми для увеличения</span>
+      </div>
+    </section>
+
+    <section class="vcard">
+      <div class="vhead">
+        <div>
+          <span class="vbadge">Вариант 2B - Быстрое сканирование выгод</span>
+          <h2 class="vtitle">2B. Горизонтальный поток: проблема -> цветная иконка + крупный заголовок выгоды</h2>
+          <p class="vdesc">Прямая эволюция Варианта 2 без коробок: справа от каждой цветной иконки (146px) стоит отдельный крупный изумрудный заголовок-выгода и 2 короткие строки раскрытия. Считывается глазами за 2 секунды.</p>
+        </div>
+        <a class="btn btn-primary" href="./v2_air_2.html" target="_blank">Открыть 16:9 HTML</a>
+      </div>
+      <div class="preview-box" onclick="openLb('./previews/v2_air_2.png')">
+        <img src="./previews/v2_air_2.png" alt="Вариант 2B">
+        <span class="zoom-hint">Нажми для увеличения</span>
+      </div>
+    </section>
+
+    <section class="vcard">
+      <div class="vhead">
+        <div>
+          <span class="vbadge">Вариант 2C - Рекомендуемый вау-контраст иконок</span>
+          <h2 class="vtitle">2C. Вопрос проблемы сверху + дуэт огромных иконок рядом со стрелкой + выгода справа</h2>
+          <p class="vdesc">Негативная (124px) и позитивная (162px!) иконки стоят вплотную через стрелочку - визуальное сравнение «до / после» бьёт в глаза в 2 раза сильнее, а текст преимущества справа имеет щедрую ровную ширину.</p>
+        </div>
+        <a class="btn btn-primary" href="./v2_air_3.html" target="_blank">Открыть 16:9 HTML</a>
+      </div>
+      <div class="preview-box" onclick="openLb('./previews/v2_air_3.png')">
+        <img src="./previews/v2_air_3.png" alt="Вариант 2C">
+        <span class="zoom-hint">Нажми для увеличения</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="lb" id="lb" onclick="closeLb()">
+  <button class="lb-close" onclick="closeLb()">&times;</button>
+  <img id="lbImg" src="" alt="">
+</div>
+<script>
+  function openLb(src) { document.getElementById('lbImg').src = src; document.getElementById('lb').classList.add('open'); }
+  function closeLb() { document.getElementById('lb').classList.remove('open'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
