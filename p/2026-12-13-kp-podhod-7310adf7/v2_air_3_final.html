@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DOLZHA - Подход (Финальный 2C: Заголовок по центру, крупные 3D-иконки, 0 линий)</title>
+<style>
+  @font-face { font-family: 'Geologica'; src: url('./assets/fonts/geologica-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Geologica'; src: url('./assets/fonts/geologica-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Onest'; src: url('./assets/fonts/onest-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Onest'; src: url('./assets/fonts/onest-latin.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+
+  :root {
+    --ink: #0F2621;
+    --ink-soft: rgba(15, 38, 33, 0.82);
+    --slate-ink: #516066;
+    --mint: #11998E;
+    --mint-dark: #0B7A6D;
+    --grad-text: linear-gradient(106deg, #7CD83A 0%, #24B97B 28%, #0D968B 74%, #6CD142 100%);
+    --grad-num: linear-gradient(125deg, #98DF49 0%, #37C882 52%, #11998E 100%);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #FFFFFF; font-family: 'Onest', sans-serif; color: var(--ink);
+    -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+  }
+
+  .slide {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: linear-gradient(132deg, #FFFFFF 0%, #F9FDFB 34%, #F2FAF6 68%, #FCFEFD 100%);
+    padding: 30px 56px 28px;
+    display: flex; flex-direction: column;
+  }
+
+  .bg-depth {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background:
+      linear-gradient(152deg, rgba(181, 232, 83, 0.08) 0%, rgba(255, 255, 255, 0.0) 38%, rgba(17, 153, 142, 0.07) 78%, rgba(181, 232, 83, 0.06) 100%),
+      radial-gradient(ellipse 92% 78% at 50% 44%, rgba(255, 255, 255, 0.85) 0%, rgba(242, 250, 246, 0.20) 58%, rgba(235, 247, 241, 0) 88%);
+  }
+
+  /* 4 фирменных 3D-шарика с мягким мылом в чистых свободных зонах */
+  .bg-3d-stage { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+  .orb { position: absolute; border-radius: 50%; }
+  .orb-1 {
+    left: -95px; bottom: -85px; width: 310px; height: 310px; opacity: 0.68;
+    background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0%, rgba(181,232,83,0.40) 34%, rgba(17,153,142,0.32) 74%, rgba(15,38,33,0.18) 100%);
+    box-shadow: inset -18px -22px 44px rgba(17,153,142,0.22), inset 14px 16px 32px rgba(255,255,255,0.92), 0 32px 64px rgba(15,38,33,0.08);
+    filter: blur(8.5px);
+  }
+  .orb-2 {
+    right: -75px; top: 140px; width: 240px; height: 240px; opacity: 0.66;
+    background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.96) 0%, rgba(122,232,226,0.44) 36%, rgba(17,153,142,0.36) 78%, rgba(15,38,33,0.16) 100%);
+    box-shadow: inset -14px -18px 34px rgba(17,153,142,0.24), inset 10px 12px 24px rgba(255,255,255,0.94), 0 26px 52px rgba(15,38,33,0.08);
+    filter: blur(7.5px);
+  }
+  .orb-6 {
+    left: 268px; top: 142px; width: 58px; height: 58px; opacity: 0.44;
+    background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.96) 0%, rgba(98,224,230,0.72) 44%, rgba(18,162,178,0.48) 100%);
+    box-shadow: inset -5px -6px 12px rgba(18,162,178,0.24), 0 10px 20px rgba(18,162,178,0.12);
+    filter: blur(3.5px);
+  }
+  .orb-new {
+    left: 926px; top: 580px; width: 68px; height: 68px; opacity: 0.44;
+    background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.95) 0%, rgba(44,186,142,0.74) 40%, rgba(15,92,76,0.62) 82%, rgba(10,38,32,0.42) 100%);
+    box-shadow: inset -6px -8px 14px rgba(10,38,32,0.28), 0 14px 26px rgba(15,92,76,0.16);
+    filter: blur(4px);
+  }
+
+  .top-bar {
+    position: relative; z-index: 8;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .brand-group { display: flex; align-items: baseline; gap: 22px; }
+  .brand-name { font-family: 'Geologica', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: 0.13em; color: var(--ink); line-height: 1; }
+  .brand-sep { width: 1px; height: 24px; background: rgba(15, 38, 33, 0.22); transform: translateY(3px); }
+  .doc-title { font-weight: 500; font-size: 23px; color: rgba(15, 38, 33, 0.68); line-height: 1; }
+  .page-num { display: flex; align-items: baseline; gap: 8px; line-height: 0.84; font-variant-numeric: tabular-nums; }
+  .page-num .cur {
+    font-family: 'Geologica', sans-serif; font-weight: 800; font-size: 78px; letter-spacing: -0.04em;
+    background: var(--grad-num); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .page-num .slash { font-weight: 400; font-size: 32px; color: rgba(15, 38, 33, 0.24); }
+  .page-num .tot { font-family: 'Geologica', sans-serif; font-weight: 700; font-size: 38px; color: var(--ink); }
+
+  /* Заголовок строго по центру */
+  .title-wrap {
+    position: relative; z-index: 8;
+    margin: -14px 0 22px; flex-shrink: 0;
+    text-align: center;
+  }
+  .h-title {
+    text-align: center; font-family: 'Onest', sans-serif; font-weight: 800;
+    font-size: 46px; line-height: 1.12; letter-spacing: -0.03em; color: var(--ink);
+    max-width: 1260px; margin: 0 auto;
+  }
+  .h-grad {
+    background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* 2 колонки x 3 блока: 0 линий, 0 подводок, крупные парящие иконки */
+  .grid-2x3 {
+    position: relative; z-index: 8; flex: 1; min-height: 0;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr);
+    gap: 14px 68px;
+  }
+
+  .duet-item {
+    display: flex; flex-direction: column; justify-content: center; gap: 2px;
+    padding: 0;
+  }
+
+  /* Чистый вопрос проблемы без чёрточек и подводок */
+  .prob-line {
+    font-size: 19.5px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em;
+    color: var(--slate-ink);
+    padding-left: 4px;
+  }
+
+  .duet-body {
+    display: grid;
+    grid-template-columns: 426px 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .icon-stage {
+    display: flex; align-items: center; justify-content: flex-start; gap: 12px;
+  }
+
+  /* Левая иконка увеличена до 152px, правая до 202px (сохранена отчётливая разница ~1.33x) */
+  .ic-neg {
+    width: 152px; height: 152px; object-fit: contain; flex-shrink: 0;
+    opacity: 0.90;
+    filter: drop-shadow(0 14px 18px rgba(32, 42, 46, 0.16)) drop-shadow(0 3px 6px rgba(32, 42, 46, 0.08));
+  }
+
+  .mid-arrow {
+    width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1.5px solid rgba(17, 153, 142, 0.36);
+    display: grid; place-items: center;
+    color: var(--mint);
+    box-shadow: 0 6px 16px rgba(15, 38, 33, 0.09);
+  }
+
+  .pos-glow {
+    position: relative; width: 204px; height: 204px; flex-shrink: 0;
+    display: grid; place-items: center;
+    margin: -6px 0;
+  }
+  .pos-glow::before {
+    content: ''; position: absolute; inset: 12px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(181, 232, 83, 0.30) 0%, rgba(17, 153, 142, 0.10) 56%, transparent 74%);
+  }
+  .ic-pos {
+    position: relative; z-index: 1;
+    width: 202px; height: 202px; object-fit: contain;
+    filter: drop-shadow(0 18px 24px rgba(15, 38, 33, 0.19)) drop-shadow(0 4px 10px rgba(15, 38, 33, 0.09));
+  }
+
+  .sol-copy { display: flex; flex-direction: column; gap: 6px; }
+  .sol-lead {
+    font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.018em;
+    color: var(--mint-dark);
+  }
+  .sol-desc {
+    font-size: 16.8px; line-height: 1.42; color: var(--ink-soft);
+  }
+  .sol-desc b { color: var(--ink); font-weight: 700; }
+
+  @page { size: 1920px 1080px; margin: 0; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="bg-depth"></div>
+  <div class="bg-3d-stage">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-6"></div>
+    <div class="orb orb-new"></div>
+  </div>
+
+  <header class="top-bar">
+    <div class="brand-group">
+      <span class="brand-name">DOLZHA</span>
+      <span class="brand-sep"></span>
+      <span class="doc-title">Подход</span>
+    </div>
+    <div class="page-num"><span class="cur">2</span><span class="slash">/</span><span class="tot">9</span></div>
+  </header>
+
+  <div class="title-wrap">
+    <h1 class="h-title">Решаем проблемы и превращаем сайт<br>в <span class="h-grad">стабильный источник заработка</span></h1>
+  </div>
+
+  <main class="grid-2x3">
+    <article class="duet-item">
+      <div class="prob-line">Невидимы в поиске?</div>
+      <div class="duet-body">
+        <div class="icon-stage">
+          <img class="ic-neg" src="./icons/01_lupa_neg_1.png" alt="">
+          <div class="mid-arrow"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="pos-glow"><img class="ic-pos" src="./assets/orig/ic_search_3d.png" alt=""></div>
+        </div>
+        <div class="sol-copy">
+          <div class="sol-lead">Стабильный рост в поиске</div>
+          <p class="sol-desc">Выводим сайт в <b>Яндекс и Google</b> по реальным коммерческим запросам вашего города.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="duet-item">
+      <div class="prob-line">Не хотите платить за кота в мешке?</div>
+      <div class="duet-body">
+        <div class="icon-stage">
+          <img class="ic-neg" src="./icons/04_shield_neg_1.png" alt="">
+          <div class="mid-arrow"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="pos-glow"><img class="ic-pos" src="./assets/orig/ic_shield_3d.png" alt=""></div>
+        </div>
+        <div class="sol-copy">
+          <div class="sol-lead">Бесплатный макет и договор</div>
+          <p class="sol-desc">Сначала <b>показываем макет вживую</b>, а разработку ведём по договору с поэтапной оплатой.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="duet-item">
+      <div class="prob-line">Устаревший или медленный сайт?</div>
+      <div class="duet-body">
+        <div class="icon-stage">
+          <img class="ic-neg" src="./icons/02_rocket_neg_1.png" alt="">
+          <div class="mid-arrow"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="pos-glow"><img class="ic-pos" src="./assets/orig/ic_rocket_3d_v2.png" alt=""></div>
+        </div>
+        <div class="sol-copy">
+          <div class="sol-lead">Скорость и свежий стиль</div>
+          <p class="sol-desc">Пересобираем проект <b>на чистом коде</b> с современным дизайном и мгновенной загрузкой с телефона.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="duet-item">
+      <div class="prob-line">Зависите от программиста по каждой мелочи?</div>
+      <div class="duet-body">
+        <div class="icon-stage">
+          <img class="ic-neg" src="./icons/05_sliders_neg_1.png" alt="">
+          <div class="mid-arrow"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="pos-glow"><img class="ic-pos" src="./assets/orig/ic_sliders_3d.png" alt=""></div>
+        </div>
+        <div class="sol-copy">
+          <div class="sol-lead">Полный контроль с телефона</div>
+          <p class="sol-desc">Делаем <b>удобную мобильную админку</b> и даём месяц бесплатных мелких правок после запуска.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="duet-item">
+      <div class="prob-line">Реклама, комиссии и подписки?</div>
+      <div class="duet-body">
+        <div class="icon-stage">
+          <img class="ic-neg" src="./icons/03_wallet_neg_1.png" alt="">
+          <div class="mid-arrow"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="pos-glow"><img class="ic-pos" src="./icons/03_wallet_pos_new_1.png" alt=""></div>
+        </div>
+        <div class="sol-copy">
+          <div class="sol-lead">Собственный актив без комиссий</div>
+          <p class="sol-desc">Никаких процентов площадкам и подписок - вы платите <b>только за домен и хостинг</b>.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="duet-item">
+      <div class="prob-line">Устали отвечать на однотипные вопросы?</div>
+      <div class="duet-body">
+        <div class="icon-stage">
+          <img class="ic-neg" src="./icons/06_chat_neg_q_1.png" alt="">
+          <div class="mid-arrow"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9.5 4.5L13 8l-3.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="pos-glow"><img class="ic-pos" src="./icons/06_chat_pos_new_1.png" alt=""></div>
+        </div>
+        <div class="sol-copy">
+          <div class="sol-lead">Готовые заявки вместо рутины</div>
+          <p class="sol-desc">Упаковываем услуги, прайс и FAQ так, чтобы клиент <b>сам оставлял понятную заявку</b>.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+</div>
+</body>
+</html>
