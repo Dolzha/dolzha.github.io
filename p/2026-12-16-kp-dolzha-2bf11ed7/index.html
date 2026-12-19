@@ -445,7 +445,7 @@ img { display: block; max-width: 100%; }
 }
 .s2-sol-desc b { color: #0F2621; font-weight: 700; }
 
-/* ================= СЛАЙД 3: ФОРМАТЫ И ЦЕНЫ (УТВЕРЖДЁННЫЙ ВАРИАНТ 3 - ГИБРИД HD-ПОДЛОЖКА + ВЕКТОР) ================= */
+/* ================= СЛАЙД 3: ФОРМАТЫ И ЦЕНЫ (УТВЕРЖДЁННЫЙ ВАРИАНТ B v11 - ГИБРИД HD-ПОДЛОЖКА + ВЕКТОР) ================= */
 .slide-s3 {
   padding: 0;
   color: #0F2621;
@@ -459,79 +459,192 @@ img { display: block; max-width: 100%; }
 }
 .s3-layer {
   position: relative; z-index: 8; width: 100%; height: 100%;
-  padding: 26px 98px 40px;
+  padding: 20px 84px 22px;
   display: flex; flex-direction: column; justify-content: space-between;
 }
 .s3-top-bar { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
 .s3-brand-group { display: flex; align-items: baseline; gap: 18px; }
 .s3-brand-name {
   font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800;
-  font-size: 26px; letter-spacing: 0.13em; color: #FFFFFF; line-height: 1; text-decoration: none;
+  font-size: 25px; letter-spacing: 0.13em; color: #FFFFFF; line-height: 1; text-decoration: none;
 }
-.s3-brand-sep { width: 1px; height: 18px; background: rgba(255,255,255,0.24); transform: translateY(2px); }
-.s3-doc-title { font-weight: 500; font-size: 17.5px; color: rgba(255,255,255,0.72); line-height: 1; }
+.s3-brand-sep { width: 1px; height: 17px; background: rgba(255,255,255,0.24); transform: translateY(2px); }
+.s3-doc-title { font-weight: 500; font-size: 16.5px; color: rgba(255,255,255,0.72); line-height: 1; }
 .s3-page-num { display: flex; align-items: baseline; gap: 6px; line-height: 0.84; font-variant-numeric: tabular-nums; }
-.s3-page-num .cur { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800; font-size: 56px; letter-spacing: -0.04em; color: transparent; }
-.s3-page-num .slash { font-weight: 400; font-size: 23px; color: rgba(255,255,255,0.26); }
-.s3-page-num .tot { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 700; font-size: 28px; color: #FFFFFF; }
+.s3-page-num .cur { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800; font-size: 50px; letter-spacing: -0.04em; color: transparent; padding-bottom: 4px; }
+.s3-page-num .slash { font-weight: 400; font-size: 21px; color: rgba(255,255,255,0.26); }
+.s3-page-num .tot { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 700; font-size: 25px; color: #FFFFFF; }
 
-.s3-title-wrap { margin: -12px 0 22px; text-align: center; flex-shrink: 0; }
-.s3-title { font-family: 'Onest', sans-serif; font-weight: 800; font-size: 35px; line-height: 1.1; letter-spacing: -0.03em; color: #FFFFFF; }
-.s3-grad-dark { color: transparent; }
-.s3-subtitle { margin-top: 6px; font-size: 14.5px; color: rgba(255,255,255,0.74); font-weight: 500; }
+/* Title placed cleanly lower below header with crisp breathing room */
+.s3-title-wrap { margin: 12px 0 4px; text-align: center; flex-shrink: 0; }
+.s3-title { font-family: 'Onest', sans-serif; font-weight: 800; font-size: 33px; line-height: 1.12; letter-spacing: -0.03em; color: #FFFFFF; }
+.s3-grad-dark { color: transparent; padding-bottom: 3px; }
+.s3-subtitle { margin-top: 6px; font-size: 14px; color: rgba(255,255,255,0.72); font-weight: 500; }
 
-.s3-bento-main { margin: auto 0; display: grid; grid-template-columns: 1fr 324px; gap: 22px; align-items: stretch; }
-.s3-bento-left { display: grid; grid-template-rows: auto auto; gap: 20px; }
+/* Main stack: cards sit higher and taller with balanced air */
+.s3-main-stack { display: flex; flex-direction: column; gap: 18px; margin-top: auto; }
+.s3-cols3 {
+  display: grid; grid-template-columns: 1fr 1.14fr 1fr; gap: 22px;
+  align-items: end;
+  padding-top: 16px;
+}
 
-.s3-badge-opt { display: inline-flex; align-self: flex-start; color: #FFFFFF; font-size: 11.4px; font-weight: 800; padding: 3.5px 12px; border-radius: 999px; }
-.s3-t-name { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; color: #0F2621; }
-.s3-price-line { display: flex; align-items: baseline; gap: 6px; font-variant-numeric: tabular-nums; }
-.s3-p-from { font-size: 15.5px; font-weight: 600; color: rgba(15,38,33,0.48); }
-.s3-p-hero { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.035em; font-size: 38px; color: transparent; }
-.s3-p-sub { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-size: 31px; color: #0F2621; }
-.s3-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4.5px 10px; border-radius: 9px; font-size: 12px; font-weight: 700; color: #0F2621; white-space: nowrap; }
+.s3-card {
+  position: relative;
+  border-radius: 26px;
+  display: flex; flex-direction: column;
+}
+.s3-hero-pill-wrap {
+  position: absolute; top: -21px; left: 50%; transform: translateX(-50%); z-index: 12;
+}
+.s3-badge-opt {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 36px; padding: 0 24px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  font-family: 'Onest', sans-serif; font-size: 14px; font-weight: 800;
+  line-height: 1; letter-spacing: 0.01em;
+  text-align: center; white-space: nowrap;
+}
+
+/* Slightly taller showcase stages so cards rise higher toward headline */
+.s3-stage {
+  position: relative; height: 190px;
+  border-radius: 26px 26px 0 0;
+  border-bottom: 1px solid transparent;
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 10px;
+}
+.s3-card.is-hero .s3-stage {
+  height: 242px;
+  padding-top: 28px;
+  padding-bottom: 10px;
+}
+.s3-m-slot {
+  position: relative; z-index: 3;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+
+.s3-body {
+  padding: 18px 22px 20px;
+  display: flex; flex-direction: column; gap: 13px;
+}
+.s3-card.is-hero .s3-body {
+  padding: 17px 24px 19px;
+  gap: 12px;
+}
+
+.s3-head {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+}
+.s3-t-name {
+  font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800;
+  line-height: 1.12; letter-spacing: -0.025em; color: #0F2621;
+  font-size: 20.5px;
+}
+.s3-card.is-hero .s3-t-name { font-size: 22.5px; }
+
+.s3-price-line {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.s3-p-from {
+  font-family: 'Geologica', 'Onest', sans-serif; font-weight: 700;
+  font-size: 19px; line-height: 1;
+  color: rgba(15,38,33,0.56);
+  transform: translateY(-1px);
+}
+.s3-card.is-hero .s3-p-from {
+  font-size: 21px;
+  color: rgba(13, 126, 122, 0.72);
+}
+.s3-p-hero {
+  display: inline-block;
+  font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800;
+  font-size: 40px; line-height: 1.18; letter-spacing: -0.03em;
+  color: transparent;
+  padding: 0 3px 6px 0;
+  margin-bottom: -6px;
+}
+.s3-p-sub {
+  display: inline-block;
+  font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800;
+  font-size: 33px; line-height: 1.18; letter-spacing: -0.028em;
+  color: #0F2621;
+  padding: 0 2px 5px 0;
+  margin-bottom: -5px;
+}
+
+.s3-chips { display: flex; flex-wrap: nowrap; justify-content: center; gap: 7px; margin-top: 2px; }
+.s3-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 11px; border-radius: 9px;
+  font-size: 12px; font-weight: 700; color: #0F2621; line-height: 1;
+  white-space: nowrap;
+}
 .s3-ic-slot { width: 15px; height: 15px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
 
-.s3-hero-card { border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: 386px 1fr; }
-.s3-hero-pod { padding: 18px 22px; display: flex; align-items: center; gap: 16px; border-right: 1px solid transparent; }
-.s3-hero-m-slot { width: 132px; height: 132px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-.s3-hero-pod-info { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-.s3-hero-pod-info .s3-t-name { font-size: 20px; margin-top: 2px; }
-.s3-chips-col { display: flex; flex-direction: column; gap: 5.5px; margin-top: 4px; align-items: flex-start; }
-.s3-hero-feats-wrap { padding: 20px 24px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
-.s3-sec-kicker { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #0B7A6D; }
-.s3-feats-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; list-style: none; }
-.s3-feats-2col li { display: flex; align-items: flex-start; gap: 7px; font-size: 12.8px; line-height: 1.28; color: rgba(15,38,33,0.88); font-weight: 500; }
-.s3-feats-2col li b { color: #0F2621; font-weight: 700; }
-.s3-chk-slot { width: 15px; height: 15px; flex-shrink: 0; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; }
+.s3-div { height: 1px; background: transparent; }
 
-.s3-bento-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.s3-sub-card { border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; }
-.s3-sub-pod { padding: 14px 18px; border-bottom: 1px solid transparent; display: flex; align-items: center; gap: 14px; }
-.s3-sub-m-slot { width: 96px; height: 96px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-.s3-sub-pod-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.s3-sub-pod-info .s3-t-name { font-size: 19.5px; }
-.s3-chips-row { display: flex; flex-wrap: wrap; gap: 5.5px; margin-top: 3px; }
-.s3-sub-body { padding: 14px 20px 16px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.s3-feat-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-.s3-feat-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.28; color: rgba(15,38,33,0.86); font-weight: 500; }
+.s3-feat-wrap { display: flex; justify-content: center; width: 100%; }
+.s3-feat-list {
+  list-style: none;
+  display: inline-flex; flex-direction: column; gap: 8px;
+  width: fit-content; max-width: 100%;
+}
+.s3-card.is-hero .s3-feat-list { gap: 7px; }
+.s3-feat-list li {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13.1px; line-height: 1.24; color: rgba(15,38,33,0.84); font-weight: 500;
+  white-space: nowrap;
+}
+.s3-chk-slot { width: 15px; height: 15px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
 .s3-feat-list li b { color: #0F2621; font-weight: 700; }
 
-.s3-bento-right {
-  border-radius: 24px; padding: 16px 18px 16px;
-  display: flex; flex-direction: column; justify-content: space-between; color: #FFFFFF;
+/* Bottom Addons Bar (Variant B: clean white border, monolithic dividers, white "0 р" anchor card) */
+.s3-addons-bar {
+  position: relative;
+  border-radius: 22px;
+  padding: 12px 16px;
+  border: 1.2px solid transparent;
+  display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center;
 }
-.s3-dopy-crown { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
-.s3-dopy-m-slot { width: 96px; height: 96px; margin-top: -6px; display: flex; align-items: center; justify-content: center; }
-.s3-dopy-title { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800; font-size: 22px; color: #FFFFFF; }
-.s3-dopy-list { display: flex; flex-direction: column; gap: 7.5px; margin-top: 10px; }
-.s3-dopy-item { border-radius: 13px; padding: 8.5px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid transparent; }
-.s3-di-left { display: flex; flex-direction: column; gap: 1px; }
-.s3-di-name { font-size: 12.8px; font-weight: 700; color: #FFFFFF; }
-.s3-di-hint { font-size: 10.8px; color: rgba(255,255,255,0.64); }
-.s3-di-price { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800; font-size: 13.2px; color: #B5E853; white-space: nowrap; }
-.s3-base-box { margin-top: 10px; padding: 10px 12px; border-radius: 13px; border: 1px solid transparent; font-size: 11.6px; line-height: 1.38; color: rgba(255,255,255,0.90); }
-.s3-base-box b { color: #B5E853; font-weight: 700; }
+.s3-ab-brand {
+  display: flex; align-items: center; gap: 12px;
+  padding-right: 16px; border-right: 1px solid transparent;
+}
+.s3-ab-m-slot {
+  position: relative; width: 82px; height: 72px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.s3-ab-title { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800; font-size: 21px; color: #FFFFFF; line-height: 1.05; }
+.s3-ab-sub { font-size: 11.5px; color: rgba(255,255,255,0.62); margin-top: 3px; white-space: nowrap; }
+
+.s3-strip-b { display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; }
+.s3-tile-b {
+  padding: 8px 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; gap: 6px;
+  border-right: 1px solid transparent;
+}
+.s3-tile-b:last-child { border-right: none; }
+.s3-tb-name { font-size: 12.6px; font-weight: 600; color: rgba(255,255,255,0.92); line-height: 1.15; white-space: nowrap; }
+.s3-tb-price { font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800; font-size: 14.5px; color: #7CECC6; line-height: 1; white-space: nowrap; }
+
+.s3-free-b {
+  width: 282px;
+  border-radius: 15px; padding: 11px 16px;
+  display: flex; align-items: center; justify-content: center; gap: 13px;
+}
+.s3-fb-zero {
+  font-family: 'Geologica', 'Onest', sans-serif; font-weight: 800; font-size: 32px; line-height: 1;
+  letter-spacing: -0.04em; color: transparent;
+  padding-bottom: 4px; margin-bottom: -4px; flex-shrink: 0;
+}
+.s3-fb-sep { width: 1.5px; height: 34px; background: transparent; flex-shrink: 0; }
+.s3-fb-copy { display: flex; flex-direction: column; gap: 2px; text-align: left; }
+.s3-fb-t { font-family: 'Geologica', 'Onest', sans-serif; font-size: 13.8px; font-weight: 800; color: #0F2621; line-height: 1.15; }
+.s3-fb-s { font-size: 11.2px; font-weight: 500; color: rgba(15,38,33,0.68); line-height: 1.2; }
 
 /* ================= СЛАЙДЫ 3 и 4: КЕЙСЫ С БРИТВЕННО-РЕЗКИМ ПЛОСКИМ ЭКРАНОМ (0 ШАКАЛЬНОСТИ!) ================= */
 .case-grid {
@@ -1328,7 +1441,7 @@ img { display: block; max-width: 100%; }
     </div>
   </section>
 
-  <!-- ==================== СЛАЙД 3: ФОРМАТЫ И ЦЕНЫ (УТВЕРЖДЁННЫЙ ВАРИАНТ 3 - ГИБРИД) ==================== -->
+  <!-- ==================== СЛАЙД 3: ФОРМАТЫ И ЦЕНЫ (УТВЕРЖДЁННЫЙ ВАРИАНТ B v11 - ГИБРИД) ==================== -->
   <section class="slide slide-s3" id="slide-3">
     <img class="s3-baked-bg" src="./img/baked/slide3_bg.jpg" alt="">
     <div class="s3-layer">
@@ -1347,72 +1460,78 @@ img { display: block; max-width: 100%; }
 
       <div class="s3-title-wrap">
         <h2 class="s3-title"><span class="">Выберите формат сайта </span><span class="s3-grad-dark">под масштаб бизнеса</span></h2>
-        <p class="s3-subtitle">Точную смету фиксируем по договору после бесплатного макета - без подписок конструкторам</p>
+        <p class="s3-subtitle">Точную стоимость фиксируем по договору - без ежемесячных подписок конструкторам</p>
       </div>
 
-      <div class="s3-bento-main">
-        <div class="s3-bento-left">
-          <article class="s3-hero-card">
-            <div class="s3-hero-pod">
-              <div class="s3-hero-m-slot"></div>
-              <div class="s3-hero-pod-info">
-                <span class="s3-badge-opt"><span class="">Оптимальный выбор</span></span>
-                <h3 class="s3-t-name">Многостраничный<br>под поиск</h3>
-                <div class="s3-price-line"><span class="s3-p-from">от</span><span class="s3-p-hero">40 000 р</span></div>
-                <div class="s3-chips-col">
-                  <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">15-20 раб. дней</span></span>
-                  <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">40/30/30 · старт 16 000 р</span></span>
+      <div class="s3-main-stack">
+        <div class="s3-cols3">
+          <article class="s3-card">
+            <div class="s3-stage"><div class="s3-m-slot"></div></div>
+            <div class="s3-body">
+              <div class="s3-head">
+                <h3 class="s3-t-name">Сайт-лендинг</h3>
+                <div class="s3-price-line"><span class="s3-p-from">от</span><span class="s3-p-sub">25 000 р</span></div>
+                <div class="s3-chips">
+                  <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">10-14 раб. дней</span></span>
+                  <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">Старт 12 500 р</span></span>
                 </div>
               </div>
-            </div>
-            <div class="s3-hero-feats-wrap">
-              <span class="s3-sec-kicker">Что входит в тариф</span>
-              <ul class="s3-feats-2col"><li><span class="s3-chk-slot"></span><span class=""><b>Отдельная страница</b> под каждую вашу услугу</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Сбор живых запросов</b> вашего города из поиска</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Вопросы-ответы и структура,</b> чтобы сайт рос в Яндексе</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Полный запуск</b> в Яндекс, Google и Метрику</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Онлайн-запись,</b> карта проезда и мессенджеры</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Месяц мелких правок</b> после запуска включён</span></li></ul>
+              <div class="s3-div"></div>
+              <div class="s3-feat-wrap"><ul class="s3-feat-list"><li><span class="s3-chk-slot"></span><span class=""><b>1 продающая страница</b> под ваш бизнес</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Запись и расчёт</b> с телефона под палец</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Запуск в Яндекс,</b> Google и Метрику</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Месяц правок</b> после запуска включён</span></li></ul></div>
             </div>
           </article>
 
-          <div class="s3-bento-bottom">
-            <article class="s3-sub-card">
-              <div class="s3-sub-pod">
-                <div class="s3-sub-m-slot"></div>
-                <div class="s3-sub-pod-info">
-                  <h3 class="s3-t-name">Сайт-лендинг</h3>
-                  <div class="s3-price-line"><span class="s3-p-from">от</span><span class="s3-p-sub">25 000 р</span></div>
-                  <div class="s3-chips-row">
-                    <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">10-14 раб. дней</span></span>
-                    <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">Старт 12 500 р</span></span>
-                  </div>
+          <article class="s3-card is-hero">
+            <div class="s3-hero-pill-wrap"><span class="s3-badge-opt"><span class="">Оптимальный выбор</span></span></div>
+            <div class="s3-stage"><div class="s3-m-slot"></div></div>
+            <div class="s3-body">
+              <div class="s3-head">
+                <h3 class="s3-t-name">Многостраничный сайт</h3>
+                <div class="s3-price-line"><span class="s3-p-from">от</span><span class="s3-p-hero">40 000 р</span></div>
+                <div class="s3-chips">
+                  <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">15-20 раб. дней</span></span>
+                  <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">Старт 16 000 р</span></span>
                 </div>
               </div>
-              <div class="s3-sub-body"><ul class="s3-feat-list"><li><span class="s3-chk-slot"></span><span class=""><b>1 продающая страница:</b> оффер, услуги, цены, фото, отзывы</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Удобный расчёт и запись</b> с телефона под палец</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Запуск главной</b> в поиске Яндекса и Google + Метрика</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Месяц мелких правок</b> после запуска включён</span></li></ul></div>
-            </article>
+              <div class="s3-div"></div>
+              <div class="s3-feat-wrap"><ul class="s3-feat-list"><li><span class="s3-chk-slot"></span><span class=""><b>Своя страница</b> под каждую услугу</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Живые запросы</b> вашего города в поиске</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Запуск в Яндекс,</b> Google и Метрику</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Онлайн-запись,</b> карта и мессенджеры</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Месяц правок</b> после запуска включён</span></li></ul></div>
+            </div>
+          </article>
 
-            <article class="s3-sub-card">
-              <div class="s3-sub-pod">
-                <div class="s3-sub-m-slot"></div>
-                <div class="s3-sub-pod-info">
-                  <h3 class="s3-t-name">Интернет-магазин</h3>
-                  <div class="s3-price-line"><span class="s3-p-from">от</span><span class="s3-p-sub">70 000 р</span></div>
-                  <div class="s3-chips-row">
-                    <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">22-30 раб. дней</span></span>
-                    <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">Старт 28 000 р</span></span>
-                  </div>
+          <article class="s3-card">
+            <div class="s3-stage"><div class="s3-m-slot"></div></div>
+            <div class="s3-body">
+              <div class="s3-head">
+                <h3 class="s3-t-name">Интернет-магазин</h3>
+                <div class="s3-price-line"><span class="s3-p-from">от</span><span class="s3-p-sub">70 000 р</span></div>
+                <div class="s3-chips">
+                  <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">22-30 раб. дней</span></span>
+                  <span class="s3-chip"><span class="s3-ic-slot"></span><span class="">Старт 28 000 р</span></span>
                 </div>
               </div>
-              <div class="s3-sub-body"><ul class="s3-feat-list"><li><span class="s3-chk-slot"></span><span class=""><b>Каталог с фильтрами,</b> карточками товаров и корзиной</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Мобильная админка:</b> правка цен и фото с телефона</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Онлайн-оплата ЮKassa:</b> СБП, карты и чеки 54-ФЗ</span></li><li><span class="s3-chk-slot"></span><span class=""><b>SEO-разделы</b> под поиск Яндекса и Google + Метрика</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Заказы с составом и оплатой</b> сразу в Telegram</span></li></ul></div>
-            </article>
-          </div>
+              <div class="s3-div"></div>
+              <div class="s3-feat-wrap"><ul class="s3-feat-list"><li><span class="s3-chk-slot"></span><span class=""><b>Каталог с фильтрами</b> и корзиной</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Онлайн-оплата ЮKassa</b> и чеки 54-ФЗ</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Мобильная админка</b> цен с телефона</span></li><li><span class="s3-chk-slot"></span><span class=""><b>Заказы с оплатой</b> сразу в Telegram</span></li></ul></div>
+            </div>
+          </article>
         </div>
 
-        <aside class="s3-bento-right">
-          <div>
-            <div class="s3-dopy-crown">
-              <div class="s3-dopy-m-slot"></div>
-              <h3 class="s3-dopy-title">Допы</h3>
+        <aside class="s3-addons-bar">
+          <div class="s3-ab-brand">
+            <div class="s3-ab-m-slot"></div>
+            <div>
+              <div class="s3-ab-title">Допы</div>
+              <div class="s3-ab-sub">к любому тарифу</div>
             </div>
-            <div class="s3-dopy-list"><div class="s3-dopy-item"><div class="s3-di-left"><span class="s3-di-name">Яндекс Карты и 2ГИС</span><span class="s3-di-hint">рубрики, прайс, 20-30 фото</span></div><span class="s3-di-price">от 5 000 р</span></div><div class="s3-dopy-item"><div class="s3-di-left"><span class="s3-di-name">Калькулятор в Telegram</span><span class="s3-di-hint">расчёт цены на сайте</span></div><span class="s3-di-price">от 6 000 р</span></div><div class="s3-dopy-item"><div class="s3-di-left"><span class="s3-di-name">Мобильная админка</span><span class="s3-di-hint">правка цен и фото с телефона</span></div><span class="s3-di-price">от 6 000 р</span></div><div class="s3-dopy-item"><div class="s3-di-left"><span class="s3-di-name">Сопровождение сайта</span><span class="s3-di-hint">правки, бэкапы, контроль</span></div><span class="s3-di-price">3 000 р/мес</span></div><div class="s3-dopy-item"><div class="s3-di-left"><span class="s3-di-name">Срочный запуск</span><span class="s3-di-hint">сборка в приоритете</span></div><span class="s3-di-price">+25%</span></div></div>
           </div>
-          <div class="s3-base-box"><span class=""><b>В любой тариф входят:</b> бесплатный макет, дизайн с нуля, адаптив под телефон, заявки в Telegram, 2 круга правок, домен на вас, SSL, 152-ФЗ и <b>0 р подписок</b>.</span></div>
+          <div class="s3-strip-b"><div class="s3-tile-b"><span class="s3-tb-name">Яндекс и 2ГИС</span><span class="s3-tb-price">от 5 000 р</span></div><div class="s3-tile-b"><span class="s3-tb-name">Калькулятор цены</span><span class="s3-tb-price">от 6 000 р</span></div><div class="s3-tile-b"><span class="s3-tb-name">Мобильная админка</span><span class="s3-tb-price">от 6 000 р</span></div><div class="s3-tile-b"><span class="s3-tb-name">Сопровождение</span><span class="s3-tb-price">3 000 р/мес</span></div><div class="s3-tile-b"><span class="s3-tb-name">Срочный запуск</span><span class="s3-tb-price">+25%</span></div></div>
+          <div class="s3-free-b">
+            <span class="s3-fb-zero">0 р</span>
+            <span class="s3-fb-sep"></span>
+            <div class="s3-fb-copy">
+              <span class="s3-fb-t">Бесплатный макет</span>
+              <span class="s3-fb-s">до любой оплаты</span>
+            </div>
+          </div>
         </aside>
       </div>
     </div>
