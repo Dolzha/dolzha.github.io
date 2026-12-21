@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<title>Д4-пинг по партии 16.12 (Тимур) | VSKA</title>
+<style>
+  :root { --bg:#f4f6f9; --card:#fff; --soft:#f8fafc; --ink:#0f172a; --muted:#475569; --line:#dbe3ec; --acc:#0f766e; --hot:#b45309; --hot-bg:#fef3c7; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--ink); line-height:1.48; padding:16px 14px 64px; }
+  .wrap { max-width:920px; margin:0 auto; }
+  header { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:12px; }
+  h1 { font-size:clamp(1.25rem,3.4vw,1.7rem); margin-bottom:6px; }
+  .lead { font-size:13.5px; color:var(--muted); }
+  .filters { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; position:sticky; top:0; z-index:10; background:rgba(244,246,249,.94); backdrop-filter:blur(8px); padding:8px 0; }
+  .fbtn { border:1px solid var(--line); background:var(--card); color:var(--muted); padding:8px 12px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer; }
+  .fbtn.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .grid { display:grid; gap:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .card.done { opacity:.45; border-color:#86efac; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  .title { font-size:15px; font-weight:800; }
+  .meta { font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .msg { background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:13.5px; margin-bottom:9px; }
+  .acts { display:flex; flex-wrap:wrap; gap:7px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; padding:8px 12px; min-height:38px; border-radius:9px; font-size:13px; font-weight:700; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; }
+  .btn-p { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .btn.ok { background:#16a34a; color:#fff; border-color:#16a34a; }
+  .chk { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted); cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Д4-пинг молчунам 1 галки партии 16.12 (Тимур)</h1>
+    <p class="lead">Сверено вживую по TG Web 22.12: только 1 галка (0 отказов, 0 тёплых, 0 ботов). Рекомендуем прогнать <strong>20 основных</strong> (авто/бани); <strong>8 мебельщиков</strong> вынесены отдельно.</p>
+  </header>
+  <div class="filters">
+    <button class="fbtn active" data-f="main">Основные авто/бани (20)</button>
+    <button class="fbtn" data-f="mebel">Мебель отдельно (8)</button>
+    <button class="fbtn" data-f="all">Все (28)</button>
+  </div>
+  <div class="grid" id="list"></div>
+</div>
+<script>
+const ROWS = [{"id": "d4_avtom13", "num": "1", "cat": "main", "name": "Автомаркет, магазин автозапчастей и автотоваров", "niche": "Запчасти для иномарок", "city": "Саранск", "imya": "", "handle": "AvtoM13", "phone": "+78342370067", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_ankaannaha", "num": "3", "cat": "mebel", "name": "Белый дом, мебельная фабрика", "niche": "Мебель для кухни", "city": "Иркутск", "imya": "Анна", "handle": "ankaannaha", "phone": "+79500604016", "msg": "Анна, добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_artkuzov55", "num": "6", "cat": "main", "name": "АртКузов", "niche": "Установка и ремонт автооптики", "city": "Омск", "imya": "", "handle": "ArtKuzov55", "phone": "+79808879482", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_denis_ledzone", "num": "7", "cat": "main", "name": "Ledzone", "niche": "Установка и ремонт автооптики", "city": "Уфа", "imya": "Денис", "handle": "DENIS_LEDZONE", "phone": "+79177987484", "msg": "Денис, добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_maslodromtolmah", "num": "9", "cat": "main", "name": "Маслодром, торгово-сервисная компания", "niche": "Запчасти для иномарок", "city": "Новосибирск", "imya": "", "handle": "maslodromtolmah", "phone": "+79628403838", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_prestigeauto41", "num": "12", "cat": "main", "name": "Престиж avto, магазин", "niche": "Контрактные автозапчасти", "city": "Петропавловск-Камчатский", "imya": "", "handle": "prestigeauto41", "phone": "+74152220872", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_kcauto", "num": "13", "cat": "main", "name": "Климат Системы, автосервис", "niche": "Предпусковые подогреватели двигателя", "city": "Белгород", "imya": "", "handle": "kcauto", "phone": "+79507180770", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_leveldetailing", "num": "14", "cat": "main", "name": "Левел, детейлинг-студия", "niche": "Тюнинг", "city": "Калининград", "imya": "", "handle": "leveldetailing", "phone": "+79005678660", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_leonauto74", "num": "15", "cat": "main", "name": "Леон-Авто, магазин", "niche": "Контрактные автозапчасти", "city": "Челябинск", "imya": "Сергей", "handle": "leonauto74", "phone": "+79080663115", "msg": "Сергей, добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_toteknn", "num": "18", "cat": "main", "name": "Тотек НН, официальный представитель", "niche": "Тюнинг", "city": "Нижний Новгород", "imya": "Максим", "handle": "toteknn", "phone": "+78313234114", "msg": "Максим, добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_japanauto51", "num": "19", "cat": "main", "name": "Япония Авто", "niche": "Запчасти для иномарок", "city": "Мурманск", "imya": "", "handle": "japanauto51", "phone": "+78152256742", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_avtoservis_sto", "num": "20", "cat": "main", "name": "Автосервис, официальный партнёр Idemitsu", "niche": "Тюнинг", "city": "Краснодар", "imya": "", "handle": "AVTOSERVIS_STO", "phone": "+79530834444", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_studio_velar", "num": "21", "cat": "main", "name": "Велар, детейлинг-студия", "niche": "Автозвук", "city": "Стерлитамак", "imya": "", "handle": "studio_velar", "phone": "+79608060054", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_autotema_shop", "num": "23", "cat": "main", "name": "Автотема, магазин автозапчастей", "niche": "Контрактные автозапчасти", "city": "Краснодар", "imya": "", "handle": "AutoTema_Shop", "phone": "+79183855676", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_sa_zone26", "num": "24", "cat": "main", "name": "Sa-Zone", "niche": "Бани и сауны", "city": "Пятигорск", "imya": "Алексей", "handle": "sa_zone26", "phone": "+79058444448", "msg": "Алексей, добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_talinkar", "num": "27", "cat": "mebel", "name": "Магазин по продаже матрасов от склада", "niche": "Мягкая мебель", "city": "Иркутск", "imya": "Алина", "handle": "talinkar", "phone": "+79526335130", "msg": "Алина, добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_yudina_laris", "num": "29", "cat": "mebel", "name": "BEST Мебель, шоурум мягкой мебели", "niche": "Мебель на заказ", "city": "Красноярск", "imya": "Лариса", "handle": "yudina_laris", "phone": "+79059760045", "msg": "Лариса, добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_yarkin44", "num": "31", "cat": "mebel", "name": "Мия мебель", "niche": "Мебель на заказ", "city": "Кострома", "imya": "Илья", "handle": "yarkin44", "phone": "+79206434299", "msg": "Илья, добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_kamalova21", "num": "32", "cat": "mebel", "name": "Soft&loft, салон мягкой мебели", "niche": "Мягкая мебель", "city": "Казань", "imya": "Евгения", "handle": "Kamalova21", "phone": "+79033057989", "msg": "Евгения, добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_evgeniya_lenivtseva", "num": "33", "cat": "mebel", "name": "Sweet dream, мебельный салон", "niche": "Корпусная мебель", "city": "Самара", "imya": "Евгения", "handle": "Evgeniya_Lenivtseva", "phone": "+79171194060", "msg": "Евгения, добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_autoluxdeteil24", "num": "34", "cat": "main", "name": "AutoLuxDeteil", "niche": "Детейлинг", "city": "Красноярск", "imya": "", "handle": "AutoLuxDeteil24", "phone": "+79135944714", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_rimotorsufa", "num": "35", "cat": "main", "name": "Римоторс, центр автосервиса и детейлинга", "niche": "Тонирование автостёкол", "city": "Уфа", "imya": "", "handle": "rimotorsufa", "phone": "+79374757222", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_blackauto55", "num": "37", "cat": "main", "name": "BlackAuto, центр кузовного ремонта", "niche": "Антикоррозийная обработка авто", "city": "Омск", "imya": "", "handle": "blackauto55", "phone": "+79831130715", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_status_detailing", "num": "39", "cat": "main", "name": "Status, детейлинг-центр", "niche": "Установка и ремонт автооптики", "city": "Пермь", "imya": "", "handle": "status_detailing", "phone": "+79655551011", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_manager_gemini", "num": "41", "cat": "mebel", "name": "Gemini, компания по производству мебели на заказ", "niche": "Мебель на заказ", "city": "Калуга", "imya": "", "handle": "manager_gemini", "phone": "+79029339496", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_spectr163", "num": "42", "cat": "main", "name": "Spektr, автоцентр", "niche": "Детейлинг", "city": "Самара", "imya": "", "handle": "spectr163", "phone": "+79171667444", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_amgstudio44", "num": "43", "cat": "main", "name": "Amg studio", "niche": "Детейлинг", "city": "Кострома", "imya": "", "handle": "amgstudio44", "phone": "+79066666454", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}, {"id": "d4_mebelluxe64", "num": "45", "cat": "mebel", "name": "Мебель Luxe, салон мебели", "niche": "Мебель для кухни", "city": "Саратов", "imya": "", "handle": "mebelluxe64", "phone": "+79372525006", "msg": "Добрый день! Писал вам чуть выше в среду, возможно сообщение затерялось в потоке. Актуально глянуть живые примеры наших сайтов для вашей ниши?"}];
+const KEY = 'vska_d4_16_12_done';
+let done = JSON.parse(localStorage.getItem(KEY) || '{}');
+let flt = 'main';
+function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function cp(txt, btn) { navigator.clipboard.writeText(txt).then(() => { const p = btn.textContent; btn.classList.add('ok'); btn.textContent='Скопировано!'; setTimeout(() => { btn.classList.remove('ok'); btn.textContent=p; }, 1200); }); }
+function tgDone(id) { done[id] = !done[id]; localStorage.setItem(KEY, JSON.stringify(done)); render(); }
+function render() {
+  const arr = ROWS.filter(x => flt === 'all' || x.cat === flt);
+  document.getElementById('list').innerHTML = arr.map(x => `
+    <div class="card ${done[x.id] ? 'done' : ''}">
+      <div class="top">
+        <div>
+          <div class="title">#${x.num} ${esc(x.name)}</div>
+          <div class="meta">${esc(x.city)} · ${esc(x.niche)} · @${esc(x.handle)}</div>
+        </div>
+        <label class="chk"><input type="checkbox" ${done[x.id]?'checked':''} onchange="tgDone('${x.id}')"> Готово</label>
+      </div>
+      <div class="msg">${esc(x.msg)}</div>
+      <div class="acts">
+        <button class="btn btn-p" onclick="cp(ROWS.find(r=>r.id==='${x.id}').msg, this)">Скопировать Д4</button>
+        <a class="btn" href="https://t.me/${esc(x.handle)}" target="_blank">Открыть TG</a>
+        <button class="btn" onclick="cp('@${esc(x.handle)}', this)">@${esc(x.handle)}</button>
+      </div>
+    </div>
+  `).join('');
+}
+document.querySelectorAll('.fbtn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.fbtn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); flt = b.dataset.f; render();
+});
+render();
+</script>
+</body>
+</html>
