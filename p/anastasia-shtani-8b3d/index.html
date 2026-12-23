@@ -30,6 +30,8 @@
   --pink-deep: #E20B4F;
   --pink-pale: #FFC7DF;
   --pink-mist: #FFE9F3;
+  --berry: #5A0B2F;
+  --berry-2: #8E1148;
   --line: rgba(18, 18, 23, 0.14);
   --pad-x: clamp(20px, 2.5vw, 48px);
   --sec-y: clamp(68px, 7vw, 110px);
@@ -59,7 +61,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .reveal.in { opacity: 1; transform: translateY(0); }
 
 /* ============================================================================
-   0. ШАПКА (Увеличенный на +32% логотип 58px и соразмерная капсула 84px!)
+   0. ШАПКА (Крупный логотип 58px + две абсолютно равные чёрточки меню 2px!)
    ============================================================================ */
 .site-header {
   position: fixed;
@@ -93,11 +95,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   font-size: 15.5px;
   font-weight: 500;
 }
-.hdr-nav-center a {
-  padding: 6px 2px;
-  white-space: nowrap;
-  transition: color 0.3s var(--ease);
-}
+.hdr-nav-center a { padding: 6px 2px; white-space: nowrap; transition: color 0.3s var(--ease); }
 .hdr-nav-center a:hover { color: var(--pink); }
 
 .hdr-right { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
@@ -161,17 +159,26 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   transition: transform 0.55s var(--ease), background 0.35s var(--ease);
 }
-.sb-dot-btn span { width: 17px; height: 1.8px; background: currentColor; border-radius: 2px; transition: transform 0.45s var(--ease); }
+/* Целая высота 2px - обе полоски 100% одинаковой толщины без субпиксельного бага! */
+.sb-dot-btn span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  flex-shrink: 0;
+  transition: transform 0.45s var(--ease);
+}
 .sb-menu-trigger:hover .sb-pill { background: var(--pink); color: var(--white); border-color: var(--pink); transform: translateY(-2px); }
 .sb-menu-trigger:hover .sb-dot-btn { background: var(--ink); color: var(--white); transform: rotate(90deg); }
-.sb-menu-trigger.open .sb-dot-btn span:first-child { transform: translateY(3.4px) rotate(45deg); }
-.sb-menu-trigger.open .sb-dot-btn span:last-child { transform: translateY(-3.4px) rotate(-45deg); }
+.sb-menu-trigger.open .sb-dot-btn span:first-child { transform: translateY(4px) rotate(45deg); }
+.sb-menu-trigger.open .sb-dot-btn span:last-child { transform: translateY(-4px) rotate(-45deg); }
 
 /* ============================================================================
-   1. ПЕРВЫЙ ЭКРАН (УТВЕРЖДЁННЫЙ ПРЕВОСХОДНЫЙ ВАРИАНТ 1 - ТЕКСТ НЕ ТРОГАЕМ!)
+   1. ПЕРВЫЙ ЭКРАН (УТВЕРЖДЁННЫЙ МИКС + ВЫРАЗИТЕЛЬНАЯ СВЯЗКА КНОПКИ И СМАЙЛИКА)
    ============================================================================ */
 .hero-wrap {
   height: 100svh;
@@ -200,16 +207,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   justify-content: flex-end;
   align-items: center;
 }
-.t-portrait-orn {
-  position: absolute;
-  inset: 0;
-  --o1: #FF0D5A;
-  --o2: #FFFFFF;
-  --o3: #121217;
-  opacity: 0.42;
-  pointer-events: none;
-  z-index: 1;
-}
+.t-portrait-orn { position: absolute; inset: 0; --o1: #FF0D5A; --o2: #FFFFFF; --o3: #121217; opacity: 0.42; pointer-events: none; z-index: 1; }
 .t-portrait-orn svg { width: 100%; height: 100%; }
 .t-portrait-ring-solid {
   position: absolute;
@@ -259,26 +257,10 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   transform: rotate(-1.2deg);
   box-shadow: 4px 4px 0 var(--stroke);
 }
-.t-name-tag strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 18px;
-  line-height: 1.05;
-  color: var(--ink);
-}
-.t-name-tag span {
-  display: block;
-  font-size: 13px;
-  color: var(--ink-soft);
-  margin-top: 3px;
-}
+.t-name-tag strong { display: block; font-family: var(--font-display); font-size: 18px; line-height: 1.05; color: var(--ink); }
+.t-name-tag span { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 3px; }
 
-.t-right-col {
-  display: grid;
-  grid-template-rows: 1.24fr 0.76fr;
-  gap: 14px;
-  min-height: 0;
-}
+.t-right-col { display: grid; grid-template-rows: 1.24fr 0.76fr; gap: 14px; min-height: 0; }
 .t-hero-box {
   background: var(--white);
   padding: clamp(24px, 2.5vw, 38px) clamp(28px, 3vw, 48px);
@@ -286,115 +268,76 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   flex-direction: column;
   justify-content: space-between;
 }
-.t-hero-diag-bg {
-  position: absolute;
-  inset: 0;
-  background: var(--pink-mist);
-  clip-path: polygon(10% 100%, 100% 0, 100% 100%);
-  pointer-events: none;
-  z-index: 1;
-}
-.t-hero-diag-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 2;
-}
+.t-hero-diag-bg { position: absolute; inset: 0; background: var(--pink-mist); clip-path: polygon(10% 100%, 100% 0, 100% 100%); pointer-events: none; z-index: 1; }
+.t-hero-diag-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 .t-step-top { position: relative; z-index: 3; align-self: flex-start; padding-top: 10px; }
 .t-kicker-text { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
 .t-step-mid { position: relative; z-index: 3; text-align: center; width: 100%; }
-.t-h1 {
-  font-family: var(--font-display);
-  font-size: clamp(42px, 4.15vw, 64px);
-  line-height: 0.99;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
+.t-h1 { font-family: var(--font-display); font-size: clamp(42px, 4.15vw, 64px); line-height: 0.99; letter-spacing: -0.03em; color: var(--ink); }
 .t-h1 span { color: var(--pink); }
 .t-step-right { position: relative; z-index: 3; align-self: flex-end; text-align: right; max-width: 31ch; }
 .t-lead { font-size: clamp(15px, 1.15vw, 17.5px); line-height: 1.4; color: var(--ink-soft); }
-.t-step-cta { position: relative; z-index: 3; align-self: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+/* Выразительная единая пара: кнопка «Обсудить праздник» + кругляшечная морда! */
+.t-step-cta {
+  position: relative;
+  z-index: 3;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
 .btn-main {
-  height: 52px;
-  padding: 0 30px;
+  height: 54px;
+  padding: 0 32px;
   border-radius: 999px;
   background: var(--pink);
   color: var(--white);
   font-size: 15.5px;
   font-weight: 600;
   border: var(--stroke-w) solid var(--stroke);
+  box-shadow: 3px 3px 0 var(--stroke);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.45s var(--ease), background 0.3s var(--ease);
+  transition: transform 0.45s var(--ease), background 0.35s var(--ease), box-shadow 0.45s var(--ease);
 }
-.btn-main:hover { transform: translateY(-2px); background: var(--ink); }
 .btn-smile {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 999px;
-  background: var(--white);
+  background: var(--pink-pale);
   color: var(--ink);
   border: var(--stroke-w) solid var(--stroke);
+  box-shadow: 3px 3px 0 var(--stroke);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.55s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease);
+  transition: transform 0.55s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease), box-shadow 0.45s var(--ease);
 }
-.btn-smile svg { width: 22px; height: 22px; }
-.btn-smile:hover { background: var(--pink); color: var(--white); transform: rotate(16deg) scale(1.06); }
+.btn-smile svg { width: 24px; height: 24px; }
+/* Синхронная анимация пары при наведении на любую из кнопок! */
+.t-step-cta:hover .btn-main {
+  background: var(--ink);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--pink);
+}
+.t-step-cta:hover .btn-smile {
+  background: var(--pink);
+  color: var(--white);
+  transform: translate(2px, -2px) rotate(22deg) scale(1.07);
+  box-shadow: 5px 5px 0 var(--stroke);
+}
 
-.t-bottom-row {
-  display: grid;
-  grid-template-columns: 1.06fr 0.94fr;
-  gap: 14px;
-  min-height: 0;
-}
-.t-brand-tile {
-  background: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
+.t-bottom-row { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 14px; min-height: 0; }
+.t-brand-tile { background: var(--white); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .t-brand-orn { position: absolute; inset: 0; --o1: #FF0D5A; --o2: #FF8FB8; --o3: #121217; opacity: 0.96; pointer-events: none; z-index: 1; }
 .t-brand-orn svg { width: 100%; height: 100%; }
-.t-brand-plaque {
-  position: relative;
-  z-index: 2;
-  background: var(--white);
-  border: var(--stroke-w) solid var(--stroke);
-  border-radius: 20px;
-  padding: 16px 26px;
-  box-shadow: 4px 4px 0 var(--stroke);
-  color: var(--pink);
-  width: min(82%, 260px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+.t-brand-plaque { position: relative; z-index: 2; background: var(--white); border: var(--stroke-w) solid var(--stroke); border-radius: 20px; padding: 16px 26px; box-shadow: 4px 4px 0 var(--stroke); color: var(--pink); width: min(82%, 260px); display: flex; align-items: center; justify-content: center; }
 .t-brand-plaque svg { width: 100%; height: auto; }
-
-.t-photo-tile {
-  background: var(--ink);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 22px;
-}
-.t-photo-tile img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-  opacity: 0.34;
-  transition: transform 0.9s var(--ease), opacity 0.6s var(--ease);
-}
+.t-photo-tile { background: var(--ink); display: flex; align-items: center; justify-content: center; text-align: center; padding: 22px; }
+.t-photo-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; opacity: 0.34; transition: transform 0.9s var(--ease), opacity 0.6s var(--ease); }
 .t-photo-tile:hover img { transform: scale(1.04); opacity: 0.44; }
 .t-stat-center { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
 .t-stat-num { font-family: var(--font-display); font-size: clamp(46px, 4.4vw, 66px); line-height: 0.92; letter-spacing: -0.03em; color: var(--pink); text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35); }
@@ -409,14 +352,8 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   scroll-margin-top: 118px;
   overflow: hidden;
 }
-.sec-bg-art {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
+.sec-bg-art { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .sec-bg-art svg { width: 100%; height: 100%; }
-
 .sec-head {
   position: relative;
   z-index: 2;
@@ -441,19 +378,13 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 }
 
 /* ============================================================================
-   2. «ФОРМАТЫ» - 6 УСЛУГ ИЗ ВК + КРУПНЯК НА РОЗОВОМ + 4-КАРТОЧНАЯ МОЗАИКА IVENTIONS
+   2. «ФОРМАТЫ» - ЦЕНТРИРОВАННЫЙ КРУПНЯК, КНОПКА НИЖЕ ФОТО, ФОКУС НА НАДПИСЯХ
    ============================================================================ */
 .sec-formats {
   background: var(--paper);
   border-top: 1.25px solid var(--line);
 }
-.wfmt-stack {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
+.wfmt-stack { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px; }
 .wfmt-item {
   background: var(--white);
   border: var(--stroke-w) solid var(--stroke);
@@ -461,10 +392,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   overflow: hidden;
   transition: box-shadow 0.45s var(--ease), background 0.35s var(--ease);
 }
-.wfmt-item.open {
-  background: var(--pink-mist);
-  box-shadow: 7px 7px 0 var(--stroke);
-}
+.wfmt-item.open { background: var(--pink-mist); box-shadow: 7px 7px 0 var(--stroke); }
 .wfmt-trigger {
   width: 100%;
   padding: clamp(22px, 2.2vw, 30px) clamp(24px, 2.6vw, 36px);
@@ -474,24 +402,11 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   gap: 18px;
   text-align: left;
 }
-.wfmt-num {
-  font-family: var(--font-display);
-  font-size: 20px;
-  color: var(--ink-muted);
-  transition: color 0.3s var(--ease);
-}
+.wfmt-num { font-family: var(--font-display); font-size: 20px; color: var(--ink-muted); transition: color 0.3s var(--ease); }
 .wfmt-item.open .wfmt-num { color: var(--pink); }
-.wfmt-title {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 2.4vw, 36px);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  transition: color 0.3s var(--ease);
-}
+.wfmt-title { font-family: var(--font-display); font-size: clamp(24px, 2.4vw, 36px); line-height: 1.04; letter-spacing: -0.025em; color: var(--ink); transition: color 0.3s var(--ease); }
 .wfmt-trigger:hover .wfmt-title { color: var(--pink); }
 
-/* АВТОРСКИЙ ПЕРЕКЛЮЧАТЕЛЬ-ТУМБЛЕР ВМЕСТО ИИ-ШНОГО ПЛЮСА-КРЕСТИКА! */
 .v-toggle {
   width: 60px;
   height: 34px;
@@ -501,7 +416,6 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   padding: 4px;
   display: inline-flex;
   align-items: center;
-  position: relative;
   flex-shrink: 0;
   transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
 }
@@ -515,104 +429,63 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   transition: transform 0.45s var(--ease), background 0.35s var(--ease);
 }
 .wfmt-trigger:hover .v-toggle { border-color: var(--pink); }
-.wfmt-item.open .v-toggle {
-  background: var(--pink);
-  border-color: var(--stroke);
-}
-.wfmt-item.open .v-toggle::after {
-  background: var(--white);
-  transform: translateX(26px);
-}
+.wfmt-item.open .v-toggle { background: var(--pink); border-color: var(--stroke); }
+.wfmt-item.open .v-toggle::after { background: var(--white); transform: translateX(26px); }
 
-/* Раскрытие на всю ширину */
-.wfmt-body-wrap {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.55s var(--ease);
-}
+.wfmt-body-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease); }
 .wfmt-item.open .wfmt-body-wrap { grid-template-rows: 1fr; }
 .wfmt-body { overflow: hidden; }
 
 .wfmt-panel {
-  padding: 6px clamp(24px, 2.6vw, 36px) clamp(28px, 2.8vw, 40px);
+  padding: 6px clamp(24px, 2.6vw, 36px) clamp(32px, 3vw, 44px);
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 2.5vw, 34px);
+  gap: clamp(26px, 2.8vw, 38px);
 }
 
-/* МАСШТАБНЫЙ КРУПНЯК ПРЯМО НА РОЗОВОЙ КАРТОЧКЕ (без тесной белой коробки!) */
+/* КРУПНЫЙ ЦЕНТРИРОВАННЫЙ ЗАГОЛОВОК (1-2 СТРОКИ) И КРУПНЫЙ ЦЕНТРИРОВАННЫЙ ТЕКСТ */
 .wfmt-hero-copy {
   border-top: 1.25px solid rgba(18, 18, 23, 0.12);
-  padding-top: clamp(22px, 2.2vw, 32px);
+  padding-top: clamp(28px, 2.8vw, 40px);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: 18px;
 }
 .wfmt-big-h3 {
   font-family: var(--font-display);
-  font-size: clamp(34px, 3.6vw, 56px);
+  font-size: clamp(38px, 4.1vw, 62px);
   line-height: 1.04;
   letter-spacing: -0.03em;
   color: var(--ink);
-  max-width: 28ch;
+  max-width: 30ch;
 }
 .wfmt-big-h3 span { color: var(--pink); }
 .wfmt-big-p {
-  font-size: clamp(20px, 1.8vw, 27px);
+  font-size: clamp(22px, 2.05vw, 30px);
   line-height: 1.38;
   font-weight: 500;
   color: var(--ink-soft);
-  max-width: 52ch;
+  max-width: 50ch;
 }
-.wfmt-cta-row {
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.wfmt-cta {
-  height: 54px;
-  padding: 0 28px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--white);
-  border: var(--stroke-w) solid var(--stroke);
-  font-size: 15.5px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.35s var(--ease), transform 0.45s var(--ease);
-}
-.wfmt-cta:hover { background: var(--pink); transform: translateY(-2px); }
 
-/* МОЗАИКА 4 РАЗНЫХ ФОРМАТОВ В ДУХЕ SERIOUS.BUSINESS / IVENTIONS!
-   Слева 1 высокая вертикальная (2 ряда), справа сверху 1 широкая, справа снизу 2 квадратные */
+/* Мозаика 4 форматов Iventions */
 .iv-mosaic {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
   gap: 14px;
-  min-height: clamp(460px, 42vw, 590px);
+  min-height: clamp(470px, 43vw, 600px);
 }
-.iv-right {
-  display: grid;
-  grid-template-rows: 1.08fr 0.92fr;
-  gap: 14px;
-}
-.iv-right-bot {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
+.iv-right { display: grid; grid-template-rows: 1.08fr 0.92fr; gap: 14px; }
+.iv-right-bot { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .iv-tile {
   position: relative;
   border-radius: 22px;
   border: var(--stroke-w) solid var(--stroke);
   overflow: hidden;
   background: var(--ink);
-  min-height: 210px;
+  min-height: 215px;
 }
 .iv-tile img {
   position: absolute;
@@ -625,53 +498,45 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 }
 .iv-tile:hover img { transform: scale(1.035); }
 
-/* Фирменная цветная акцентная карточка в мозаике (как чёрный/лаймовый квадрат Iventions!) */
-.iv-note {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(20px, 2vw, 28px);
-  background: var(--ink);
-  color: var(--white);
-}
+.iv-note { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 2vw, 28px); background: var(--ink); color: var(--white); }
 .iv-note.is-pink { background: var(--pink); color: var(--white); }
 .iv-note.is-white { background: var(--white); color: var(--ink); }
-.iv-note-kicker {
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  opacity: 0.72;
+.iv-note-kicker { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.72; }
+.iv-note-title { font-family: var(--font-display); font-size: clamp(21px, 1.75vw, 27px); line-height: 1.08; letter-spacing: -0.02em; margin-top: 10px; }
+.iv-note-p { font-size: 14.5px; line-height: 1.44; opacity: 0.86; margin-top: 10px; }
+
+/* Кнопка действия строго НИЖЕ фотографий, по центру */
+.wfmt-cta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4px;
 }
-.iv-note-title {
-  font-family: var(--font-display);
-  font-size: clamp(21px, 1.75vw, 27px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin-top: 10px;
+.wfmt-cta {
+  height: 58px;
+  padding: 0 36px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  border: var(--stroke-w) solid var(--stroke);
+  box-shadow: 4px 4px 0 var(--pink);
+  font-size: 16.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.35s var(--ease), transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
 }
-.iv-note-p {
-  font-size: 14.5px;
-  line-height: 1.44;
-  opacity: 0.86;
-  margin-top: 10px;
-}
+.wfmt-cta:hover { background: var(--pink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--stroke); }
 
 /* ============================================================================
-   3. «ПОДХОД» - ВИЗУАЛЬНАЯ ФОРМУЛА: КАРТОЧКА + КАРТОЧКА + КАРТОЧКА + КАРТОЧКА = ВАШ ЛУЧШИЙ ПРАЗДНИК
+   3. «ПОДХОД» - ФОРМУЛА + 2 АВТОРСКИХ ВАРИАНТА «ВАШ ЛУЧШИЙ ПРАЗДНИК»
    ============================================================================ */
 .sec-process {
   background: var(--white);
   border-top: 1.25px solid var(--line);
 }
-.formula-wrap {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-}
+.formula-wrap { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
 .formula-grid {
   width: 100%;
   display: grid;
@@ -695,45 +560,20 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .proc-2 { grid-column: 3; grid-row: 1; background: var(--pink-pale); }
 .proc-3 { grid-column: 1; grid-row: 3; background: var(--ink); color: var(--white); }
 .proc-4 { grid-column: 3; grid-row: 3; background: var(--pink); color: var(--white); }
-
-.proc-tag {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--pink);
-}
+.proc-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--pink); }
 .proc-2 .proc-tag { color: var(--ink-soft); }
 .proc-3 .proc-tag { color: var(--pink-pale); }
 .proc-4 .proc-tag { color: rgba(255, 255, 255, 0.85); }
-
-.proc-h3 {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 2.3vw, 36px);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  margin-bottom: 10px;
-}
+.proc-h3 { font-family: var(--font-display); font-size: clamp(26px, 2.3vw, 36px); line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 10px; }
 .proc-3 .proc-h3 { color: var(--pink-pale); }
-.proc-p {
-  font-size: clamp(15.5px, 1.18vw, 18px);
-  line-height: 1.5;
-  color: var(--ink-soft);
-  max-width: 42ch;
-}
+.proc-p { font-size: clamp(15.5px, 1.18vw, 18px); line-height: 1.5; color: var(--ink-soft); max-width: 42ch; }
 .proc-2 .proc-p { color: var(--ink); }
 .proc-3 .proc-p, .proc-4 .proc-p { color: rgba(255, 255, 255, 0.88); }
 
-/* Фирменные знаки ПЛЮС между карточками (строго как на схеме Роберта!) */
-.f-op {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+.f-op { display: flex; align-items: center; justify-content: center; }
 .f-op-mid-top { grid-column: 2; grid-row: 1; }
 .f-op-left-mid { grid-column: 1; grid-row: 2; }
 .f-op-right-mid { grid-column: 3; grid-row: 2; }
-
 .f-plus-badge {
   width: 46px;
   height: 46px;
@@ -746,23 +586,10 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   justify-content: center;
   position: relative;
 }
-.f-plus-badge::before, .f-plus-badge::after {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--ink);
-}
+.f-plus-badge::before, .f-plus-badge::after { content: ""; position: absolute; width: 18px; height: 3px; border-radius: 3px; background: var(--ink); }
 .f-plus-badge::after { transform: rotate(90deg); }
 
-/* БОЛЬШОЙ ФИРМЕННЫЙ ЗНАК РАВНО (заметно крупнее плюсов!) */
-.f-equals-wrap {
-  padding: 26px 0 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+.f-equals-wrap { padding: 26px 0 22px; display: flex; align-items: center; justify-content: center; }
 .f-equals-badge {
   width: 88px;
   height: 88px;
@@ -776,45 +603,52 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   justify-content: center;
   gap: 11px;
 }
-.f-equals-bar {
-  width: 38px;
-  height: 6px;
-  border-radius: 999px;
-  border: 1.4px solid var(--stroke);
-}
+.f-equals-bar { width: 38px; height: 6px; border-radius: 999px; border: 1.4px solid var(--stroke); }
 .f-equals-bar.top { background: var(--pink); }
 .f-equals-bar.bot { background: var(--ink); }
 
-/* Итоговая капсула формулы: «Ваш лучший праздник» */
+/* Итоговая карточка формулы (НЕ повторяет дизайн 4 карточек выше!) */
 .f-result-card {
-  width: min(100%, 860px);
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 920px);
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--white);
-  border: 1.6px solid var(--stroke);
-  box-shadow: 7px 7px 0 var(--pink);
-  padding: clamp(24px, 2.8vw, 34px) clamp(32px, 4vw, 56px);
+  border: 1.8px solid var(--stroke);
+  padding: clamp(28px, 3vw, 40px) clamp(36px, 4.4vw, 64px);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
 }
-.f-result-h3 {
-  font-family: var(--font-display);
-  font-size: clamp(32px, 3.6vw, 52px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+.f-res-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.f-result-h3, .f-result-p { position: relative; z-index: 2; }
+.f-result-h3 { font-family: var(--font-display); font-size: clamp(34px, 3.8vw, 56px); line-height: 1.02; letter-spacing: -0.03em; }
+.f-result-p { font-size: clamp(16px, 1.3vw, 19.5px); }
+
+/* Вариант 1: Жемчужно-кремовый градиент с лучами и мощным чёрно-розовым контрастом */
+.res-pearl {
+  background: linear-gradient(125deg, #FFFFFF 0%, #FFF0F6 48%, #FFD6E8 100%);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.res-pearl .f-res-art { color: var(--pink); }
+.res-pearl .f-result-h3 span { color: var(--pink); }
+.res-pearl .f-result-p { color: var(--ink-soft); }
+
+/* Вариант 2: Глубокий ягодный бархат (родной цвет логотипа logo_berry!) */
+.res-berry {
+  background: linear-gradient(130deg, #4B0827 0%, #861046 58%, #B01259 100%);
   color: var(--white);
+  border-color: var(--stroke);
+  box-shadow: 8px 8px 0 var(--pink-pale);
 }
-.f-result-h3 span { color: var(--pink-pale); }
-.f-result-p {
-  font-size: clamp(16px, 1.3vw, 19px);
-  color: rgba(255, 255, 255, 0.8);
-}
+.res-berry .f-res-art { color: var(--pink-pale); }
+.res-berry .f-result-h3 span { color: var(--pink-pale); }
+.res-berry .f-result-p { color: rgba(255, 255, 255, 0.86); }
 
 /* ============================================================================
-   4. «ФОТОГРАФИИ» - ЕДИНЫЙ ФОРМАТ 4:3, ПО 2 В РЯД + КНОПКА «СМОТРЕТЬ ВСЕ»
+   4. «ФОТОГРАФИИ» - ЧИСТЫЕ ФОТО БЕЗ НАДПИСЕЙ + КЛИП ВК + ТОЛЬКО «СМОТРЕТЬ ВСЕ ФОТОГРАФИИ»
    ============================================================================ */
 .sec-gallery {
   background: var(--paper);
@@ -835,6 +669,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   overflow: hidden;
   background: var(--ink);
   cursor: zoom-in;
+  display: block;
 }
 .gal-card.gal-extra { display: none; }
 .gal-grid-2.show-all .gal-card.gal-extra { display: block; }
@@ -848,6 +683,89 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 }
 .gal-card:hover img { transform: scale(1.035); }
 
+/* Стильная видео-карточка клипа «Сколько стоит один праздник» (вертикальный клип целиком без обрезки!) */
+.gal-video { cursor: pointer; background: #16151C; }
+.gal-video .gal-video-bg {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  object-fit: cover;
+  filter: blur(18px) brightness(0.45);
+  z-index: 1;
+}
+.gal-video:hover .gal-video-bg { transform: scale(1.04); }
+.gal-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 18, 23, 0.25) 0%, rgba(18, 18, 23, 0.72) 100%);
+  z-index: 2;
+}
+.gal-video-stage {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: clamp(18px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(18px, 2vw, 28px);
+  align-items: center;
+}
+.gal-video-phone {
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48);
+  position: relative;
+}
+.gal-video-phone img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gal-video-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--white);
+}
+.gal-video-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+.gal-play-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--white);
+  border: 1.6px solid var(--white);
+  box-shadow: 0 12px 28px rgba(255, 13, 90, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.45s var(--ease), background 0.35s var(--ease);
+}
+.gal-play-btn svg { width: 26px; height: 26px; margin-left: 3px; }
+.gal-video:hover .gal-play-btn { transform: scale(1.08); background: var(--white); color: var(--pink); }
+.gal-video-label {
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: var(--stroke-w) solid var(--stroke);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .gal-actions {
   position: relative;
   z-index: 2;
@@ -855,44 +773,26 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
 }
 .gal-more-btn {
-  height: 54px;
-  padding: 0 32px;
+  height: 56px;
+  padding: 0 36px;
   border-radius: 999px;
   background: var(--pink);
   color: var(--white);
   border: var(--stroke-w) solid var(--stroke);
   box-shadow: 4px 4px 0 var(--stroke);
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.4s var(--ease), background 0.3s var(--ease);
+  transition: transform 0.4s var(--ease), background 0.3s var(--ease), box-shadow 0.4s var(--ease);
 }
-.gal-more-btn:hover { background: var(--ink); transform: translateY(-2px); }
-.gal-vk-btn {
-  height: 54px;
-  padding: 0 26px;
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--ink);
-  border: var(--stroke-w) solid var(--stroke);
-  font-size: 15px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
-}
-.gal-vk-btn svg { width: 19px; height: 19px; }
-.gal-vk-btn:hover { background: var(--ink); color: var(--white); }
+.gal-more-btn:hover { background: var(--ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--pink); }
 
 /* ============================================================================
-   5. «О ВЕДУЩЕЙ» - БЕЗ ДИДЖЕЯ, 2 ФИРМЕННЫХ КРУГА СЛЕВА И СПРАВА, КРУПНЫЙ ТЕКСТ, 3 ФАКТА
+   5. «О ВЕДУЩЕЙ» - БЕЗ СТЕКЛЯННОЙ КАРТОЧКИ, БЕЗ КРУЖКОВ (3 ВАРИАНТА НА ВЫБОР!)
    ============================================================================ */
 .sec-about {
   background: var(--ink);
@@ -900,57 +800,139 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   border-top: var(--stroke-w) solid var(--stroke);
 }
 .sec-about .sec-h2 { color: var(--white); }
-.sec-about .sec-lead { color: rgba(255, 255, 255, 0.72); }
-.ab-var-badge {
+.sec-about .sec-lead { color: rgba(255, 255, 255, 0.74); }
+.choice-pill {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   display: inline-flex;
   margin-bottom: 18px;
-  padding: 8px 18px;
+  padding: 8px 20px;
   border-radius: 999px;
   background: var(--pink);
   color: var(--white);
   font-size: 14px;
   font-weight: 700;
+  border: 1.4px solid var(--white);
 }
 
-.about-stage {
+/* Свободная крупная типографика прямо на тёмном звёздном фоне (НИКАКИХ стеклянных коробок!) */
+.ab-free-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.ab-free-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 4vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--white);
+}
+.ab-free-h3 span { color: var(--pink-pale); }
+.ab-free-p {
+  font-size: clamp(19px, 1.65vw, 24px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 44ch;
+}
+.ab-free-facts {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding-top: 26px;
+  border-top: 1.4px solid rgba(255, 199, 223, 0.28);
+}
+.ab-fact strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 1.9vw, 28px);
+  color: var(--pink);
+  margin-bottom: 6px;
+}
+.ab-fact span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.44;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Вариант 1: Вырезанный 4x ЧБ-портрет в рост слева прямо поверх звёздного фона + текст справа */
+.ab-v1-grid {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: clamp(24px, 3vw, 48px);
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(32px, 4vw, 64px);
   align-items: center;
 }
-.ab-circle-wrap {
+.ab-v1-cutout-col {
+  position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  min-height: 490px;
 }
-.ab-circle-ring {
-  width: clamp(250px, 22vw, 330px);
-  height: clamp(250px, 22vw, 330px);
+.ab-v1-glow {
+  position: absolute;
+  width: 82%;
+  aspect-ratio: 1;
   border-radius: 50%;
-  padding: 13px;
-  background: var(--pink);
-  border: 1.6px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4);
-  display: flex;
+  background: radial-gradient(circle, rgba(255, 13, 90, 0.32) 0%, rgba(255, 199, 223, 0.1) 46%, rgba(18, 18, 23, 0) 72%);
+  bottom: 4%;
+  pointer-events: none;
+  z-index: 1;
+}
+.ab-v1-cutout-img {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 440px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.65));
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+}
+
+/* Вариант 2: Свободный текст слева + журнальный дуэт из двух ЧБ-кадров со сдвигом справа (без кружков!) */
+.ab-v2-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(32px, 4vw, 64px);
   align-items: center;
-  justify-content: center;
 }
-.ab-circle-ring.ring-alt {
-  background: var(--pink-pale);
+.ab-v2-editorial {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.85fr;
+  gap: 18px;
+  align-items: start;
 }
-.ab-circle-photo {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
+.ab-v2-shot {
+  position: relative;
+  border-radius: 22px;
   overflow: hidden;
-  border: 2px solid var(--ink);
-  background: #1C1C23;
+  border: 1.4px solid rgba(255, 199, 223, 0.28);
+  background: #1B1B22;
 }
-.ab-circle-photo img {
+.ab-v2-shot.main {
+  aspect-ratio: 3 / 4;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
+}
+.ab-v2-shot.accent {
+  aspect-ratio: 4 / 5;
+  margin-top: 78px;
+  border-color: var(--pink);
+  box-shadow: 0 24px 54px rgba(255, 13, 90, 0.18);
+}
+.ab-v2-shot img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -958,68 +940,68 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   filter: grayscale(100%) contrast(1.08);
 }
 
-.ab-story {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(8px);
-  border: 1.4px solid rgba(255, 255, 255, 0.16);
-  border-radius: 28px;
-  padding: clamp(28px, 3vw, 44px);
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  text-align: center;
+/* Вариант 3: Центральный подиум-силуэт с вырезанным ЧБ-портретом, текст слева и 3 факта справа */
+.ab-v3-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 0.92fr 0.78fr;
+  gap: clamp(24px, 3vw, 44px);
   align-items: center;
 }
-.ab-quote {
-  font-family: var(--font-display);
-  font-size: clamp(32px, 3vw, 46px);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  color: var(--white);
+.ab-v3-left { display: flex; flex-direction: column; gap: 20px; }
+.ab-v3-center {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 490px;
 }
-.ab-quote span { color: var(--pink-pale); }
-.ab-p {
-  font-size: clamp(18px, 1.45vw, 22px);
-  line-height: 1.48;
-  color: rgba(255, 255, 255, 0.86);
-  max-width: 40ch;
+.ab-v3-halo {
+  position: absolute;
+  width: 92%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 13, 90, 0.36) 0%, rgba(255, 13, 90, 0.08) 50%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
 }
-.ab-facts {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  text-align: left;
+.ab-v3-cutout {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 400px);
+  height: auto;
+  filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.65));
+  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
 }
-.ab-fact strong {
+.ab-v3-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding-left: 26px;
+  border-left: 1.4px solid rgba(255, 199, 223, 0.28);
+}
+.ab-v3-fact-row strong {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(19px, 1.55vw, 23px);
+  font-size: clamp(26px, 2.3vw, 34px);
+  line-height: 1.05;
   color: var(--pink-pale);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
-.ab-fact span {
+.ab-v3-fact-row span {
   display: block;
-  font-size: 14px;
-  line-height: 1.42;
-  color: rgba(255, 255, 255, 0.76);
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 /* ============================================================================
    6. «ОТЗЫВЫ»
    ============================================================================ */
-.sec-reviews {
-  background: var(--paper);
-  border-top: 1.25px solid var(--line);
-}
-.rev-sub-row {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
+.sec-reviews { background: var(--paper); border-top: 1.25px solid var(--line); }
+.rev-sub-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .rev-link {
   height: 44px;
   padding: 0 20px;
@@ -1033,13 +1015,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
 .rev-link:hover { background: var(--pink); color: var(--white); border-color: var(--pink); }
-.rev-grid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
+.rev-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .rev-card {
   background: var(--white);
   border: var(--stroke-w) solid var(--stroke);
@@ -1060,31 +1036,12 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .rev-card.tint .rev-src { background: var(--white); }
 
 /* ============================================================================
-   7. «ВОПРОСЫ» - БЕЗ ИИ-ШНОГО ПЛЮСА-КРЕСТИКА! (АВТОРСКИЙ ТОЧКА-ШТРИХ МОРФИНГ)
+   7. «ВОПРОСЫ» (ВСЕ ЗАКРЫТЫ ПРИ ЗАГРУЗКЕ, АВТОРСКИЙ ИНДИКАТОР ТОЧКИ->ПОЛОСА)
    ============================================================================ */
-.sec-faq {
-  background: var(--white);
-  border-top: 1.25px solid var(--line);
-}
-.faq-list {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  align-items: start;
-}
-.faq-item {
-  border: var(--stroke-w) solid var(--stroke);
-  border-radius: 22px;
-  background: var(--white);
-  overflow: hidden;
-  transition: background 0.35s var(--ease), box-shadow 0.4s var(--ease);
-}
-.faq-item.open {
-  background: var(--pink-mist);
-  box-shadow: 4px 4px 0 var(--stroke);
-}
+.sec-faq { background: var(--white); border-top: 1.25px solid var(--line); }
+.faq-list { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+.faq-item { border: var(--stroke-w) solid var(--stroke); border-radius: 22px; background: var(--white); overflow: hidden; transition: background 0.35s var(--ease), box-shadow 0.4s var(--ease); }
+.faq-item.open { background: var(--pink-mist); box-shadow: 4px 4px 0 var(--stroke); }
 .faq-q {
   width: 100%;
   padding: 24px 26px;
@@ -1101,8 +1058,6 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   transition: color 0.3s var(--ease);
 }
 .faq-q:hover { color: var(--pink); }
-
-/* Авторский морфинг-индикатор: 2 мягкие точки плавно вытягиваются в единую розовую капсулу */
 .faq-orb {
   width: 44px;
   height: 28px;
@@ -1114,43 +1069,21 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   justify-content: center;
   gap: 5px;
   flex-shrink: 0;
-  transition: background 0.38s var(--ease), border-color 0.38s var(--ease);
+  transition: background 0.38s var(--ease), border-color 0.38s var(--ease), gap 0.38s var(--ease);
 }
-.faq-orb i {
-  display: block;
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--ink);
-  transition: width 0.42s var(--ease), background 0.35s var(--ease), opacity 0.3s var(--ease), transform 0.42s var(--ease);
-}
-.faq-item.open .faq-orb {
-  background: var(--pink);
-  border-color: var(--stroke);
-  gap: 0;
-}
-.faq-item.open .faq-orb i:first-child {
-  width: 18px;
-  background: var(--white);
-}
-.faq-item.open .faq-orb i:last-child {
-  width: 0;
-  opacity: 0;
-}
-
+.faq-orb i { display: block; width: 6px; height: 6px; border-radius: 999px; background: var(--ink); transition: width 0.42s var(--ease), background 0.35s var(--ease), opacity 0.3s var(--ease); }
+.faq-item.open .faq-orb { background: var(--pink); border-color: var(--stroke); gap: 0; }
+.faq-item.open .faq-orb i:first-child { width: 18px; background: var(--white); }
+.faq-item.open .faq-orb i:last-child { width: 0; opacity: 0; }
 .faq-a-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.48s var(--ease); }
 .faq-item.open .faq-a-wrap { grid-template-rows: 1fr; }
 .faq-a { overflow: hidden; }
 .faq-a p { padding: 0 26px 24px; font-size: 16px; line-height: 1.54; color: var(--ink-soft); }
 
 /* ============================================================================
-   8. БАННЕР «ОБСУДИМ ВАШ ПРАЗДНИК» (БЕЗ ТЕЛЕФОНА В КРУГЕ, КРУПНЫЙ ЧЁРНЫЙ ЛОГОТИП!)
+   8. БАННЕР «ОБСУДИМ ВАШ ПРАЗДНИК» + ПОДВАЛ
    ============================================================================ */
-.sec-cta {
-  padding: 0 var(--pad-x) clamp(56px, 5vw, 84px);
-  background: var(--white);
-  scroll-margin-top: 118px;
-}
+.sec-cta { padding: 0 var(--pad-x) clamp(56px, 5vw, 84px); background: var(--white); scroll-margin-top: 118px; }
 .cta-banner {
   position: relative;
   border-radius: 30px;
@@ -1172,74 +1105,21 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .cta-banner-h2 span { color: var(--pink); }
 .cta-banner-p { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.48; color: var(--ink-soft); max-width: 44ch; }
 .cta-channels { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-.ch-btn {
-  height: 52px;
-  padding: 0 22px;
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--ink);
-  border: var(--stroke-w) solid var(--stroke);
-  font-size: 15px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  transition: transform 0.45s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease);
-}
+.ch-btn { height: 52px; padding: 0 22px; border-radius: 999px; background: var(--white); color: var(--ink); border: var(--stroke-w) solid var(--stroke); font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; transition: transform 0.45s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease); }
 .ch-btn svg { width: 18px; height: 18px; }
 .ch-btn.primary { background: var(--pink); color: var(--white); border-color: var(--stroke); }
 .ch-btn.dark { background: var(--ink); color: var(--white); }
 .ch-btn:hover { transform: translateY(-2px); background: var(--ink); color: var(--white); }
 .ch-btn.dark:hover { background: var(--pink); }
 
-.cta-banner-seal {
-  position: relative;
-  z-index: 2;
-  width: 300px;
-  height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  justify-self: center;
-  flex-shrink: 0;
-}
-.cta-seal-rings {
-  position: absolute;
-  width: 470px;
-  height: 470px;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 1;
-}
-.cta-seal-logo {
-  position: relative;
-  z-index: 2;
-  color: var(--ink);
-  width: 178px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.35s var(--ease), transform 0.45s var(--ease);
-}
+.cta-banner-seal { position: relative; z-index: 2; width: 300px; height: 300px; display: flex; align-items: center; justify-content: center; justify-self: center; flex-shrink: 0; }
+.cta-seal-rings { position: absolute; width: 470px; height: 470px; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 1; }
+.cta-seal-logo { position: relative; z-index: 2; color: var(--ink); width: 178px; display: flex; align-items: center; justify-content: center; transition: color 0.35s var(--ease), transform 0.45s var(--ease); }
 .cta-banner-seal:hover .cta-seal-logo { color: var(--pink); transform: scale(1.04); }
 .cta-seal-logo svg { width: 100%; height: auto; }
 
-/* ============================================================================
-   9. ПОДВАЛ SERIOUS BUSINESS
-   ============================================================================ */
-.site-footer {
-  background: var(--footer-bg);
-  border-top: 1.25px solid var(--line);
-  padding: clamp(56px, 5.5vw, 84px) var(--pad-x) clamp(38px, 3.8vw, 56px);
-}
-.ft-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.95fr 0.85fr 1.05fr;
-  gap: clamp(28px, 3.4vw, 56px);
-  align-items: start;
-}
+.site-footer { background: var(--footer-bg); border-top: 1.25px solid var(--line); padding: clamp(56px, 5.5vw, 84px) var(--pad-x) clamp(38px, 3.8vw, 56px); }
+.ft-grid { display: grid; grid-template-columns: 1.15fr 0.95fr 0.85fr 1.05fr; gap: clamp(28px, 3.4vw, 56px); align-items: start; }
 .ft-brand-col { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .ft-logo { color: var(--ink); display: inline-flex; transition: color 0.3s var(--ease); }
 .ft-logo:hover { color: var(--pink); }
@@ -1248,50 +1128,21 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .ft-col-wrap { display: flex; flex-direction: column; gap: 14px; }
 .ft-kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); }
 .ft-links { display: flex; flex-direction: column; gap: 6px; }
-.ft-links a {
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 500;
-  line-height: 1.24;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  white-space: nowrap;
-  transition: color 0.3s var(--ease), transform 0.4s var(--ease);
-}
+.ft-links a { font-size: clamp(20px, 1.8vw, 26px); font-weight: 500; line-height: 1.24; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; transition: color 0.3s var(--ease), transform 0.4s var(--ease); }
 .ft-links a:hover { color: var(--pink); transform: translateX(4px); }
 .ft-right-col { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 26px; }
 .ft-contact-group { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .ft-contact-val { font-size: clamp(20px, 1.8vw, 26px); font-weight: 500; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; transition: color 0.3s var(--ease); }
 .ft-contact-val:hover { color: var(--pink); }
 .ft-contact-sub { font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.ft-bottom {
-  margin-top: clamp(42px, 4.2vw, 64px);
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 14px;
-  font-size: 13.5px;
-  color: var(--ink-muted);
-  padding-right: 210px;
-}
+.ft-bottom { margin-top: clamp(42px, 4.2vw, 64px); padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 13.5px; color: var(--ink-muted); padding-right: 210px; }
 
-/* МЕНЮ-РАСКЛАДКА + КНОПКА «СВЯЗАТЬСЯ» + ЛАЙТБОКС */
+/* МЕНЮ, FAB, ЛАЙТБОКС */
 .menu-drawer {
-  position: fixed;
-  top: 108px;
-  right: var(--pad-x);
-  width: min(390px, calc(100vw - 32px));
-  background: var(--white);
-  border: var(--stroke-w) solid var(--stroke);
-  border-radius: 26px;
-  padding: 26px;
-  box-shadow: 0 24px 60px rgba(18, 18, 23, 0.14);
-  z-index: 95;
-  opacity: 0;
-  transform: translateY(-14px) scale(0.97);
-  pointer-events: none;
+  position: fixed; top: 108px; right: var(--pad-x); width: min(390px, calc(100vw - 32px));
+  background: var(--white); border: var(--stroke-w) solid var(--stroke); border-radius: 26px; padding: 26px;
+  box-shadow: 0 24px 60px rgba(18, 18, 23, 0.14); z-index: 95;
+  opacity: 0; transform: translateY(-14px) scale(0.97); pointer-events: none;
   transition: opacity 0.45s var(--ease), transform 0.55s var(--ease);
 }
 .menu-drawer.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
@@ -1301,38 +1152,17 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .menu-drawer a:hover { background: var(--pink-pale); transform: translateX(6px); }
 .menu-drawer-foot { margin-top: 14px; padding-top: 14px; border-top: 1.25px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; }
 
-.fab-wrap {
-  position: fixed;
-  right: calc(var(--pad-x) + 14px);
-  bottom: 26px;
-  z-index: 90;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-}
+.fab-wrap { position: fixed; right: calc(var(--pad-x) + 14px); bottom: 26px; z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .fab-menu { display: flex; flex-direction: column; gap: 8px; opacity: 0; transform: translateY(10px) scale(0.95); pointer-events: none; transition: opacity 0.4s var(--ease), transform 0.5s var(--ease); }
 .fab-wrap.open .fab-menu { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
 .fab-item { background: var(--white); border: var(--stroke-w) solid var(--stroke); border-radius: 999px; padding: 11px 20px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 26px rgba(18, 18, 23, 0.14); transition: transform 0.4s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease); }
 .fab-item svg { width: 17px; height: 17px; }
 .fab-item:hover { background: var(--pink); color: var(--white); border-color: var(--pink); transform: translateY(-2px); }
-
 .fab-btn {
-  position: relative;
-  height: 64px;
-  padding: 0 30px 0 16px;
-  border-radius: 999px;
-  background: var(--white);
-  color: var(--ink);
-  border: 1.6px solid var(--stroke);
-  display: inline-flex;
-  align-items: center;
-  gap: 13px;
-  font-size: 16.5px;
-  font-weight: 700;
-  overflow: hidden;
-  box-shadow: 5px 5px 0 var(--stroke);
-  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  position: relative; height: 64px; padding: 0 30px 0 16px; border-radius: 999px;
+  background: var(--white); color: var(--ink); border: 1.6px solid var(--stroke);
+  display: inline-flex; align-items: center; gap: 13px; font-size: 16.5px; font-weight: 700; overflow: hidden;
+  box-shadow: 5px 5px 0 var(--stroke); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 .fab-btn-orn { position: absolute; inset: 0; --o1: #FFC7DF; --o2: #FF0D5A; --o3: #121217; opacity: 0.85; pointer-events: none; transition: transform 0.65s var(--ease); }
 .fab-btn-orn svg { width: 100%; height: 100%; }
@@ -1342,11 +1172,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .fab-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--pink); }
 .fab-btn:hover .fab-btn-orn { transform: scale(1.06); }
 
-.lightbox {
-  position: fixed; inset: 0; z-index: 120; background: rgba(18, 18, 23, 0.88); backdrop-filter: blur(10px);
-  display: flex; align-items: center; justify-content: center; padding: 32px;
-  opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease);
-}
+.lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(18, 18, 23, 0.88); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 32px; opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease); }
 .lightbox.open { opacity: 1; pointer-events: auto; }
 .lightbox img { max-width: min(1100px, 92vw); max-height: 86vh; border-radius: 20px; border: 2px solid var(--white); }
 .lightbox-close { position: absolute; top: 24px; right: 28px; width: 46px; height: 46px; border-radius: 50%; background: var(--white); color: var(--ink); font-size: 24px; display: inline-flex; align-items: center; justify-content: center; }
@@ -1355,13 +1181,14 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   .hdr-nav-center { display: none; }
   .hdr-capsule { height: 74px; padding: 0 12px 0 20px; }
   .hdr-brand svg { height: 46px; }
-  .tetris, .iv-mosaic, .about-stage, .faq-list, .cta-banner { grid-template-columns: 1fr; }
+  .tetris, .iv-mosaic, .ab-v1-grid, .ab-v2-grid, .ab-v3-grid, .faq-list, .cta-banner { grid-template-columns: 1fr; }
   .hero-wrap { height: auto; padding-top: 100px; }
   .formula-grid { grid-template-columns: 1fr; grid-template-rows: auto; gap: 14px; }
   .proc-1, .proc-2, .proc-3, .proc-4 { grid-column: auto; grid-row: auto; }
   .f-op { grid-column: auto; grid-row: auto; height: 44px; }
   .gal-grid-2 { grid-template-columns: 1fr; }
-  .ab-facts { grid-template-columns: 1fr; text-align: center; }
+  .ab-free-facts { grid-template-columns: 1fr; }
+  .ab-v3-facts { padding-left: 0; border-left: 0; padding-top: 22px; border-top: 1px solid rgba(255,199,223,0.28); }
   .rev-grid { grid-template-columns: repeat(2, 1fr); }
   .ft-grid { grid-template-columns: repeat(2, 1fr); }
   .ft-right-col { align-items: flex-start; text-align: left; }
@@ -1386,7 +1213,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 </head>
 <body>
 
-<!-- ==================== 0. ШАПКА (УВЕЛИЧЕННЫЙ ЛОГОТИП +32% И СОРАЗМЕРНЫЕ КНОПКИ) ==================== -->
+<!-- ==================== 0. ШАПКА ==================== -->
 <header class="site-header" id="siteHeader">
   <div class="hdr-capsule">
     <a href="#" class="hdr-brand" aria-label="Счастья полные штаны"><svg xmlns="http://www.w3.org/2000/svg" viewBox="194 166 618 274" fill="currentColor">
@@ -1432,7 +1259,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   </div>
 </header>
 
-<!-- ==================== 1. ГЛАВНЫЙ ЭКРАН (УТВЕРЖДЁННЫЙ МИКС) ==================== -->
+<!-- ==================== 1. ГЛАВНЫЙ ЭКРАН ==================== -->
 <section class="hero-wrap">
   <div class="tetris">
     <div class="t-card t-portrait">
@@ -1629,7 +1456,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   </div>
 </section>
 
-<!-- ==================== 2. «ФОРМАТЫ» (6 РЕАЛЬНЫХ УСЛУГ ИЗ ВК + КРУПНЯК + МОЗАИКА IVENTIONS) ==================== -->
+<!-- ==================== 2. «ФОРМАТЫ» (ВСЕ ЗАКРЫТЫ ПРИ СТАРТЕ, ЦЕНТРИРОВАННЫЙ КРУПНЯК, КНОПКА ПОД ФОТО) ==================== -->
 <section class="sec sec-formats" id="formats">
   <div class="sec-head reveal">
     <h2 class="sec-h2">Форматы</h2>
@@ -1639,7 +1466,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   <div class="wfmt-stack reveal" id="wfmtStack">
 
     <!-- 01 СВАДЬБЫ -->
-    <article class="wfmt-item open" data-wfmt="weddings">
+    <article class="wfmt-item" data-wfmt="weddings">
       <button class="wfmt-trigger" type="button">
         <span class="wfmt-num">01</span>
         <span class="wfmt-title">Свадьбы</span>
@@ -1649,18 +1476,15 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
         <div class="wfmt-body">
           <div class="wfmt-panel">
             <div class="wfmt-hero-copy">
-              <h3 class="wfmt-big-h3">Юмор, драйв и нежность в балансе - <span>свадьба только про вас</span></h3>
+              <h3 class="wfmt-big-h3">Свадьба, которая полностью <span>про вас и ваших близких</span></h3>
               <p class="wfmt-big-p">Пишем сценарий с нуля под вашу пару, знакомимся с гостями в закрытом чате, готовим личные сюрпризы и медиа-фишки без заезженных конкурсов. Три формата ведения - «Маечка», «Большой Чёрный» и «Из ЦУМа» - или полная организация, где вы просто наслаждаетесь днём.</p>
-              <div class="wfmt-cta-row">
-                <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Обсудить свадьбу</a>
-              </div>
             </div>
             <div class="iv-mosaic">
-              <div class="iv-tile"><img src="img/vk_uslugi/02_svadba_org.jpg" alt="Свадьба организация" style="object-position:center 32%;"></div>
+              <div class="iv-tile"><img src="img/vk_uslugi/02_svadba_org.jpg" alt="Свадьба организация" style="object-position:center 50%;"></div>
               <div class="iv-right">
-                <div class="iv-tile"><img src="img/vk_uslugi/01_svadba_vedenie.jpg" alt="Свадьба ведение" style="object-position:center 36%;"></div>
+                <div class="iv-tile"><img src="img/vk_uslugi/01_svadba_vedenie.jpg" alt="Свадьба ведение" style="object-position:center 50%;"></div>
                 <div class="iv-right-bot">
-                  <div class="iv-tile"><img src="img/vk_uslugi/03_express.jpg" alt="Экспресс-поздравление" style="object-position:center 30%;"></div>
+                  <div class="iv-tile"><img src="img/vk_uslugi/03_express.jpg" alt="Экспресс-поздравление" style="object-position:center 50%;"></div>
                   <div class="iv-tile iv-note is-pink">
                     <span class="iv-note-kicker">Под ваш масштаб</span>
                     <div>
@@ -1670,6 +1494,9 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="wfmt-cta-row">
+              <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Обсудить свадьбу</a>
             </div>
           </div>
         </div>
@@ -1689,19 +1516,19 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
             <div class="wfmt-hero-copy">
               <h3 class="wfmt-big-h3">Надоели скучные посиделки? <span>Сделаем живой вечер</span></h3>
               <p class="wfmt-big-p">Анкетируем именинника, собираем общий чат с близкими и пишем программу, в которой внимание достаётся каждому гостю. Проводим юбилеи, тематические вечеринки, квизы и полную организацию дня рождения с мудбордом и подбором площадки.</p>
-              <div class="wfmt-cta-row">
-                <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Обсудить день рождения</a>
-              </div>
             </div>
             <div class="iv-mosaic">
-              <div class="iv-tile"><img src="img/vk_uslugi/05_dr_org.jpg" alt="Организация взрослого дня рождения" style="object-position:center 34%;"></div>
+              <div class="iv-tile"><img src="img/vk_uslugi/05_dr_org.jpg" alt="Организация взрослого дня рождения" style="object-position:center 50%;"></div>
               <div class="iv-right">
-                <div class="iv-tile"><img src="img/vk_uslugi/04_dr_vedenie.jpg" alt="Проведение взрослого дня рождения" style="object-position:center 36%;"></div>
+                <div class="iv-tile"><img src="img/vk_uslugi/04_dr_vedenie.jpg" alt="Проведение взрослого дня рождения" style="object-position:center 50%;"></div>
                 <div class="iv-right-bot">
-                  <div class="iv-tile"><img src="img/vk_uslugi/16_vecher_quiz.jpg" alt="Вечер, игры и квизы" style="object-position:center 36%;"></div>
-                  <div class="iv-tile"><img src="img/vk_uslugi/03_express.jpg" alt="Экспресс-поздравление" style="object-position:center 30%;"></div>
+                  <div class="iv-tile"><img src="img/vk_uslugi/16_vecher_quiz.jpg" alt="Вечер, игры и квизы" style="object-position:center 50%;"></div>
+                  <div class="iv-tile"><img src="img/vk_uslugi/03_express.jpg" alt="Экспресс-поздравление" style="object-position:center 50%;"></div>
                 </div>
               </div>
+            </div>
+            <div class="wfmt-cta-row">
+              <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Обсудить день рождения</a>
             </div>
           </div>
         </div>
@@ -1721,16 +1548,13 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
             <div class="wfmt-hero-copy">
               <h3 class="wfmt-big-h3">Вы выбираете идею - <span>мы создаём праздник и творчество</span></h3>
               <p class="wfmt-big-p">Малышники, квесты с героями, подростковые тематические вечеринки, медиа-игры и творческие мастер-классы: свечеварение, рисование, лепка, флористика. Проводим там, где удобно вам - красивые изделия дети уносят домой на память.</p>
-              <div class="wfmt-cta-row">
-                <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Выбрать детскую программу</a>
-              </div>
             </div>
             <div class="iv-mosaic">
-              <div class="iv-tile"><img src="img/vk_uslugi/07_kids_dr.jpg" alt="Детский день рождения" style="object-position:center 30%;"></div>
+              <div class="iv-tile"><img src="img/vk_uslugi/07_kids_dr.jpg" alt="Детский день рождения" style="object-position:center 50%;"></div>
               <div class="iv-right">
-                <div class="iv-tile"><img src="img/vk_uslugi/06_masterclass.jpg" alt="Творческие мастер-классы" style="object-position:center 38%;"></div>
+                <div class="iv-tile"><img src="img/vk_uslugi/06_masterclass.jpg" alt="Творческие мастер-классы" style="object-position:center 50%;"></div>
                 <div class="iv-right-bot">
-                  <div class="iv-tile"><img src="img/vk_uslugi/03_express.jpg" alt="Экспресс-поздравление" style="object-position:center 30%;"></div>
+                  <div class="iv-tile"><img src="img/vk_uslugi/03_express.jpg" alt="Экспресс-поздравление" style="object-position:center 50%;"></div>
                   <div class="iv-tile iv-note">
                     <span class="iv-note-kicker">Для любого возраста</span>
                     <div>
@@ -1740,6 +1564,9 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
                   </div>
                 </div>
               </div>
+            </div>
+            <div class="wfmt-cta-row">
+              <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Выбрать детскую программу</a>
             </div>
           </div>
         </div>
@@ -1759,19 +1586,19 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
             <div class="wfmt-hero-copy">
               <h3 class="wfmt-big-h3">Вау-эмоции, после которых гости спорят: <span>как это возможно?</span></h3>
               <p class="wfmt-big-p">Шоу мыльных пузырей с огнём и погружением в пузырь, магия и фокусы, взрывная серебро-дискотека с воздушной пушкой, летняя пенная вечеринка, блеск-тату и челленджи от лайта до треша - для детей и взрослых.</p>
-              <div class="wfmt-cta-row">
-                <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Подобрать шоу</a>
-              </div>
             </div>
             <div class="iv-mosaic">
-              <div class="iv-tile"><img src="img/vk_uslugi/08_bubbles.jpg" alt="Шоу мыльных пузырей" style="object-position:center 42%;"></div>
+              <div class="iv-tile"><img src="img/vk_uslugi/08_bubbles.jpg" alt="Шоу мыльных пузырей" style="object-position:center 50%;"></div>
               <div class="iv-right">
-                <div class="iv-tile"><img src="img/vk_uslugi/13_foam.jpg" alt="Пенная вечеринка" style="object-position:center 42%;"></div>
+                <div class="iv-tile"><img src="img/vk_uslugi/13_foam.jpg" alt="Пенная вечеринка" style="object-position:center 50%;"></div>
                 <div class="iv-right-bot">
-                  <div class="iv-tile"><img src="img/vk_uslugi/11_magic.jpg" alt="Фокусы и иллюзии" style="object-position:center 34%;"></div>
-                  <div class="iv-tile"><img src="img/vk_uslugi/12_silver.jpg" alt="Серебро-вечеринка" style="object-position:center 38%;"></div>
+                  <div class="iv-tile"><img src="img/vk_uslugi/11_magic.jpg" alt="Фокусы и иллюзии" style="object-position:center 50%;"></div>
+                  <div class="iv-tile"><img src="img/vk_uslugi/12_silver.jpg" alt="Серебро-вечеринка" style="object-position:center 50%;"></div>
                 </div>
               </div>
+            </div>
+            <div class="wfmt-cta-row">
+              <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Подобрать шоу</a>
             </div>
           </div>
         </div>
@@ -1790,19 +1617,16 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
           <div class="wfmt-panel">
             <div class="wfmt-hero-copy">
               <h3 class="wfmt-big-h3">На одной волне с подростками - <span>и спокойные родители</span></h3>
-              <p class="wfmt-big-p">Знаем тренды и сленг, без нелепых шуток и неловкостей. Знакомимся с классом и учителем, держим связь 24/7 с родительским комитетом, готовим медиа-фишки, сюрпризы от родителей и учителей - ведение или выпускной под ключ.</p>
-              <div class="wfmt-cta-row">
-                <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Обсудить выпускной</a>
-              </div>
+              <p class="wfmt-big-p">Знаем тренды и сленг, без нелепых шуток и неловкостей. Знакомимся с классом и учителем, держим связь 24/7 с родителями, готовим медиа-фишки, сюрпризы от родителей и учителей - ведение или выпускной под ключ.</p>
             </div>
             <div class="iv-mosaic">
-              <div class="iv-tile"><img src="img/vk_uslugi/14_vypusk_org.jpg" alt="Выпускной организация" style="object-position:center 36%;"></div>
+              <div class="iv-tile"><img src="img/vk_uslugi/14_vypusk_org.jpg" alt="Выпускной организация" style="object-position:center 50%;"></div>
               <div class="iv-right">
-                <div class="iv-tile"><img src="img/vk_uslugi/15_vypusk_school.jpg" alt="Школьный выпускной ведение" style="object-position:center 36%;"></div>
+                <div class="iv-tile"><img src="img/vk_uslugi/15_vypusk_school.jpg" alt="Школьный выпускной ведение" style="object-position:center 50%;"></div>
                 <div class="iv-right-bot">
-                  <div class="iv-tile"><img src="img/vk_uslugi/10_challenges.jpg" alt="Челленджи на выпускном" style="object-position:center 36%;"></div>
+                  <div class="iv-tile"><img src="img/vk_uslugi/10_challenges.jpg" alt="Челленджи на выпускном" style="object-position:center 50%;"></div>
                   <div class="iv-tile iv-note is-white">
-                    <span class="iv-note-kicker">Без стресса для комитета</span>
+                    <span class="iv-note-kicker">Спокойствие для родителей</span>
                     <div>
                       <div class="iv-note-title">На связи 24/7 до самого финала</div>
                       <p class="iv-note-p">Концепция, площадка, реквизит, диджей, свет и живой сценарий под ваш класс.</p>
@@ -1811,12 +1635,15 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
                 </div>
               </div>
             </div>
+            <div class="wfmt-cta-row">
+              <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Обсудить выпускной</a>
+            </div>
           </div>
         </div>
       </div>
     </article>
 
-    <!-- 06 НОВОГОДНИЕ ПОЗДРАВЛЕНИЯ (ДЕД МОРОЗ НОЯБРЬСК) -->
+    <!-- 06 НОВОГОДНИЕ ПОЗДРАВЛЕНИЯ (ТОЧНАЯ РАССТАНОВКА ФОТО ПО СХЕМЕ РОБЕРТА!) -->
     <article class="wfmt-item" data-wfmt="newyear">
       <button class="wfmt-trigger" type="button">
         <span class="wfmt-num">06</span>
@@ -1829,19 +1656,22 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
             <div class="wfmt-hero-copy">
               <h3 class="wfmt-big-h3">Настоящая зимняя сказка - <span>Дед Мороз и Снегурочка</span></h3>
               <p class="wfmt-big-p">Роскошные костюмы, фокусы, игры и тёплая программа, в которую верят и дети, и взрослые. Приезжаем домой, в садик, на утренник или на новогоднюю фотосессию - для многих семей Ноябрьска это уже добрая традиция.</p>
-              <div class="wfmt-cta-row">
-                <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Пригласить Деда Мороза</a>
-              </div>
             </div>
             <div class="iv-mosaic">
-              <div class="iv-tile"><img src="img/selected/dm_studio_play.jpg" alt="Дед Мороз и Снегурочка, игра" style="object-position:center 22%;"></div>
+              <!-- Левая большая (бывшая правая верхняя!) -->
+              <div class="iv-tile"><img src="img/selected/dm_studio_tree.jpg" alt="Дед Мороз и Снегурочка у ёлки" style="object-position:62% 24%;"></div>
               <div class="iv-right">
-                <div class="iv-tile"><img src="img/selected/dm_studio_tree.jpg" alt="Дед Мороз и Снегурочка у ёлки" style="object-position:center 24%;"></div>
+                <!-- Правая верхняя растянутая (Скрин 3 - Снегурочка и Дед Мороз на улице!) -->
+                <div class="iv-tile"><img src="img/selected/dm_outdoor_smile.jpg" alt="Зимнее поздравление" style="object-position:center 32%;"></div>
                 <div class="iv-right-bot">
-                  <div class="iv-tile"><img src="img/selected/dm_outdoor_smile.jpg" alt="Зимнее поздравление" style="object-position:center 24%;"></div>
-                  <div class="iv-tile"><img src="img/selected/fireplace_samoyed_hd.jpg" alt="Дед Мороз у камина" style="object-position:center 20%;"></div>
+                  <div class="iv-tile"><img src="img/selected/fireplace_samoyed_hd.jpg" alt="Дед Мороз у камина" style="object-position:center 22%;"></div>
+                  <!-- Правый низ (бывшая левая!) -->
+                  <div class="iv-tile"><img src="img/selected/dm_studio_play.jpg" alt="Дед Мороз и Снегурочка, игра" style="object-position:center 26%;"></div>
                 </div>
               </div>
+            </div>
+            <div class="wfmt-cta-row">
+              <a class="wfmt-cta" href="https://t.me/nestim99" target="_blank" rel="noopener">Пригласить Деда Мороза</a>
             </div>
           </div>
         </div>
@@ -1851,7 +1681,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   </div>
 </section>
 
-<!-- ==================== 3. «ПОДХОД» - ВИЗУАЛЬНАЯ ФОРМУЛА С + + + И БОЛЬШИМ = ==================== -->
+<!-- ==================== 3. «ПОДХОД» ==================== -->
 <section class="sec sec-process" id="process">
   <div class="sec-bg-art"><svg viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
   <circle cx="1320" cy="120" r="340" fill="none" stroke="#FFC7DF" stroke-width="1.6"/>
@@ -1914,14 +1744,23 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
       </div>
     </div>
 
-    <div class="f-result-card">
+    
+    <div class="f-result-card res-pearl">
+      <svg class="f-res-art" viewBox="0 0 920 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="80" cy="170" r="140" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.22"/>
+  <circle cx="80" cy="170" r="95" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="8 8" opacity="0.26"/>
+  <circle cx="840" cy="10" r="145" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.22"/>
+  <circle cx="840" cy="10" r="95" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="8 8" opacity="0.26"/>
+  <path d="M132,36 L135,45 L144,48 L135,51 L132,60 L129,51 L120,48 L129,45 Z" fill="currentColor" opacity="0.55"/>
+  <path d="M788,120 L791,129 L800,132 L791,135 L788,144 L785,135 L776,132 L785,129 Z" fill="currentColor" opacity="0.55"/>
+</svg>
       <h3 class="f-result-h3">Ваш <span>лучший праздник</span></h3>
       <p class="f-result-p">История про вас и ваших близких, на которой по-настоящему хорошо быть собой</p>
     </div>
   </div>
 </section>
 
-<!-- ==================== 4. «ФОТОГРАФИИ» - ЕДИНЫЙ ФОРМАТ 4:3, 2 В РЯД + СМОТРЕТЬ ВСЕ ==================== -->
+<!-- ==================== 4. «ФОТОГРАФИИ» (БЕЗ НАДПИСЕЙ, КЛИП ВК, ТОЛЬКО «СМОТРЕТЬ ВСЕ ФОТОГРАФИИ») ==================== -->
 <section class="sec sec-gallery" id="gallery">
   <div class="sec-head reveal">
     <h2 class="sec-h2">Фотографии</h2>
@@ -1930,82 +1769,60 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 
   <div class="gal-grid-2 reveal" id="galGrid">
     <div class="gal-card">
-      <img src="img/selected/dm_studio_tree.jpg" alt="Новогодняя сказка у ёлки" style="object-position:center 25%;" loading="lazy">
+      <img src="img/gallery_clean/01_wedding_clean.jpg" alt="Свадебный вечер и живые танцы" style="object-position:center 35%;" loading="lazy">
     </div>
     <div class="gal-card">
-      <img src="img/vk_uslugi/02_svadba_org.jpg" alt="Свадьба - организация и ведение" style="object-position:center 32%;" loading="lazy">
+      <img src="img/gallery_clean/02_birthday_clean.jpg" alt="Взрослый день рождения с друзьями" style="object-position:center 30%;" loading="lazy">
     </div>
     <div class="gal-card">
-      <img src="img/vk_uslugi/08_bubbles.jpg" alt="Шоу мыльных пузырей" style="object-position:center 45%;" loading="lazy">
+      <img src="img/gallery_clean/03_bubbles_clean.jpg" alt="Шоу мыльных пузырей" style="object-position:center 50%;" loading="lazy">
     </div>
     <div class="gal-card">
-      <img src="img/vk_uslugi/13_foam.jpg" alt="Пенная вечеринка" style="object-position:center 42%;" loading="lazy">
+      <img src="img/gallery_clean/04_foam_clean.jpg" alt="Пенная вечеринка" style="object-position:center 40%;" loading="lazy">
     </div>
     <div class="gal-card">
-      <img src="img/selected/fireplace_samoyed_hd.jpg" alt="Дед Мороз и Снегурочка у камина" style="object-position:center 22%;" loading="lazy">
+      <img src="img/selected/dm_studio_tree.jpg" alt="Дед Мороз и Снегурочка у ёлки" style="object-position:center 24%;" loading="lazy">
     </div>
-    <div class="gal-card">
-      <img src="img/vk_uslugi/05_dr_org.jpg" alt="Взрослый день рождения" style="object-position:center 36%;" loading="lazy">
+    <a class="gal-card gal-video" href="https://vk.ru/clip-236248985_456239019" target="_blank" rel="noopener" aria-label="Видео из ВК: Сколько стоит один праздник">
+      <img class="gal-video-bg" src="img/vk_uslugi/clip_skolko_stoit.jpg" alt="" aria-hidden="true" loading="lazy">
+      <div class="gal-video-scrim"></div>
+      <div class="gal-video-stage">
+        <div class="gal-video-phone"><img src="img/vk_uslugi/clip_skolko_stoit.jpg" alt="Видео из ВК: Сколько стоит один праздник" loading="lazy"></div>
+        <div class="gal-video-meta">
+          <span class="gal-play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></span>
+          <strong class="gal-video-title">Сколько стоит один праздник</strong>
+          <span class="gal-video-label">Смотреть клип ВК</span>
+        </div>
+      </div>
+    </a>
+    <div class="gal-card gal-extra">
+      <img src="img/gallery_clean/05_magic_clean.jpg" alt="Шоу фокусов и иллюзий" style="object-position:center 25%;" loading="lazy">
     </div>
     <div class="gal-card gal-extra">
-      <img src="img/vk_uslugi/01_svadba_vedenie.jpg" alt="Свадебный вечер" style="object-position:center 36%;" loading="lazy">
+      <img src="img/gallery_clean/06_masterclass_clean.jpg" alt="Творческий мастер-класс для детей" style="object-position:center 35%;" loading="lazy">
     </div>
     <div class="gal-card gal-extra">
-      <img src="img/vk_uslugi/14_vypusk_org.jpg" alt="Выпускной - организация" style="object-position:center 36%;" loading="lazy">
+      <img src="img/selected/fireplace_samoyed_hd.jpg" alt="Дед Мороз и Снегурочка у камина" style="object-position:center 20%;" loading="lazy">
     </div>
     <div class="gal-card gal-extra">
-      <img src="img/vk_uslugi/15_vypusk_school.jpg" alt="Школьный выпускной" style="object-position:center 36%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/vk_uslugi/11_magic.jpg" alt="Шоу фокусов" style="object-position:center 34%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/vk_uslugi/12_silver.jpg" alt="Серебряная дискотека" style="object-position:center 38%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/vk_uslugi/07_kids_dr.jpg" alt="Детский день рождения" style="object-position:center 32%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/vk_uslugi/06_masterclass.jpg" alt="Творческий мастер-класс" style="object-position:center 40%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/vk_uslugi/09_glitter_tatoo.jpg" alt="Блеск-тату на празднике" style="object-position:center 32%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/vk_uslugi/10_challenges.jpg" alt="Челленджи на вечеринке" style="object-position:center 35%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/vk_uslugi/03_express.jpg" alt="Экспресс-поздравление" style="object-position:center 32%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/selected/dm_studio_play.jpg" alt="Студийное поздравление" style="object-position:center 24%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/selected/dm_outdoor_smile.jpg" alt="Зимние поздравления в Ноябрьске" style="object-position:center 24%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/selected/forest_samoyed_clean.jpg" alt="Сказка в зимнем лесу" style="object-position:center 26%;" loading="lazy">
-    </div>
-    <div class="gal-card gal-extra">
-      <img src="img/selected/snegurochka_portrait_hd.jpg" alt="Снегурочка" style="object-position:center 20%;" loading="lazy">
+      <img src="img/selected/snegurochka_portrait_hd.jpg" alt="Снегурочка на празднике" style="object-position:center 20%;" loading="lazy">
     </div>
   </div>
 
   <div class="gal-actions reveal">
-    <button class="gal-more-btn" id="galMoreBtn" type="button" data-total="20">Смотреть все фотографии (20)</button>
-    <a class="gal-vk-btn" href="https://vk.ru/schastlivieshtani" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.547 7h-3.29a.743.743 0 0 0-.655.392s-1.312 2.416-1.734 3.23C14.734 12.813 14 12.126 14 11.11V7.603A1.104 1.104 0 0 0 12.896 6.5h-2.474a1.982 1.982 0 0 0-1.75.813s1.255-.204 1.255 1.49c0 .42.022 1.626.04 2.64a.73.73 0 0 1-1.272.503 21.54 21.54 0 0 1-2.498-4.543.693.693 0 0 0-.63-.403h-2.99a.508.508 0 0 0-.48.685C3.005 10.175 6.918 18 11.38 18h1.878a.742.742 0 0 0 .742-.742v-1.135a.73.73 0 0 1 1.23-.53l2.247 2.112a1.09 1.09 0 0 0 .746.295h2.953c1.424 0 1.424-.988.647-1.753-.546-.538-2.518-2.617-2.518-2.617a1.02 1.02 0 0 1-.078-1.323c.637-.84 1.68-2.212 2.122-2.8.603-.804 1.697-2.507.197-2.507z"/></svg><span>Группа ВКонтакте</span></a>
+    <button class="gal-more-btn" id="galMoreBtn" type="button">Смотреть все фотографии</button>
   </div>
 </section>
 
-<!-- ==================== 5. «О ВЕДУЩЕЙ» (2 КРУГА СЛЕВА И СПРАВА, КРУПНЫЙ ТЕКСТ, 3 ФАКТА) ==================== -->
+<!-- ==================== 5. «О ВЕДУЩЕЙ» (БЕЗ КАРТОЧКИ, БЕЗ КРУЖКОВ, СДВИНУТАЯ ЗВЁЗДОЧКА) ==================== -->
 <section class="sec sec-about" id="about">
   <div class="sec-bg-art"><svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="abSpot1" cx="16%" cy="50%" r="38%">
-      <stop offset="0%" stop-color="#FF0D5A" stop-opacity="0.22"/>
+    <radialGradient id="abSpot1" cx="22%" cy="56%" r="40%">
+      <stop offset="0%" stop-color="#FF0D5A" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#FF0D5A" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="abSpot2" cx="84%" cy="50%" r="38%">
+    <radialGradient id="abSpot2" cx="82%" cy="46%" r="38%">
       <stop offset="0%" stop-color="#FFC7DF" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#FFC7DF" stop-opacity="0"/>
     </radialGradient>
@@ -2013,22 +1830,22 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   <rect width="1440" height="760" fill="url(#abSpot1)"/>
   <rect width="1440" height="760" fill="url(#abSpot2)"/>
   <g fill="none">
-    <ellipse cx="720" cy="380" rx="680" ry="260" stroke="rgba(255,199,223,0.16)" stroke-width="1.3" transform="rotate(-11 720 380)"/>
-    <ellipse cx="720" cy="380" rx="620" ry="215" stroke="rgba(255,13,90,0.34)" stroke-width="1.4" stroke-dasharray="12 10" transform="rotate(9 720 380)"/>
-    <ellipse cx="720" cy="380" rx="760" ry="330" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" transform="rotate(-4 720 380)"/>
-    <circle cx="195" cy="140" r="110" stroke="rgba(255,13,90,0.28)" stroke-width="1.4"/>
-    <circle cx="1260" cy="620" r="135" stroke="rgba(255,199,223,0.22)" stroke-width="1.4"/>
+    <ellipse cx="720" cy="400" rx="680" ry="260" stroke="rgba(255,199,223,0.16)" stroke-width="1.3" transform="rotate(-10 720 400)"/>
+    <ellipse cx="720" cy="400" rx="620" ry="215" stroke="rgba(255,13,90,0.34)" stroke-width="1.4" stroke-dasharray="12 10" transform="rotate(8 720 400)"/>
+    <ellipse cx="720" cy="400" rx="760" ry="330" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" transform="rotate(-4 720 400)"/>
+    <circle cx="1265" cy="145" r="115" stroke="rgba(255,13,90,0.28)" stroke-width="1.4"/>
+    <circle cx="155" cy="635" r="130" stroke="rgba(255,199,223,0.2)" stroke-width="1.4"/>
   </g>
-  <!-- 4-лучевые звёздочки-искры по периметру -->
-  <g fill="#FF0D5A" opacity="0.72">
-    <path d="M120,108 L124,122 L138,126 L124,130 L120,144 L116,130 L102,126 L116,122 Z"/>
-    <path d="M1325,130 L1328,141 L1339,144 L1328,147 L1325,158 L1322,147 L1311,144 L1322,141 Z"/>
+  <!-- Звёздочки только в свободных чистых зонах (вдали от заголовка «О ведущей»!) -->
+  <g fill="#FF0D5A" opacity="0.78">
+    <path d="M1335,126 L1339,140 L1353,144 L1339,148 L1335,162 L1331,148 L1317,144 L1331,140 Z"/>
+    <path d="M92,580 L96,593 L109,597 L96,601 L92,614 L88,601 L75,597 L88,593 Z"/>
   </g>
-  <g fill="#FFC7DF" opacity="0.65">
-    <path d="M250,645 L253,654 L262,657 L253,660 L250,669 L247,660 L238,657 L247,654 Z"/>
-    <path d="M1195,112 L1197,119 L1204,121 L1197,123 L1195,130 L1193,123 L1186,121 L1193,119 Z"/>
-    <circle cx="1360" cy="590" r="4"/>
-    <circle cx="88" cy="540" r="3.5"/>
+  <g fill="#FFC7DF" opacity="0.68">
+    <path d="M1210,640 L1213,650 L1223,653 L1213,656 L1210,666 L1207,656 L1197,653 L1207,650 Z"/>
+    <path d="M745,86 L748,95 L757,98 L748,101 L745,110 L742,101 L733,98 L742,95 Z"/>
+    <circle cx="1365" cy="560" r="4"/>
+    <circle cx="465" cy="670" r="3.5"/>
   </g>
 </svg></div>
   
@@ -2037,30 +1854,19 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
     <p class="sec-lead">Анастасия Мельникова - ведущая и организатор, с которой спокойно и легко</p>
   </div>
 
-  <div class="about-stage reveal">
-    <div class="ab-circle-wrap">
-      <div class="ab-circle-ring">
-        <div class="ab-circle-photo">
-          <img src="img/portrait_bw_hd.jpg" alt="Анастасия Мельникова, портрет">
-        </div>
-      </div>
+  <div class="ab-v1-grid reveal">
+    <div class="ab-v1-cutout-col">
+      <div class="ab-v1-glow"></div>
+      <img class="ab-v1-cutout-img" src="img/cutouts/anastasia_bw_cutout_4x.png" alt="Анастасия Мельникова">
     </div>
 
-    <div class="ab-story">
-      <h3 class="ab-quote">Со мной <span>хорошо быть собой</span></h3>
-      <p class="ab-p">Меня зовут Анастасия Мельникова. По образованию я психолог и педагог - тонко чувствую зал, знаю, за какие струны души задеть и как рассмешить самую серьёзную компанию. Всю суету и подготовку забираю на себя, чтобы вы просто проживали свой день.</p>
-      <div class="ab-facts">
+    <div class="ab-free-copy">
+      <h3 class="ab-free-h3">Со мной <span>хорошо быть собой</span></h3>
+      <p class="ab-free-p">Меня зовут Анастасия Мельникова. По образованию я психолог и педагог - тонко чувствую зал, знаю, за какие струны души задеть и как рассмешить самую серьёзную компанию. Всю суету и подготовку забираю на себя, чтобы вы просто проживали свой день.</p>
+      <div class="ab-free-facts">
         <div class="ab-fact"><strong>С 2016 года</strong><span>в ивенте, училась в лучших школах ведущих</span></div>
         <div class="ab-fact"><strong>400+ событий</strong><span>для взрослых и детей разного масштаба</span></div>
         <div class="ab-fact"><strong>Своя система</strong><span>сценарий, чат с гостями, свой звук и свет</span></div>
-      </div>
-    </div>
-
-    <div class="ab-circle-wrap">
-      <div class="ab-circle-ring ring-alt">
-        <div class="ab-circle-photo">
-          <img src="img/selected/portrait_bw_2_hd.jpg" alt="Анастасия Мельникова, улыбка">
-        </div>
       </div>
     </div>
   </div>
@@ -2109,7 +1915,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   </div>
 </section>
 
-<!-- ==================== 7. «ВОПРОСЫ» (БЕЗ ПЛЮСА-КРЕСТИКА - АВТОРСКИЙ ТОЧКА-ШТРИХ МОРФИНГ) ==================== -->
+<!-- ==================== 7. «ВОПРОСЫ» (ВСЕ ЗАКРЫТЫ ПРИ СТАРТЕ) ==================== -->
 <section class="sec sec-faq" id="faq">
   <div class="sec-head reveal">
     <h2 class="sec-h2">Вопросы</h2>
@@ -2117,7 +1923,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   </div>
 
   <div class="faq-list reveal" id="faqList">
-    <div class="faq-item open">
+    <div class="faq-item">
       <button class="faq-q" type="button">
         <span>За сколько лучше бронировать дату?</span>
         <span class="faq-orb" aria-hidden="true"><i></i><i></i></span>
@@ -2125,7 +1931,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
       <div class="faq-a-wrap"><div class="faq-a"><p>Свадьбы и выпускные лучше фиксировать заранее, как только появилась дата. Дни рождения, шоу и поздравления часто успеваем собрать и за пару недель - напишите в Telegram, сразу проверю календарь.</p></div></div>
     </div>
 
-    <div class="faq-item open">
+    <div class="faq-item">
       <button class="faq-q" type="button">
         <span>Нужно ли отдельно искать диджея и аппаратуру?</span>
         <span class="faq-orb" aria-hidden="true"><i></i><i></i></span>
@@ -2167,7 +1973,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   </div>
 </section>
 
-<!-- ==================== 8. БАННЕР «ОБСУДИМ ВАШ ПРАЗДНИК» (МЕДАЛЬОН С КРУПНЫМ ЧЁРНЫМ ЛОГОТИПОМ) ==================== -->
+<!-- ==================== 8. БАННЕР «ОБСУДИМ ВАШ ПРАЗДНИК» ==================== -->
 <section class="sec-cta" id="contacts">
   <div class="cta-banner reveal">
     <div class="cta-banner-art"><svg viewBox="0 0 1360 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -2192,22 +1998,14 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
     <circle r="228" fill="#FFE2EE"/>
     <circle r="192" fill="#FFC7DF" stroke="#2B2A33" stroke-width="1.4"/>
     <g stroke="#2B2A33" stroke-width="1.2" opacity="0.28">
-      <line x1="0" y1="-192" x2="0" y2="-148"/>
-      <line x1="0" y1="148" x2="0" y2="192"/>
-      <line x1="-192" y1="0" x2="-148" y2="0"/>
-      <line x1="148" y1="0" x2="192" y2="0"/>
-      <line x1="-136" y1="-136" x2="-105" y2="-105"/>
-      <line x1="105" y1="105" x2="136" y2="136"/>
-      <line x1="136" y1="-136" x2="105" y2="-105"/>
-      <line x1="-105" y1="105" x2="-136" y2="136"/>
-      <line x1="-73" y1="-177" x2="-57" y2="-137"/>
-      <line x1="57" y1="137" x2="73" y2="177"/>
-      <line x1="177" y1="-73" x2="137" y2="-57"/>
-      <line x1="-137" y1="57" x2="-177" y2="73"/>
-      <line x1="73" y1="-177" x2="57" y2="-137"/>
-      <line x1="-57" y1="137" x2="-73" y2="177"/>
-      <line x1="-177" y1="-73" x2="-137" y2="-57"/>
-      <line x1="137" y1="57" x2="177" y2="73"/>
+      <line x1="0" y1="-192" x2="0" y2="-148"/><line x1="0" y1="148" x2="0" y2="192"/>
+      <line x1="-192" y1="0" x2="-148" y2="0"/><line x1="148" y1="0" x2="192" y2="0"/>
+      <line x1="-136" y1="-136" x2="-105" y2="-105"/><line x1="105" y1="105" x2="136" y2="136"/>
+      <line x1="136" y1="-136" x2="105" y2="-105"/><line x1="-105" y1="105" x2="-136" y2="136"/>
+      <line x1="-73" y1="-177" x2="-57" y2="-137"/><line x1="57" y1="137" x2="73" y2="177"/>
+      <line x1="177" y1="-73" x2="137" y2="-57"/><line x1="-137" y1="57" x2="-177" y2="73"/>
+      <line x1="73" y1="-177" x2="57" y2="-137"/><line x1="-57" y1="137" x2="-73" y2="177"/>
+      <line x1="-177" y1="-73" x2="-137" y2="-57"/><line x1="137" y1="57" x2="177" y2="73"/>
     </g>
     <circle r="148" fill="#FF0D5A" stroke="#2B2A33" stroke-width="1.4"/>
     <circle r="118" fill="#FFFFFF" stroke="#2B2A33" stroke-width="1.4"/>
@@ -2239,7 +2037,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   </div>
 </section>
 
-<!-- ==================== 9. ПОДВАЛ SERIOUS BUSINESS ==================== -->
+<!-- ==================== 9. ПОДВАЛ ==================== -->
 <footer class="site-footer">
   <div class="ft-grid">
     <div class="ft-brand-col">
@@ -2408,7 +2206,7 @@ const fWrap = document.getElementById('fabWrap');
 fBtn.addEventListener('click', (e) => { e.stopPropagation(); fWrap.classList.toggle('open'); });
 document.addEventListener('click', (e) => { if (!fWrap.contains(e.target)) fWrap.classList.remove('open'); });
 
-// Форматы - раскрытие под выбранной строкой
+// Форматы - все закрыты при старте, раскрываются строго по клику
 document.querySelectorAll('.wfmt-trigger').forEach(btn => {
   btn.addEventListener('click', () => {
     const item = btn.closest('.wfmt-item');
@@ -2422,24 +2220,23 @@ document.querySelectorAll('.wfmt-trigger').forEach(btn => {
 const galGrid = document.getElementById('galGrid');
 const galMoreBtn = document.getElementById('galMoreBtn');
 if (galMoreBtn) {
-  const total = galMoreBtn.getAttribute('data-total');
   galMoreBtn.addEventListener('click', () => {
     const expanded = galGrid.classList.toggle('show-all');
-    galMoreBtn.textContent = expanded ? 'Свернуть фотографии' : `Смотреть все фотографии (${total})`;
+    galMoreBtn.textContent = expanded ? 'Свернуть фотографии' : 'Смотреть все фотографии';
   });
 }
 
-// FAQ аккордеон
+// FAQ аккордеон - все закрыты при старте
 document.querySelectorAll('.faq-q').forEach(q => {
   q.addEventListener('click', () => {
     q.closest('.faq-item').classList.toggle('open');
   });
 });
 
-// Лайтбокс на все фото галереи и форматов
+// Лайтбокс на фото (кроме видео-ссылки!)
 const lb = document.getElementById('lightbox');
 const lbImg = document.getElementById('lbImg');
-document.querySelectorAll('.gal-card img, .iv-tile img').forEach(im => {
+document.querySelectorAll('.gal-card:not(.gal-video) img, .iv-tile img').forEach(im => {
   im.addEventListener('click', () => {
     lbImg.src = im.src;
     lbImg.alt = im.alt;
