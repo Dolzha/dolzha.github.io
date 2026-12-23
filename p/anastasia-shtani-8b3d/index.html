@@ -607,7 +607,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .f-equals-bar.top { background: var(--pink); }
 .f-equals-bar.bot { background: var(--ink); }
 
-/* Итоговая карточка формулы (НЕ повторяет дизайн 4 карточек выше!) */
+/* Итоговая карточка-кнопка формулы (бордово-малиновый бархат с мягким живым откликом) */
 .f-result-card {
   position: relative;
   overflow: hidden;
@@ -620,6 +620,17 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  cursor: pointer;
+  transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), filter 0.35s var(--ease);
+}
+.f-result-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0 var(--pink-pale);
+  filter: brightness(1.06);
+}
+.f-result-card:active {
+  transform: translate(1px, 1px);
+  box-shadow: 5px 5px 0 var(--pink-pale);
 }
 .f-res-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
 .f-result-h3, .f-result-p { position: relative; z-index: 2; }
@@ -792,209 +803,263 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .gal-more-btn:hover { background: var(--ink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--pink); }
 
 /* ============================================================================
-   5. «О ВЕДУЩЕЙ» - БЕЗ СТЕКЛЯННОЙ КАРТОЧКИ, БЕЗ КРУЖКОВ (3 ВАРИАНТА НА ВЫБОР!)
+   5. «О ВЕДУЩЕЙ» v6 - НЕБЕСНАЯ КАРТИНА + КРУПНЫЕ ФОТО ШИРОКОГО РАКУРСА
+   + КАРТОЧКА V3 (БЕЗ ВЕРХНЕЙ ПОДПИСИ) + ПАРЯЩАЯ ЯГОДНАЯ ПОЛКА + ЗАЛИВНЫЕ ОБВОДКИ
    ============================================================================ */
 .sec-about {
-  background: var(--ink);
+  background: #101016;
   color: var(--white);
   border-top: var(--stroke-w) solid var(--stroke);
-}
-.sec-about .sec-h2 { color: var(--white); }
-.sec-about .sec-lead { color: rgba(255, 255, 255, 0.74); }
-.choice-pill {
-  position: relative;
-  z-index: 4;
-  display: inline-flex;
-  margin-bottom: 18px;
-  padding: 8px 20px;
-  border-radius: 999px;
-  background: var(--pink);
-  color: var(--white);
-  font-size: 14px;
-  font-weight: 700;
-  border: 1.4px solid var(--white);
-}
-
-/* Свободная крупная типографика прямо на тёмном звёздном фоне (НИКАКИХ стеклянных коробок!) */
-.ab-free-copy {
-  position: relative;
-  z-index: 2;
+  padding-top: clamp(92px, 8.2vw, 128px);
+  padding-bottom: clamp(114px, 10vw, 156px);
+  padding-inline: clamp(20px, 2.2vw, 38px);
+  min-height: clamp(840px, 64vw, 960px);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+  justify-content: space-between;
 }
-.ab-free-h3 {
-  font-family: var(--font-display);
-  font-size: clamp(38px, 4vw, 60px);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  color: var(--white);
+.sec-about .sec-h2 { color: var(--white); }
+.sec-about .sec-lead { color: rgba(255, 255, 255, 0.76); }
+.sec-about .sec-head { margin-bottom: clamp(44px, 4.4vw, 64px); padding-inline: clamp(0px, 0.6vw, 10px); }
+
+/* КРУПНЫЕ РАВНЫЕ ФОТО (414px на 1440px!) + СБАЛАНСИРОВАННАЯ ЦЕНТРАЛЬНАЯ КАРТОЧКА */
+.ab-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: clamp(340px, 28.8vw, 424px) minmax(0, 1fr) clamp(340px, 28.8vw, 424px);
+  gap: clamp(22px, 2.1vw, 32px);
+  align-items: center;
+  margin: auto 0;
 }
-.ab-free-h3 span { color: var(--pink-pale); }
-.ab-free-p {
-  font-size: clamp(19px, 1.65vw, 24px);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.88);
-  max-width: 44ch;
-}
-.ab-free-facts {
+
+.ab-medallion {
+  position: relative;
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  padding-top: 26px;
-  border-top: 1.4px solid rgba(255, 199, 223, 0.28);
-}
-.ab-fact strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(22px, 1.9vw, 28px);
-  color: var(--pink);
-  margin-bottom: 6px;
-}
-.ab-fact span {
-  display: block;
-  font-size: 15px;
-  line-height: 1.44;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-/* Вариант 1: Вырезанный 4x ЧБ-портрет в рост слева прямо поверх звёздного фона + текст справа */
-.ab-v1-grid {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 0.78fr 1.22fr;
-  gap: clamp(32px, 4vw, 64px);
-  align-items: center;
-}
-.ab-v1-cutout-col {
-  position: relative;
+  aspect-ratio: 1 / 1;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  min-height: 490px;
 }
-.ab-v1-glow {
+.ab-medallion-glow {
   position: absolute;
-  width: 82%;
-  aspect-ratio: 1;
+  inset: 2%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 13, 90, 0.32) 0%, rgba(255, 199, 223, 0.1) 46%, rgba(18, 18, 23, 0) 72%);
-  bottom: 4%;
+  background: radial-gradient(circle, rgba(255, 13, 90, 0.30) 0%, rgba(255, 199, 223, 0.08) 54%, transparent 74%);
+  filter: blur(22px);
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
-.ab-v1-cutout-img {
-  position: relative;
-  z-index: 2;
-  width: min(100%, 440px);
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.65));
-  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+.ab-medallion.is-right .ab-medallion-glow {
+  background: radial-gradient(circle, rgba(255, 199, 223, 0.26) 0%, rgba(255, 13, 90, 0.10) 54%, transparent 74%);
 }
 
-/* Вариант 2: Свободный текст слева + журнальный дуэт из двух ЧБ-кадров со сдвигом справа (без кружков!) */
-.ab-v2-grid {
+/* Максимальный размер и широкий ракурс фото внутри медальона */
+.ab-photo-inner {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(32px, 4vw, 64px);
-  align-items: center;
-}
-.ab-v2-editorial {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.05fr 0.85fr;
-  gap: 18px;
-  align-items: start;
-}
-.ab-v2-shot {
-  position: relative;
-  border-radius: 22px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
   overflow: hidden;
-  border: 1.4px solid rgba(255, 199, 223, 0.28);
-  background: #1B1B22;
+  background: #1A1922;
 }
-.ab-v2-shot.main {
-  aspect-ratio: 3 / 4;
-  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
-}
-.ab-v2-shot.accent {
-  aspect-ratio: 4 / 5;
-  margin-top: 78px;
-  border-color: var(--pink);
-  box-shadow: 0 24px 54px rgba(255, 13, 90, 0.18);
-}
-.ab-v2-shot img {
-  position: absolute;
-  inset: 0;
+.ab-photo-inner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
-  filter: grayscale(100%) contrast(1.08);
+  filter: grayscale(100%) contrast(1.06) brightness(1.08);
+  transition: transform 0.85s var(--ease);
+}
+.ab-medallion:hover .ab-photo-inner img { transform: scale(1.035); }
+/* Максимально широкий ракурс: на левом фото открываем пиджак, руку и пространство; на правом 100% кадра 1:1 */
+.ab-photo-left img { object-position: center 46%; }
+.ab-photo-right img { object-position: center 50%; }
+
+/* -------------------- ОБВОДКА 1: НЕОНОВЫЙ ШЁЛК (ПЕРЕЛИВАЮЩИЙСЯ ЗАЛИВНОЙ ГРАДИЕНТ) -------------------- */
+.ab-ring-silk {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 6px;
+  background: conic-gradient(from 215deg, #5A0B2F 0deg, #FF0D5A 82deg, #FFC7DF 165deg, #FFFFFF 198deg, #FFC7DF 232deg, #FF0D5A 300deg, #5A0B2F 360deg);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.56), 0 0 28px rgba(255, 13, 90, 0.28);
+  transition: transform 0.7s var(--ease), box-shadow 0.5s var(--ease);
+}
+.ab-medallion.is-right .ab-ring-silk {
+  background: conic-gradient(from 35deg, #5A0B2F 0deg, #FF0D5A 78deg, #FFC7DF 160deg, #FFFFFF 198deg, #FFC7DF 236deg, #FF0D5A 305deg, #5A0B2F 360deg);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.56), 0 0 28px rgba(255, 199, 223, 0.24);
+}
+.ab-ring-silk .ab-photo-inner {
+  border: 2.5px solid #121218;
+}
+.ab-medallion:hover .ab-ring-silk {
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.62), 0 0 38px rgba(255, 13, 90, 0.42);
 }
 
-/* Вариант 3: Центральный подиум-силуэт с вырезанным ЧБ-портретом, текст слева и 3 факта справа */
-.ab-v3-grid {
+/* -------------------- ОБВОДКА 2: ЖИДКАЯ ВОЛНА (ОРГАНИЧЕСКАЯ ЗАЛИВНАЯ КАЙМА) -------------------- */
+.ab-ring-wave {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 0.92fr 0.78fr;
-  gap: clamp(24px, 3vw, 44px);
-  align-items: center;
-}
-.ab-v3-left { display: flex; flex-direction: column; gap: 20px; }
-.ab-v3-center {
-  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  min-height: 490px;
 }
-.ab-v3-halo {
+.ab-blob-svg {
   position: absolute;
-  width: 92%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 13, 90, 0.36) 0%, rgba(255, 13, 90, 0.08) 50%, transparent 72%);
-  pointer-events: none;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
   z-index: 1;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.52));
+  transition: transform 0.9s var(--ease);
 }
-.ab-v3-cutout {
+.ab-medallion:hover .ab-blob-svg { transform: rotate(10deg) scale(1.015); }
+.ab-ring-wave .ab-photo-inner {
+  width: 93%;
+  height: 93%;
+  border: 2.5px solid #121218;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+/* -------------------- ОБВОДКА 3: СМЕЩЁННЫЙ СЕРП (ДВОЙНОЙ ОБЪЁМНЫЙ ЗАЛИВ) -------------------- */
+.ab-ring-crescent {
   position: relative;
   z-index: 2;
-  width: min(100%, 400px);
-  height: auto;
-  filter: drop-shadow(0 26px 44px rgba(0, 0, 0, 0.65));
-  mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+  width: 96%;
+  height: 96%;
+  border-radius: 50%;
 }
-.ab-v3-facts {
+.ab-crescent-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF0D5A 0%, #9E0E4E 55%, #4A0726 100%);
+  transform: translate(-11px, 10px);
+  box-shadow: 0 24px 56px rgba(255, 13, 90, 0.28);
+  z-index: 1;
+  transition: transform 0.65s var(--ease);
+}
+.ab-medallion.is-right .ab-crescent-back {
+  background: linear-gradient(225deg, #FFE2EF 0%, #FFC7DF 46%, #D81868 100%);
+  transform: translate(11px, 10px);
+  box-shadow: 0 24px 56px rgba(255, 199, 223, 0.22);
+}
+.ab-medallion:hover .ab-crescent-back { transform: translate(-14px, 12px); }
+.ab-medallion.is-right:hover .ab-crescent-back { transform: translate(14px, 12px); }
+.ab-crescent-front {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 199, 223, 0.55) 45%, rgba(255, 13, 90, 0.52) 100%);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.58);
+}
+.ab-crescent-front .ab-photo-inner {
+  border: 2px solid #121218;
+}
+
+/* ==================== ЦЕНТРАЛЬНАЯ КАРТОЧКА V3 (БЕЗ ВЕРХНЕЙ ПОДПИСИ) + ЯГОДНАЯ ПОЛКА ==================== */
+.ab-card-v3-wrap {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 26px;
-  padding-left: 26px;
-  border-left: 1.4px solid rgba(255, 199, 223, 0.28);
+  align-items: center;
+  padding-bottom: 34px;
 }
-.ab-v3-fact-row strong {
-  display: block;
+.ab-card-v3 {
+  position: relative;
+  width: 100%;
+  border-radius: 28px;
+  padding: clamp(38px, 3.6vw, 52px) clamp(26px, 2.6vw, 40px) clamp(58px, 5vw, 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  overflow: hidden;
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(255, 13, 90, 0.09) 72%, rgba(16, 14, 22, 0.78) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.3px solid rgba(255, 199, 223, 0.28);
+  box-shadow:
+    0 34px 76px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+.ab-card-v3::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -18%;
+  width: 66%;
+  height: 160%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+  transform: rotate(22deg);
+  pointer-events: none;
+}
+.ab-quote {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-display);
-  font-size: clamp(26px, 2.3vw, 34px);
-  line-height: 1.05;
-  color: var(--pink-pale);
-  margin-bottom: 6px;
+  font-size: clamp(30px, 2.8vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--white);
 }
-.ab-v3-fact-row span {
-  display: block;
-  font-size: 15.5px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.8);
+.ab-quote span { color: var(--pink-pale); }
+.ab-p {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(16.5px, 1.28vw, 19.5px);
+  line-height: 1.54;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 38ch;
+}
+
+/* Парящая ягодно-стеклянная полка-подвес для 3 ключевых фактов */
+.ab-dock-v3 {
+  position: relative;
+  z-index: 4;
+  margin-top: -34px;
+  width: min(96%, 486px);
+  padding: 17px 18px;
+  border-radius: 999px;
+  background: linear-gradient(130deg, #4B0827 0%, #831044 55%, #A61254 100%);
+  border: 1.5px solid rgba(255, 199, 223, 0.54);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 0 5px rgba(16, 16, 22, 0.65);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+.ab-dock-item {
+  font-family: var(--font-display);
+  font-size: clamp(14.5px, 1.15vw, 17.5px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  text-align: center;
+  white-space: nowrap;
+}
+.ab-dock-item span { color: var(--pink-pale); }
+.ab-dock-div {
+  width: 1.5px;
+  height: 22px;
+  background: linear-gradient(180deg, transparent, rgba(255, 199, 223, 0.72), transparent);
+}
+
+@media (max-width: 1240px) {
+  .ab-stage { grid-template-columns: 1fr; gap: 36px; }
+  .ab-medallion { max-width: 340px; margin: 0 auto; }
+  .ab-dock-v3 { border-radius: 26px; grid-template-columns: 1fr; padding: 18px 20px; gap: 12px; }
+  .ab-dock-div { width: 64px; height: 1.5px; margin: 0 auto; background: linear-gradient(90deg, transparent, rgba(255, 199, 223, 0.7), transparent); }
 }
 
 /* ============================================================================
@@ -1135,7 +1200,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .ft-contact-val { font-size: clamp(20px, 1.8vw, 26px); font-weight: 500; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; transition: color 0.3s var(--ease); }
 .ft-contact-val:hover { color: var(--pink); }
 .ft-contact-sub { font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.ft-bottom { margin-top: clamp(42px, 4.2vw, 64px); padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 13.5px; color: var(--ink-muted); padding-right: 210px; }
+.ft-bottom { margin-top: clamp(42px, 4.2vw, 64px); padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 13.5px; color: var(--ink-muted); padding-right: 270px; }
 
 /* МЕНЮ, FAB, ЛАЙТБОКС */
 .menu-drawer {
@@ -1159,17 +1224,17 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 .fab-item svg { width: 17px; height: 17px; }
 .fab-item:hover { background: var(--pink); color: var(--white); border-color: var(--pink); transform: translateY(-2px); }
 .fab-btn {
-  position: relative; height: 64px; padding: 0 30px 0 16px; border-radius: 999px;
-  background: var(--white); color: var(--ink); border: 1.6px solid var(--stroke);
-  display: inline-flex; align-items: center; gap: 13px; font-size: 16.5px; font-weight: 700; overflow: hidden;
-  box-shadow: 5px 5px 0 var(--stroke); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  position: relative; height: 77px; padding: 0 36px 0 19px; border-radius: 999px;
+  background: var(--white); color: var(--ink); border: 1.8px solid var(--stroke);
+  display: inline-flex; align-items: center; gap: 16px; font-size: 20px; font-weight: 700; overflow: hidden;
+  box-shadow: 6px 6px 0 var(--stroke); transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 .fab-btn-orn { position: absolute; inset: 0; --o1: #FFC7DF; --o2: #FF0D5A; --o3: #121217; opacity: 0.85; pointer-events: none; transition: transform 0.65s var(--ease); }
 .fab-btn-orn svg { width: 100%; height: 100%; }
-.fab-btn-ico { position: relative; z-index: 2; width: 38px; height: 38px; border-radius: 999px; background: var(--pink); color: var(--white); border: var(--stroke-w) solid var(--stroke); display: inline-flex; align-items: center; justify-content: center; }
-.fab-btn-ico svg { width: 18px; height: 18px; }
+.fab-btn-ico { position: relative; z-index: 2; width: 46px; height: 46px; border-radius: 999px; background: var(--pink); color: var(--white); border: var(--stroke-w) solid var(--stroke); display: inline-flex; align-items: center; justify-content: center; }
+.fab-btn-ico svg { width: 22px; height: 22px; }
 .fab-btn-txt { position: relative; z-index: 2; text-shadow: 0 0 10px rgba(255, 255, 255, 0.94), 0 0 4px rgba(255, 255, 255, 0.96); }
-.fab-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--pink); }
+.fab-btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--pink); }
 .fab-btn:hover .fab-btn-orn { transform: scale(1.06); }
 
 .lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(18, 18, 23, 0.88); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 32px; opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease); }
@@ -1200,6 +1265,9 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   .t-bottom-row, .iv-right-bot, .rev-grid, .ft-grid { grid-template-columns: 1fr; }
   .wfmt-trigger { grid-template-columns: 44px 1fr auto; padding: 18px 18px; }
   .f-result-card { border-radius: 28px; }
+  .fab-btn { height: 66px; padding: 0 28px 0 15px; font-size: 17.5px; gap: 12px; }
+  .fab-btn-ico { width: 40px; height: 40px; }
+  .fab-btn-ico svg { width: 19px; height: 19px; }
   .cta-banner-seal { width: 240px; height: 240px; }
   .cta-seal-rings { width: 340px; height: 340px; }
   .cta-seal-logo { width: 140px; }
@@ -1745,7 +1813,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
     </div>
 
     
-    <div class="f-result-card res-pearl">
+    <a class="f-result-card res-berry" href="#cta">
       <svg class="f-res-art" viewBox="0 0 920 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
   <circle cx="80" cy="170" r="140" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.22"/>
   <circle cx="80" cy="170" r="95" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="8 8" opacity="0.26"/>
@@ -1756,7 +1824,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
 </svg>
       <h3 class="f-result-h3">Ваш <span>лучший праздник</span></h3>
       <p class="f-result-p">История про вас и ваших близких, на которой по-настоящему хорошо быть собой</p>
-    </div>
+    </a>
   </div>
 </section>
 
@@ -1783,19 +1851,7 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
     <div class="gal-card">
       <img src="img/selected/dm_studio_tree.jpg" alt="Дед Мороз и Снегурочка у ёлки" style="object-position:center 24%;" loading="lazy">
     </div>
-    <a class="gal-card gal-video" href="https://vk.ru/clip-236248985_456239019" target="_blank" rel="noopener" aria-label="Видео из ВК: Сколько стоит один праздник">
-      <img class="gal-video-bg" src="img/vk_uslugi/clip_skolko_stoit.jpg" alt="" aria-hidden="true" loading="lazy">
-      <div class="gal-video-scrim"></div>
-      <div class="gal-video-stage">
-        <div class="gal-video-phone"><img src="img/vk_uslugi/clip_skolko_stoit.jpg" alt="Видео из ВК: Сколько стоит один праздник" loading="lazy"></div>
-        <div class="gal-video-meta">
-          <span class="gal-play-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></span>
-          <strong class="gal-video-title">Сколько стоит один праздник</strong>
-          <span class="gal-video-label">Смотреть клип ВК</span>
-        </div>
-      </div>
-    </a>
-    <div class="gal-card gal-extra">
+    <div class="gal-card">
       <img src="img/gallery_clean/05_magic_clean.jpg" alt="Шоу фокусов и иллюзий" style="object-position:center 25%;" loading="lazy">
     </div>
     <div class="gal-card gal-extra">
@@ -1807,6 +1863,9 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
     <div class="gal-card gal-extra">
       <img src="img/selected/snegurochka_portrait_hd.jpg" alt="Снегурочка на празднике" style="object-position:center 20%;" loading="lazy">
     </div>
+    <div class="gal-card gal-extra">
+      <img src="img/selected/adult_party_clean.jpg" alt="Живой праздник с гостями" style="object-position:center 26%;" loading="lazy">
+    </div>
   </div>
 
   <div class="gal-actions reveal">
@@ -1814,38 +1873,55 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
   </div>
 </section>
 
-<!-- ==================== 5. «О ВЕДУЩЕЙ» (БЕЗ КАРТОЧКИ, БЕЗ КРУЖКОВ, СДВИНУТАЯ ЗВЁЗДОЧКА) ==================== -->
+<!-- ==================== 5. «О ВЕДУЩЕЙ» (v6 - КАРТОЧКА V3 БЕЗ ПОДПИСИ + КРУПНЫЕ ФОТО + ОБВОДКА 3 СМЕЩЁННЫЙ СЕРП) ==================== -->
 <section class="sec sec-about" id="about">
-  <div class="sec-bg-art"><svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <div class="sec-bg-art"><svg viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="abSpot1" cx="22%" cy="56%" r="40%">
-      <stop offset="0%" stop-color="#FF0D5A" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#FF0D5A" stop-opacity="0"/>
+    <radialGradient id="skyS1_r3" cx="15%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#FF0D5A" stop-opacity="0.28"/>
+      <stop offset="52%" stop-color="#6A0833" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#121217" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="abSpot2" cx="82%" cy="46%" r="38%">
-      <stop offset="0%" stop-color="#FFC7DF" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#FFC7DF" stop-opacity="0"/>
+    <radialGradient id="skyS2_r3" cx="86%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#FFC7DF" stop-opacity="0.20"/>
+      <stop offset="52%" stop-color="#9A1452" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#121217" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="skyMid_r3" cx="50%" cy="56%" r="36%">
+      <stop offset="0%" stop-color="#FF0D5A" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#121217" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1440" height="760" fill="url(#abSpot1)"/>
-  <rect width="1440" height="760" fill="url(#abSpot2)"/>
+  <rect width="1440" height="960" fill="url(#skyS1_r3)"/>
+  <rect width="1440" height="960" fill="url(#skyS2_r3)"/>
+  <rect width="1440" height="960" fill="url(#skyMid_r3)"/>
   <g fill="none">
-    <ellipse cx="720" cy="400" rx="680" ry="260" stroke="rgba(255,199,223,0.16)" stroke-width="1.3" transform="rotate(-10 720 400)"/>
-    <ellipse cx="720" cy="400" rx="620" ry="215" stroke="rgba(255,13,90,0.34)" stroke-width="1.4" stroke-dasharray="12 10" transform="rotate(8 720 400)"/>
-    <ellipse cx="720" cy="400" rx="760" ry="330" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" transform="rotate(-4 720 400)"/>
-    <circle cx="1265" cy="145" r="115" stroke="rgba(255,13,90,0.28)" stroke-width="1.4"/>
-    <circle cx="155" cy="635" r="130" stroke="rgba(255,199,223,0.2)" stroke-width="1.4"/>
+    <ellipse cx="720" cy="495" rx="710" ry="335" stroke="rgba(255,199,223,0.18)" stroke-width="1.3" transform="rotate(-11 720 495)"/>
+    <ellipse cx="720" cy="495" rx="645" ry="270" stroke="rgba(255,13,90,0.36)" stroke-width="1.4" stroke-dasharray="12 10" transform="rotate(9 720 495)"/>
+    <ellipse cx="720" cy="495" rx="810" ry="420" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" transform="rotate(-4 720 495)"/>
+    <ellipse cx="720" cy="495" rx="510" ry="185" stroke="rgba(255,199,223,0.11)" stroke-width="1.1" stroke-dasharray="4 9" transform="rotate(15 720 495)"/>
+    <circle cx="1290" cy="175" r="130" stroke="rgba(255,13,90,0.28)" stroke-width="1.35"/>
+    <circle cx="1290" cy="175" r="88" stroke="rgba(255,199,223,0.16)" stroke-width="1.1" stroke-dasharray="6 8"/>
+    <circle cx="155" cy="790" r="145" stroke="rgba(255,199,223,0.22)" stroke-width="1.35"/>
+    <circle cx="155" cy="790" r="98" stroke="rgba(255,13,90,0.2)" stroke-width="1.1" stroke-dasharray="7 9"/>
   </g>
-  <!-- Звёздочки только в свободных чистых зонах (вдали от заголовка «О ведущей»!) -->
-  <g fill="#FF0D5A" opacity="0.78">
-    <path d="M1335,126 L1339,140 L1353,144 L1339,148 L1335,162 L1331,148 L1317,144 L1331,140 Z"/>
-    <path d="M92,580 L96,593 L109,597 L96,601 L92,614 L88,601 L75,597 L88,593 Z"/>
+  <g fill="#FF0D5A" opacity="0.82">
+    <path d="M1345.0,131.0 L1348.1,144.9 L1362.0,148.0 L1348.1,151.1 L1345.0,165.0 L1341.9,151.1 L1328.0,148.0 L1341.9,144.9 Z"/>
+    <path d="M98.0,710.0 L100.7,722.3 L113.0,725.0 L100.7,727.7 L98.0,740.0 L95.3,727.7 L83.0,725.0 L95.3,722.3 Z"/>
+    <path d="M725.0,106.0 L727.2,115.8 L737.0,118.0 L727.2,120.2 L725.0,130.0 L722.8,120.2 L713.0,118.0 L722.8,115.8 Z"/>
   </g>
-  <g fill="#FFC7DF" opacity="0.68">
-    <path d="M1210,640 L1213,650 L1223,653 L1213,656 L1210,666 L1207,656 L1197,653 L1207,650 Z"/>
-    <path d="M745,86 L748,95 L757,98 L748,101 L745,110 L742,101 L733,98 L742,95 Z"/>
-    <circle cx="1365" cy="560" r="4"/>
-    <circle cx="465" cy="670" r="3.5"/>
+  <g fill="#FFC7DF" opacity="0.74">
+    <path d="M1225.0,796.0 L1227.5,807.5 L1239.0,810.0 L1227.5,812.5 L1225.0,824.0 L1222.5,812.5 L1211.0,810.0 L1222.5,807.5 Z"/>
+    <path d="M325.0,844.0 L327.0,853.0 L336.0,855.0 L327.0,857.0 L325.0,866.0 L323.0,857.0 L314.0,855.0 L323.0,853.0 Z"/>
+    <path d="M1110.0,122.0 L1111.8,130.2 L1120.0,132.0 L1111.8,133.8 L1110.0,142.0 L1108.2,133.8 L1100.0,132.0 L1108.2,130.2 Z"/>
+    <path d="M720.0,870.0 L722.1,879.9 L732.0,882.0 L722.1,884.1 L720.0,894.0 L717.9,884.1 L708.0,882.0 L717.9,879.9 Z"/>
+    <circle cx="1378" cy="690" r="3.8"/>
+    <circle cx="490" cy="848" r="3.2"/>
+    <circle cx="965" cy="840" r="3.0"/>
+    <circle cx="88" cy="410" r="3.0"/>
+    <circle cx="1386" cy="390" r="3.2"/>
+    <circle cx="595" cy="142" r="2.5"/>
+    <circle cx="930" cy="168" r="2.6"/>
   </g>
 </svg></div>
   
@@ -1854,19 +1930,34 @@ button { font-family: inherit; border: 0; background: none; cursor: pointer; col
     <p class="sec-lead">Анастасия Мельникова - ведущая и организатор, с которой спокойно и легко</p>
   </div>
 
-  <div class="ab-v1-grid reveal">
-    <div class="ab-v1-cutout-col">
-      <div class="ab-v1-glow"></div>
-      <img class="ab-v1-cutout-img" src="img/cutouts/anastasia_bw_cutout_4x.png" alt="Анастасия Мельникова">
+  <div class="ab-stage reveal">
+    <div class="ab-medallion is-left">
+      <div class="ab-medallion-glow"></div>
+      <div class="ab-ring-crescent">
+        <div class="ab-crescent-back" aria-hidden="true"></div>
+        <div class="ab-crescent-front"><div class="ab-photo-inner ab-photo-left"><img src="img/portrait_bw_hd.jpg" alt="Анастасия Мельникова, портрет"></div></div>
+      </div>
     </div>
 
-    <div class="ab-free-copy">
-      <h3 class="ab-free-h3">Со мной <span>хорошо быть собой</span></h3>
-      <p class="ab-free-p">Меня зовут Анастасия Мельникова. По образованию я психолог и педагог - тонко чувствую зал, знаю, за какие струны души задеть и как рассмешить самую серьёзную компанию. Всю суету и подготовку забираю на себя, чтобы вы просто проживали свой день.</p>
-      <div class="ab-free-facts">
-        <div class="ab-fact"><strong>С 2016 года</strong><span>в ивенте, училась в лучших школах ведущих</span></div>
-        <div class="ab-fact"><strong>400+ событий</strong><span>для взрослых и детей разного масштаба</span></div>
-        <div class="ab-fact"><strong>Своя система</strong><span>сценарий, чат с гостями, свой звук и свет</span></div>
+    <div class="ab-card-v3-wrap">
+      <div class="ab-card-v3">
+        <h3 class="ab-quote">Со мной <span>хорошо быть собой</span></h3>
+        <p class="ab-p">Меня зовут Анастасия Мельникова. По образованию я психолог и педагог - тонко чувствую зал, знаю, за какие струны души задеть и как рассмешить самую серьёзную компанию. Всю суету и подготовку забираю на себя, чтобы вы просто проживали свой день.</p>
+      </div>
+      <div class="ab-dock-v3">
+        <div class="ab-dock-item"><span>С 2016</span> года</div>
+        <span class="ab-dock-div" aria-hidden="true"></span>
+        <div class="ab-dock-item"><span>400+</span> событий</div>
+        <span class="ab-dock-div" aria-hidden="true"></span>
+        <div class="ab-dock-item"><span>Своя</span> система</div>
+      </div>
+    </div>
+
+    <div class="ab-medallion is-right">
+      <div class="ab-medallion-glow"></div>
+      <div class="ab-ring-crescent">
+        <div class="ab-crescent-back" aria-hidden="true"></div>
+        <div class="ab-crescent-front"><div class="ab-photo-inner ab-photo-right"><img src="img/selected/portrait_bw_2_hd.jpg" alt="Анастасия Мельникова, улыбка"></div></div>
       </div>
     </div>
   </div>
