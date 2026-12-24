@@ -1,0 +1,1610 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Партия 2026-12-24 (v7.3 Гибрид): 20 Тимуру + 18 Ирине + 25 дожимов</title>
+<style>
+:root {
+  --bg: #0f1115; --surface: #171a21; --surface-2: #1f2430; --border: #2a3040;
+  --text: #eef1f6; --muted: #9aa3b2; --accent: #3b82f6; --green: #10b981; --amber: #f59e0b;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f3f5f8; --surface: #ffffff; --surface-2: #eef1f6; --border: #d8dee8;
+    --text: #151921; --muted: #5b6475; --accent: #2563eb; --green: #059669; --amber: #d97706;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15.5px/1.52 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 0 0 72px; }
+.sticky-bar { position: sticky; top: 0; z-index: 30; background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+.sticky-inner { max-width: 920px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.sticky-counts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; }
+.pill { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-weight: 600; }
+.pill b { color: var(--green); font-size: 14.5px; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 14px 12px 0; }
+header, details.cheat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px 16px; margin-bottom: 14px; }
+h1 { font-size: 19px; line-height: 1.28; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 12px; font-size: 13.5px; }
+.export-row { display: flex; flex-wrap: wrap; gap: 8px; }
+details.cheat summary { cursor: pointer; font-weight: 700; font-size: 14.5px; list-style-position: inside; }
+.cheat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
+.cheat-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+.cheat-item h4 { margin: 0 0 7px; font-size: 13.5px; color: var(--accent); }
+.cheat-item pre { white-space: pre-wrap; font: 13.5px/1.45 inherit; margin: 0 0 10px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.tab-btn { flex: 1 1 auto; min-height: 44px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 13px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.toolbar { display: flex; gap: 8px; margin-bottom: 14px; }
+.search-in { width: 100%; min-height: 44px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 13px; font: inherit; font-size: 16px; }
+.batch-sep { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; padding: 9px 13px; margin: 18px 0 10px; border-radius: 10px; background: var(--surface-2); border-left: 4px solid var(--amber); font-weight: 700; font-size: 13.5px; }
+.batch-sep small { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 15px; margin-bottom: 12px; transition: opacity 0.16s ease; }
+.card.done { opacity: 0.42; }
+.card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+.card-title { display: flex; flex-wrap: wrap; gap: 7px; align-items: baseline; font-size: 15.5px; }
+.badge-num { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; font-weight: 700; font-size: 12.5px; }
+.city { color: var(--muted); font-size: 13.5px; }
+.card-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; }
+.imya-tag { background: rgba(16,185,129,0.14); color: var(--green); padding: 2px 7px; border-radius: 6px; font-weight: 600; }
+.niche-tag { background: var(--surface-2); padding: 2px 7px; border-radius: 6px; color: var(--muted); }
+.gis { color: var(--accent); text-decoration: none; font-weight: 600; }
+.nick { color: var(--muted); font-family: ui-monospace, Consolas, monospace; }
+.letter-text { white-space: pre-wrap; font: 15px/1.52 inherit; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 13px; margin: 0 0 12px; }
+.actions-main { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { min-height: 44px; border: 0; border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.btn-copy { background: var(--green); color: #fff; flex: 1 1 165px; }
+.btn-copy.copied { background: #64748b !important; }
+.btn-tg { background: var(--accent); color: #fff; flex: 1 1 155px; }
+.btn-sec { min-height: 44px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 9px; font-size: 13.5px; padding: 7px 12px; font-weight: 600; cursor: pointer; }
+.btn-sec.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.chk-wrap { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; padding: 6px 11px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-weight: 600; font-size: 14px; user-select: none; margin-left: auto; }
+.chk-wrap input { width: 21px; height: 21px; cursor: pointer; margin: 0; }
+.actions-sub { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 9px; }
+.sub-lbl { color: var(--muted); font-size: 12px; margin-right: 2px; }
+.btn-mini { min-height: 36px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); border-radius: 7px; padding: 5px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.hint { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; border: 1px solid #374151; padding: 9px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.35); z-index: 90; display: none; }
+.toast.show { display: block; }
+.hidden { display: none !important; }
+@media (max-width: 520px) { .chk-wrap { width: 100%; justify-content: center; margin-left: 0; } }
+</style></head><body>
+<div class="sticky-bar"><div class="sticky-inner">
+  <div class="sticky-counts">
+    <span class="pill">Тимур: <b id="cnt-R">0</b>/20</span>
+    <span class="pill">Ирина: <b id="cnt-I">0</b>/18</span>
+    <span class="pill">Дожимы: <b id="cnt-F">0</b>/25</span>
+    <span class="pill">Всего: <b id="cnt-all">0</b>/63</span>
+  </div>
+  <button type="button" class="btn-sec" id="toggle-hide">Скрыть отправленные: Выкл</button>
+</div></div>
+<div class="wrap">
+  <header>
+    <h1>Партия 2026-12-24 (система VSKA v7.3 Гибрид через dolzha.ru)</h1>
+    <p class="sub">0 обмана про готовый макет, 0 ссылок в 1-м письме, мгновенная выдача кейса dolzha.ru в Шаге 2 + дожимы Д4/Д9. Отправлять по 10 чатов с паузой 10 минут.</p>
+    <div class="export-row">
+      <button type="button" class="btn-sec" id="export-R">Скопировать отправленные Тимура</button>
+      <button type="button" class="btn-sec" id="export-I">Скопировать отправленные Ирины</button>
+    </div>
+  </header>
+  <details class="cheat"><summary>Шпаргалка v7.3 Гибрид: мгновенный Шаг 2 (ссылка dolzha.ru) и Шаг 3 (макет / цена)</summary><div class="cheat-grid">
+    <div class="cheat-item"><h4>Тимур - Шаг 2 (ответ на «Да, скиньте»)</h4><pre>Отправляю! Вот живой проект в близкой нише: https://dolzha.ru/sozdanie-lendinga/ (удобно полистать прямо с телефона). А здесь ещё 14 моих работающих сайтов и условия: https://dolzha.ru
+
+Гляньте за минутку - такой уровень и подача вам вообще близки?</pre><button type="button" class="btn-mini btn-copy" data-target="ta-ch-r1">Скопировать</button><textarea hidden id="ta-ch-r1">Отправляю! Вот живой проект в близкой нише: https://dolzha.ru/sozdanie-lendinga/ (удобно полистать прямо с телефона). А здесь ещё 14 моих работающих сайтов и условия: https://dolzha.ru
+
+Гляньте за минутку - такой уровень и подача вам вообще близки?</textarea></div>
+    <div class="cheat-item"><h4>Тимур - Шаг 3 (переход к бесплатному макету)</h4><pre>Отлично! Чтобы не говорить абстрактно, я могу бесплатно собрать концепт именно под ваш бизнес (главный экран, услуги и запись) и показать вам завтра-послезавтра. Если зайдёт - пойдём в работу по договору, если нет - ни к чему не обязывает.
+
+Чтобы попасть в точку с первого раза, подскажите 1 момент: на какую главную услугу (самую прибыльную для вас) сделать основной упор?</pre><button type="button" class="btn-mini btn-copy" data-target="ta-ch-r3">Скопировать</button><textarea hidden id="ta-ch-r3">Отлично! Чтобы не говорить абстрактно, я могу бесплатно собрать концепт именно под ваш бизнес (главный экран, услуги и запись) и показать вам завтра-послезавтра. Если зайдёт - пойдём в работу по договору, если нет - ни к чему не обязывает.
+
+Чтобы попасть в точку с первого раза, подскажите 1 момент: на какую главную услугу (самую прибыльную для вас) сделать основной упор?</textarea></div>
+    <div class="cheat-item"><h4>Тимур - ответ про цену (50/50 и 40/30/30)</h4><pre>Лендинг под ключ стоит от 25 000 рублей, многостраничный сайт с каталогом от 40 000 рублей. Оплата поэтапно по договору с чеком, 1-й месяц правки бесплатно.</pre><button type="button" class="btn-mini btn-copy" data-target="ta-ch-r2">Скопировать</button><textarea hidden id="ta-ch-r2">Лендинг под ключ стоит от 25 000 рублей, многостраничный сайт с каталогом от 40 000 рублей. Оплата поэтапно по договору с чеком, 1-й месяц правки бесплатно.</textarea></div>
+    <div class="cheat-item"><h4>Ирина - Шаг 2 (мгновенная ссылка dolzha.ru 😊)</h4><pre>Отправляю! 😊 Вот живые проекты в близкой нише: https://dolzha.ru (удобно полистать с телефона).
+
+Посмотрите за минутку - такой уровень и стиль вам близки? 🙏</pre><button type="button" class="btn-mini btn-copy" data-target="ta-ch-i1">Скопировать</button><textarea hidden id="ta-ch-i1">Отправляю! 😊 Вот живые проекты в близкой нише: https://dolzha.ru (удобно полистать с телефона).
+
+Посмотрите за минутку - такой уровень и стиль вам близки? 🙏</textarea></div>
+    <div class="cheat-item"><h4>Ирина - Шаг 3 (переход к макету 🙏)</h4><pre>Отличный вопрос! Чтобы дать точный расклад по стоимости, срокам и макету без общих цифр, подключу напрямую разработчика Тимура - я уже передала ему всё, что мы обсудили. Он напишет в ближайшие 10-15 минут, хорошо? 🙏</pre><button type="button" class="btn-mini btn-copy" data-target="ta-ch-i2">Скопировать</button><textarea hidden id="ta-ch-i2">Отличный вопрос! Чтобы дать точный расклад по стоимости, срокам и макету без общих цифр, подключу напрямую разработчика Тимура - я уже передала ему всё, что мы обсудили. Он напишет в ближайшие 10-15 минут, хорошо? 🙏</textarea></div>
+  </div></details>
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="sec-R">Тимур - новые (20)</button>
+    <button type="button" class="tab-btn" data-tab="sec-I">Ирина - новые 😊 (18)</button>
+    <button type="button" class="tab-btn" data-tab="sec-FR">Дожимы Д4/Д9 Тимур (15)</button>
+    <button type="button" class="tab-btn" data-tab="sec-FI">Дожимы Д4/Д9 Ирина (10)</button>
+  </div>
+  <div class="toolbar"><input type="search" id="q" class="search-in" placeholder="Поиск по названию, городу, нише или @нику..."></div>
+  <section id="sec-R"><div class="batch-sep" data-batch="R-1"><span>Пачка 1 из 2 (№1-10)</span><small>после 10 чатов пауза 10 минут</small></div>
+<article class="card" id="card-R1" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№1</span><strong>FlameLine</strong><span class="city">(Красноярск)</span></div>
+    <div class="card-meta"><span class="niche-tag">Организация праздников</span><a class="gis" href="https://2gis.ru/firm/70000001105072825_4rfzl5G6G5I1G80J2HHHh15hmht52405375421802uvug27C84JG6G4J2I1GDtqou2654G02003838371JJHGJI3G63" target="_blank" rel="noopener">2ГИС (2 отз., ★5.0)</a><span class="nick">@eventogonek</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Прочитал в 2ГИС отзывы про вашу студию праздников FlameLine в Красноярске. Родители хвалят аниматора Валерию и пишут что дети шестилетки поверили в настоящую Уэнсдэй и остались в восторге от программы с Киси Миси. Своей страницы в поиске пока нет, а родителям удобно сразу видеть героев и цены.
+
+Меня зовут Тимур, я делаю сайты для ивент студий и клубов. Могу показать живые примеры и бесплатно подготовить макет сайта для вас.
+
+Посмотрите?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R1">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/eventogonek" target="_blank" rel="noopener">Открыть @eventogonek</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R1" data-group="R" data-u="eventogonek"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R1-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R1-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R1-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R1">Добрый день!
+Прочитал в 2ГИС отзывы про вашу студию праздников FlameLine в Красноярске. Родители хвалят аниматора Валерию и пишут что дети шестилетки поверили в настоящую Уэнсдэй и остались в восторге от программы с Киси Миси. Своей страницы в поиске пока нет, а родителям удобно сразу видеть героев и цены.
+
+Меня зовут Тимур, я делаю сайты для ивент студий и клубов. Могу показать живые примеры и бесплатно подготовить макет сайта для вас.
+
+Посмотрите?</textarea><textarea hidden id="blk-R1-1">Добрый день!
+Прочитал в 2ГИС отзывы про вашу студию праздников FlameLine в Красноярске. Родители хвалят аниматора Валерию и пишут что дети шестилетки поверили в настоящую Уэнсдэй и остались в восторге от программы с Киси Миси. Своей страницы в поиске пока нет, а родителям удобно сразу видеть героев и цены.</textarea><textarea hidden id="blk-R1-2">Меня зовут Тимур, я делаю сайты для ивент студий и клубов. Могу показать живые примеры и бесплатно подготовить макет сайта для вас.</textarea><textarea hidden id="blk-R1-3">Посмотрите?</textarea>
+</article>
+<article class="card" id="card-R2" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№2</span><strong>Больше шерсти!, антикафе</strong><span class="city">(Екатеринбург)</span></div>
+    <div class="card-meta"><span class="niche-tag">Антикафе</span><a class="gis" href="https://2gis.ru/firm/70000001028283238_y85Arc2606G23H83014GGG0Gpb4Ath45G6G5995246A38634ught5297AJ1A9G6G1J755A0Jn492uv7C7B941013349H3J4HHHGJH1I934A387" target="_blank" rel="noopener">2ГИС (238 отз., ★5.0)</a><span class="nick">@bolshe_shersty</span></div>
+  </div>
+  <pre class="letter-text">Приветствую!
+Обратил внимание в 2ГИС на ваше антикафе Больше шерсти в Екатеринбурге с идеальной оценкой 5.0 на 238 отзывов. Вижу что вы активно вкладываетесь в продвижение на картах, а своей страницы в поиске пока нет. Удобная витрина с тарифами и правилами сразу снимает типовые вопросы новых гостей.
+
+Меня зовут Тимур, я создаю сайты для антикафе и развлекательных пространств. Покажу живые работы и бесплатно соберу макет сайта для вас.
+
+Глянете?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R2">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/bolshe_shersty" target="_blank" rel="noopener">Открыть @bolshe_shersty</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R2" data-group="R" data-u="bolshe_shersty"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R2-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R2-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R2-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R2">Приветствую!
+Обратил внимание в 2ГИС на ваше антикафе Больше шерсти в Екатеринбурге с идеальной оценкой 5.0 на 238 отзывов. Вижу что вы активно вкладываетесь в продвижение на картах, а своей страницы в поиске пока нет. Удобная витрина с тарифами и правилами сразу снимает типовые вопросы новых гостей.
+
+Меня зовут Тимур, я создаю сайты для антикафе и развлекательных пространств. Покажу живые работы и бесплатно соберу макет сайта для вас.
+
+Глянете?</textarea><textarea hidden id="blk-R2-1">Приветствую!
+Обратил внимание в 2ГИС на ваше антикафе Больше шерсти в Екатеринбурге с идеальной оценкой 5.0 на 238 отзывов. Вижу что вы активно вкладываетесь в продвижение на картах, а своей страницы в поиске пока нет. Удобная витрина с тарифами и правилами сразу снимает типовые вопросы новых гостей.</textarea><textarea hidden id="blk-R2-2">Меня зовут Тимур, я создаю сайты для антикафе и развлекательных пространств. Покажу живые работы и бесплатно соберу макет сайта для вас.</textarea><textarea hidden id="blk-R2-3">Глянете?</textarea>
+</article>
+<article class="card" id="card-R3" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№3</span><strong>Рубеж, страйкбольный полигон</strong><span class="city">(Новосибирск)</span></div>
+    <div class="card-meta"><span class="niche-tag">Спортивно-тактические клубы</span><a class="gis" href="https://2gis.ru/firm/70000001081795269_zq5h482606G241947AI0G808kw5spA45G6G5G4I1G83H0J91ught52981JG60020030JIJGJbp8luv7C7B94627BJ49H3JJH1e" target="_blank" rel="noopener">2ГИС (95 отз., ★4.9)</a><span class="nick">@rubezhnsk</span></div>
+  </div>
+  <pre class="letter-text">Доброго дня!
+Увидел в 2ГИС ваш страйкбольный полигон Рубеж в Новосибирске где уже 95 отзывов и оценка 4.9. Для тактических игр людям важно заранее увидеть фото площадки, сценарии и тарифы, но отдельной веб страницы в поиске у вас пока нет и часть заявок уходит конкурентам.
+
+Меня зовут Тимур, я делаю сайты для клубов активного отдыха и полигонов. Пришлю пару живых примеров и бесплатно подготовлю макет сайта для вас.
+
+Интересно посмотреть?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R3">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/rubezhnsk" target="_blank" rel="noopener">Открыть @rubezhnsk</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R3" data-group="R" data-u="rubezhnsk"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R3-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R3-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R3-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R3">Доброго дня!
+Увидел в 2ГИС ваш страйкбольный полигон Рубеж в Новосибирске где уже 95 отзывов и оценка 4.9. Для тактических игр людям важно заранее увидеть фото площадки, сценарии и тарифы, но отдельной веб страницы в поиске у вас пока нет и часть заявок уходит конкурентам.
+
+Меня зовут Тимур, я делаю сайты для клубов активного отдыха и полигонов. Пришлю пару живых примеров и бесплатно подготовлю макет сайта для вас.
+
+Интересно посмотреть?</textarea><textarea hidden id="blk-R3-1">Доброго дня!
+Увидел в 2ГИС ваш страйкбольный полигон Рубеж в Новосибирске где уже 95 отзывов и оценка 4.9. Для тактических игр людям важно заранее увидеть фото площадки, сценарии и тарифы, но отдельной веб страницы в поиске у вас пока нет и часть заявок уходит конкурентам.</textarea><textarea hidden id="blk-R3-2">Меня зовут Тимур, я делаю сайты для клубов активного отдыха и полигонов. Пришлю пару живых примеров и бесплатно подготовлю макет сайта для вас.</textarea><textarea hidden id="blk-R3-3">Интересно посмотреть?</textarea>
+</article>
+<article class="card" id="card-R4" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№4</span><strong>Bro Game, магазин игровых консолей, дисков, аксессуаров</strong><span class="city">(Челябинск)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001068199893_krzgEp2606G2417B1AIGG0G1pzAtk745G6G5G4I1G8I1G421ught52989JG6002003GJ2JGJDsthuv7C7B94A8A5JA541J5H2146116" target="_blank" rel="noopener">2ГИС (85 отз., ★4.9)</a><span class="nick">@BroBro074</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте!
+Заметил в 2ГИС ваш игровой клуб и магазин консолей Bro Game в Челябинске с оценкой 4.9 на 85 отзывов. Покупатели и геймеры часто ищут наличие приставок и тарифы прямо в Яндексе, а без своей страницы в выдаче сложнее собирать такие обращения.
+
+Меня зовут Тимур, я делаю сайты для игровых клубов и студий. Могу скинуть пару готовых работ и бесплатно подготовить макет сайта для вас.
+
+Посмотрите примеры?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R4">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/BroBro074" target="_blank" rel="noopener">Открыть @BroBro074</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R4" data-group="R" data-u="BroBro074"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R4-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R4-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R4-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R4">Здравствуйте!
+Заметил в 2ГИС ваш игровой клуб и магазин консолей Bro Game в Челябинске с оценкой 4.9 на 85 отзывов. Покупатели и геймеры часто ищут наличие приставок и тарифы прямо в Яндексе, а без своей страницы в выдаче сложнее собирать такие обращения.
+
+Меня зовут Тимур, я делаю сайты для игровых клубов и студий. Могу скинуть пару готовых работ и бесплатно подготовить макет сайта для вас.
+
+Посмотрите примеры?</textarea><textarea hidden id="blk-R4-1">Здравствуйте!
+Заметил в 2ГИС ваш игровой клуб и магазин консолей Bro Game в Челябинске с оценкой 4.9 на 85 отзывов. Покупатели и геймеры часто ищут наличие приставок и тарифы прямо в Яндексе, а без своей страницы в выдаче сложнее собирать такие обращения.</textarea><textarea hidden id="blk-R4-2">Меня зовут Тимур, я делаю сайты для игровых клубов и студий. Могу скинуть пару готовых работ и бесплатно подготовить макет сайта для вас.</textarea><textarea hidden id="blk-R4-3">Посмотрите примеры?</textarea>
+</article>
+<article class="card" id="card-R5" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№5</span><strong>Кибер Спайд, киберспортивная арена</strong><span class="city">(Омск)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001082812345_nxBezg2606G2419582IGGG0G5wfd5k45G6G5G4I1G82H0J22ught52997JG6002003GJI3GJie8euv7C7B943357J31543J3220740g5" target="_blank" rel="noopener">2ГИС (80 отз., ★4.9)</a><span class="nick">@cyberspideomsk55</span></div>
+  </div>
+  <pre class="letter-text">Приветствую!
+Листал площадки Омска в 2ГИС и обратил внимание на вашу киберспортивную арену Кибер Спайд с рейтингом 4.9 на 80 отзывов. Игрокам удобно заранее глянуть конфигурацию железа, тарифы и ночные пакеты в одном месте, а своей страницы в поиске пока нет и часть новых гостей уходит смотреть соседние клубы.
+
+Меня зовут Тимур, я делаю сайты для кибер арен и клубов. Покажу пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R5">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/cyberspideomsk55" target="_blank" rel="noopener">Открыть @cyberspideomsk55</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R5" data-group="R" data-u="cyberspideomsk55"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R5-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R5-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R5-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R5">Приветствую!
+Листал площадки Омска в 2ГИС и обратил внимание на вашу киберспортивную арену Кибер Спайд с рейтингом 4.9 на 80 отзывов. Игрокам удобно заранее глянуть конфигурацию железа, тарифы и ночные пакеты в одном месте, а своей страницы в поиске пока нет и часть новых гостей уходит смотреть соседние клубы.
+
+Меня зовут Тимур, я делаю сайты для кибер арен и клубов. Покажу пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете?</textarea><textarea hidden id="blk-R5-1">Приветствую!
+Листал площадки Омска в 2ГИС и обратил внимание на вашу киберспортивную арену Кибер Спайд с рейтингом 4.9 на 80 отзывов. Игрокам удобно заранее глянуть конфигурацию железа, тарифы и ночные пакеты в одном месте, а своей страницы в поиске пока нет и часть новых гостей уходит смотреть соседние клубы.</textarea><textarea hidden id="blk-R5-2">Меня зовут Тимур, я делаю сайты для кибер арен и клубов. Покажу пару живых примеров и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-R5-3">Глянете?</textarea>
+</article>
+<article class="card" id="card-R6" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№6</span><strong>Кибер, компьютерный клуб</strong><span class="city">(Самара)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001093558841_qprmwtv27C7B943B565B92436425zwssq44G52606G6G1J3H8G433462t5245G6952477G3011013GJHGI2Hdjuvugh988J1A952H35J1G2GGG1Hd" target="_blank" rel="noopener">2ГИС (49 отз., ★4.9)</a><span class="nick">@kiberproseka</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Зашёл в 2ГИС по Самаре и увидел ваш компьютерный клуб Кибер с оценкой 4.9 на 49 отзывов. Когда новые гости ищут клуб рядом через поиск, страница с тарифами, фото зала и быстрой бронью помогает сразу закрыть человека на визит.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и игровых пространств. Могу отправить живые примеры и бесплатно подготовить макет сайта для вас.
+
+Посмотрите?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R6">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/kiberproseka" target="_blank" rel="noopener">Открыть @kiberproseka</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R6" data-group="R" data-u="kiberproseka"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R6-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R6-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R6-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R6">Добрый день!
+Зашёл в 2ГИС по Самаре и увидел ваш компьютерный клуб Кибер с оценкой 4.9 на 49 отзывов. Когда новые гости ищут клуб рядом через поиск, страница с тарифами, фото зала и быстрой бронью помогает сразу закрыть человека на визит.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и игровых пространств. Могу отправить живые примеры и бесплатно подготовить макет сайта для вас.
+
+Посмотрите?</textarea><textarea hidden id="blk-R6-1">Добрый день!
+Зашёл в 2ГИС по Самаре и увидел ваш компьютерный клуб Кибер с оценкой 4.9 на 49 отзывов. Когда новые гости ищут клуб рядом через поиск, страница с тарифами, фото зала и быстрой бронью помогает сразу закрыть человека на визит.</textarea><textarea hidden id="blk-R6-2">Меня зовут Тимур, я делаю сайты для компьютерных клубов и игровых пространств. Могу отправить живые примеры и бесплатно подготовить макет сайта для вас.</textarea><textarea hidden id="blk-R6-3">Посмотрите?</textarea>
+</article>
+<article class="card" id="card-R7" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№7</span><strong>Камская Долина, картодром</strong><span class="city">(Пермь)</span></div>
+    <div class="card-meta"><span class="niche-tag">Картинг</span><a class="gis" href="https://2gis.ru/firm/70000001062747384_zu8ypj2606G23H83014GGG0GfzmAAk45G6G5995248484A49ught52995J1A4G6G1J54238Jrg8zuv7C7B941013385H3J3HHHGJH0I7213Bd8" target="_blank" rel="noopener">2ГИС (28 отз., ★5.0)</a><span class="nick">@vldmrrmnchnko</span></div>
+  </div>
+  <pre class="letter-text">Доброго дня!
+Почитал в 2ГИС отзывы про ваш картодром Камская Долина в Перми с оценкой 5.0 на 28 отзывов. Гости отмечают мощную организацию заездов и живой легальный движ, где можно проверить технику на выносливость. Своей страницы с расписанием и ценами в поиске пока нет.
+
+Меня зовут Тимур, я делаю сайты для картодромов и активных площадок. Покажу живые работы и бесплатно сделаю макет сайта для вас.
+
+Глянете?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R7">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/vldmrrmnchnko" target="_blank" rel="noopener">Открыть @vldmrrmnchnko</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R7" data-group="R" data-u="vldmrrmnchnko"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R7-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R7-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R7-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R7">Доброго дня!
+Почитал в 2ГИС отзывы про ваш картодром Камская Долина в Перми с оценкой 5.0 на 28 отзывов. Гости отмечают мощную организацию заездов и живой легальный движ, где можно проверить технику на выносливость. Своей страницы с расписанием и ценами в поиске пока нет.
+
+Меня зовут Тимур, я делаю сайты для картодромов и активных площадок. Покажу живые работы и бесплатно сделаю макет сайта для вас.
+
+Глянете?</textarea><textarea hidden id="blk-R7-1">Доброго дня!
+Почитал в 2ГИС отзывы про ваш картодром Камская Долина в Перми с оценкой 5.0 на 28 отзывов. Гости отмечают мощную организацию заездов и живой легальный движ, где можно проверить технику на выносливость. Своей страницы с расписанием и ценами в поиске пока нет.</textarea><textarea hidden id="blk-R7-2">Меня зовут Тимур, я делаю сайты для картодромов и активных площадок. Покажу живые работы и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-R7-3">Глянете?</textarea>
+</article>
+<article class="card" id="card-R8" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№8</span><strong>Галактика, компьютерный клуб</strong><span class="city">(Сочи)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001110126143_4ln16k2606G2422313IGG0G1ftsh4g45G6G5G4I1G8I1G421ught52289JG6002003GJ2JGJkfgAuv7C796A7155J5541J5H2146194" target="_blank" rel="noopener">2ГИС (35 отз., ★4.7)</a><span class="nick">@HelpGalaxy</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте!
+Посмотрел в 2ГИС отзывы про ваш компьютерный клуб Галактика в Сочи. Ребята хвалят мощные компы, свежие девайсы, хорошую вентиляцию и уютную зону дуо с бургерами и роллами. Своей страницы в поиске пока нет, а туристам и местным удобно сразу видеть тарифы зала и бронировать места напрямую с телефона.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и игровых арен. Отправлю пару живых примеров и бесплатно соберу макет сайта для вас.
+
+Интересно глянуть?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R8">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/HelpGalaxy" target="_blank" rel="noopener">Открыть @HelpGalaxy</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R8" data-group="R" data-u="HelpGalaxy"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R8-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R8-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R8-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R8">Здравствуйте!
+Посмотрел в 2ГИС отзывы про ваш компьютерный клуб Галактика в Сочи. Ребята хвалят мощные компы, свежие девайсы, хорошую вентиляцию и уютную зону дуо с бургерами и роллами. Своей страницы в поиске пока нет, а туристам и местным удобно сразу видеть тарифы зала и бронировать места напрямую с телефона.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и игровых арен. Отправлю пару живых примеров и бесплатно соберу макет сайта для вас.
+
+Интересно глянуть?</textarea><textarea hidden id="blk-R8-1">Здравствуйте!
+Посмотрел в 2ГИС отзывы про ваш компьютерный клуб Галактика в Сочи. Ребята хвалят мощные компы, свежие девайсы, хорошую вентиляцию и уютную зону дуо с бургерами и роллами. Своей страницы в поиске пока нет, а туристам и местным удобно сразу видеть тарифы зала и бронировать места напрямую с телефона.</textarea><textarea hidden id="blk-R8-2">Меня зовут Тимур, я делаю сайты для компьютерных клубов и игровых арен. Отправлю пару живых примеров и бесплатно соберу макет сайта для вас.</textarea><textarea hidden id="blk-R8-3">Интересно глянуть?</textarea>
+</article>
+<article class="card" id="card-R9" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№9</span><strong>Ракета, компьютерный клуб</strong><span class="city">(Воронеж)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001081216863_u7bsd5g27C796A3A331992436426vxeEgulG52606G6G1J3H8G433462t5245G6727780G3011013GJHGI2Hiquvugh291J1A974H29J1G2GGG1H8" target="_blank" rel="noopener">2ГИС (31 отз., ★4.9)</a><span class="nick">@raketa_vrn</span></div>
+  </div>
+  <pre class="letter-text">Приветствую!
+Почитал отзывы в 2ГИС про ваш компьютерный клуб Ракета в Воронеже с рейтингом 4.9. Гости отмечают бодрое железо, весёлых админов, крутой декор зала и хороший выбор снеков с напитками. Своей страницы в поиске пока нет, а там удобно показывать зоны и тарифы.
+
+Меня зовут Тимур, я делаю сайты для кибер клубов и арен. Могу прислать живые примеры и бесплатно подготовить макет сайта для вас.
+
+Посмотрите?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R9">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/raketa_vrn" target="_blank" rel="noopener">Открыть @raketa_vrn</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R9" data-group="R" data-u="raketa_vrn"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R9-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R9-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R9-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R9">Приветствую!
+Почитал отзывы в 2ГИС про ваш компьютерный клуб Ракета в Воронеже с рейтингом 4.9. Гости отмечают бодрое железо, весёлых админов, крутой декор зала и хороший выбор снеков с напитками. Своей страницы в поиске пока нет, а там удобно показывать зоны и тарифы.
+
+Меня зовут Тимур, я делаю сайты для кибер клубов и арен. Могу прислать живые примеры и бесплатно подготовить макет сайта для вас.
+
+Посмотрите?</textarea><textarea hidden id="blk-R9-1">Приветствую!
+Почитал отзывы в 2ГИС про ваш компьютерный клуб Ракета в Воронеже с рейтингом 4.9. Гости отмечают бодрое железо, весёлых админов, крутой декор зала и хороший выбор снеков с напитками. Своей страницы в поиске пока нет, а там удобно показывать зоны и тарифы.</textarea><textarea hidden id="blk-R9-2">Меня зовут Тимур, я делаю сайты для кибер клубов и арен. Могу прислать живые примеры и бесплатно подготовить макет сайта для вас.</textarea><textarea hidden id="blk-R9-3">Посмотрите?</textarea>
+</article>
+<article class="card" id="card-R10" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№10</span><strong>Стэй, тайм-кафе</strong><span class="city">(Самара)</span></div>
+    <div class="card-meta"><span class="niche-tag">Антикафе</span><a class="gis" href="https://2gis.ru/firm/70000001114757516_lw21tq2606G2422776IGG0G78jihoy45G6G5G4I1G8AH0J83ught52291JG6002003GJ2JGJdsEuuv7C796A8528J3481J5H3473ge" target="_blank" rel="noopener">2ГИС (19 отз., ★4.9)</a><span class="nick">@staylounge63</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Прочитал в 2ГИС отзывы про ваше тайм кафе Стэй в Самаре с оценкой 4.9. Гости в восторге от игр в D&amp;D за интерактивным столом, уютных комнат с PS5 и внимательных администраторов. Своей страницы в поиске пока нет, а компании друзей часто ищут такие места через Яндекс.
+
+Меня зовут Тимур, я делаю сайты для антикафе и игровых пространств. Покажу живые работы и бесплатно сделаю макет сайта для вас.
+
+Глянете?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R10">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/staylounge63" target="_blank" rel="noopener">Открыть @staylounge63</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R10" data-group="R" data-u="staylounge63"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R10-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R10-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R10-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R10">Добрый день!
+Прочитал в 2ГИС отзывы про ваше тайм кафе Стэй в Самаре с оценкой 4.9. Гости в восторге от игр в D&amp;D за интерактивным столом, уютных комнат с PS5 и внимательных администраторов. Своей страницы в поиске пока нет, а компании друзей часто ищут такие места через Яндекс.
+
+Меня зовут Тимур, я делаю сайты для антикафе и игровых пространств. Покажу живые работы и бесплатно сделаю макет сайта для вас.
+
+Глянете?</textarea><textarea hidden id="blk-R10-1">Добрый день!
+Прочитал в 2ГИС отзывы про ваше тайм кафе Стэй в Самаре с оценкой 4.9. Гости в восторге от игр в D&amp;D за интерактивным столом, уютных комнат с PS5 и внимательных администраторов. Своей страницы в поиске пока нет, а компании друзей часто ищут такие места через Яндекс.</textarea><textarea hidden id="blk-R10-2">Меня зовут Тимур, я делаю сайты для антикафе и игровых пространств. Покажу живые работы и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-R10-3">Глянете?</textarea>
+</article>
+<div class="batch-sep" data-batch="R-2"><span>Пачка 2 из 2 (№11-20)</span><small>финальная часть</small></div>
+<article class="card" id="card-R11" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№11</span><strong>Lava, компьютерный клуб</strong><span class="city">(Екатеринбург)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001113284676_hBrg3if27C796A4353877243642gxtfct3FG52606G6G1J3H8G433462t5245G6727778G3011013GJHGI2Hk6uvugh289J1A987H36J1G2GGG1HA" target="_blank" rel="noopener">2ГИС (24 отз., ★4.6)</a><span class="nick">@lavab28a_2</span></div>
+  </div>
+  <pre class="letter-text">Доброго дня!
+Увидел в 2ГИС ваш компьютерный клуб Lava в Екатеринбурге и свежие ноябрьские отзывы где игроки хвалят мощные ПК и грамотного консультанта. В поиске Яндекса и Гугла у клуба пока нет своей страницы с прайсом, конфигами и кнопкой быстрой брони, а новым гостям удобно выбирать зал именно там.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и арен. Могу скинуть пару живых примеров и бесплатно подготовить макет сайта для вас.
+
+Посмотрите?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R11">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/lavab28a_2" target="_blank" rel="noopener">Открыть @lavab28a_2</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R11" data-group="R" data-u="lavab28a_2"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R11-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R11-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R11-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R11">Доброго дня!
+Увидел в 2ГИС ваш компьютерный клуб Lava в Екатеринбурге и свежие ноябрьские отзывы где игроки хвалят мощные ПК и грамотного консультанта. В поиске Яндекса и Гугла у клуба пока нет своей страницы с прайсом, конфигами и кнопкой быстрой брони, а новым гостям удобно выбирать зал именно там.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и арен. Могу скинуть пару живых примеров и бесплатно подготовить макет сайта для вас.
+
+Посмотрите?</textarea><textarea hidden id="blk-R11-1">Доброго дня!
+Увидел в 2ГИС ваш компьютерный клуб Lava в Екатеринбурге и свежие ноябрьские отзывы где игроки хвалят мощные ПК и грамотного консультанта. В поиске Яндекса и Гугла у клуба пока нет своей страницы с прайсом, конфигами и кнопкой быстрой брони, а новым гостям удобно выбирать зал именно там.</textarea><textarea hidden id="blk-R11-2">Меня зовут Тимур, я делаю сайты для компьютерных клубов и арен. Могу скинуть пару живых примеров и бесплатно подготовить макет сайта для вас.</textarea><textarea hidden id="blk-R11-3">Посмотрите?</textarea>
+</article>
+<article class="card" id="card-R12" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№12</span><strong>Vertex, компьютерный клуб</strong><span class="city">(Красноярск)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001088762698_wAiuyl2606G2419B77IGGG0Gxldp4x45G6G5G4I1G8BH0J22ught52292JG6002003GJI3GJsdeEuv7C796A36AAJ51543J3220740g2" target="_blank" rel="noopener">2ГИС (24 отз., ★4.3)</a><span class="nick">@vertexadministrator</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте!
+Почитал отзывы в 2ГИС про ваш компьютерный клуб Vertex в Красноярске. Посетители пишут что компы летают, админы всегда помогают с регистрацией, а цены на напитки радуют. Своей страницы в поиске пока нет, хотя гостям удобно заранее глянуть прайс, фото залов и ночные пакеты с телефона.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и игровых арен. Пришлю пару живых примеров и бесплатно соберу макет сайта для вас.
+
+Глянете?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R12">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/vertexadministrator" target="_blank" rel="noopener">Открыть @vertexadministrator</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R12" data-group="R" data-u="vertexadministrator"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R12-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R12-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R12-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R12">Здравствуйте!
+Почитал отзывы в 2ГИС про ваш компьютерный клуб Vertex в Красноярске. Посетители пишут что компы летают, админы всегда помогают с регистрацией, а цены на напитки радуют. Своей страницы в поиске пока нет, хотя гостям удобно заранее глянуть прайс, фото залов и ночные пакеты с телефона.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и игровых арен. Пришлю пару живых примеров и бесплатно соберу макет сайта для вас.
+
+Глянете?</textarea><textarea hidden id="blk-R12-1">Здравствуйте!
+Почитал отзывы в 2ГИС про ваш компьютерный клуб Vertex в Красноярске. Посетители пишут что компы летают, админы всегда помогают с регистрацией, а цены на напитки радуют. Своей страницы в поиске пока нет, хотя гостям удобно заранее глянуть прайс, фото залов и ночные пакеты с телефона.</textarea><textarea hidden id="blk-R12-2">Меня зовут Тимур, я делаю сайты для компьютерных клубов и игровых арен. Пришлю пару живых примеров и бесплатно соберу макет сайта для вас.</textarea><textarea hidden id="blk-R12-3">Глянете?</textarea>
+</article>
+<article class="card" id="card-R13" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№13</span><strong>Моя игра, киберспортивный клуб</strong><span class="city">(Краснодар)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001083635017_rA5DqAc27C7B943A5738123751Bci4DvAgrG52606G6G1J3H8142733It5245G6952771G3011013GJHG2I2niuvugh982J1A928HAJ3H2GGG0HH" target="_blank" rel="noopener">2ГИС (165 отз., ★4.7)</a><span class="nick">@yourgame23</span></div>
+  </div>
+  <pre class="letter-text">Приветствую!
+Обратил внимание в 2ГИС на ваш киберспортивный клуб Моя игра в Краснодаре где уже 165 отзывов и рейтинг 4.7. При такой сильной репутации у клуба пока нет своей страницы в поиске с ценами, фото залов и быстрой записью на турниры или ночные пакеты.
+
+Меня зовут Тимур, я делаю сайты для кибер клубов и арен. Покажу пару живых примеров и бесплатно подготовлю макет сайта для вас.
+
+Посмотрите?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R13">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/yourgame23" target="_blank" rel="noopener">Открыть @yourgame23</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R13" data-group="R" data-u="yourgame23"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R13-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R13-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R13-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R13">Приветствую!
+Обратил внимание в 2ГИС на ваш киберспортивный клуб Моя игра в Краснодаре где уже 165 отзывов и рейтинг 4.7. При такой сильной репутации у клуба пока нет своей страницы в поиске с ценами, фото залов и быстрой записью на турниры или ночные пакеты.
+
+Меня зовут Тимур, я делаю сайты для кибер клубов и арен. Покажу пару живых примеров и бесплатно подготовлю макет сайта для вас.
+
+Посмотрите?</textarea><textarea hidden id="blk-R13-1">Приветствую!
+Обратил внимание в 2ГИС на ваш киберспортивный клуб Моя игра в Краснодаре где уже 165 отзывов и рейтинг 4.7. При такой сильной репутации у клуба пока нет своей страницы в поиске с ценами, фото залов и быстрой записью на турниры или ночные пакеты.</textarea><textarea hidden id="blk-R13-2">Меня зовут Тимур, я делаю сайты для кибер клубов и арен. Покажу пару живых примеров и бесплатно подготовлю макет сайта для вас.</textarea><textarea hidden id="blk-R13-3">Посмотрите?</textarea>
+</article>
+<article class="card" id="card-R14" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№14</span><strong>MVP, компьютерный клуб</strong><span class="city">(Краснодар)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001079640802_rA5DqAc27C7B9439B74392436422i4DvAgrG52606G6G1J3H8G433462t5245G6952771G3011013GJHGI2Hniuvugh982J1A913H47J1G2GGG1Hg" target="_blank" rel="noopener">2ГИС (165 отз., ★4.8)</a><span class="nick">@Mvpignatova</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Заметил в 2ГИС ваш компьютерный клуб MVP в Краснодаре с рейтингом 4.8 на 165 отзывов. Новые игроки часто ищут тарифы, характеристики ПК и адрес прямо через поиск, а своей страницы в выдаче у клуба пока нет и люди уходят смотреть соседние площадки.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и кибер арен. Отправлю пару живых работ и бесплатно сделаю макет сайта для вас.
+
+Глянете?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R14">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/Mvpignatova" target="_blank" rel="noopener">Открыть @Mvpignatova</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R14" data-group="R" data-u="Mvpignatova"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R14-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R14-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R14-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R14">Добрый день!
+Заметил в 2ГИС ваш компьютерный клуб MVP в Краснодаре с рейтингом 4.8 на 165 отзывов. Новые игроки часто ищут тарифы, характеристики ПК и адрес прямо через поиск, а своей страницы в выдаче у клуба пока нет и люди уходят смотреть соседние площадки.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и кибер арен. Отправлю пару живых работ и бесплатно сделаю макет сайта для вас.
+
+Глянете?</textarea><textarea hidden id="blk-R14-1">Добрый день!
+Заметил в 2ГИС ваш компьютерный клуб MVP в Краснодаре с рейтингом 4.8 на 165 отзывов. Новые игроки часто ищут тарифы, характеристики ПК и адрес прямо через поиск, а своей страницы в выдаче у клуба пока нет и люди уходят смотреть соседние площадки.</textarea><textarea hidden id="blk-R14-2">Меня зовут Тимур, я делаю сайты для компьютерных клубов и кибер арен. Отправлю пару живых работ и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-R14-3">Глянете?</textarea>
+</article>
+<article class="card" id="card-R15" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№15</span><strong>Чикаго, кибер-лаундж-зона</strong><span class="city">(Красноярск)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001030328630_uEjtpl2606G2414333IGGG0GypkhDo45G6G5G4I1G83H0J22ught52996JG6002003GJI3GJ8tewuv7C7B949642J31543J322074043" target="_blank" rel="noopener">2ГИС (176 отз., ★4.8)</a><span class="nick">@pc_club_chicago</span></div>
+  </div>
+  <pre class="letter-text">Доброго дня!
+Увидел в 2ГИС вашу кибер лаундж зону Чикаго в Красноярске где уже 176 отзывов и высокая оценка 4.8. Такой формат с атмосферой и мощными зонами отлично раскрывается на своей странице в поиске с фото, прайсом и быстрой бронью с телефона.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и лаундж зон. Покажу пару живых примеров и бесплатно подготовлю макет сайта для вас.
+
+Интересно посмотреть?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R15">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/pc_club_chicago" target="_blank" rel="noopener">Открыть @pc_club_chicago</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R15" data-group="R" data-u="pc_club_chicago"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R15-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R15-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R15-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R15">Доброго дня!
+Увидел в 2ГИС вашу кибер лаундж зону Чикаго в Красноярске где уже 176 отзывов и высокая оценка 4.8. Такой формат с атмосферой и мощными зонами отлично раскрывается на своей странице в поиске с фото, прайсом и быстрой бронью с телефона.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и лаундж зон. Покажу пару живых примеров и бесплатно подготовлю макет сайта для вас.
+
+Интересно посмотреть?</textarea><textarea hidden id="blk-R15-1">Доброго дня!
+Увидел в 2ГИС вашу кибер лаундж зону Чикаго в Красноярске где уже 176 отзывов и высокая оценка 4.8. Такой формат с атмосферой и мощными зонами отлично раскрывается на своей странице в поиске с фото, прайсом и быстрой бронью с телефона.</textarea><textarea hidden id="blk-R15-2">Меня зовут Тимур, я делаю сайты для компьютерных клубов и лаундж зон. Покажу пару живых примеров и бесплатно подготовлю макет сайта для вас.</textarea><textarea hidden id="blk-R15-3">Интересно посмотреть?</textarea>
+</article>
+<article class="card" id="card-R16" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№16</span><strong>Rеspawn</strong><span class="city">(Новосибирск)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001096813923_w5pns9u27C79693B8916A2436424i1gzg9yG52606G6G1J3H8G433462t5245G6727286G3011013GJHGI2Heouvugh797J1A934H3CJ1G2GGG1Hg" target="_blank" rel="noopener">2ГИС (188 отз., ★4.9)</a><span class="nick">@respdysi238</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте!
+Почитал свежие декабрьские отзывы в 2ГИС про ваш компьютерный клуб Respawn в Новосибирске на 188 отзывов и рейтинг 4.9. Игроки хвалят стильный интерьер, мощные компы и классную работу админа Малика. Своей страницы в поиске с тарифами, характеристиками железа и быстрой бронью с телефона пока нет.
+
+Меня зовут Тимур, я делаю сайты для кибер клубов и арен. Скину пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R16">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/respdysi238" target="_blank" rel="noopener">Открыть @respdysi238</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R16" data-group="R" data-u="respdysi238"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R16-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R16-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R16-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R16">Здравствуйте!
+Почитал свежие декабрьские отзывы в 2ГИС про ваш компьютерный клуб Respawn в Новосибирске на 188 отзывов и рейтинг 4.9. Игроки хвалят стильный интерьер, мощные компы и классную работу админа Малика. Своей страницы в поиске с тарифами, характеристиками железа и быстрой бронью с телефона пока нет.
+
+Меня зовут Тимур, я делаю сайты для кибер клубов и арен. Скину пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете?</textarea><textarea hidden id="blk-R16-1">Здравствуйте!
+Почитал свежие декабрьские отзывы в 2ГИС про ваш компьютерный клуб Respawn в Новосибирске на 188 отзывов и рейтинг 4.9. Игроки хвалят стильный интерьер, мощные компы и классную работу админа Малика. Своей страницы в поиске с тарифами, характеристиками железа и быстрой бронью с телефона пока нет.</textarea><textarea hidden id="blk-R16-2">Меня зовут Тимур, я делаю сайты для кибер клубов и арен. Скину пару живых примеров и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-R16-3">Глянете?</textarea>
+</article>
+<article class="card" id="card-R17" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№17</span><strong>Office, компьютерный клуб</strong><span class="city">(Чебоксары)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001081189390_wwsmc32606G2419419IGG0G1kzjjvh45G6G5G4I1G8I1G421ught52958JG6002003GJ2JGJwDhxuv7C7B94A3A2J5541J5H2146126" target="_blank" rel="noopener">2ГИС (336 отз., ★5.0)</a><span class="nick">@office_broni</span></div>
+  </div>
+  <pre class="letter-text">Приветствую!
+Листал площадки Чебоксар в 2ГИС и обратил внимание на ваш компьютерный клуб Office с оценкой 5.0 на 336 отзывов. Это мощный результат, но своей страницы в поиске у клуба пока нет и новым гостям приходится искать тарифы и фото по соцсетям.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и кибер арен. Пришлю пару живых работ и бесплатно подготовлю макет сайта для вас.
+
+Посмотрите?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R17">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/office_broni" target="_blank" rel="noopener">Открыть @office_broni</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R17" data-group="R" data-u="office_broni"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R17-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R17-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R17-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R17">Приветствую!
+Листал площадки Чебоксар в 2ГИС и обратил внимание на ваш компьютерный клуб Office с оценкой 5.0 на 336 отзывов. Это мощный результат, но своей страницы в поиске у клуба пока нет и новым гостям приходится искать тарифы и фото по соцсетям.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и кибер арен. Пришлю пару живых работ и бесплатно подготовлю макет сайта для вас.
+
+Посмотрите?</textarea><textarea hidden id="blk-R17-1">Приветствую!
+Листал площадки Чебоксар в 2ГИС и обратил внимание на ваш компьютерный клуб Office с оценкой 5.0 на 336 отзывов. Это мощный результат, но своей страницы в поиске у клуба пока нет и новым гостям приходится искать тарифы и фото по соцсетям.</textarea><textarea hidden id="blk-R17-2">Меня зовут Тимур, я делаю сайты для компьютерных клубов и кибер арен. Пришлю пару живых работ и бесплатно подготовлю макет сайта для вас.</textarea><textarea hidden id="blk-R17-3">Посмотрите?</textarea>
+</article>
+<article class="card" id="card-R18" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№18</span><strong>GG zone</strong><span class="city">(Уфа)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001104859041_gAld4mh27C7B9442695C12436423r55z6AqG52606G6G1J3H8G433462t5245G6952478G3011013GJHGI2HrBuvugh989J1A952H25J1G2GGG1H4" target="_blank" rel="noopener">2ГИС (371 отз., ★5.0)</a><span class="nick">@gg_zoneufa</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Заметил в 2ГИС ваш компьютерный клуб GG zone в Уфе с мощным рейтингом 5.0 на 371 отзыв. У клуба отличная репутация в городе, а своей страницы в поиске с конфигами, тарифами и быстрой бронью места пока нет и часть новых гостей теряется.
+
+Меня зовут Тимур, я делаю сайты для кибер арен и игровых клубов. Могу показать живые примеры и бесплатно соберу макет сайта для вас.
+
+Глянете?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R18">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/gg_zoneufa" target="_blank" rel="noopener">Открыть @gg_zoneufa</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R18" data-group="R" data-u="gg_zoneufa"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R18-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R18-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R18-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R18">Добрый день!
+Заметил в 2ГИС ваш компьютерный клуб GG zone в Уфе с мощным рейтингом 5.0 на 371 отзыв. У клуба отличная репутация в городе, а своей страницы в поиске с конфигами, тарифами и быстрой бронью места пока нет и часть новых гостей теряется.
+
+Меня зовут Тимур, я делаю сайты для кибер арен и игровых клубов. Могу показать живые примеры и бесплатно соберу макет сайта для вас.
+
+Глянете?</textarea><textarea hidden id="blk-R18-1">Добрый день!
+Заметил в 2ГИС ваш компьютерный клуб GG zone в Уфе с мощным рейтингом 5.0 на 371 отзыв. У клуба отличная репутация в городе, а своей страницы в поиске с конфигами, тарифами и быстрой бронью места пока нет и часть новых гостей теряется.</textarea><textarea hidden id="blk-R18-2">Меня зовут Тимур, я делаю сайты для кибер арен и игровых клубов. Могу показать живые примеры и бесплатно соберу макет сайта для вас.</textarea><textarea hidden id="blk-R18-3">Глянете?</textarea>
+</article>
+<article class="card" id="card-R19" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№19</span><strong>Add Gaming</strong><span class="city">(Уфа)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001101987804_EsBwpw2606G2421499IGGG0GfwkD2D45G6G5G4I1G85H0J22ught52798JG6002003GJI3GJwryruv7C79698816J41543J32207406A" target="_blank" rel="noopener">2ГИС (314 отз., ★5.0)</a><span class="nick">@add_gaming</span></div>
+  </div>
+  <pre class="letter-text">Доброго дня!
+Почитал свежие декабрьские отзывы в 2ГИС про ваш клуб Add Gaming в Уфе с оценкой 5.0 на 314 отзывов. Геймеры отдельно отмечают топовое железо на видеокартах RTX 40 серии и комфортные места. Своей страницы с тарифами и бронью в поиске пока нет.
+
+Меня зовут Тимур, я делаю сайты для киберспортивных клубов и арен. Покажу живые работы и бесплатно подготовлю макет сайта для вас.
+
+Интересно глянуть?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R19">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/add_gaming" target="_blank" rel="noopener">Открыть @add_gaming</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R19" data-group="R" data-u="add_gaming"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R19-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R19-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R19-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R19">Доброго дня!
+Почитал свежие декабрьские отзывы в 2ГИС про ваш клуб Add Gaming в Уфе с оценкой 5.0 на 314 отзывов. Геймеры отдельно отмечают топовое железо на видеокартах RTX 40 серии и комфортные места. Своей страницы с тарифами и бронью в поиске пока нет.
+
+Меня зовут Тимур, я делаю сайты для киберспортивных клубов и арен. Покажу живые работы и бесплатно подготовлю макет сайта для вас.
+
+Интересно глянуть?</textarea><textarea hidden id="blk-R19-1">Доброго дня!
+Почитал свежие декабрьские отзывы в 2ГИС про ваш клуб Add Gaming в Уфе с оценкой 5.0 на 314 отзывов. Геймеры отдельно отмечают топовое железо на видеокартах RTX 40 серии и комфортные места. Своей страницы с тарифами и бронью в поиске пока нет.</textarea><textarea hidden id="blk-R19-2">Меня зовут Тимур, я делаю сайты для киберспортивных клубов и арен. Покажу живые работы и бесплатно подготовлю макет сайта для вас.</textarea><textarea hidden id="blk-R19-3">Интересно глянуть?</textarea>
+</article>
+<article class="card" id="card-R20" data-group="R">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№20</span><strong>Spawn arena, компьютерный клуб</strong><span class="city">(Сочи)</span></div>
+    <div class="card-meta"><span class="niche-tag">Клубы видеоигр</span><a class="gis" href="https://2gis.ru/firm/70000001113590571_pl99ryb27C7B9443569362436423njulk58G52606G6G1J3H8G433462t5245G6952467G3011013GJHGI2Hi3uvugh978J1A982H46J1G2GGG1H2" target="_blank" rel="noopener">2ГИС (23 отз., ★4.5)</a><span class="nick">@spawn_club</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте!
+Прочитал декабрьские отзывы в 2ГИС про ваш компьютерный клуб Spawn arena в Сочи. Гости хвалят мощные компьютеры, комфортную обстановку, адекватные цены и внимательных администраторов. Своей страницы в поиске пока нет, а с ней туристам и местным игрокам намного проще выбрать пакет и забронировать место заранее.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и арен. Пришлю пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Посмотрите?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-R20">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/spawn_club" target="_blank" rel="noopener">Открыть @spawn_club</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="R20" data-group="R" data-u="spawn_club"> <span>отправил</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-R20-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-R20-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-R20-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-R20">Здравствуйте!
+Прочитал декабрьские отзывы в 2ГИС про ваш компьютерный клуб Spawn arena в Сочи. Гости хвалят мощные компьютеры, комфортную обстановку, адекватные цены и внимательных администраторов. Своей страницы в поиске пока нет, а с ней туристам и местным игрокам намного проще выбрать пакет и забронировать место заранее.
+
+Меня зовут Тимур, я делаю сайты для компьютерных клубов и арен. Пришлю пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Посмотрите?</textarea><textarea hidden id="blk-R20-1">Здравствуйте!
+Прочитал декабрьские отзывы в 2ГИС про ваш компьютерный клуб Spawn arena в Сочи. Гости хвалят мощные компьютеры, комфортную обстановку, адекватные цены и внимательных администраторов. Своей страницы в поиске пока нет, а с ней туристам и местным игрокам намного проще выбрать пакет и забронировать место заранее.</textarea><textarea hidden id="blk-R20-2">Меня зовут Тимур, я делаю сайты для компьютерных клубов и арен. Пришлю пару живых примеров и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-R20-3">Посмотрите?</textarea>
+</article></section>
+  <section id="sec-I" class="hidden"><div class="batch-sep" data-batch="I-1"><span>Пачка 1 из 2 (№1-10)</span><small>после 10 чатов пауза 10 минут</small></div>
+<article class="card" id="card-I1" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№1</span><strong>Катья Флорал</strong><span class="city">(Нижний Новгород)</span></div>
+    <div class="card-meta"><span class="niche-tag">Цветы</span><a class="gis" href="https://2gis.ru/firm/70000001081530477_lluns5G6G5I1G80J2HHHs1Bmmht52405376419458uvug27C84JG6G4J2I1GDA6or2654G02003414891JJHGJI3GCB" target="_blank" rel="noopener">2ГИС (14 отз., ★4.9)</a><span class="nick">@KatyaFloral</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Почитала в 2ГИС отзывы про ваш салон Катья Флорал в Нижнем Новгороде с рейтингом 4.9. Покупатели хвалят свежие аккуратные букеты, быструю сборку и доставку точно ко времени. Своей витрины в поиске пока нет, а клиентам очень удобно выбирать букеты с телефона.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных салонов. Могу показать живые работы и бесплатно подготовить макет сайта для вас.
+
+Глянете? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I1">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/KatyaFloral" target="_blank" rel="noopener">Открыть @KatyaFloral</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I1" data-group="I" data-u="KatyaFloral"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I1-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I1-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I1-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I1">Добрый день! 😊
+Почитала в 2ГИС отзывы про ваш салон Катья Флорал в Нижнем Новгороде с рейтингом 4.9. Покупатели хвалят свежие аккуратные букеты, быструю сборку и доставку точно ко времени. Своей витрины в поиске пока нет, а клиентам очень удобно выбирать букеты с телефона.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных салонов. Могу показать живые работы и бесплатно подготовить макет сайта для вас.
+
+Глянете? 🙏</textarea><textarea hidden id="blk-I1-1">Добрый день! 😊
+Почитала в 2ГИС отзывы про ваш салон Катья Флорал в Нижнем Новгороде с рейтингом 4.9. Покупатели хвалят свежие аккуратные букеты, быструю сборку и доставку точно ко времени. Своей витрины в поиске пока нет, а клиентам очень удобно выбирать букеты с телефона.</textarea><textarea hidden id="blk-I1-2">Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных салонов. Могу показать живые работы и бесплатно подготовить макет сайта для вас.</textarea><textarea hidden id="blk-I1-3">Глянете? 🙏</textarea>
+</article>
+<article class="card" id="card-I2" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№2</span><strong>Flowers.Lesrose</strong><span class="city">(Нижний Новгород)</span></div>
+    <div class="card-meta"><span class="niche-tag">Цветы</span><a class="gis" href="https://2gis.ru/firm/70000001049709224_mne92r2654G23H8301IGGGGGd9oegc45G6G59B6286B80C33ught52376J1A5G6G1JG4IJG31shjuv7C84051013365H1J3H1H97" target="_blank" rel="noopener">2ГИС (39 отз., ★4.9)</a><span class="nick">@flowerslesrose</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте! 😊
+Заглянула в 2ГИС по Нижнему Новгороду и увидела ваш цветочный салон Flowers.Lesrose с оценкой 4.9 на 39 отзывов. У вас отличная репутация в городе, но своей витрины в поиске пока нет и новым покупателям сложнее сразу увидеть готовые букеты, актуальные цены и оформить доставку с телефона.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных студий. Скину пару живых примеров и бесплатно соберу макет сайта для вас.
+
+Посмотрите? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I2">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/flowerslesrose" target="_blank" rel="noopener">Открыть @flowerslesrose</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I2" data-group="I" data-u="flowerslesrose"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I2-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I2-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I2-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I2">Здравствуйте! 😊
+Заглянула в 2ГИС по Нижнему Новгороду и увидела ваш цветочный салон Flowers.Lesrose с оценкой 4.9 на 39 отзывов. У вас отличная репутация в городе, но своей витрины в поиске пока нет и новым покупателям сложнее сразу увидеть готовые букеты, актуальные цены и оформить доставку с телефона.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных студий. Скину пару живых примеров и бесплатно соберу макет сайта для вас.
+
+Посмотрите? 🙏</textarea><textarea hidden id="blk-I2-1">Здравствуйте! 😊
+Заглянула в 2ГИС по Нижнему Новгороду и увидела ваш цветочный салон Flowers.Lesrose с оценкой 4.9 на 39 отзывов. У вас отличная репутация в городе, но своей витрины в поиске пока нет и новым покупателям сложнее сразу увидеть готовые букеты, актуальные цены и оформить доставку с телефона.</textarea><textarea hidden id="blk-I2-2">Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных студий. Скину пару живых примеров и бесплатно соберу макет сайта для вас.</textarea><textarea hidden id="blk-I2-3">Посмотрите? 🙏</textarea>
+</article>
+<article class="card" id="card-I3" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№3</span><strong>Сезоны Цветы&amp;Свечи</strong><span class="city">(Нижний Новгород)</span></div>
+    <div class="card-meta"><span class="niche-tag">Доставка цветов</span><a class="gis" href="https://2gis.ru/firm/70000001109637697_3EEth5G6G5I1G80J2HHHctohvht52405377421C6cuvug27C84JG6G4J2I1Grp3dm2654G02003486A91JJHGJI3G6h" target="_blank" rel="noopener">2ГИС (1 отз., ★5.0)</a><span class="nick">@seasonsnnn</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Обратила внимание в 2ГИС на вашу мастерскую Сезоны Цветы и Свечи в Нижнем Новгороде. Покупатели отмечают красивые пышные и стойкие букеты, а такое душевное сочетание живых цветов и авторских свечей отлично смотрится на своей уютной витрине с ценами и быстрым заказом в один клик.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных мастерских. Могу показать живые примеры и бесплатно подготовить макет сайта для вас.
+
+Будет интересно глянуть? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I3">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/seasonsnnn" target="_blank" rel="noopener">Открыть @seasonsnnn</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I3" data-group="I" data-u="seasonsnnn"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I3-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I3-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I3-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I3">Добрый день! 😊
+Обратила внимание в 2ГИС на вашу мастерскую Сезоны Цветы и Свечи в Нижнем Новгороде. Покупатели отмечают красивые пышные и стойкие букеты, а такое душевное сочетание живых цветов и авторских свечей отлично смотрится на своей уютной витрине с ценами и быстрым заказом в один клик.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных мастерских. Могу показать живые примеры и бесплатно подготовить макет сайта для вас.
+
+Будет интересно глянуть? 🙏</textarea><textarea hidden id="blk-I3-1">Добрый день! 😊
+Обратила внимание в 2ГИС на вашу мастерскую Сезоны Цветы и Свечи в Нижнем Новгороде. Покупатели отмечают красивые пышные и стойкие букеты, а такое душевное сочетание живых цветов и авторских свечей отлично смотрится на своей уютной витрине с ценами и быстрым заказом в один клик.</textarea><textarea hidden id="blk-I3-2">Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных мастерских. Могу показать живые примеры и бесплатно подготовить макет сайта для вас.</textarea><textarea hidden id="blk-I3-3">Будет интересно глянуть? 🙏</textarea>
+</article>
+<article class="card" id="card-I4" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№4</span><strong>Букет идей</strong><span class="city">(Нижний Новгород)</span></div>
+    <div class="card-meta"><span class="imya-tag">Имя: Рустам</span><span class="niche-tag">Сувенирные композиции</span><a class="gis" href="https://2gis.ru/firm/70000001045478877_8hwwf5G6G5I1G80J2HHH6ctEnht52405377415844uvug27C84JG6G4J2I1Grt6x52654G02003898891JJHGJI3Gie" target="_blank" rel="noopener">2ГИС (9 отз., ★5.0)</a><span class="nick">@sweetflowersnn</span></div>
+  </div>
+  <pre class="letter-text">Рустам, добрый день! 😊
+Почитала в 2ГИС отзывы про ваш магазин Букет идей в Нижнем Новгороде с оценкой 5.0. Клиенты хвалят внимательных флористов, свежие композиции, стильную упаковку и удобную работу до девяти вечера. Своей витрины с каталогом в поиске пока нет, а заказывать с телефона через неё намного проще.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных магазинов и студий. Покажу живые примеры и бесплатно соберу макет сайта для вас.
+
+Посмотрите? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I4">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/sweetflowersnn" target="_blank" rel="noopener">Открыть @sweetflowersnn</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I4" data-group="I" data-u="sweetflowersnn"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I4-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I4-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I4-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I4">Рустам, добрый день! 😊
+Почитала в 2ГИС отзывы про ваш магазин Букет идей в Нижнем Новгороде с оценкой 5.0. Клиенты хвалят внимательных флористов, свежие композиции, стильную упаковку и удобную работу до девяти вечера. Своей витрины с каталогом в поиске пока нет, а заказывать с телефона через неё намного проще.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных магазинов и студий. Покажу живые примеры и бесплатно соберу макет сайта для вас.
+
+Посмотрите? 🙏</textarea><textarea hidden id="blk-I4-1">Рустам, добрый день! 😊
+Почитала в 2ГИС отзывы про ваш магазин Букет идей в Нижнем Новгороде с оценкой 5.0. Клиенты хвалят внимательных флористов, свежие композиции, стильную упаковку и удобную работу до девяти вечера. Своей витрины с каталогом в поиске пока нет, а заказывать с телефона через неё намного проще.</textarea><textarea hidden id="blk-I4-2">Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных магазинов и студий. Покажу живые примеры и бесплатно соберу макет сайта для вас.</textarea><textarea hidden id="blk-I4-3">Посмотрите? 🙏</textarea>
+</article>
+<article class="card" id="card-I5" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№5</span><strong>Там где цветут мечты</strong><span class="city">(Нижний Новгород)</span></div>
+    <div class="card-meta"><span class="niche-tag">Сувенирные композиции</span><a class="gis" href="https://2gis.ru/firm/70000001099764625_33up35G6G5I1G80J2HHHov3d8ht5240537841AC7zuvug27C84JG6G4J2I1G6l8xE2654G02003756371JJHGJI3G9e" target="_blank" rel="noopener">2ГИС (7 отз., ★5.0)</a><span class="nick">@wheredreamsbloomflowers</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте! 😊
+Прочитала декабрьский отзыв в 2ГИС про вашу студию Там где цветут мечты в Нижнем Новгороде с оценкой 5.0. Гости хвалят свежесть бутон к бутону и то что флористы бережно собирают букет под любой бюджет. Своей витрины в поиске пока нет, а там удобно выбирать букеты сразу с ценами.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных студий. Пришлю пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I5">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/wheredreamsbloomflowers" target="_blank" rel="noopener">Открыть @wheredreamsbloomflowers</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I5" data-group="I" data-u="wheredreamsbloomflowers"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I5-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I5-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I5-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I5">Здравствуйте! 😊
+Прочитала декабрьский отзыв в 2ГИС про вашу студию Там где цветут мечты в Нижнем Новгороде с оценкой 5.0. Гости хвалят свежесть бутон к бутону и то что флористы бережно собирают букет под любой бюджет. Своей витрины в поиске пока нет, а там удобно выбирать букеты сразу с ценами.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных студий. Пришлю пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете? 🙏</textarea><textarea hidden id="blk-I5-1">Здравствуйте! 😊
+Прочитала декабрьский отзыв в 2ГИС про вашу студию Там где цветут мечты в Нижнем Новгороде с оценкой 5.0. Гости хвалят свежесть бутон к бутону и то что флористы бережно собирают букет под любой бюджет. Своей витрины в поиске пока нет, а там удобно выбирать букеты сразу с ценами.</textarea><textarea hidden id="blk-I5-2">Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных студий. Пришлю пару живых примеров и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-I5-3">Глянете? 🙏</textarea>
+</article>
+<article class="card" id="card-I6" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№6</span><strong>Amsterdam flora, магазин цветов</strong><span class="city">(Москва)</span></div>
+    <div class="card-meta"><span class="niche-tag">Доставка цветов</span><a class="gis" href="https://2gis.ru/firm/70000001044864223_9lugd32606G2415787IGGG0Glgnm3v45G6G5G5I1G841G3H3ught52339JG6002003GJI3GJzs9euv7C7B955235J3326CJ33318A5e" target="_blank" rel="noopener">2ГИС (19 отз., ★4.4)</a><span class="nick">@amsterdamflora</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Почитала декабрьские отзывы в 2ГИС про ваш магазин Amsterdam flora в Москве. Покупатели в восторге от свежего нобилиса, огромного выбора экзотики и зелени и отзывчивых флористов. Такой богатый ассортимент здорово показывать на своей уютной витрине в поиске с актуальными ценами и быстрой доставкой по городу.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных магазинов и студий. Могу отправить живые работы и бесплатно подготовить макет сайта для вас.
+
+Посмотрите? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I6">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/amsterdamflora" target="_blank" rel="noopener">Открыть @amsterdamflora</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I6" data-group="I" data-u="amsterdamflora"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I6-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I6-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I6-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I6">Добрый день! 😊
+Почитала декабрьские отзывы в 2ГИС про ваш магазин Amsterdam flora в Москве. Покупатели в восторге от свежего нобилиса, огромного выбора экзотики и зелени и отзывчивых флористов. Такой богатый ассортимент здорово показывать на своей уютной витрине в поиске с актуальными ценами и быстрой доставкой по городу.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных магазинов и студий. Могу отправить живые работы и бесплатно подготовить макет сайта для вас.
+
+Посмотрите? 🙏</textarea><textarea hidden id="blk-I6-1">Добрый день! 😊
+Почитала декабрьские отзывы в 2ГИС про ваш магазин Amsterdam flora в Москве. Покупатели в восторге от свежего нобилиса, огромного выбора экзотики и зелени и отзывчивых флористов. Такой богатый ассортимент здорово показывать на своей уютной витрине в поиске с актуальными ценами и быстрой доставкой по городу.</textarea><textarea hidden id="blk-I6-2">Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных магазинов и студий. Могу отправить живые работы и бесплатно подготовить макет сайта для вас.</textarea><textarea hidden id="blk-I6-3">Посмотрите? 🙏</textarea>
+</article>
+<article class="card" id="card-I7" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№7</span><strong>Цветочные истории, салон цветов</strong><span class="city">(Волгоград)</span></div>
+    <div class="card-meta"><span class="niche-tag">Цветы</span><a class="gis" href="https://2gis.ru/firm/70000001044466515_9jArzj2606G2415747IG0G38mol3dv45G6G5G5I1G846G3H4ught52326JG6002003G3IJGJAmpBuv7C7B957527J39AH5JHA17" target="_blank" rel="noopener">2ГИС (14 отз., ★4.8)</a><span class="nick">@flowstories</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте! 😊
+Прочитала в 2ГИС отзывы про ваш салон Цветочные истории в Волгограде с рейтингом 4.8. Клиенты хвалят стойкие букеты, бонусную систему и заботливые мелочи вроде инструкции по уходу и пакетика для воды. Своей витрины с каталогом в поиске пока нет, а там легко оформить заказ за минуту.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных салонов. Покажу пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I7">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/flowstories" target="_blank" rel="noopener">Открыть @flowstories</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I7" data-group="I" data-u="flowstories"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I7-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I7-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I7-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I7">Здравствуйте! 😊
+Прочитала в 2ГИС отзывы про ваш салон Цветочные истории в Волгограде с рейтингом 4.8. Клиенты хвалят стойкие букеты, бонусную систему и заботливые мелочи вроде инструкции по уходу и пакетика для воды. Своей витрины с каталогом в поиске пока нет, а там легко оформить заказ за минуту.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных салонов. Покажу пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете? 🙏</textarea><textarea hidden id="blk-I7-1">Здравствуйте! 😊
+Прочитала в 2ГИС отзывы про ваш салон Цветочные истории в Волгограде с рейтингом 4.8. Клиенты хвалят стойкие букеты, бонусную систему и заботливые мелочи вроде инструкции по уходу и пакетика для воды. Своей витрины с каталогом в поиске пока нет, а там легко оформить заказ за минуту.</textarea><textarea hidden id="blk-I7-2">Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных салонов. Покажу пару живых примеров и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-I7-3">Глянете? 🙏</textarea>
+</article>
+<article class="card" id="card-I8" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№8</span><strong>Абвгдейка кидс, центр раннего развития детей</strong><span class="city">(Йошкар-Ола)</span></div>
+    <div class="card-meta"><span class="imya-tag">Имя: Ольга</span><span class="niche-tag">Центры раннего развития детей</span><a class="gis" href="https://2gis.ru/firm/9852152465880308_gCApBz2606G2776B81IG0G56rymz6745G6G5G5I1GA9H0J67ught52333JG6854155G3IJGJAqofuv7C7B95409I4394H5JH9427" target="_blank" rel="noopener">2ГИС (15 отз., ★5.0)</a><span class="nick">@olya_nicolaevna</span></div>
+  </div>
+  <pre class="letter-text">Ольга, добрый день! 😊
+Почитала в 2ГИС отзывы про ваш центр развития Абвгдейка кидс в Йошкар Оле с оценкой 5.0. Родители благодарят вас за чуткий подход, занятия логопеда и реальные результаты у детей. Своей страницы с программами, фото и расписанием в поиске пока нет, а мамам удобно смотреть всё там.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских студий. Покажу пару живых работ и бесплатно соберу макет сайта для вас.
+
+Посмотрите? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I8">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/olya_nicolaevna" target="_blank" rel="noopener">Открыть @olya_nicolaevna</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I8" data-group="I" data-u="olya_nicolaevna"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I8-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I8-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I8-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I8">Ольга, добрый день! 😊
+Почитала в 2ГИС отзывы про ваш центр развития Абвгдейка кидс в Йошкар Оле с оценкой 5.0. Родители благодарят вас за чуткий подход, занятия логопеда и реальные результаты у детей. Своей страницы с программами, фото и расписанием в поиске пока нет, а мамам удобно смотреть всё там.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских студий. Покажу пару живых работ и бесплатно соберу макет сайта для вас.
+
+Посмотрите? 🙏</textarea><textarea hidden id="blk-I8-1">Ольга, добрый день! 😊
+Почитала в 2ГИС отзывы про ваш центр развития Абвгдейка кидс в Йошкар Оле с оценкой 5.0. Родители благодарят вас за чуткий подход, занятия логопеда и реальные результаты у детей. Своей страницы с программами, фото и расписанием в поиске пока нет, а мамам удобно смотреть всё там.</textarea><textarea hidden id="blk-I8-2">Меня зовут Ирина, я помогаю разрабатывать сайты для детских студий. Покажу пару живых работ и бесплатно соберу макет сайта для вас.</textarea><textarea hidden id="blk-I8-3">Посмотрите? 🙏</textarea>
+</article>
+<article class="card" id="card-I9" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№9</span><strong>Империя праздника, цветочный магазин</strong><span class="city">(Пятигорск)</span></div>
+    <div class="card-meta"><span class="niche-tag">Цветы</span><a class="gis" href="https://2gis.ru/firm/70000001118109604_w8g9j72606G2422B11IG0G38hu2oef45G6G5G5I1G865G3H4ught52331JG6002003G3IJGJ4xt7uv7C7B95A616J39AH5JHA46" target="_blank" rel="noopener">2ГИС (10 отз., ★4.6)</a><span class="nick">@emmakarapetyan18</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте! 😊
+Почитала свежие отзывы в 2ГИС про ваш цветочный магазин Империя праздника в Пятигорске. Покупатели хвалят быструю сборку свежих букетов, оформление шарами на любой повод и бережное отношение персонала. Своей витрины с примерами композиций и ценами в поиске пока нет, а выбирать подарки с телефона очень удобно.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных салонов и студий шаров. Отправлю живые работы и бесплатно сделаю макет сайта для вас.
+
+Глянете? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I9">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/emmakarapetyan18" target="_blank" rel="noopener">Открыть @emmakarapetyan18</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I9" data-group="I" data-u="emmakarapetyan18"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I9-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I9-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I9-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I9">Здравствуйте! 😊
+Почитала свежие отзывы в 2ГИС про ваш цветочный магазин Империя праздника в Пятигорске. Покупатели хвалят быструю сборку свежих букетов, оформление шарами на любой повод и бережное отношение персонала. Своей витрины с примерами композиций и ценами в поиске пока нет, а выбирать подарки с телефона очень удобно.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных салонов и студий шаров. Отправлю живые работы и бесплатно сделаю макет сайта для вас.
+
+Глянете? 🙏</textarea><textarea hidden id="blk-I9-1">Здравствуйте! 😊
+Почитала свежие отзывы в 2ГИС про ваш цветочный магазин Империя праздника в Пятигорске. Покупатели хвалят быструю сборку свежих букетов, оформление шарами на любой повод и бережное отношение персонала. Своей витрины с примерами композиций и ценами в поиске пока нет, а выбирать подарки с телефона очень удобно.</textarea><textarea hidden id="blk-I9-2">Меня зовут Ирина, я помогаю разрабатывать сайты для цветочных салонов и студий шаров. Отправлю живые работы и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-I9-3">Глянете? 🙏</textarea>
+</article>
+<article class="card" id="card-I10" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№10</span><strong>Artista, студия интерьера Алисы Тарасовой</strong><span class="city">(Пермь)</span></div>
+    <div class="card-meta"><span class="niche-tag">Дизайн интерьеров</span><a class="gis" href="https://2gis.ru/firm/70000001035323626_vvik8v2606G23H8301IGG0GGe9d7vD45G6G5995281742673ught52325J1A4G6G1JG654G5cfgruv7C7B951013357H53J1HHGJ1G5526g" target="_blank" rel="noopener">2ГИС (16 отз., ★5.0)</a><span class="nick">@Artistainterior</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Почитала отзывы в 2ГИС про студию интерьера Artista Алисы Тарасовой в Перми с оценкой 5.0. Заказчики отмечают тонкий вкус, внимание к мелочам и то что дизайнеры чувствуют настроение семьи с полуслова. Своей галереи реализованных проектов и этапов работы в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для студий дизайна интерьера. Могу показать пару живых работ и бесплатно подготовить макет сайта для вас.
+
+Посмотрите? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I10">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/Artistainterior" target="_blank" rel="noopener">Открыть @Artistainterior</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I10" data-group="I" data-u="Artistainterior"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I10-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I10-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I10-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I10">Добрый день! 😊
+Почитала отзывы в 2ГИС про студию интерьера Artista Алисы Тарасовой в Перми с оценкой 5.0. Заказчики отмечают тонкий вкус, внимание к мелочам и то что дизайнеры чувствуют настроение семьи с полуслова. Своей галереи реализованных проектов и этапов работы в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для студий дизайна интерьера. Могу показать пару живых работ и бесплатно подготовить макет сайта для вас.
+
+Посмотрите? 🙏</textarea><textarea hidden id="blk-I10-1">Добрый день! 😊
+Почитала отзывы в 2ГИС про студию интерьера Artista Алисы Тарасовой в Перми с оценкой 5.0. Заказчики отмечают тонкий вкус, внимание к мелочам и то что дизайнеры чувствуют настроение семьи с полуслова. Своей галереи реализованных проектов и этапов работы в поиске пока нет.</textarea><textarea hidden id="blk-I10-2">Меня зовут Ирина, я помогаю разрабатывать сайты для студий дизайна интерьера. Могу показать пару живых работ и бесплатно подготовить макет сайта для вас.</textarea><textarea hidden id="blk-I10-3">Посмотрите? 🙏</textarea>
+</article>
+<div class="batch-sep" data-batch="I-2"><span>Пачка 2 из 2 (№11-18)</span><small>финальная часть</small></div>
+<article class="card" id="card-I11" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№11</span><strong>Пчёлка, детский клуб</strong><span class="city">(Ростов-на-Дону)</span></div>
+    <div class="card-meta"><span class="imya-tag">Имя: Надежда</span><span class="niche-tag">Центры раннего развития детей</span><a class="gis" href="https://2gis.ru/firm/70000001064378186_Bgr95g2606G23H8301I2GGG0iwg41A45G6G5995281647B29ught52323J1A2G6G2J0J7986ple2uv7C7B951013387H266HHHGJHG2I67B62c" target="_blank" rel="noopener">2ГИС (12 отз., ★5.0)</a><span class="nick">@detskii_club_pchelka_rnd</span></div>
+  </div>
+  <pre class="letter-text">Надежда, добрый день! 😊
+Прочитала в 2ГИС тёплые отзывы про ваш детский клуб Пчёлка в Ростове на Дону с оценкой 5.0. Мамы благодарят вас за сильную подготовку к школе и то что дети бегут на занятия с радостью. Своей страницы с программами в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских клубов. Покажу пару живых работ и бесплатно соберу макет сайта для вас.
+
+Глянете? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I11">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/detskii_club_pchelka_rnd" target="_blank" rel="noopener">Открыть @detskii_club_pchelka_rnd</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I11" data-group="I" data-u="detskii_club_pchelka_rnd"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I11-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I11-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I11-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I11">Надежда, добрый день! 😊
+Прочитала в 2ГИС тёплые отзывы про ваш детский клуб Пчёлка в Ростове на Дону с оценкой 5.0. Мамы благодарят вас за сильную подготовку к школе и то что дети бегут на занятия с радостью. Своей страницы с программами в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских клубов. Покажу пару живых работ и бесплатно соберу макет сайта для вас.
+
+Глянете? 🙏</textarea><textarea hidden id="blk-I11-1">Надежда, добрый день! 😊
+Прочитала в 2ГИС тёплые отзывы про ваш детский клуб Пчёлка в Ростове на Дону с оценкой 5.0. Мамы благодарят вас за сильную подготовку к школе и то что дети бегут на занятия с радостью. Своей страницы с программами в поиске пока нет.</textarea><textarea hidden id="blk-I11-2">Меня зовут Ирина, я помогаю разрабатывать сайты для детских клубов. Покажу пару живых работ и бесплатно соберу макет сайта для вас.</textarea><textarea hidden id="blk-I11-3">Глянете? 🙏</textarea>
+</article>
+<article class="card" id="card-I12" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№12</span><strong>Специализированный центр детского развития Слободенюк Евгении</strong><span class="city">(Сургут)</span></div>
+    <div class="card-meta"><span class="niche-tag">Центры раннего развития детей</span><a class="gis" href="https://2gis.ru/firm/70000001045862033_peqkoj2606G23H83014GGG0GntydDw45G6G5995279796514ught522AAJ1A9G6G1JG88B3Jkp3Euv7C7B951013364H58J1HHGJH0I7796f8" target="_blank" rel="noopener">2ГИС (35 отз., ★5.0)</a><span class="nick">@es_detpsy</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте! 😊
+Обратила внимание в 2ГИС на центр детского развития Слободенюк Евгении в Сургуте с идеальной оценкой 5.0 на 35 отзывов. Когда родители ищут занятия и специалистов для ребёнка через Яндекс, понятная страница с направлениями, фото кабинетов и быстрой записью сразу вызывает спокойное доверие.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских центров и студий. Могу отправить пару живых примеров и бесплатно сделать макет сайта для вас.
+
+Посмотрите? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I12">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/es_detpsy" target="_blank" rel="noopener">Открыть @es_detpsy</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I12" data-group="I" data-u="es_detpsy"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I12-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I12-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I12-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I12">Здравствуйте! 😊
+Обратила внимание в 2ГИС на центр детского развития Слободенюк Евгении в Сургуте с идеальной оценкой 5.0 на 35 отзывов. Когда родители ищут занятия и специалистов для ребёнка через Яндекс, понятная страница с направлениями, фото кабинетов и быстрой записью сразу вызывает спокойное доверие.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских центров и студий. Могу отправить пару живых примеров и бесплатно сделать макет сайта для вас.
+
+Посмотрите? 🙏</textarea><textarea hidden id="blk-I12-1">Здравствуйте! 😊
+Обратила внимание в 2ГИС на центр детского развития Слободенюк Евгении в Сургуте с идеальной оценкой 5.0 на 35 отзывов. Когда родители ищут занятия и специалистов для ребёнка через Яндекс, понятная страница с направлениями, фото кабинетов и быстрой записью сразу вызывает спокойное доверие.</textarea><textarea hidden id="blk-I12-2">Меня зовут Ирина, я помогаю разрабатывать сайты для детских центров и студий. Могу отправить пару живых примеров и бесплатно сделать макет сайта для вас.</textarea><textarea hidden id="blk-I12-3">Посмотрите? 🙏</textarea>
+</article>
+<article class="card" id="card-I13" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№13</span><strong>Мибл, детский коррекционно-развивающий центр</strong><span class="city">(Ставрополь)</span></div>
+    <div class="card-meta"><span class="niche-tag">Центры раннего развития детей</span><a class="gis" href="https://2gis.ru/firm/70000001091616598_hzBj7y2606G241A462IGG0G5u4td2o45G6G5G5I1G845G3H6ught522A7JG6002003GJ2JGJ49Bkuv7C7B9575AAJ3794J5H793e4" target="_blank" rel="noopener">2ГИС (28 отз., ★5.0)</a><span class="nick">@Mibl26</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Почитала в 2ГИС отзывы про ваш детский центр Мибл в Ставрополе с оценкой 5.0 на 28 отзывов. Родители называют продлёнку настоящим спасением и хвалят занятия АФК с тренером Александром. Своей страницы с направлениями, фото и расписанием в поиске пока нет, а мамам удобно смотреть всё в одном месте.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских центров. Пришлю пару живых примеров и бесплатно соберу макет сайта для вас.
+
+Глянете? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I13">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/Mibl26" target="_blank" rel="noopener">Открыть @Mibl26</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I13" data-group="I" data-u="Mibl26"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I13-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I13-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I13-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I13">Добрый день! 😊
+Почитала в 2ГИС отзывы про ваш детский центр Мибл в Ставрополе с оценкой 5.0 на 28 отзывов. Родители называют продлёнку настоящим спасением и хвалят занятия АФК с тренером Александром. Своей страницы с направлениями, фото и расписанием в поиске пока нет, а мамам удобно смотреть всё в одном месте.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских центров. Пришлю пару живых примеров и бесплатно соберу макет сайта для вас.
+
+Глянете? 🙏</textarea><textarea hidden id="blk-I13-1">Добрый день! 😊
+Почитала в 2ГИС отзывы про ваш детский центр Мибл в Ставрополе с оценкой 5.0 на 28 отзывов. Родители называют продлёнку настоящим спасением и хвалят занятия АФК с тренером Александром. Своей страницы с направлениями, фото и расписанием в поиске пока нет, а мамам удобно смотреть всё в одном месте.</textarea><textarea hidden id="blk-I13-2">Меня зовут Ирина, я помогаю разрабатывать сайты для детских центров. Пришлю пару живых примеров и бесплатно соберу макет сайта для вас.</textarea><textarea hidden id="blk-I13-3">Глянете? 🙏</textarea>
+</article>
+<article class="card" id="card-I14" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№14</span><strong>Творец, центр творчества и развития</strong><span class="city">(Новосибирск)</span></div>
+    <div class="card-meta"><span class="niche-tag">Центры раннего развития детей</span><a class="gis" href="https://2gis.ru/firm/70000001058688242_Ay4gzo2606G2416B69IGG0G5toqmey45G6G5G5I1G862G3H6ught522BAJG6002003GJ2JGJ8j26uv7C7B959254J3794J5H79355" target="_blank" rel="noopener">2ГИС (21 отз., ★5.0)</a><span class="nick">@center_tvorets</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте! 😊
+Прочитала в 2ГИС отзывы про ваш центр Творец в Новосибирске с оценкой 5.0. Гости обожают занятия по взрослой мозаике и хвалят продлёнку где детей забирают из школы и увлекают творчеством. Такой тёплый формат здорово раскрывается на своей странице в поиске с расписанием и записью на мастер классы.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для творческих студий. Покажу живые примеры и бесплатно подготовлю макет сайта для вас.
+
+Посмотрите? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I14">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/center_tvorets" target="_blank" rel="noopener">Открыть @center_tvorets</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I14" data-group="I" data-u="center_tvorets"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I14-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I14-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I14-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I14">Здравствуйте! 😊
+Прочитала в 2ГИС отзывы про ваш центр Творец в Новосибирске с оценкой 5.0. Гости обожают занятия по взрослой мозаике и хвалят продлёнку где детей забирают из школы и увлекают творчеством. Такой тёплый формат здорово раскрывается на своей странице в поиске с расписанием и записью на мастер классы.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для творческих студий. Покажу живые примеры и бесплатно подготовлю макет сайта для вас.
+
+Посмотрите? 🙏</textarea><textarea hidden id="blk-I14-1">Здравствуйте! 😊
+Прочитала в 2ГИС отзывы про ваш центр Творец в Новосибирске с оценкой 5.0. Гости обожают занятия по взрослой мозаике и хвалят продлёнку где детей забирают из школы и увлекают творчеством. Такой тёплый формат здорово раскрывается на своей странице в поиске с расписанием и записью на мастер классы.</textarea><textarea hidden id="blk-I14-2">Меня зовут Ирина, я помогаю разрабатывать сайты для творческих студий. Покажу живые примеры и бесплатно подготовлю макет сайта для вас.</textarea><textarea hidden id="blk-I14-3">Посмотрите? 🙏</textarea>
+</article>
+<article class="card" id="card-I15" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№15</span><strong>Узнавай-ка, центр детского развития</strong><span class="city">(Оренбург)</span></div>
+    <div class="card-meta"><span class="niche-tag">Центры раннего развития детей</span><a class="gis" href="https://2gis.ru/firm/70000001091229558_3f2vmA2606G241A423IGG0G5i9ekbj45G6G5G5I1G827G3H6ught52296JG6002003GJ2JGJ6ficuv7C7B95A56AJ3794J5H793hA" target="_blank" rel="noopener">2ГИС (18 отз., ★5.0)</a><span class="nick">@uznavaika56</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Почитала отзывы в 2ГИС про ваш детский центр Узнавай ка в Оренбурге с оценкой 5.0. Родители хвалят летний лагерь, вовлечённых педагогов и то что дети буквально бегут на занятия. Своей страницы с программами, фото и быстрой записью с телефона в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских центров и студий. Скину пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I15">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/uznavaika56" target="_blank" rel="noopener">Открыть @uznavaika56</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I15" data-group="I" data-u="uznavaika56"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I15-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I15-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I15-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I15">Добрый день! 😊
+Почитала отзывы в 2ГИС про ваш детский центр Узнавай ка в Оренбурге с оценкой 5.0. Родители хвалят летний лагерь, вовлечённых педагогов и то что дети буквально бегут на занятия. Своей страницы с программами, фото и быстрой записью с телефона в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских центров и студий. Скину пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете? 🙏</textarea><textarea hidden id="blk-I15-1">Добрый день! 😊
+Почитала отзывы в 2ГИС про ваш детский центр Узнавай ка в Оренбурге с оценкой 5.0. Родители хвалят летний лагерь, вовлечённых педагогов и то что дети буквально бегут на занятия. Своей страницы с программами, фото и быстрой записью с телефона в поиске пока нет.</textarea><textarea hidden id="blk-I15-2">Меня зовут Ирина, я помогаю разрабатывать сайты для детских центров и студий. Скину пару живых примеров и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-I15-3">Глянете? 🙏</textarea>
+</article>
+<article class="card" id="card-I16" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№16</span><strong>De luxe shtori, магазин</strong><span class="city">(Махачкала)</span></div>
+    <div class="card-meta"><span class="niche-tag">Портьерные ткани и шторы</span><a class="gis" href="https://2gis.ru/firm/70000001075801919_kEoupp2606G2418881I0G996lbz7om45G6G5G4I1G88H0JAAught52327JG60020030JIJGJotuhuv7C7B95292BJ57H3JJHc6" target="_blank" rel="noopener">2ГИС (5 отз., ★5.0)</a><span class="nick">@deluxe_shtori</span></div>
+  </div>
+  <pre class="letter-text">Здравствуйте! 😊
+Увидела в 2ГИС ваш магазин штор De luxe shtori в Махачкале с оценкой 5.0. Покупатели хвалят большой выбор тканей, аккуратный пошив и то что все заказы сдаются точно в срок. Своей галереи работ с выездом на замер в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для салонов штор и текстиля. Покажу живые работы и бесплатно соберу макет сайта для вас.
+
+Посмотрите? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I16">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/deluxe_shtori" target="_blank" rel="noopener">Открыть @deluxe_shtori</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I16" data-group="I" data-u="deluxe_shtori"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I16-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I16-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I16-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I16">Здравствуйте! 😊
+Увидела в 2ГИС ваш магазин штор De luxe shtori в Махачкале с оценкой 5.0. Покупатели хвалят большой выбор тканей, аккуратный пошив и то что все заказы сдаются точно в срок. Своей галереи работ с выездом на замер в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для салонов штор и текстиля. Покажу живые работы и бесплатно соберу макет сайта для вас.
+
+Посмотрите? 🙏</textarea><textarea hidden id="blk-I16-1">Здравствуйте! 😊
+Увидела в 2ГИС ваш магазин штор De luxe shtori в Махачкале с оценкой 5.0. Покупатели хвалят большой выбор тканей, аккуратный пошив и то что все заказы сдаются точно в срок. Своей галереи работ с выездом на замер в поиске пока нет.</textarea><textarea hidden id="blk-I16-2">Меня зовут Ирина, я помогаю разрабатывать сайты для салонов штор и текстиля. Покажу живые работы и бесплатно соберу макет сайта для вас.</textarea><textarea hidden id="blk-I16-3">Посмотрите? 🙏</textarea>
+</article>
+<article class="card" id="card-I17" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№17</span><strong>Studia 96, магазин керамогранита</strong><span class="city">(Санкт-Петербург)</span></div>
+    <div class="card-meta"><span class="niche-tag">Дизайн интерьеров</span><a class="gis" href="https://2gis.ru/firm/70000001068946195_mjfy5w2606G2417B95IG0G33w7gynn45G6G5G5I1G853G3H4ught52339JG6002003G3IJGJwt93uv7C7B9571A7J342H5JH2bc" target="_blank" rel="noopener">2ГИС (4 отз., ★5.0)</a><span class="nick">@studia_96</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Почитала в 2ГИС отзывы про ваш салон керамогранита Studia 96 в Санкт Петербурге с оценкой 5.0. Клиенты благодарят менеджеров Анну и Екатерину за чуткую помощь в подборе плитки среди большого ассортимента. Своей страницы с коллекциями и адресом в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для интерьерных салонов. Отправлю пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I17">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/studia_96" target="_blank" rel="noopener">Открыть @studia_96</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I17" data-group="I" data-u="studia_96"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I17-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I17-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I17-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I17">Добрый день! 😊
+Почитала в 2ГИС отзывы про ваш салон керамогранита Studia 96 в Санкт Петербурге с оценкой 5.0. Клиенты благодарят менеджеров Анну и Екатерину за чуткую помощь в подборе плитки среди большого ассортимента. Своей страницы с коллекциями и адресом в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для интерьерных салонов. Отправлю пару живых примеров и бесплатно сделаю макет сайта для вас.
+
+Глянете? 🙏</textarea><textarea hidden id="blk-I17-1">Добрый день! 😊
+Почитала в 2ГИС отзывы про ваш салон керамогранита Studia 96 в Санкт Петербурге с оценкой 5.0. Клиенты благодарят менеджеров Анну и Екатерину за чуткую помощь в подборе плитки среди большого ассортимента. Своей страницы с коллекциями и адресом в поиске пока нет.</textarea><textarea hidden id="blk-I17-2">Меня зовут Ирина, я помогаю разрабатывать сайты для интерьерных салонов. Отправлю пару живых примеров и бесплатно сделаю макет сайта для вас.</textarea><textarea hidden id="blk-I17-3">Глянете? 🙏</textarea>
+</article>
+<article class="card" id="card-I18" data-group="I">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№18</span><strong>Дорога к школе</strong><span class="city">(Петропавловск-Камчатский)</span></div>
+    <div class="card-meta"><span class="imya-tag">Имя: Ольга</span><span class="niche-tag">Центры раннего развития детей</span><a class="gis" href="https://2gis.ru/firm/70000001115357708_7flsft2606G2422836IGG0G5k72moj45G6G5G5I1G821G3H6ught52331JG6002003GJ2JGJmtnBuv7C7B95871AJ3794J5H793Ce" target="_blank" rel="noopener">2ГИС (9 отз., ★5.0)</a><span class="nick">@doroga_k_shkole_pk</span></div>
+  </div>
+  <pre class="letter-text">Ольга, добрый день! 😊
+Прочитала в 2ГИС искренние отзывы про вашу студию Дорога к школе в Петропавловске Камчатском с оценкой 5.0. Родители благодарят вас за знания, терпение и то что дети уверенно справляются со школьными задачами. Своей страницы с программами в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских студий. Покажу пару живых работ и бесплатно подготовлю макет сайта для вас.
+
+Посмотрите? 🙏</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-I18">Скопировать письмо</button>
+    <a class="btn btn-tg" href="https://t.me/doroga_k_shkole_pk" target="_blank" rel="noopener">Открыть @doroga_k_shkole_pk</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="I18" data-group="I" data-u="doroga_k_shkole_pk"> <span>отправила</span></label>
+  </div>
+  <div class="actions-sub"><span class="sub-lbl">По блокам:</span><button type="button" class="btn-mini btn-copy" data-target="blk-I18-1">Блок 1</button><button type="button" class="btn-mini btn-copy" data-target="blk-I18-2">Блок 2</button><button type="button" class="btn-mini btn-copy" data-target="blk-I18-3">Блок 3</button></div>
+  <p class="hint">Глянуть в профиле: «был(а) недавно» или в сети меньше 3 дней назад.</p>
+  <textarea hidden id="txt-I18">Ольга, добрый день! 😊
+Прочитала в 2ГИС искренние отзывы про вашу студию Дорога к школе в Петропавловске Камчатском с оценкой 5.0. Родители благодарят вас за знания, терпение и то что дети уверенно справляются со школьными задачами. Своей страницы с программами в поиске пока нет.
+
+Меня зовут Ирина, я помогаю разрабатывать сайты для детских студий. Покажу пару живых работ и бесплатно подготовлю макет сайта для вас.
+
+Посмотрите? 🙏</textarea><textarea hidden id="blk-I18-1">Ольга, добрый день! 😊
+Прочитала в 2ГИС искренние отзывы про вашу студию Дорога к школе в Петропавловске Камчатском с оценкой 5.0. Родители благодарят вас за знания, терпение и то что дети уверенно справляются со школьными задачами. Своей страницы с программами в поиске пока нет.</textarea><textarea hidden id="blk-I18-2">Меня зовут Ирина, я помогаю разрабатывать сайты для детских студий. Покажу пару живых работ и бесплатно подготовлю макет сайта для вас.</textarea><textarea hidden id="blk-I18-3">Посмотрите? 🙏</textarea>
+</article></section>
+  <section id="sec-FR" class="hidden"><article class="card" id="card-FR1" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№1</span><strong>Стэш, сервис детейлинга</strong><span class="city">(Ставрополь)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@stash_detailing</span></div>
+  </div>
+  <pre class="letter-text">Иван, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Детейлинг) в городе Ставрополь - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR1">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/stash_detailing" target="_blank" rel="noopener">Открыть @stash_detailing</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR1" data-group="FR" data-u="stash_detailing"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR1">Иван, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Детейлинг) в городе Ставрополь - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR2" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№2</span><strong>Shao, магазин автозапчастей</strong><span class="city">(Южно-Сахалинск)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@shaoparts</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Запчасти для иномарок) в городе Южно-Сахалинск - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR2">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/shaoparts" target="_blank" rel="noopener">Открыть @shaoparts</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR2" data-group="FR" data-u="shaoparts"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR2">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Запчасти для иномарок) в городе Южно-Сахалинск - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR3" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№3</span><strong>TopDetail71</strong><span class="city">(Тула)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@topdetail71</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Детейлинг) в городе Тула - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR3">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/topdetail71" target="_blank" rel="noopener">Открыть @topdetail71</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR3" data-group="FR" data-u="topdetail71"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR3">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Детейлинг) в городе Тула - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR4" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№4</span><strong>Kartel, студия детейлинга</strong><span class="city">(Краснодар)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@kartel_d23</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Детейлинг) в городе Краснодар - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR4">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/kartel_d23" target="_blank" rel="noopener">Открыть @kartel_d23</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR4" data-group="FR" data-u="kartel_d23"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR4">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Детейлинг) в городе Краснодар - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR5" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№5</span><strong>Sound Tagil, магазин автозвука</strong><span class="city">(Нижний Тагил)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@makc_makedonov</span></div>
+  </div>
+  <pre class="letter-text">Максим, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Автосигнализации) в городе Нижний Тагил - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR5">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/makc_makedonov" target="_blank" rel="noopener">Открыть @makc_makedonov</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR5" data-group="FR" data-u="makc_makedonov"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR5">Максим, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Автосигнализации) в городе Нижний Тагил - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR6" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№6</span><strong>Клиника 4х4, автосервис</strong><span class="city">(Ростов-на-Дону)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@klinika4x4</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тюнинг) в городе Ростов-на-Дону - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR6">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/klinika4x4" target="_blank" rel="noopener">Открыть @klinika4x4</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR6" data-group="FR" data-u="klinika4x4"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR6">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тюнинг) в городе Ростов-на-Дону - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR7" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№7</span><strong>Бампер-Сервис, магазин</strong><span class="city">(Омск)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@tkachev13</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Контрактные автозапчасти) в городе Омск - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR7">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/tkachev13" target="_blank" rel="noopener">Открыть @tkachev13</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR7" data-group="FR" data-u="tkachev13"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR7">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Контрактные автозапчасти) в городе Омск - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR8" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№8</span><strong>Tonirovka NNov</strong><span class="city">(Нижний Новгород)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@andreichs13</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонировочные и защитные плёнки для авто) в городе Нижний Новгород - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR8">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/andreichs13" target="_blank" rel="noopener">Открыть @andreichs13</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR8" data-group="FR" data-u="andreichs13"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR8">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонировочные и защитные плёнки для авто) в городе Нижний Новгород - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR9" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№9</span><strong>Absolute Studio, детейлинг-центр</strong><span class="city">(Новосибирск)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@igorrus83</span></div>
+  </div>
+  <pre class="letter-text">Игорь, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонировочные и защитные плёнки для авто) в городе Новосибирск - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR9">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/igorrus83" target="_blank" rel="noopener">Открыть @igorrus83</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR9" data-group="FR" data-u="igorrus83"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR9">Игорь, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонировочные и защитные плёнки для авто) в городе Новосибирск - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR10" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№10</span><strong>Plenka</strong><span class="city">(Тюмень)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@plenka_tmn</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонирование автостёкол) в городе Тюмень - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR10">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/plenka_tmn" target="_blank" rel="noopener">Открыть @plenka_tmn</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR10" data-group="FR" data-u="plenka_tmn"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR10">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонирование автостёкол) в городе Тюмень - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR11" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№11</span><strong>Sunshine</strong><span class="city">(Барнаул)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@savelyev_dv</span></div>
+  </div>
+  <pre class="letter-text">Денис, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Детейлинг) в городе Барнаул - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR11">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/savelyev_dv" target="_blank" rel="noopener">Открыть @savelyev_dv</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR11" data-group="FR" data-u="savelyev_dv"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR11">Денис, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Детейлинг) в городе Барнаул - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR12" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№12</span><strong>Аврора-Авто</strong><span class="city">(Самара)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@tint63</span></div>
+  </div>
+  <pre class="letter-text">Александр, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонирование автостёкол) в городе Самара - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR12">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/tint63" target="_blank" rel="noopener">Открыть @tint63</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR12" data-group="FR" data-u="tint63"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR12">Александр, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонирование автостёкол) в городе Самара - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR13" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№13</span><strong>RestorFX, центр автокосметической обработки</strong><span class="city">(Ростов-на-Дону)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@restor_detailing</span></div>
+  </div>
+  <pre class="letter-text">Сергей, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонирование автостёкол) в городе Ростов-на-Дону - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR13">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/restor_detailing" target="_blank" rel="noopener">Открыть @restor_detailing</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR13" data-group="FR" data-u="restor_detailing"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR13">Сергей, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонирование автостёкол) в городе Ростов-на-Дону - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR14" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№14</span><strong>Три-Щёточка, детейлинг-студия</strong><span class="city">(Самара)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@tri_shetochka</span></div>
+  </div>
+  <pre class="letter-text">Ярослав, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Детейлинг) в городе Самара - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR14">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/tri_shetochka" target="_blank" rel="noopener">Открыть @tri_shetochka</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR14" data-group="FR" data-u="tri_shetochka"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR14">Ярослав, добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Детейлинг) в городе Самара - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article>
+<article class="card" id="card-FR15" data-group="FR">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№15</span><strong>Netemno54</strong><span class="city">(Новосибирск)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@chernaia99</span></div>
+  </div>
+  <pre class="letter-text">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонирование автостёкол) в городе Новосибирск - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FR15">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/chernaia99" target="_blank" rel="noopener">Открыть @chernaia99</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FR15" data-group="FR" data-u="chernaia99"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FR15">Добрый день!
+Вспомнил про вас и глянул выдачу Яндекса по вашему направлению (Тонирование автостёкол) в городе Новосибирск - там сейчас в основном агрегаторы и пара конкурентов со старыми сайтами.
+
+Забрать там часть прямых заявок реально без огромного бюджета. Если интересно, скину 1 живой пример моего сайта в близкой нише, посмотрите за минуту?</textarea>
+</article></section>
+  <section id="sec-FI" class="hidden"><article class="card" id="card-FI1" data-group="FI">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№1</span><strong>Доброе место</strong><span class="city">(Краснодар)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@dobroe_mestto</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Краснодар - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FI1">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/dobroe_mestto" target="_blank" rel="noopener">Открыть @dobroe_mestto</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FI1" data-group="FI" data-u="dobroe_mestto"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FI1">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Краснодар - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</textarea>
+</article>
+<article class="card" id="card-FI2" data-group="FI">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№2</span><strong>Мастерская волшебника, база семейного отдыха</strong><span class="city">(Кострома)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@kasmagic</span></div>
+  </div>
+  <pre class="letter-text">Александр, добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Кострома - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FI2">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/kasmagic" target="_blank" rel="noopener">Открыть @kasmagic</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FI2" data-group="FI" data-u="kasmagic"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FI2">Александр, добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Кострома - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</textarea>
+</article>
+<article class="card" id="card-FI3" data-group="FI">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№3</span><strong>Сахалин Праздник, компания по организации мероприятий</strong><span class="city">(Южно-Сахалинск)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@markllllll</span></div>
+  </div>
+  <pre class="letter-text">Марк, добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Южно-Сахалинск - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FI3">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/markllllll" target="_blank" rel="noopener">Открыть @markllllll</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FI3" data-group="FI" data-u="markllllll"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FI3">Марк, добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Южно-Сахалинск - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</textarea>
+</article>
+<article class="card" id="card-FI4" data-group="FI">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№4</span><strong>Loft.show, пространство для детских праздников</strong><span class="city">(Казань)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@loftshow_loft</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Казань - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FI4">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/loftshow_loft" target="_blank" rel="noopener">Открыть @loftshow_loft</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FI4" data-group="FI" data-u="loftshow_loft"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FI4">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Казань - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</textarea>
+</article>
+<article class="card" id="card-FI5" data-group="FI">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№5</span><strong>Ясоздаю, студия творчества</strong><span class="city">(Краснодар)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@yasozdayou_krd</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Краснодар - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FI5">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/yasozdayou_krd" target="_blank" rel="noopener">Открыть @yasozdayou_krd</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FI5" data-group="FI" data-u="yasozdayou_krd"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FI5">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Краснодар - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</textarea>
+</article>
+<article class="card" id="card-FI6" data-group="FI">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№6</span><strong>Efir Space</strong><span class="city">(Ростов-на-Дону)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@efir_space</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Аренда лофтов) в городе Ростов-на-Дону - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FI6">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/efir_space" target="_blank" rel="noopener">Открыть @efir_space</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FI6" data-group="FI" data-u="efir_space"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FI6">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Аренда лофтов) в городе Ростов-на-Дону - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</textarea>
+</article>
+<article class="card" id="card-FI7" data-group="FI">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№7</span><strong>La Fete, студия организации свадеб</strong><span class="city">(Сыктывкар)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@la_fete_wedding_agency</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Сыктывкар - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FI7">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/la_fete_wedding_agency" target="_blank" rel="noopener">Открыть @la_fete_wedding_agency</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FI7" data-group="FI" data-u="la_fete_wedding_agency"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FI7">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Сыктывкар - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</textarea>
+</article>
+<article class="card" id="card-FI8" data-group="FI">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№8</span><strong>Триумф, дом торжеств</strong><span class="city">(Махачкала)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@lastuk</span></div>
+  </div>
+  <pre class="letter-text">Станислав, добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Банкетные залы) в городе Махачкала - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FI8">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/lastuk" target="_blank" rel="noopener">Открыть @lastuk</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FI8" data-group="FI" data-u="lastuk"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FI8">Станислав, добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Банкетные залы) в городе Махачкала - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</textarea>
+</article>
+<article class="card" id="card-FI9" data-group="FI">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№9</span><strong>Лисичкин, детская студия</strong><span class="city">(Омск)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@lisichkin_omsk</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Омск - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FI9">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/lisichkin_omsk" target="_blank" rel="noopener">Открыть @lisichkin_omsk</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FI9" data-group="FI" data-u="lisichkin_omsk"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FI9">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (Организация праздников) в городе Омск - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</textarea>
+</article>
+<article class="card" id="card-FI10" data-group="FI">
+  <div class="card-top">
+    <div class="card-title"><span class="badge-num">№10</span><strong>Дыхание природы, оздоровительно-профилактический центр</strong><span class="city">(Барнаул)</span></div>
+    <div class="card-meta"><span class="imya-tag" style="background:#e0f2fe;color:#075985">Дожим Д4 (5 дн.)</span><span class="niche-tag">партия 2026-12-19</span><span class="nick">@prirodydykhanie</span></div>
+  </div>
+  <pre class="letter-text">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (SPA-процедуры) в городе Барнаул - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</pre>
+  <div class="actions-main">
+    <button type="button" class="btn btn-copy" data-target="txt-FI10">Скопировать дожим</button>
+    <a class="btn btn-tg" href="https://t.me/prirodydykhanie" target="_blank" rel="noopener">Открыть @prirodydykhanie</a>
+    <label class="chk-wrap"><input type="checkbox" class="sent-chk" data-id="FI10" data-group="FI" data-u="prirodydykhanie"> <span>отправлено</span></label>
+  </div>
+  <textarea hidden id="txt-FI10">Добрый день! 😊
+Вспомнила про вас и глянула выдачу Яндекса по вашему направлению (SPA-процедуры) в городе Барнаул - там сейчас в основном агрегаторы и пара устаревших сайтов.
+
+Забрать часть прямых заявок реально без огромного бюджета. Если актуально, скину 1 живой пример нашего сайта в вашей сфере, посмотрите за минуту? 😊</textarea>
+</article></section>
+</div>
+<div class="toast" id="toast">Скопировано в буфер</div>
+<script>
+(function(){
+  var KEY='vska-sent-2026-12-24-v60-auto', state={}, hideDone=false, toastTimer=null;
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
+  function showToast(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },1400); }
+  function copyText(v,cb){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(cb,function(){ fb(v,cb); }); } else fb(v,cb); }
+  function fb(v,cb){ var ta=document.createElement('textarea'); ta.value=v; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.focus(); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); cb(); }
+  function updateUI(){
+    var cR=0,cI=0,cF=0,q=(document.getElementById('q').value||'').toLowerCase().trim();
+    document.querySelectorAll('.sent-chk').forEach(function(chk){
+      var on=!!state[chk.dataset.id]; chk.checked=on; if(on){ if(chk.dataset.group==='R') cR++; else if(chk.dataset.group==='I') cI++; else cF++; }
+      var card=document.getElementById('card-'+chk.dataset.id); card.classList.toggle('done',on);
+      card.classList.toggle('hidden',!((!q||card.innerText.toLowerCase().indexOf(q)!==-1)&&!(hideDone&&on)));
+    });
+    document.querySelectorAll('.batch-sep').forEach(function(s){ s.classList.toggle('hidden',!!q); });
+    document.getElementById('cnt-R').textContent=cR; document.getElementById('cnt-I').textContent=cI; document.getElementById('cnt-F').textContent=cF; document.getElementById('cnt-all').textContent=cR+cI+cF;
+  }
+  document.querySelectorAll('.sent-chk').forEach(function(c){ c.onchange=function(){ state[c.dataset.id]=c.checked; try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} updateUI(); }; });
+  document.querySelectorAll('.btn-copy').forEach(function(b){ var o=b.textContent; b.onclick=function(){ copyText(document.getElementById(b.dataset.target).value,function(){ b.textContent='✓ Скопировано'; b.classList.add('copied'); showToast('Текст скопирован'); setTimeout(function(){ b.textContent=o; b.classList.remove('copied'); },1300); }); }; });
+  document.getElementById('toggle-hide').onclick=function(){ hideDone=!hideDone; this.textContent='Скрыть отправленные: '+(hideDone?'Вкл':'Выкл'); this.classList.toggle('active',hideDone); updateUI(); };
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.onclick=function(){ var t=b.dataset.tab; document.querySelectorAll('.tab-btn').forEach(function(x){ x.classList.toggle('active',x.dataset.tab===t); }); ['sec-R','sec-I','sec-FR','sec-FI'].forEach(function(id){ var el=document.getElementById(id); if(el) el.classList.toggle('hidden',id!==t); }); updateUI(); }; });
+  document.getElementById('q').addEventListener('input',updateUI);
+  function exp(g,l,b){ var a=[]; document.querySelectorAll('.sent-chk[data-group="'+g+'"]').forEach(function(c){ if(state[c.dataset.id]) a.push('@'+c.dataset.u); }); copyText('Отправлено 2026-12-24 ('+l+'): '+a.length+'\n'+a.join('\n'),function(){ b.textContent='✓ Скопировано ('+a.length+')'; showToast('Скопировано ('+a.length+')'); }); }
+  document.getElementById('export-R').onclick=function(){ exp('R','Тимур',this); };
+  document.getElementById('export-I').onclick=function(){ exp('I','Ирина',this); };
+  updateUI();
+})();
+</script></body></html>
