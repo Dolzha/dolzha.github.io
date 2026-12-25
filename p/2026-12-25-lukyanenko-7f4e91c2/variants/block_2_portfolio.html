@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Блок 2: Портфолио (3 варианта)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #0A0B08;
+  --bg-2: #0F110C;
+  --olive-bg: #171B11;
+  --olive-deep: #242A1B;
+  --pistachio: #A6AE81;
+  --pistachio-hi: #C0CC95;
+  --gold: #B1A591;
+  --ivory: #EDE8DC;
+  --ivory-soft: #C8C0B1;
+  --ivory-mute: #948E80;
+  --line: rgba(177, 165, 145, 0.22);
+  --line-hi: rgba(177, 165, 145, 0.48);
+  --pad: clamp(20px, 2.8vw, 56px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fd: 'Forum', Georgia, serif;
+  --fb: 'Golos Text', system-ui, sans-serif;
+  --fs: 'Great Vibes', cursive;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--fb);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.nums { font-family: var(--fb); font-variant-numeric: tabular-nums lining-nums; }
+
+/* FULL-BLEED WIDE GRID (NO narrow 1200px container!) */
+.w { width: 100%; padding-inline: var(--pad); }
+
+/* Variant showcase divider bar (only for comparison preview) */
+.vbar {
+  width: 100%;
+  padding: 16px var(--pad);
+  background: #1B2014;
+  border-top: 2px solid var(--pistachio);
+  border-bottom: 1px solid rgba(166, 174, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.vbar-id {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pistachio-hi);
+}
+.vbar-note {
+  font-size: 14px;
+  color: var(--ivory-soft);
+}
+
+/* Section Title = Menu word LARGE, NO micro-kicker above, large subtitle STRICTLY BELOW */
+.bh { margin-bottom: clamp(36px, 3.6vw, 56px); }
+.bh-c { text-align: center; }
+.bh h2 {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(42px, 4.2vw, 68px);
+  line-height: 1.06;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.bh p {
+  margin-top: 16px;
+  max-width: 740px;
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.5;
+  color: var(--ivory-soft);
+}
+.bh-c p { margin-inline: auto; }
+
+/* Approved Button Style (v4_1 pistachio fill 4px) */
+.btn-g {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 40px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0A0B08;
+  background: var(--pistachio);
+  border: 1px solid rgba(237, 232, 220, 0.35);
+  transition: transform 0.5s var(--ease), background 0.4s var(--ease);
+  white-space: nowrap;
+}
+.btn-g:hover {
+  transform: translateY(-2px);
+  background: var(--pistachio-hi);
+}
+.btn-g-wide { width: 100%; height: 60px; }
+
+/* Brand logo (Great Vibes, approved #1) */
+.brand { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+.brand-top { font-family: var(--fs); font-size: 38px; line-height: 0.88; color: var(--ivory); }
+.brand-bottom { font-family: var(--fs); font-size: 28px; line-height: 0.82; padding-left: 44px; color: var(--gold); }
+
+
+.sec { padding-block: 76px; }
+/* 2A: Pure Mironova Sharp 2-col Editorial (0 border-radius, 0 card boxes) */
+.p2a { background: var(--bg); }
+.p2a-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 42px 24px; }
+.p2a-ph { aspect-ratio: 16 / 10; overflow: hidden; }
+.p2a-ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; transition: transform 0.7s var(--ease); }
+.p2a-item:hover .p2a-ph img { transform: scale(1.025); }
+.p2a-cap {
+  margin-top: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.p2a-cap h3 { font-family: var(--fd); font-weight: 700; font-size: 22px; color: var(--ivory); }
+.p2a-cap span { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.p2a-more { margin-top: 44px; }
+
+/* 2B: Asymmetric Editorial Rhythm (Mironova s_06/s_07: still strictly 2 rectangular photos/row!) */
+.p2b { background: var(--bg-2); }
+.p2b-rows { display: flex; flex-direction: column; gap: 36px; }
+.p2b-r1 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 24px; }
+.p2b-r2 { display: grid; grid-template-columns: 1fr 1.45fr; gap: 24px; }
+.p2b-r3 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
+.p2b-ph { height: 470px; overflow: hidden; }
+.p2b-ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.p2b-cap {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+}
+.p2b-cap h3 { font-family: var(--fd); font-weight: 700; font-size: 21px; color: var(--ivory); }
+.p2b-cap span { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pistachio); }
+
+/* 2C: Wide Cinema 16:9 with Glass Gallery Plaque BELOW photo (Departament + Glass) */
+.p2c { background: var(--bg); }
+.p2c-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.p2c-card { background: #12150E; border: 1px solid var(--line); }
+.p2c-ph { aspect-ratio: 16 / 9; overflow: hidden; }
+.p2c-ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.p2c-bar {
+  padding: 20px 24px;
+  background: linear-gradient(145deg, rgba(166, 174, 129, 0.08), rgba(14, 16, 11, 0.92));
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.p2c-bar h3 { font-family: var(--fd); font-weight: 700; font-size: 21px; color: var(--ivory); }
+.p2c-bar span { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+
+</style>
+</head>
+<body>
+
+<div class="vbar"><span class="vbar-id">Вариант 2A - Чистая журнальная Mironova (острые края, 0 рамок)</span><span class="vbar-note">Строго 2 прямоугольника в ряд до краёв экрана, подпись и тонкая линия в стиле Mironova Wedding, широкая кнопка внизу</span></div>
+<section class="sec p2a" id="v2a">
+  <div class="w">
+    <div class="bh"><h2>Портфолио</h2><p>Живые кадры со свадеб, форумов и частных вечеров</p></div>
+    <div class="p2a-grid"><article class="p2a-item"><div class="p2a-ph"><img src="../img/site/pf_01_ceremony.jpg" alt="Выездная церемония"></div><div class="p2a-cap"><h3>Выездная церемония</h3><span>Свадьба, Новокузнецк</span></div></article>
+<article class="p2a-item"><div class="p2a-ph"><img src="../img/site/pf_02_emotion.jpg" alt="Момент у свадебной арки"></div><div class="p2a-cap"><h3>Момент у свадебной арки</h3><span>Свадьба, Кузбасс</span></div></article>
+<article class="p2a-item"><div class="p2a-ph"><img src="../img/site/pf_03_pride.jpg" alt="Деловой форум PRIDE"></div><div class="p2a-cap"><h3>Деловой форум PRIDE</h3><span>Бизнес, Новокузнецк</span></div></article>
+<article class="p2a-item"><div class="p2a-ph"><img src="../img/site/pf_04_couple.jpg" alt="Свадебный ужин"></div><div class="p2a-cap"><h3>Свадебный ужин</h3><span>Свадьба, Новокузнецк</span></div></article>
+<article class="p2a-item"><div class="p2a-ph"><img src="../img/site/pf_05_evening.jpg" alt="Семейный юбилей"></div><div class="p2a-cap"><h3>Семейный юбилей</h3><span>Приём, Кузбасс</span></div></article>
+<article class="p2a-item"><div class="p2a-ph"><img src="../img/site/pf_06_guests.jpg" alt="Живой банкет"></div><div class="p2a-cap"><h3>Живой банкет</h3><span>Свадьба, Новокузнецк</span></div></article></div>
+    <div class="p2a-more"><a class="btn-g btn-g-wide" href="https://vk.ru/lukianenko_event">Смотреть все фотографии</a></div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 2B - Асимметричный журнальный ритм Mironova</span><span class="vbar-note">По-прежнему ровно 2 прямоугольных кадра в каждом ряду, но с живым соотношением 60/40 и 40/60 (убирает табличную монотонность)</span></div>
+<section class="sec p2b" id="v2b">
+  <div class="w">
+    <div class="bh"><h2>Портфолио</h2><p>Каждый вечер со своим настроением и темпом</p></div>
+    <div class="p2b-rows">
+<div class="p2b-r1">
+  <div><div class="p2b-ph"><img src="../img/site/pf_01_ceremony.jpg" alt=""></div><div class="p2b-cap"><h3>Выездная церемония</h3><span>Свадьба, Новокузнецк</span></div></div>
+  <div><div class="p2b-ph"><img src="../img/site/pf_02_emotion.jpg" alt=""></div><div class="p2b-cap"><h3>Момент у свадебной арки</h3><span>Свадьба, Кузбасс</span></div></div>
+</div>
+<div class="p2b-r2">
+  <div><div class="p2b-ph"><img src="../img/site/pf_03_pride.jpg" alt=""></div><div class="p2b-cap"><h3>Деловой форум PRIDE</h3><span>Бизнес, Новокузнецк</span></div></div>
+  <div><div class="p2b-ph"><img src="../img/site/pf_04_couple.jpg" alt=""></div><div class="p2b-cap"><h3>Свадебный ужин</h3><span>Свадьба, Новокузнецк</span></div></div>
+</div>
+<div class="p2b-r3">
+  <div><div class="p2b-ph"><img src="../img/site/pf_05_evening.jpg" alt=""></div><div class="p2b-cap"><h3>Семейный юбилей</h3><span>Приём, Кузбасс</span></div></div>
+  <div><div class="p2b-ph"><img src="../img/site/pf_06_guests.jpg" alt=""></div><div class="p2b-cap"><h3>Живой банкет</h3><span>Свадьба, Новокузнецк</span></div></div>
+</div>
+</div>
+    <div class="p2a-more" style="text-align:center"><a class="btn-g" href="https://vk.ru/lukianenko_event">Смотреть все фотографии</a></div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 2C - Кино-витрины 16:9 с галерейной табличкой</span><span class="vbar-note">Широкоформатные 16:9 кадры по 2 в ряд, под каждым строгая тёмно-стеклянная полоса с названием и городом</span></div>
+<section class="sec p2c" id="v2c">
+  <div class="w">
+    <div class="bh bh-c"><h2>Портфолио</h2><p>Свадьбы и бизнес-события в Новокузнецке и Кузбассе</p></div>
+    <div class="p2c-grid"><article class="p2c-card"><div class="p2c-ph"><img src="../img/site/pf_01_ceremony.jpg" alt="Выездная церемония"></div><div class="p2c-bar"><h3>Выездная церемония</h3><span>Свадьба, Новокузнецк</span></div></article>
+<article class="p2c-card"><div class="p2c-ph"><img src="../img/site/pf_02_emotion.jpg" alt="Момент у свадебной арки"></div><div class="p2c-bar"><h3>Момент у свадебной арки</h3><span>Свадьба, Кузбасс</span></div></article>
+<article class="p2c-card"><div class="p2c-ph"><img src="../img/site/pf_03_pride.jpg" alt="Деловой форум PRIDE"></div><div class="p2c-bar"><h3>Деловой форум PRIDE</h3><span>Бизнес, Новокузнецк</span></div></article>
+<article class="p2c-card"><div class="p2c-ph"><img src="../img/site/pf_04_couple.jpg" alt="Свадебный ужин"></div><div class="p2c-bar"><h3>Свадебный ужин</h3><span>Свадьба, Новокузнецк</span></div></article>
+<article class="p2c-card"><div class="p2c-ph"><img src="../img/site/pf_05_evening.jpg" alt="Семейный юбилей"></div><div class="p2c-bar"><h3>Семейный юбилей</h3><span>Приём, Кузбасс</span></div></article>
+<article class="p2c-card"><div class="p2c-ph"><img src="../img/site/pf_06_guests.jpg" alt="Живой банкет"></div><div class="p2c-bar"><h3>Живой банкет</h3><span>Свадьба, Новокузнецк</span></div></article></div>
+    <div class="p2a-more" style="text-align:center"><a class="btn-g" href="https://vk.ru/lukianenko_event">Смотреть все фотографии</a></div>
+  </div>
+</section>
+
+<script>
+
+</script>
+</body>
+</html>

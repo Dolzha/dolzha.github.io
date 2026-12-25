@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Блок 1: Форматы (3 варианта)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #0A0B08;
+  --bg-2: #0F110C;
+  --olive-bg: #171B11;
+  --olive-deep: #242A1B;
+  --pistachio: #A6AE81;
+  --pistachio-hi: #C0CC95;
+  --gold: #B1A591;
+  --ivory: #EDE8DC;
+  --ivory-soft: #C8C0B1;
+  --ivory-mute: #948E80;
+  --line: rgba(177, 165, 145, 0.22);
+  --line-hi: rgba(177, 165, 145, 0.48);
+  --pad: clamp(20px, 2.8vw, 56px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fd: 'Forum', Georgia, serif;
+  --fb: 'Golos Text', system-ui, sans-serif;
+  --fs: 'Great Vibes', cursive;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--fb);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.nums { font-family: var(--fb); font-variant-numeric: tabular-nums lining-nums; }
+
+/* FULL-BLEED WIDE GRID (NO narrow 1200px container!) */
+.w { width: 100%; padding-inline: var(--pad); }
+
+/* Variant showcase divider bar (only for comparison preview) */
+.vbar {
+  width: 100%;
+  padding: 16px var(--pad);
+  background: #1B2014;
+  border-top: 2px solid var(--pistachio);
+  border-bottom: 1px solid rgba(166, 174, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.vbar-id {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pistachio-hi);
+}
+.vbar-note {
+  font-size: 14px;
+  color: var(--ivory-soft);
+}
+
+/* Section Title = Menu word LARGE, NO micro-kicker above, large subtitle STRICTLY BELOW */
+.bh { margin-bottom: clamp(36px, 3.6vw, 56px); }
+.bh-c { text-align: center; }
+.bh h2 {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(42px, 4.2vw, 68px);
+  line-height: 1.06;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.bh p {
+  margin-top: 16px;
+  max-width: 740px;
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.5;
+  color: var(--ivory-soft);
+}
+.bh-c p { margin-inline: auto; }
+
+/* Approved Button Style (v4_1 pistachio fill 4px) */
+.btn-g {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 40px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0A0B08;
+  background: var(--pistachio);
+  border: 1px solid rgba(237, 232, 220, 0.35);
+  transition: transform 0.5s var(--ease), background 0.4s var(--ease);
+  white-space: nowrap;
+}
+.btn-g:hover {
+  transform: translateY(-2px);
+  background: var(--pistachio-hi);
+}
+.btn-g-wide { width: 100%; height: 60px; }
+
+/* Brand logo (Great Vibes, approved #1) */
+.brand { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+.brand-top { font-family: var(--fs); font-size: 38px; line-height: 0.88; color: var(--ivory); }
+.brand-bottom { font-family: var(--fs); font-size: 28px; line-height: 0.82; padding-left: 44px; color: var(--gold); }
+
+
+.sec { padding-block: 76px; }
+/* 1A: Dufour Collaborative Art Stage */
+.f1a { background: radial-gradient(circle at 50% 42%, #242A1B 0%, #11150D 68%, #0A0B08 100%); }
+.f1a-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(360px, 500px) 1fr;
+  align-items: center;
+  gap: 36px;
+  min-height: 620px;
+}
+.f1a-left { align-self: end; padding-bottom: 18px; }
+.f1a-photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(177, 165, 145, 0.28);
+}
+.f1a-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.f1a-right { margin-left: -96px; position: relative; z-index: 3; }
+.f1a-big {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(46px, 4.8vw, 72px);
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--pistachio-hi);
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
+}
+.f1a-tags {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.f1a-tags span {
+  padding: 7px 14px;
+  background: rgba(10, 11, 8, 0.72);
+  border: 1px solid rgba(177, 165, 145, 0.34);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.f1a-desc {
+  margin-top: 20px;
+  max-width: 460px;
+  font-size: 17px;
+  line-height: 1.62;
+  color: var(--ivory-soft);
+}
+.f1a-nav {
+  margin-top: 44px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.f1a-nav button {
+  padding: 22px 16px;
+  text-align: left;
+  border-top: 2px solid transparent;
+  margin-top: -1px;
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--ivory-mute);
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.f1a-nav button.on {
+  color: var(--ivory);
+  border-top-color: var(--pistachio-hi);
+}
+
+/* 1B: 4 Full-Width Editorial Strips (all 4 formats visible at once, zero tabs) */
+.f1b { background: var(--bg); }
+.f1b-list { border-top: 1px solid var(--line); }
+.f1b-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.15fr) minmax(320px, 0.95fr);
+  gap: 36px;
+  align-items: center;
+  padding-block: 30px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.45s var(--ease);
+}
+.f1b-row:hover { background: rgba(166, 174, 129, 0.04); }
+.f1b-row h3 {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.12;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.f1b-row p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ivory-soft);
+}
+.f1b-img {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.f1b-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+
+/* 1C: 2x2 Large Frameless Gallery (Wedding People + Departament scale) */
+.f1c { background: var(--bg-2); }
+.f1c-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 44px 28px;
+}
+.f1c-item-img {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.f1c-item-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.f1c-head {
+  margin-top: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.f1c-head h3 {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 28px;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.f1c-head span {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.f1c-desc {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--ivory-soft);
+  max-width: 600px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="vbar"><span class="vbar-id">Вариант 1A - Арт-сцена Dufour Collaborative</span><span class="vbar-note">Глубокий оливковый бархат, крупное фото по центру, вынесенная типографика, переключение снизу без нумерации 01-04</span></div>
+<section class="sec f1a" id="v1a">
+  <div class="w">
+    <div class="bh">
+      <h2>Форматы</h2>
+      <p>Свадьбы, деловые форумы и частные вечера в Новокузнецке и по всему Кузбассу</p>
+    </div>
+    <div class="f1a-stage">
+      <div class="f1a-left">
+        <a class="btn-g" href="https://t.me/evgeniyamc">Обсудить формат</a>
+      </div>
+      <div class="f1a-photo">
+        <img id="dImg" src="../img/site/ex_ceremony_v.jpg" alt="Свадьбы">
+      </div>
+      <div class="f1a-right">
+        <div class="f1a-big" id="dTitle">Свадьбы</div>
+        <div class="f1a-tags" id="dTags">
+          <span>Выездная церемония</span><span>Авторский сценарий</span><span>Диджей и свет</span><span>Живой вокал</span>
+        </div>
+        <p class="f1a-desc" id="dDesc">Выстраиваем день вокруг вашей истории и характера гостей: трогательная роспись, лёгкое общение за столом и живой драйв на танцполе</p>
+      </div>
+    </div>
+    <div class="f1a-nav">
+      <button class="on" data-k="w">Свадьбы</button>
+      <button data-k="b">Бизнес-мероприятия</button>
+      <button data-k="j">Юбилеи и приёмы</button>
+      <button data-k="g">Выпускные вечера</button>
+    </div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 1B - Широкие полосы во всю ширину</span><span class="vbar-note">Все 4 направления сразу видны без кликов, бескаркасные фото 16:9, строгие горизонтальные линии до краёв</span></div>
+<section class="sec f1b" id="v1b">
+  <div class="w">
+    <div class="bh">
+      <h2>Форматы</h2>
+      <p>Ведение и сборка команды под ключ под масштаб вашего вечера</p>
+    </div>
+    <div class="f1b-list">
+      <div class="f1b-row">
+        <h3>Свадьбы</h3>
+        <p>Выездная церемония и банкет по сценарию про вашу пару, с диджеем, живым вокалом и полной координацией площадки</p>
+        <div class="f1b-img"><img src="../img/site/fmt_wedding.jpg" alt="Свадьбы"></div>
+      </div>
+      <div class="f1b-row">
+        <h3>Бизнес-мероприятия</h3>
+        <p>Форумы, конференции, деловые встречи и нетворкинг - чёткий тайминг, модерация спикеров и статусный ритм зала</p>
+        <div class="f1b-img"><img src="../img/site/fmt_business.jpg" alt="Бизнес-мероприятия"></div>
+      </div>
+      <div class="f1b-row">
+        <h3>Юбилеи и приёмы</h3>
+        <p>Тёплые семейные вечера с тактичным юмором, где комфортно и старшему поколению, и близким друзьям</p>
+        <div class="f1b-img"><img src="../img/site/fmt_jubilee.jpg" alt="Юбилеи"></div>
+      </div>
+      <div class="f1b-row">
+        <h3>Выпускные и гала-вечера</h3>
+        <p>Современный вечер для ребят и родителей: артисты на встречу, музыка, свет и координация всех подрядчиков</p>
+        <div class="f1b-img"><img src="../img/site/fmt_gala.jpg" alt="Выпускные"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 1C - Крупная витрина 2x2 без рамок</span><span class="vbar-note">Верхний ряд выделяет два главных приоритета Евгении (Свадьбы + Бизнес), острые журнальные кадры во всю ширину</span></div>
+<section class="sec f1c" id="v1c">
+  <div class="w">
+    <div class="bh bh-c">
+      <h2>Форматы</h2>
+      <p>От камерного семейного ужина до делового форума на 200 гостей</p>
+    </div>
+    <div class="f1c-grid">
+      <div>
+        <div class="f1c-item-img"><img src="../img/site/fmt_wedding.jpg" alt="Свадьбы"></div>
+        <div class="f1c-head"><h3>Свадьбы</h3><span>Церемония и банкет</span></div>
+        <p class="f1c-desc">Трогательные моменты с близкими, искренний юмор и команда специалистов, которая держит вечер до финала</p>
+      </div>
+      <div>
+        <div class="f1c-item-img"><img src="../img/site/fmt_business.jpg" alt="Бизнес-мероприятия"></div>
+        <div class="f1c-head"><h3>Бизнес-мероприятия</h3><span>Форумы и нетворкинг</span></div>
+        <p class="f1c-desc">Деловые завтраки, конференции, презентации и партнёрские встречи с точной модерацией и таймингом</p>
+      </div>
+      <div>
+        <div class="f1c-item-img"><img src="../img/site/fmt_jubilee.jpg" alt="Юбилеи"></div>
+        <div class="f1c-head"><h3>Юбилеи и приёмы</h3><span>Семейные торжества</span></div>
+        <p class="f1c-desc">Вечер вокруг живой истории именинника с уважением к каждому поколению гостей за столом</p>
+      </div>
+      <div>
+        <div class="f1c-item-img"><img src="../img/site/fmt_gala.jpg" alt="Выпускные"></div>
+        <div class="f1c-head"><h3>Выпускные вечера</h3><span>Организация под ключ</span></div>
+        <p class="f1c-desc">Яркий финал школьных лет со звуком, светом, живым вокалом и спокойствием родителей</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+
+const D = {
+  w: {t:'Свадьбы', img:'../img/site/ex_ceremony_v.jpg', tags:['Выездная церемония','Авторский сценарий','Диджей и свет','Живой вокал'], d:'Выстраиваем день вокруг вашей истории и характера гостей: трогательная роспись, лёгкое общение за столом и живой драйв на танцполе'},
+  b: {t:'Бизнес', img:'../img/site/ex_pride_v.jpg', tags:['Форумы и конференции','Модерация спикеров','Нетворкинг','Корпоративы'], d:'Проводим деловые события, конференции и встречи бизнес-сообществ с точным таймингом и живым вовлечением зала'},
+  j: {t:'Юбилеи', img:'../img/site/ex_banquet_v.jpg', tags:['Семейный формат','Личный сценарий','Живой вокал','Фото и видео'], d:'Тёплые юбилеи и частные приёмы, где одинаково уютно и родителям, и молодёжи'},
+  g: {t:'Выпускные', img:'../img/site/ex_friends_v.jpg', tags:['Под ключ','Артисты на встречу','Звук и свет','Координатор'], d:'Атмосферные выпускные и гала-вечера: берём на себя сцену, музыку и всю закулисную организацию'}
+};
+document.querySelectorAll('.f1a-nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.f1a-nav button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  const v = D[b.dataset.k];
+  document.getElementById('dTitle').textContent = v.t;
+  document.getElementById('dImg').src = v.img;
+  document.getElementById('dDesc').textContent = v.d;
+  document.getElementById('dTags').innerHTML = v.tags.map(t => '<span>'+t+'</span>').join('');
+}));
+
+</script>
+</body>
+</html>

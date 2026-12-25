@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Блок 5: Как работаем (3 варианта)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #0A0B08;
+  --bg-2: #0F110C;
+  --olive-bg: #171B11;
+  --olive-deep: #242A1B;
+  --pistachio: #A6AE81;
+  --pistachio-hi: #C0CC95;
+  --gold: #B1A591;
+  --ivory: #EDE8DC;
+  --ivory-soft: #C8C0B1;
+  --ivory-mute: #948E80;
+  --line: rgba(177, 165, 145, 0.22);
+  --line-hi: rgba(177, 165, 145, 0.48);
+  --pad: clamp(20px, 2.8vw, 56px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fd: 'Forum', Georgia, serif;
+  --fb: 'Golos Text', system-ui, sans-serif;
+  --fs: 'Great Vibes', cursive;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--fb);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.nums { font-family: var(--fb); font-variant-numeric: tabular-nums lining-nums; }
+
+/* FULL-BLEED WIDE GRID (NO narrow 1200px container!) */
+.w { width: 100%; padding-inline: var(--pad); }
+
+/* Variant showcase divider bar (only for comparison preview) */
+.vbar {
+  width: 100%;
+  padding: 16px var(--pad);
+  background: #1B2014;
+  border-top: 2px solid var(--pistachio);
+  border-bottom: 1px solid rgba(166, 174, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.vbar-id {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pistachio-hi);
+}
+.vbar-note {
+  font-size: 14px;
+  color: var(--ivory-soft);
+}
+
+/* Section Title = Menu word LARGE, NO micro-kicker above, large subtitle STRICTLY BELOW */
+.bh { margin-bottom: clamp(36px, 3.6vw, 56px); }
+.bh-c { text-align: center; }
+.bh h2 {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(42px, 4.2vw, 68px);
+  line-height: 1.06;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.bh p {
+  margin-top: 16px;
+  max-width: 740px;
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.5;
+  color: var(--ivory-soft);
+}
+.bh-c p { margin-inline: auto; }
+
+/* Approved Button Style (v4_1 pistachio fill 4px) */
+.btn-g {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 40px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0A0B08;
+  background: var(--pistachio);
+  border: 1px solid rgba(237, 232, 220, 0.35);
+  transition: transform 0.5s var(--ease), background 0.4s var(--ease);
+  white-space: nowrap;
+}
+.btn-g:hover {
+  transform: translateY(-2px);
+  background: var(--pistachio-hi);
+}
+.btn-g-wide { width: 100%; height: 60px; }
+
+/* Brand logo (Great Vibes, approved #1) */
+.brand { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+.brand-top { font-family: var(--fs); font-size: 38px; line-height: 0.88; color: var(--ivory); }
+.brand-bottom { font-family: var(--fs); font-size: 28px; line-height: 0.82; padding-left: 44px; color: var(--gold); }
+
+
+.sec { padding-block: 76px; }
+/* 5A: Pure Mironova Architectural Full-Bleed Table (no numbers column, clean stage + story on hairlines) */
+.w5a { background: var(--bg); }
+.w5a-list { border-top: 1px solid var(--line); }
+.w5a-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.45fr);
+  gap: 40px;
+  padding: 28px 8px;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+  transition: background 0.4s var(--ease), padding-left 0.4s var(--ease);
+}
+.w5a-row:hover { background: rgba(166, 174, 129, 0.05); padding-left: 18px; }
+.w5a-row h3 { font-family: var(--fd); font-weight: 700; font-size: 26px; text-transform: uppercase; color: var(--ivory); }
+.w5a-row p { font-size: 17.5px; line-height: 1.62; color: var(--ivory-soft); max-width: 760px; }
+
+/* 5B: Monte-Carlo Inspired Horizontal Route with Glowing Circle Nodes */
+.w5b { background: var(--bg-2); }
+.w5b-line {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+.w5b-line::before {
+  content: '';
+  position: absolute;
+  top: 29px;
+  left: 30px;
+  right: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(166, 174, 129, 0.55), rgba(177, 165, 145, 0.22));
+  z-index: 0;
+}
+.w5b-step { position: relative; z-index: 1; }
+.w5b-dot {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #13160F;
+  border: 1.5px solid rgba(177, 165, 145, 0.5);
+  display: grid;
+  place-items: center;
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--pistachio-hi);
+  transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.w5b-step:hover .w5b-dot {
+  background: var(--pistachio);
+  color: #0A0B08;
+  border-color: var(--pistachio-hi);
+}
+.w5b-step h3 {
+  margin-top: 22px;
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 21px;
+  text-transform: uppercase;
+  color: var(--ivory);
+  line-height: 1.2;
+}
+.w5b-step p {
+  margin-top: 10px;
+  font-size: 15.5px;
+  line-height: 1.58;
+  color: var(--ivory-soft);
+}
+
+/* 5C: Mironova "Agency Service" Editorial Bento Mosaic (stages + live photos mixed, zero text wall!) */
+.w5c { background: var(--bg); }
+.w5c-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.w5c-cell {
+  min-height: 250px;
+  padding: 28px;
+  background: #12150E;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.w5c-cell.span2 { grid-column: span 2; }
+.w5c-cell.photo { padding: 0; overflow: hidden; }
+.w5c-cell.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
+.w5c-cell h3 { font-family: var(--fd); font-weight: 700; font-size: 23px; text-transform: uppercase; color: var(--pistachio-hi); }
+.w5c-cell p { margin-top: 14px; font-size: 16.5px; line-height: 1.58; color: var(--ivory-soft); }
+
+</style>
+</head>
+<body>
+
+<div class="vbar"><span class="vbar-id">Вариант 5A - Чистая таблица Mironova на тонких линиях</span><span class="vbar-note">Без цифр 01-05 столбиком и без рамок: широкие строки от края до края, крупный этап слева и живое описание справа</span></div>
+<section class="sec w5a" id="v5a">
+  <div class="w">
+    <div class="bh"><h2>Как работаем</h2><p>Спокойная подготовка от первого разговора до финала вечера</p></div>
+    <div class="w5a-list"><div class="w5a-row"><h3>Знакомство</h3><p>Личная встреча в Новокузнецке или онлайн-созвон: слушаем ваши пожелания, состав гостей и проверяем дату</p></div>
+<div class="w5a-row"><h3>Сценарий</h3><p>Собираем живую идею вечера про вашу пару или цели компании, с точным балансом эмоций и пауз</p></div>
+<div class="w5a-row"><h3>Команда</h3><p>Подключаем проверенных специалистов: диджея со светом и звуком, живой вокал, фотографов и оформителей</p></div>
+<div class="w5a-row"><h3>Тайминг</h3><p>Согласовываем подачу блюд, выходы спикеров, сюрпризы от гостей и технический райдер площадки</p></div>
+<div class="w5a-row"><h3>Ваш вечер</h3><p>Держим ритм зала и координацию подрядчиков на себе, пока вы свободно отдыхаете с близкими</p></div></div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 5B - Горизонтальный маршрут с кружками (приём Монте-Карло)</span><span class="vbar-note">5 шагов в одну широкую горизонтальную нить, кружки загораются фисташкой при наведении - компактно и наглядно</span></div>
+<section class="sec w5b" id="v5b">
+  <div class="w">
+    <div class="bh bh-c"><h2>Как работаем</h2><p>Пять ясных шагов к вашему событию</p></div>
+    <div class="w5b-line"><div class="w5b-step"><div class="w5b-dot nums">1</div><h3>Знакомство</h3><p>Личная встреча в Новокузнецке или онлайн-созвон: слушаем ваши пожелания, состав гостей и проверяем дату</p></div>
+<div class="w5b-step"><div class="w5b-dot nums">2</div><h3>Сценарий</h3><p>Собираем живую идею вечера про вашу пару или цели компании, с точным балансом эмоций и пауз</p></div>
+<div class="w5b-step"><div class="w5b-dot nums">3</div><h3>Команда</h3><p>Подключаем проверенных специалистов: диджея со светом и звуком, живой вокал, фотографов и оформителей</p></div>
+<div class="w5b-step"><div class="w5b-dot nums">4</div><h3>Тайминг</h3><p>Согласовываем подачу блюд, выходы спикеров, сюрпризы от гостей и технический райдер площадки</p></div>
+<div class="w5b-step"><div class="w5b-dot nums">5</div><h3>Ваш вечер</h3><p>Держим ритм зала и координацию подрядчиков на себе, пока вы свободно отдыхаете с близкими</p></div></div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 5C - Журнальная мозаика Mironova с живыми кадрами</span><span class="vbar-note">Как блок «Сервис агентства» у Мироновой: этапы подготовки перемежаются живыми фотографиями, разбивая текст</span></div>
+<section class="sec w5c" id="v5c">
+  <div class="w">
+    <div class="bh"><h2>Как работаем</h2><p>Каждый этап закрываем заранее, чтобы в день события всё шло легко</p></div>
+    <div class="w5c-grid">
+      <div class="w5c-cell"><h3>Знакомство</h3><p>Личная встреча в Новокузнецке или онлайн-созвон: слушаем ваши пожелания, состав гостей и проверяем дату</p></div>
+      <div class="w5c-cell photo"><img src="../img/site/ex_proc_01.jpg" alt="Интерактив с гостями"></div>
+      <div class="w5c-cell span2"><h3>Сценарий</h3><p>Собираем живую идею вечера про вашу пару или цели компании, с точным балансом эмоций и пауз</p></div>
+      <div class="w5c-cell span2"><h3>Команда</h3><p>Подключаем проверенных специалистов: диджея со светом и звуком, живой вокал, фотографов и оформителей</p></div>
+      <div class="w5c-cell"><h3>Тайминг</h3><p>Согласовываем подачу блюд, выходы спикеров, сюрпризы от гостей и технический райдер площадки</p></div>
+      <div class="w5c-cell photo"><img src="../img/site/ex_proc_02.jpg" alt="Веселье гостей"></div>
+      <div class="w5c-cell span2" style="background:var(--olive-bg);border-color:rgba(166,174,129,0.38)"><h3>Ваш вечер</h3><p>Держим ритм зала и координацию подрядчиков на себе, пока вы свободно отдыхаете с близкими</p></div>
+      <div class="w5c-cell span2" style="justify-content:center;align-items:center;text-align:center"><a class="btn-g" href="https://t.me/evgeniyamc">Обсудить подготовку</a></div>
+    </div>
+  </div>
+</section>
+
+<script>
+
+</script>
+</body>
+</html>

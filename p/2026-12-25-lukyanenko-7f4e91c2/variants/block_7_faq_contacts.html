@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Блок 7: Вопросы, Контакты и Подвал (3 варианта)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #0A0B08;
+  --bg-2: #0F110C;
+  --olive-bg: #171B11;
+  --olive-deep: #242A1B;
+  --pistachio: #A6AE81;
+  --pistachio-hi: #C0CC95;
+  --gold: #B1A591;
+  --ivory: #EDE8DC;
+  --ivory-soft: #C8C0B1;
+  --ivory-mute: #948E80;
+  --line: rgba(177, 165, 145, 0.22);
+  --line-hi: rgba(177, 165, 145, 0.48);
+  --pad: clamp(20px, 2.8vw, 56px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fd: 'Forum', Georgia, serif;
+  --fb: 'Golos Text', system-ui, sans-serif;
+  --fs: 'Great Vibes', cursive;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--fb);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.nums { font-family: var(--fb); font-variant-numeric: tabular-nums lining-nums; }
+
+/* FULL-BLEED WIDE GRID (NO narrow 1200px container!) */
+.w { width: 100%; padding-inline: var(--pad); }
+
+/* Variant showcase divider bar (only for comparison preview) */
+.vbar {
+  width: 100%;
+  padding: 16px var(--pad);
+  background: #1B2014;
+  border-top: 2px solid var(--pistachio);
+  border-bottom: 1px solid rgba(166, 174, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.vbar-id {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pistachio-hi);
+}
+.vbar-note {
+  font-size: 14px;
+  color: var(--ivory-soft);
+}
+
+/* Section Title = Menu word LARGE, NO micro-kicker above, large subtitle STRICTLY BELOW */
+.bh { margin-bottom: clamp(36px, 3.6vw, 56px); }
+.bh-c { text-align: center; }
+.bh h2 {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(42px, 4.2vw, 68px);
+  line-height: 1.06;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.bh p {
+  margin-top: 16px;
+  max-width: 740px;
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.5;
+  color: var(--ivory-soft);
+}
+.bh-c p { margin-inline: auto; }
+
+/* Approved Button Style (v4_1 pistachio fill 4px) */
+.btn-g {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 40px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0A0B08;
+  background: var(--pistachio);
+  border: 1px solid rgba(237, 232, 220, 0.35);
+  transition: transform 0.5s var(--ease), background 0.4s var(--ease);
+  white-space: nowrap;
+}
+.btn-g:hover {
+  transform: translateY(-2px);
+  background: var(--pistachio-hi);
+}
+.btn-g-wide { width: 100%; height: 60px; }
+
+/* Brand logo (Great Vibes, approved #1) */
+.brand { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+.brand-top { font-family: var(--fs); font-size: 38px; line-height: 0.88; color: var(--ivory); }
+.brand-bottom { font-family: var(--fs); font-size: 28px; line-height: 0.82; padding-left: 44px; color: var(--gold); }
+
+
+.sec { padding-block: 76px; }
+/* Bespoke pistachio toggle bar (0 arrows, 0 rotating plus!) */
+.ftog {
+  width: 34px; height: 18px; border-radius: 999px;
+  border: 1px solid rgba(177, 165, 145, 0.45);
+  position: relative; flex-shrink: 0;
+}
+.ftog::after {
+  content: ''; position: absolute; top: 4px; left: 4px;
+  width: 8px; height: 8px; border-radius: 999px;
+  background: var(--gold);
+  transition: width 0.35s var(--ease), background 0.35s var(--ease);
+}
+.fq.open .ftog { border-color: var(--pistachio-hi); }
+.fq.open .ftog::after { width: 24px; background: var(--pistachio-hi); }
+.fq-btn {
+  width: 100%; padding: 24px 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: left;
+}
+.fq-btn span:first-child { font-family: var(--fd); font-weight: 700; font-size: 21px; line-height: 1.3; color: var(--ivory); }
+.fq-ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s var(--ease); }
+.fq.open .fq-ans { grid-template-rows: 1fr; }
+.fq-ans > div { overflow: hidden; }
+.fq-ans p { padding-bottom: 22px; font-size: 16px; color: var(--ivory-soft); }
+
+/* 7A: Pure Mironova Hairline 2-col FAQ + Portrait-Center Editorial Contacts + Multi-col Footer */
+.q7a { background: var(--bg-2); }
+.q7a-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.q7a-col { border-top: 1px solid var(--line); }
+.q7a-col .fq { border-bottom: 1px solid var(--line); }
+
+.c7a { background: var(--bg); border-top: 1px solid var(--line); padding: 76px 0 60px; }
+.c7a-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 300px 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+.c7a-left h2 { font-family: var(--fd); font-weight: 700; font-size: clamp(36px, 3.6vw, 54px); text-transform: uppercase; line-height: 1.08; }
+.c7a-left p { margin-top: 16px; font-size: 19px; color: var(--ivory-soft); max-width: 500px; }
+.c7a-btns { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.c7a-ph { aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--line); }
+.c7a-ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 16%; }
+.c7a-info { display: flex; flex-direction: column; gap: 22px; }
+.c7a-phone { font-family: var(--fd); font-weight: 700; font-size: 30px; color: var(--ivory); }
+.c7a-lbl { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.c7a-val { font-size: 16.5px; color: var(--ivory-soft); }
+
+/* 7B: Asymmetric 35/65 Split FAQ (Mironova Advantages style) + Monumental Phone Contacts */
+.q7b { background: var(--bg); }
+.q7b-split { display: grid; grid-template-columns: 0.65fr 1.35fr; gap: 56px; align-items: start; }
+.q7b-list { border-top: 1px solid var(--line); }
+.q7b-list .fq { border-bottom: 1px solid var(--line); }
+
+.c7b { background: var(--olive-bg); border-top: 1px solid var(--line); padding: 84px 0 64px; text-align: center; }
+.c7b-tel {
+  display: inline-block;
+  margin-top: 18px;
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 72px);
+  letter-spacing: 0.02em;
+  color: var(--ivory);
+}
+.c7b-row {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.c7b-link {
+  height: 76px;
+  padding: 0 28px;
+  border-radius: 10px;
+  background: rgba(10, 11, 8, 0.52);
+  border: 1px solid rgba(177, 165, 145, 0.44);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.35s var(--ease), background 0.35s var(--ease);
+}
+.c7b-link:hover { border-color: var(--pistachio-hi); background: rgba(166, 174, 129, 0.18); }
+.c7b-link strong { font-family: var(--fd); font-weight: 700; font-size: 22px; text-transform: uppercase; color: var(--ivory); }
+.c7b-link span { font-size: 15px; color: var(--pistachio-hi); }
+
+/* 7C: Atmospheric Full-Width Glass Contact Card over Venue Photo + 4-col Footer */
+.c7c {
+  position: relative;
+  padding: 88px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+.c7c-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.30; }
+.c7c-panel {
+  position: relative;
+  z-index: 2;
+  padding: 52px;
+  background: rgba(12, 14, 10, 0.80);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(177, 165, 145, 0.38);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+.c7c-panel h2 { font-family: var(--fd); font-weight: 700; font-size: clamp(34px, 3.4vw, 50px); text-transform: uppercase; line-height: 1.1; }
+.c7c-panel p { margin-top: 14px; font-size: 19px; color: var(--ivory-soft); }
+.c7c-stack { display: flex; flex-direction: column; gap: 14px; }
+.c7c-stack .btn-g { width: 100%; justify-content: space-between; padding: 0 28px; height: 60px; }
+.c7c-stack .btn-g svg { width: 18px; height: 18px; color: var(--pistachio-hi); }
+
+/* Proper Architectural 4-Column Footer (not 1-line!) */
+.ftr4 {
+  background: #070806;
+  border-top: 1px solid var(--line);
+  padding: 56px 0 40px;
+}
+.ftr4-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 36px;
+}
+.ftr4 h4 { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.ftr4 ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15.5px; color: var(--ivory-soft); }
+.ftr4-bot {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--ivory-mute);
+}
+
+</style>
+</head>
+<body>
+
+<div class="vbar"><span class="vbar-id">Вариант 7A - Воздушный FAQ на линиях Mironova + Контакты с портретом по центру</span><span class="vbar-note">0 коробок в FAQ (все закрыты при заходе), 0 кружочков в контактах: слева кнопки, в центре портрет Евгении, справа реквизиты</span></div>
+<section class="sec q7a" id="v7a">
+  <div class="w">
+    <div class="bh"><h2>Частые вопросы</h2><p>Коротко о бронировании, команде и выездах</p></div>
+    <div class="q7a-grid">
+      <div class="q7a-col"><div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>За сколько месяцев лучше бронировать дату?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Летние свадьбы и декабрьские корпоративы бронируют за 4-8 месяцев. На деловые встречи и юбилеи бывают свободные окна за 3-4 недели</p></div></div></div>
+<div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>Вы работаете только в Новокузнецке или по всему Кузбассу?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Работаю в Новокузнецке и выезжаю по всему Кузбассу: Кемерово, Междуреченск, Прокопьевск, Шерегеш и загородные комплексы</p></div></div></div>
+<div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>Можно ли заказать организацию под ключ со звуком и светом?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Да, со мной работает постоянная команда: диджей со звуковым и световым оборудованием, живой вокал, фотографы, рилсмейкеры и оформители</p></div></div></div></div>
+      <div class="q7a-col"><div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>Как проходит подготовка к бизнес-мероприятию?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Определяем задачу и аудиторию, собираем тайминг, модерацию спикеров, деловой нетворкинг и вечернюю часть под статус компании</p></div></div></div>
+<div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>Какие интерактивы будут на свадьбе?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Сценарий пишется индивидуально под вашу пару и гостей - без переодеваний и неловких заданий, чтобы легко было всем поколениям</p></div></div></div>
+<div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>Как закрепить дату и от чего зависит бюджет?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Дата фиксируется после встречи и согласования концепции. Бюджет зависит от формата, длительности и состава команды</p></div></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="c7a">
+  <div class="w c7a-grid">
+    <div class="c7a-left">
+      <h2>Контакты</h2>
+      <p>Напишите в удобный мессенджер - лично проверю дату и предложу формат под ваш вечер</p>
+      <div class="c7a-btns">
+        <a class="btn-g" href="https://t.me/evgeniyamc">Telegram</a>
+        <a class="btn-g" href="https://wa.me/79043731550">WhatsApp</a>
+        <a class="btn-g" href="https://vk.ru/lukianenko_event">ВКонтакте</a>
+      </div>
+    </div>
+    <div class="c7a-ph"><img src="../img/site/ex_cnt_portrait.jpg" alt="Евгения Лукьяненко"></div>
+    <div class="c7a-info">
+      <div><div class="c7a-lbl">Телефон</div><a class="c7a-phone nums" href="tel:+79043731550">+7 904 373-15-50</a></div>
+      <div><div class="c7a-lbl">География</div><div class="c7a-val">Новокузнецк, проспект Строителей, 92 - выезд по всему Кузбассу</div></div>
+      <div><div class="c7a-lbl">Канал</div><div class="c7a-val">t.me/konkurs_projectnvkz</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 7B - Асимметричный FAQ 35/65 + Монументальные контакты на оливковом бархате</span><span class="vbar-note">Заголовок слева, 6 вопросов на линиях справа; ниже крупный телефон во всю ширину и 3 широких полосы-кнопки без кружочков</span></div>
+<section class="sec q7b" id="v7b">
+  <div class="w q7b-split">
+    <div class="bh"><h2>Частые вопросы</h2><p>Главное перед встречей</p></div>
+    <div class="q7b-list"><div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>За сколько месяцев лучше бронировать дату?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Летние свадьбы и декабрьские корпоративы бронируют за 4-8 месяцев. На деловые встречи и юбилеи бывают свободные окна за 3-4 недели</p></div></div></div>
+<div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>Вы работаете только в Новокузнецке или по всему Кузбассу?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Работаю в Новокузнецке и выезжаю по всему Кузбассу: Кемерово, Междуреченск, Прокопьевск, Шерегеш и загородные комплексы</p></div></div></div>
+<div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>Можно ли заказать организацию под ключ со звуком и светом?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Да, со мной работает постоянная команда: диджей со звуковым и световым оборудованием, живой вокал, фотографы, рилсмейкеры и оформители</p></div></div></div>
+<div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>Как проходит подготовка к бизнес-мероприятию?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Определяем задачу и аудиторию, собираем тайминг, модерацию спикеров, деловой нетворкинг и вечернюю часть под статус компании</p></div></div></div>
+<div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>Какие интерактивы будут на свадьбе?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Сценарий пишется индивидуально под вашу пару и гостей - без переодеваний и неловких заданий, чтобы легко было всем поколениям</p></div></div></div>
+<div class="fq"><button class="fq-btn" type="button" aria-expanded="false"><span>Как закрепить дату и от чего зависит бюджет?</span><span class="ftog" aria-hidden="true"></span></button><div class="fq-ans"><div><p>Дата фиксируется после встречи и согласования концепции. Бюджет зависит от формата, длительности и состава команды</p></div></div></div></div>
+  </div>
+</section>
+<section class="c7b">
+  <div class="w">
+    <div class="bh bh-c" style="margin-bottom:12px"><h2>Контакты</h2></div>
+    <a class="c7b-tel nums" href="tel:+79043731550">+7 904 373-15-50</a>
+    <div class="c7b-row">
+      <a class="c7b-link" href="https://t.me/evgeniyamc"><strong>Telegram</strong><span>@evgeniyamc</span></a>
+      <a class="c7b-link" href="https://wa.me/79043731550"><strong>WhatsApp</strong><span class="nums">+7 904 373-15-50</span></a>
+      <a class="c7b-link" href="https://vk.ru/lukianenko_event"><strong>ВКонтакте</strong><span>vk.ru/lukianenko_event</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 7C - Стеклянная панель контактов поверх атмосферного кадра + 4-колоночный подвал</span><span class="vbar-note">Единая стеклянная витрина связи поверх мягко приглушённого фото + полноценный архитектурный подвал в 4 колонки</span></div>
+<section class="c7c" id="v7c">
+  <img class="c7c-bg" src="../img/site/cta_banner.jpg" alt="">
+  <div class="w">
+    <div class="c7c-panel">
+      <div>
+        <h2>Контакты</h2>
+        <p>Расскажите о дате и количестве гостей - соберём концепцию и команду под ключ в Новокузнецке и по Кузбассу</p>
+        <div style="margin-top:26px"><a class="c7a-phone nums" href="tel:+79043731550">+7 904 373-15-50</a></div>
+      </div>
+      <div class="c7c-stack">
+        <a class="btn-g" href="https://t.me/evgeniyamc"><span>Написать в Telegram</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+        <a class="btn-g" href="https://wa.me/79043731550"><span>Написать в WhatsApp</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 0C5.39 0 .004 5.385.004 12.025c0 2.12.554 4.188 1.606 6.012L0 24l6.135-1.608a11.98 11.98 0 0 0 5.896 1.547h.005c6.639 0 12.025-5.386 12.025-12.026A11.96 11.96 0 0 0 20.54 3.51 11.95 11.95 0 0 0 12.031 0zm6.98 17.007c-.296.835-1.728 1.595-2.388 1.693-.605.091-1.392.13-2.248-.142-.519-.165-1.186-.385-2.043-.754-3.595-1.552-5.944-5.172-6.123-5.412-.179-.239-1.462-1.946-1.462-3.712 0-1.766.924-2.634 1.252-2.993.328-.359.716-.449.955-.449.239 0 .477.003.686.013.22.011.515-.084.805.614.298.717 1.015 2.482 1.104 2.662.09.179.15.388.03.627-.119.239-.179.388-.358.597-.179.209-.377.467-.537.627-.179.179-.366.373-.157.732.209.358.928 1.531 1.993 2.48 1.369 1.221 2.523 1.599 2.881 1.778.359.18.568.15.777-.09.209-.239.895-1.045 1.134-1.404.239-.358.478-.298.806-.179.328.12 2.089.986 2.448 1.165.358.18.597.269.686.418.09.15.09.866-.206 1.701z"/></svg></a>
+        <a class="btn-g" href="https://vk.ru/lukianenko_event"><span>Группа ВКонтакте</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.073 2H8.938C3.332 2 2 3.333 2 8.927v6.136C2 20.667 3.323 22 8.927 22h6.136C20.667 22 22 20.677 22 15.073V8.938C22 3.332 20.677 2 15.073 2m3.073 14.27h-1.459c-.552 0-.718-.447-1.708-1.437-.864-.833-1.229-.937-1.448-.937-.302 0-.385.083-.385.5v1.312c0 .355-.115.563-1.042.563-1.541 0-3.249-.938-4.448-2.667-1.812-2.541-2.302-4.458-2.302-4.854 0-.219.083-.417.5-.417h1.459c.375 0 .51.167.656.563.708 2.083 1.917 3.896 2.406 3.896.188 0 .271-.084.271-.552V9.979c-.063-.979-.583-1.063-.583-1.417 0-.167.146-.333.375-.333h2.292c.312 0 .417.156.417.531v2.896c0 .313.135.417.229.417.187 0 .333-.104.677-.448 1.031-1.167 1.771-2.958 1.771-2.958.094-.219.26-.417.635-.417h1.459c.437 0 .531.219.437.531-.187.854-1.958 3.344-1.958 3.344-.156.25-.219.365 0 .646.156.219.667.656 1.01 1.063.635.729 1.125 1.344 1.25 1.771.135.416-.083.635-.5.635"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="ftr4">
+  <div class="w">
+    <div class="ftr4-grid">
+      <div>
+        <a class="brand" href="#top"><span class="brand-top">Лукьяненко</span><span class="brand-bottom">Event</span></a>
+        <p style="margin-top:16px;font-size:14.5px;color:var(--ivory-mute);max-width:280px">Свадьбы и бизнес-мероприятия в Новокузнецке и по всему Кузбассу</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul><li><a href="#">Форматы</a></li><li><a href="#">Портфолио</a></li><li><a href="#">Обо мне</a></li></ul>
+      </div>
+      <div>
+        <h4>Информация</h4>
+        <ul><li><a href="#">Как работаем</a></li><li><a href="#">Отзывы</a></li><li><a href="#">Частые вопросы</a></li></ul>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <ul><li class="nums">+7 904 373-15-50</li><li>Telegram @evgeniyamc</li><li>Новокузнецк, пр. Строителей, 92</li></ul>
+      </div>
+    </div>
+    <div class="ftr4-bot">
+      <span class="nums">© 2026 Лукьяненко Event</span>
+      <span>Новокузнецк и Кузбасс</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+document.querySelectorAll('.fq-btn').forEach(btn => btn.addEventListener('click', () => {
+  const item = btn.closest('.fq');
+  const on = item.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(on));
+}));
+
+</script>
+</body>
+</html>

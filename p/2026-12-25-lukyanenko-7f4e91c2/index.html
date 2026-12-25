@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лукьяненко Event - Сравнение версий и 21 вариант блоков</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0A0B08; color: #EDE8DC; font-family: 'Golos Text', system-ui, sans-serif; overflow: hidden; }
+.bar {
+  background: #11130E;
+  border-bottom: 1px solid rgba(177, 165, 145, 0.28);
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.grp { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: #B1A591; margin-right: 4px; }
+.tab {
+  padding: 7px 13px; border-radius: 6px;
+  border: 1px solid rgba(177, 165, 145, 0.28);
+  background: rgba(10, 11, 8, 0.72);
+  color: #C8C0B1; font-size: 13px; font-weight: 500;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+.tab:hover { border-color: #C0CC95; color: #EDE8DC; }
+.tab.on { border-color: #C0CC95; background: rgba(166, 174, 129, 0.26); color: #EDE8DC; }
+.tab-hero { border-color: rgba(166, 174, 129, 0.55); color: #C0CC95; }
+.open-ext {
+  padding: 7px 14px; border-radius: 6px;
+  border: 1px solid rgba(166, 174, 129, 0.55);
+  background: rgba(166, 174, 129, 0.16);
+  color: #EDE8DC; font-size: 12px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+}
+.open-ext:hover { background: rgba(166, 174, 129, 0.30); }
+.frame-wrap { width: 100%; height: calc(100vh - 94px); }
+iframe { width: 100%; height: 100%; border: none; display: block; background: #0A0B08; }
+</style>
+</head>
+<body>
+<div class="bar" id="topBar">
+  <div class="row">
+    <div class="grp">
+      <span class="lbl">Версии:</span>
+      <a class="tab" data-src="old/index.html" href="old/index.html" target="viewFrame">1. Старый макет (ноябрь)</a>
+      <a class="tab" data-src="prev/index.html" href="prev/index.html" target="viewFrame">2. Предыдущий вариант (до правок)</a>
+      <a class="tab tab-hero on" data-src="hero_approved/index.html" href="hero_approved/index.html" target="viewFrame">3. Новая Главная (Forum + Great Vibes)</a>
+    </div>
+    <a class="open-ext" id="extLink" href="hero_approved/index.html" target="_blank" rel="noopener">Открыть вкладку отдельно</a>
+  </div>
+  <div class="row">
+    <div class="grp">
+      <span class="lbl">Новые блоки (3 на каждый):</span>
+      <a class="tab" data-src="variants/block_1_formats.html" href="variants/block_1_formats.html" target="viewFrame">1. Форматы</a>
+      <a class="tab" data-src="variants/block_2_portfolio.html" href="variants/block_2_portfolio.html" target="viewFrame">2. Портфолио</a>
+      <a class="tab" data-src="variants/block_3_banner_meaning.html" href="variants/block_3_banner_meaning.html" target="viewFrame">3. Баннер + Смыслы</a>
+      <a class="tab" data-src="variants/block_4_about.html" href="variants/block_4_about.html" target="viewFrame">4. Обо мне</a>
+      <a class="tab" data-src="variants/block_5_process.html" href="variants/block_5_process.html" target="viewFrame">5. Как работаем</a>
+      <a class="tab" data-src="variants/block_6_reviews.html" href="variants/block_6_reviews.html" target="viewFrame">6. Отзывы</a>
+      <a class="tab" data-src="variants/block_7_faq_contacts.html" href="variants/block_7_faq_contacts.html" target="viewFrame">7. Вопросы + Контакты</a>
+    </div>
+  </div>
+</div>
+<div class="frame-wrap" id="fw">
+  <iframe name="viewFrame" id="viewFrame" src="hero_approved/index.html"></iframe>
+</div>
+<script>
+const bar = document.getElementById('topBar');
+const fw = document.getElementById('fw');
+const ext = document.getElementById('extLink');
+const tabs = document.querySelectorAll('.tab');
+function fit() { fw.style.height = (window.innerHeight - bar.offsetHeight) + 'px'; }
+window.addEventListener('resize', fit);
+fit();
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('on'));
+  t.classList.add('on');
+  ext.href = t.dataset.src;
+}));
+</script>
+</body>
+</html>

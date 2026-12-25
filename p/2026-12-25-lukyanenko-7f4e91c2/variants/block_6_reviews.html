@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Блок 6: Отзывы (3 варианта)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #0A0B08;
+  --bg-2: #0F110C;
+  --olive-bg: #171B11;
+  --olive-deep: #242A1B;
+  --pistachio: #A6AE81;
+  --pistachio-hi: #C0CC95;
+  --gold: #B1A591;
+  --ivory: #EDE8DC;
+  --ivory-soft: #C8C0B1;
+  --ivory-mute: #948E80;
+  --line: rgba(177, 165, 145, 0.22);
+  --line-hi: rgba(177, 165, 145, 0.48);
+  --pad: clamp(20px, 2.8vw, 56px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fd: 'Forum', Georgia, serif;
+  --fb: 'Golos Text', system-ui, sans-serif;
+  --fs: 'Great Vibes', cursive;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--fb);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.nums { font-family: var(--fb); font-variant-numeric: tabular-nums lining-nums; }
+
+/* FULL-BLEED WIDE GRID (NO narrow 1200px container!) */
+.w { width: 100%; padding-inline: var(--pad); }
+
+/* Variant showcase divider bar (only for comparison preview) */
+.vbar {
+  width: 100%;
+  padding: 16px var(--pad);
+  background: #1B2014;
+  border-top: 2px solid var(--pistachio);
+  border-bottom: 1px solid rgba(166, 174, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.vbar-id {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pistachio-hi);
+}
+.vbar-note {
+  font-size: 14px;
+  color: var(--ivory-soft);
+}
+
+/* Section Title = Menu word LARGE, NO micro-kicker above, large subtitle STRICTLY BELOW */
+.bh { margin-bottom: clamp(36px, 3.6vw, 56px); }
+.bh-c { text-align: center; }
+.bh h2 {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(42px, 4.2vw, 68px);
+  line-height: 1.06;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.bh p {
+  margin-top: 16px;
+  max-width: 740px;
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.5;
+  color: var(--ivory-soft);
+}
+.bh-c p { margin-inline: auto; }
+
+/* Approved Button Style (v4_1 pistachio fill 4px) */
+.btn-g {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 40px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0A0B08;
+  background: var(--pistachio);
+  border: 1px solid rgba(237, 232, 220, 0.35);
+  transition: transform 0.5s var(--ease), background 0.4s var(--ease);
+  white-space: nowrap;
+}
+.btn-g:hover {
+  transform: translateY(-2px);
+  background: var(--pistachio-hi);
+}
+.btn-g-wide { width: 100%; height: 60px; }
+
+/* Brand logo (Great Vibes, approved #1) */
+.brand { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+.brand-top { font-family: var(--fs); font-size: 38px; line-height: 0.88; color: var(--ivory); }
+.brand-bottom { font-family: var(--fs); font-size: 28px; line-height: 0.82; padding-left: 44px; color: var(--gold); }
+
+
+.sec { padding-block: 76px; }
+/* 6A: Pure Mironova Wedding Reviews (strict hairline grid, small square photo top-left, huge quote mark, CTA tile in grid!) */
+.r6a { background: var(--bg); }
+.r6a-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.r6a-card {
+  padding: 26px 24px 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+}
+.r6a-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.r6a-thumb { width: 76px; height: 76px; overflow: hidden; flex-shrink: 0; }
+.r6a-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.r6a-fmt { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); text-align: right; }
+.r6a-q { font-family: var(--fd); font-size: 46px; line-height: 0.7; color: var(--pistachio); margin-top: 20px; }
+.r6a-txt { margin-top: 10px; font-size: 15px; line-height: 1.62; color: var(--ivory-soft); flex: 1; }
+.r6a-name { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--fd); font-weight: 700; font-size: 18px; color: var(--ivory); }
+.r6a-cta {
+  padding: 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--olive-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+.r6a-cta p { font-family: var(--fd); font-weight: 700; font-size: 24px; color: var(--ivory); line-height: 1.25; }
+
+/* 6B: Rafanelli Pure Typographic 2-Column Editorial (zero card boxes, maximum trust & breathing space) */
+.r6b { background: var(--bg-2); }
+.r6b-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 56px;
+  border-top: 1px solid var(--line);
+}
+.r6b-item {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.r6b-lead { font-family: var(--fd); font-weight: 700; font-size: 23px; line-height: 1.3; color: var(--ivory); }
+.r6b-txt { font-size: 16.5px; line-height: 1.65; color: var(--ivory-soft); }
+.r6b-author { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pistachio-hi); }
+
+/* 6C: Hero Featured Review on Top + 4 Clean Glass Tiles Below (zero badges, zero photo repeats) */
+.r6c { background: var(--bg); }
+.r6c-feat {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 44px;
+  padding: 36px;
+  background: linear-gradient(135deg, #1A2013, #11130E);
+  border: 1px solid rgba(166, 174, 129, 0.34);
+  align-items: center;
+}
+.r6c-feat-ph { aspect-ratio: 4 / 3; overflow: hidden; }
+.r6c-feat-ph img { width: 100%; height: 100%; object-fit: cover; }
+.r6c-feat-txt { font-family: var(--fd); font-weight: 600; font-size: 25px; line-height: 1.44; color: var(--ivory); }
+.r6c-feat-name { margin-top: 18px; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pistachio-hi); }
+.r6c-sub {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.r6c-tile {
+  padding: 26px 22px;
+  background: rgba(19, 21, 16, 0.72);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.r6c-tile p { font-size: 15px; line-height: 1.62; color: var(--ivory-soft); }
+.r6c-tile strong { font-family: var(--fd); font-weight: 700; font-size: 18px; color: var(--ivory); }
+
+</style>
+</head>
+<body>
+
+<div class="vbar"><span class="vbar-id">Вариант 6A - Чистая Mironova 4x2 с маленьким фото в углу и кнопкой в сетке</span><span class="vbar-note">1-в-1 раскладка Mironova в тёмном люксе: 7 реальных отзывов + 8-я ячейка-кнопка (0 дыр, 0 дублей фото портфолио, 0 звёзд и 2ГИС-меток)</span></div>
+<section class="sec r6a" id="v6a">
+  <div class="w">
+    <div class="bh"><h2>Отзывы</h2><p>Слова молодожёнов, родителей и заказчиков</p></div>
+    <div class="r6a-grid"><article class="r6a-card"><div class="r6a-head"><div class="r6a-thumb"><img src="../img/site/rv_sq_01.jpg" alt="Мария Ходунова"></div><span class="r6a-fmt">Свадьба</span></div><div class="r6a-q">“</div><p class="r6a-txt">Евгения услышала все пожелания, добавила свои фишки и создала сценарий полностью про нас. Держала эмоциональный баланс: и трогательные моменты с родителями, и танцы до утра</p><div class="r6a-name">Мария Ходунова</div></article>
+<article class="r6a-card"><div class="r6a-head"><div class="r6a-thumb"><img src="../img/site/rv_sq_02.jpg" alt="Давид"></div><span class="r6a-fmt">Свадьба детей</span></div><div class="r6a-q">“</div><p class="r6a-txt">Мы как родители переживали, чтобы всё прошло достойно, и не ошиблись. Помогала детям чувствовать себя уверенно, поддерживала. Праздник был красивым и душевным</p><div class="r6a-name">Давид</div></article>
+<article class="r6a-card"><div class="r6a-head"><div class="r6a-thumb"><img src="../img/site/rv_sq_03.jpg" alt="Ольга Дяченко"></div><span class="r6a-fmt">Камерная свадьба</span></div><div class="r6a-q">“</div><p class="r6a-txt">Нашу маленькую камерную свадьбу заполнила атмосфера любви, тепла и смеха. По-семейному трогательно, местами серьёзно, а местами полный отрыв</p><div class="r6a-name">Ольга Дяченко</div></article>
+<article class="r6a-card"><div class="r6a-head"><div class="r6a-thumb"><img src="../img/site/rv_sq_04.jpg" alt="Кристина"></div><span class="r6a-fmt">Частный праздник</span></div><div class="r6a-q">“</div><p class="r6a-txt">Евгения прислушается к каждой просьбе, посоветует и выполнит работу отлично. Команда заслуживает отдельных слов благодарности - Нина порадовала живым вокалом</p><div class="r6a-name">Кристина</div></article>
+<article class="r6a-card"><div class="r6a-head"><div class="r6a-thumb"><img src="../img/site/rv_sq_05.jpg" alt="Евгения Кулакова"></div><span class="r6a-fmt">Выпускной вечер</span></div><div class="r6a-q">“</div><p class="r6a-txt">Мы получили результат, который впечатлил и порадовал. Команда, музыка, живой вокал, артисты при встрече - всё продумано до мелочей. Дети и родители в восторге</p><div class="r6a-name">Евгения Кулакова</div></article>
+<article class="r6a-card"><div class="r6a-head"><div class="r6a-thumb"><img src="../img/site/rv_sq_06.jpg" alt="Валерия Решетникова"></div><span class="r6a-fmt">Свадьба</span></div><div class="r6a-q">“</div><p class="r6a-txt">Уже не один раз с ней работаем. Гости на свадьбе все были в восторге - легко, насыщенно, с тонким юмором прошло мероприятие на одном дыхании</p><div class="r6a-name">Валерия Решетникова</div></article><article class="r6a-card"><div class="r6a-head"><div class="r6a-thumb"><img src="../img/site/ex_couple_v.jpg" alt="Сергей Иванов"></div><span class="r6a-fmt">Выпускной</span></div><div class="r6a-q">“</div><p class="r6a-txt">Не в первый раз доверяли Евгении личные торжества, поэтому выбор на выпускной вечер был однозначным. Всё очень тепло и атмосферно, отдельное спасибо за живой голос</p><div class="r6a-name">Сергей Иванов</div></article><div class="r6a-cta"><p>Все живые отзывы клиентов</p><a class="btn-g" href="https://2gis.ru/novokuznetsk/firm/70000001089426280/tab/reviews">Читать все</a></div></div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 6B - Журнальная типографика без рамок в 2 широкие колонки</span><span class="vbar-note">Максимум воздуха и доверия: главная фраза каждого отзыва выделена крупно, только тонкие горизонтальные линии</span></div>
+<section class="sec r6b" id="v6b">
+  <div class="w">
+    <div class="bh"><h2>Отзывы</h2><p>Честные впечатления людей после проведённых событий</p></div>
+    <div class="r6b-grid"><article class="r6b-item"><div><h3 class="r6b-lead">«С первой встречи поняли - это наш человек»</h3><p class="r6b-txt" style="margin-top:12px">Евгения услышала все пожелания, добавила свои фишки и создала сценарий полностью про нас. Держала эмоциональный баланс: и трогательные моменты с родителями, и танцы до утра</p></div><div class="r6b-author">Мария Ходунова - Свадьба</div></article>
+<article class="r6b-item"><div><h3 class="r6b-lead">«Нашла подход и к бабушкам, и к молодёжи»</h3><p class="r6b-txt" style="margin-top:12px">Мы как родители переживали, чтобы всё прошло достойно, и не ошиблись. Помогала детям чувствовать себя уверенно, поддерживала. Праздник был красивым и душевным</p></div><div class="r6b-author">Давид - Свадьба детей</div></article>
+<article class="r6b-item"><div><h3 class="r6b-lead">«Вы растопили сердце придирчивой невесты»</h3><p class="r6b-txt" style="margin-top:12px">Нашу маленькую камерную свадьбу заполнила атмосфера любви, тепла и смеха. По-семейному трогательно, местами серьёзно, а местами полный отрыв</p></div><div class="r6b-author">Ольга Дяченко - Камерная свадьба</div></article>
+<article class="r6b-item"><div><h3 class="r6b-lead">«Сотрудничаем уже не первый раз»</h3><p class="r6b-txt" style="margin-top:12px">Евгения прислушается к каждой просьбе, посоветует и выполнит работу отлично. Команда заслуживает отдельных слов благодарности - Нина порадовала живым вокалом</p></div><div class="r6b-author">Кристина - Частный праздник</div></article>
+<article class="r6b-item"><div><h3 class="r6b-lead">«Все хлопоты Евгения взяла на себя»</h3><p class="r6b-txt" style="margin-top:12px">Мы получили результат, который впечатлил и порадовал. Команда, музыка, живой вокал, артисты при встрече - всё продумано до мелочей. Дети и родители в восторге</p></div><div class="r6b-author">Евгения Кулакова - Выпускной вечер</div></article>
+<article class="r6b-item"><div><h3 class="r6b-lead">«Называем Евгению семейной ведущей»</h3><p class="r6b-txt" style="margin-top:12px">Уже не один раз с ней работаем. Гости на свадьбе все были в восторге - легко, насыщенно, с тонким юмором прошло мероприятие на одном дыхании</p></div><div class="r6b-author">Валерия Решетникова - Свадьба</div></article></div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 6C - Главная история сверху + 4 стеклянных отзыва в ряд</span><span class="vbar-note">Сильный фокус на первом развёрнутом отзыве с живым кадром + чистый нижний ряд без бейджей и повторов фото</span></div>
+<section class="sec r6c" id="v6c">
+  <div class="w">
+    <div class="bh bh-c"><h2>Отзывы</h2><p>Живые слова гостей и заказчиков из Новокузнецка</p></div>
+    <div class="r6c-feat">
+      <div class="r6c-feat-ph"><img src="../img/site/rv_sq_01.jpg" alt="Мария Ходунова"></div>
+      <div>
+        <p class="r6c-feat-txt">«С первой встречи поняли - это наш человек. Евгения услышала все пожелания, добавила свои фишки и создала сценарий полностью про нас. Держала эмоциональный баланс: и трогательные моменты с родителями, и танцы до утра»</p>
+        <div class="r6c-feat-name">Мария Ходунова - Свадьба</div>
+      </div>
+    </div>
+    <div class="r6c-sub"><article class="r6c-tile"><p>«Мы как родители переживали, чтобы всё прошло достойно, и не ошиблись. Помогала детям чувствовать себя уверенно, поддерживала. Праздник был красивым и душевным»</p><strong>Давид</strong></article>
+<article class="r6c-tile"><p>«Нашу маленькую камерную свадьбу заполнила атмосфера любви, тепла и смеха. По-семейному трогательно, местами серьёзно, а местами полный отрыв»</p><strong>Ольга Дяченко</strong></article>
+<article class="r6c-tile"><p>«Евгения прислушается к каждой просьбе, посоветует и выполнит работу отлично. Команда заслуживает отдельных слов благодарности - Нина порадовала живым вокалом»</p><strong>Кристина</strong></article>
+<article class="r6c-tile"><p>«Мы получили результат, который впечатлил и порадовал. Команда, музыка, живой вокал, артисты при встрече - всё продумано до мелочей. Дети и родители в восторге»</p><strong>Евгения Кулакова</strong></article></div>
+  </div>
+</section>
+
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Блок 3: Баннер и смыслы (3 варианта)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #0A0B08;
+  --bg-2: #0F110C;
+  --olive-bg: #171B11;
+  --olive-deep: #242A1B;
+  --pistachio: #A6AE81;
+  --pistachio-hi: #C0CC95;
+  --gold: #B1A591;
+  --ivory: #EDE8DC;
+  --ivory-soft: #C8C0B1;
+  --ivory-mute: #948E80;
+  --line: rgba(177, 165, 145, 0.22);
+  --line-hi: rgba(177, 165, 145, 0.48);
+  --pad: clamp(20px, 2.8vw, 56px);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fd: 'Forum', Georgia, serif;
+  --fb: 'Golos Text', system-ui, sans-serif;
+  --fs: 'Great Vibes', cursive;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; background: var(--bg); }
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--fb);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.nums { font-family: var(--fb); font-variant-numeric: tabular-nums lining-nums; }
+
+/* FULL-BLEED WIDE GRID (NO narrow 1200px container!) */
+.w { width: 100%; padding-inline: var(--pad); }
+
+/* Variant showcase divider bar (only for comparison preview) */
+.vbar {
+  width: 100%;
+  padding: 16px var(--pad);
+  background: #1B2014;
+  border-top: 2px solid var(--pistachio);
+  border-bottom: 1px solid rgba(166, 174, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.vbar-id {
+  font-family: var(--fd);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pistachio-hi);
+}
+.vbar-note {
+  font-size: 14px;
+  color: var(--ivory-soft);
+}
+
+/* Section Title = Menu word LARGE, NO micro-kicker above, large subtitle STRICTLY BELOW */
+.bh { margin-bottom: clamp(36px, 3.6vw, 56px); }
+.bh-c { text-align: center; }
+.bh h2 {
+  font-family: var(--fd);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(42px, 4.2vw, 68px);
+  line-height: 1.06;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.bh p {
+  margin-top: 16px;
+  max-width: 740px;
+  font-size: clamp(19px, 1.45vw, 22px);
+  line-height: 1.5;
+  color: var(--ivory-soft);
+}
+.bh-c p { margin-inline: auto; }
+
+/* Approved Button Style (v4_1 pistachio fill 4px) */
+.btn-g {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 40px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0A0B08;
+  background: var(--pistachio);
+  border: 1px solid rgba(237, 232, 220, 0.35);
+  transition: transform 0.5s var(--ease), background 0.4s var(--ease);
+  white-space: nowrap;
+}
+.btn-g:hover {
+  transform: translateY(-2px);
+  background: var(--pistachio-hi);
+}
+.btn-g-wide { width: 100%; height: 60px; }
+
+/* Brand logo (Great Vibes, approved #1) */
+.brand { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+.brand-top { font-family: var(--fs); font-size: 38px; line-height: 0.88; color: var(--ivory); }
+.brand-bottom { font-family: var(--fs); font-size: 28px; line-height: 0.82; padding-left: 44px; color: var(--gold); }
+
+
+.sec { padding-block: 76px; }
+/* 3A: Mironova Dual Split-Photo Full-Bleed Banner + 3 Frameless Photos with Captions BELOW (0 text over faces!) */
+.c3a-ban {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 540px;
+  overflow: hidden;
+}
+.c3a-ban img { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; filter: brightness(0.62); }
+.c3a-box {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(640px, 90%);
+  padding: 44px 48px;
+  text-align: center;
+  background: rgba(10, 11, 8, 0.74);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(177, 165, 145, 0.36);
+}
+.c3a-box h2 { font-family: var(--fd); font-weight: 700; font-size: clamp(32px, 3vw, 46px); text-transform: uppercase; line-height: 1.1; }
+.c3a-box p { margin-top: 14px; font-size: 18px; color: var(--ivory-soft); }
+.c3a-box .btn-g { margin-top: 26px; }
+
+.c3a-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.c3a-ph { aspect-ratio: 4 / 5; overflow: hidden; }
+.c3a-ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.c3a-cap { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.c3a-script { font-family: var(--fs); font-size: 34px; line-height: 1; color: var(--pistachio-hi); }
+.c3a-cap h3 { margin-top: 6px; font-family: var(--fd); font-weight: 700; font-size: 24px; text-transform: uppercase; color: var(--ivory); }
+.c3a-cap p { margin-top: 10px; font-size: 16.5px; color: var(--ivory-soft); }
+
+/* 3B: Rafanelli Olive Velvet Statement Banner + Mironova "We Set Trends" 4-Photo Rhythm Strip */
+.c3b-ban {
+  padding-block: 86px;
+  background: linear-gradient(135deg, #1E2416 0%, #10130C 100%);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.c3b-ban h2 { font-family: var(--fd); font-weight: 700; font-size: clamp(38px, 4vw, 60px); text-transform: uppercase; line-height: 1.08; }
+.c3b-ban p { margin: 16px auto 0; max-width: 680px; font-size: 20px; color: var(--ivory-soft); }
+.c3b-ban .btn-g { margin-top: 32px; }
+
+.c3b-strip {
+  display: grid;
+  grid-template-columns: 0.9fr 1.35fr 1.15fr 0.9fr;
+  gap: 20px;
+  align-items: center;
+}
+.c3b-s1 { aspect-ratio: 4 / 5; overflow: hidden; }
+.c3b-s2 { aspect-ratio: 4 / 3; overflow: hidden; }
+.c3b-s3 { aspect-ratio: 1 / 1; overflow: hidden; }
+.c3b-s4 { aspect-ratio: 4 / 5; overflow: hidden; }
+.c3b-strip img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.c3b-notes {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.c3b-notes h3 { font-family: var(--fd); font-weight: 700; font-size: 22px; text-transform: uppercase; color: var(--pistachio-hi); }
+.c3b-notes p { margin-top: 8px; font-size: 16.5px; color: var(--ivory-soft); }
+
+/* 3C: Rafanelli Editorial Manifesto (clean centered serif prose with champagne accents, 0 vertical lines!) + Duet */
+.c3c { background: var(--bg-2); }
+.c3c-manifest {
+  max-width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+.c3c-manifest p {
+  font-family: var(--fd);
+  font-weight: 600;
+  font-size: clamp(24px, 2.3vw, 34px);
+  line-height: 1.42;
+  color: var(--ivory-soft);
+}
+.c3c-manifest p + p { margin-top: 26px; }
+.c3c-manifest strong { color: var(--ivory); font-weight: 700; }
+.c3c-manifest em { font-style: normal; color: var(--pistachio-hi); }
+.c3c-duet {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.c3c-duet-ph { aspect-ratio: 16 / 10; overflow: hidden; }
+.c3c-duet-ph img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.c3c-cta-box {
+  padding: 44px;
+  background: var(--olive-bg);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.c3c-cta-box h3 { font-family: var(--fd); font-weight: 700; font-size: 32px; text-transform: uppercase; line-height: 1.15; }
+.c3c-cta-box p { font-size: 18px; color: var(--ivory-soft); }
+
+</style>
+</head>
+<body>
+
+<div class="vbar"><span class="vbar-id">Вариант 3A - Стык двух фото Mironova + 3 чистые истории под кадром</span><span class="vbar-note">Два живых фото стык-в-стык (свадьба + бизнес-зал), стеклянная плашка по центру; ниже текст строго ПОД фото (не перекрывает лица)</span></div>
+<div class="c3a-ban">
+  <img src="../img/site/ex_cta_left.jpg" alt="Свадебное событие">
+  <img src="../img/site/ex_cta_right.jpg" alt="Бизнес-событие PRIDE">
+  <div class="c3a-box">
+    <h2>Планируете событие?</h2>
+    <p>Напишите дату и формат - соберём идею и команду под ваш вечер</p>
+    <a class="btn-g" href="https://t.me/evgeniyamc">Записаться на консультацию</a>
+  </div>
+</div>
+<section class="sec" style="background:var(--bg)">
+  <div class="w">
+    <div class="bh"><h2>События со смыслом</h2><p>Три принципа, по которым строится каждый вечер агентства</p></div>
+    <div class="c3a-grid">
+      <article>
+        <div class="c3a-ph"><img src="../img/site/ed_01_hear.jpg" alt="Чуткость"></div>
+        <div class="c3a-cap">
+          <div class="c3a-script">Чуткость</div>
+          <h3>Слышим каждого гостя</h3>
+          <p>Учитываем характер пары, возраст всех приглашённых и уровень деловой аудитории</p>
+        </div>
+      </article>
+      <article>
+        <div class="c3a-ph"><img src="../img/site/ed_02_direct.jpg" alt="Ритм"></div>
+        <div class="c3a-cap">
+          <div class="c3a-script">Ритм</div>
+          <h3>Живая режиссура</h3>
+          <p>Спокойная смена настроений от искренних речей до лёгкого веселья на танцполе</p>
+        </div>
+      </article>
+      <article>
+        <div class="c3a-ph"><img src="../img/site/ed_03_style.jpg" alt="Детали"></div>
+        <div class="c3a-cap">
+          <div class="c3a-script">Эстетика</div>
+          <h3>Единый стиль площадки</h3>
+          <p>Свет, звук, вокал, съёмка и тайминг работают слаженно и незаметно для гостей</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 3B - Оливковый баннер Rafanelli + панорамная мозаика Mironova</span><span class="vbar-note">Контрастная тёмно-оливковая полоса-призыв без арок и линий + живая разноформатная фотолента из 4 кадров (как «Мы задаём тренды»)</span></div>
+<div class="c3b-ban">
+  <div class="w">
+    <h2>Запланируем ваш вечер вместе</h2>
+    <p>Проверим свободную дату и обсудим сценарий на личной или онлайн-встрече</p>
+    <a class="btn-g" href="https://t.me/evgeniyamc">Записаться на консультацию</a>
+  </div>
+</div>
+<section class="sec" style="background:var(--bg)">
+  <div class="w">
+    <div class="bh bh-c"><h2>Задаём тон вечеру</h2><p>Живые кадры, в которых видна атмосфера и искренность гостей</p></div>
+    <div class="c3b-strip">
+      <div class="c3b-s1"><img src="../img/site/ex_bw_cerem_v.jpg" alt=""></div>
+      <div class="c3b-s2"><img src="../img/site/cta_banner.jpg" alt=""></div>
+      <div class="c3b-s3"><img src="../img/site/ex_bw_laugh_v.jpg" alt=""></div>
+      <div class="c3b-s4"><img src="../img/site/ed_03_style.jpg" alt=""></div>
+    </div>
+    <div class="c3b-notes">
+      <div><h3>Индивидуальный сценарий</h3><p>Пишем программу под конкретных людей, без шаблонных заготовок</p></div>
+      <div><h3>Команда в одних руках</h3><p>Диджей, свет, живой вокал, фотографы, рилсмейкеры и оформители</p></div>
+      <div><h3>География Кузбасса</h3><p>Новокузнецк, Кемерово, Шерегеш и загородные площадки региона</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="vbar"><span class="vbar-id">Вариант 3C - Редакционный манифест Rafanelli + дуэт с призывом</span><span class="vbar-note">Благородная крупная типографика в духе Rafanelli (без вертикальных линий!) и контрастная пара: живое фото + оливковый блок записи</span></div>
+<section class="sec c3c" id="v3c">
+  <div class="w">
+    <div class="c3c-manifest">
+      <p>Каждое событие начинается с <em>вашей истории</em>. Мы собираем сценарий, свет, музыку и ритм вечера в цельное произведение, где в центре внимания остаётесь <strong>только вы</strong>.</p>
+      <p>От камерных свадеб на 30 гостей до деловых форумов бизнес-клуба <em>PRIDE</em> - вся техническая работа остаётся за кулисами.</p>
+    </div>
+    <div class="c3c-duet">
+      <div class="c3c-duet-ph"><img src="../img/site/ex_cta_left.jpg" alt="Евгения на мероприятии"></div>
+      <div class="c3c-cta-box">
+        <div>
+          <h3>Готовы обсудить дату?</h3>
+          <p style="margin-top:14px">Напишите в Telegram или WhatsApp - отвечу лично, сориентирую по свободным дням и форматам</p>
+        </div>
+        <div><a class="btn-g" href="https://t.me/evgeniyamc">Написать Евгении</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+
+</script>
+</body>
+</html>
