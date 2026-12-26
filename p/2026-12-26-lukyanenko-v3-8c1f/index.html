@@ -56,9 +56,6 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   height: 88px;
   padding: 0 var(--pad);
   background-color: rgba(10, 11, 8, 0.78);
-  background-repeat: repeat-x;
-  background-position: center center;
-  background-size: auto 88px;
   backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(177, 165, 145, 0.28);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(192, 204, 149, 0.14);
@@ -66,8 +63,21 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   grid-template-columns: auto 1fr auto 1fr auto;
   align-items: center;
   gap: clamp(12px, 1.8vw, 28px);
-  transition: background-image 0.35s var(--ease);
+  --orn-op: 0.22;
 }
+.hdr::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-repeat: repeat-x;
+  background-position: center center;
+  background-size: auto 84px;
+  opacity: var(--orn-op);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease);
+}
+.hdr > * { position: relative; z-index: 2; }
 .hdr::after {
   content: '';
   position: absolute;
@@ -75,11 +85,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   height: 1px;
   background: linear-gradient(90deg, transparent 0%, rgba(177,165,145,0.48) 22%, rgba(192,204,149,0.72) 50%, rgba(177,165,145,0.48) 78%, transparent 100%);
   pointer-events: none;
+  z-index: 3;
 }
-.hdr.orn-1 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='88' viewBox='0 0 300 88'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 54 C48 54, 72 20, 128 24 C172 27, 186 64, 240 62 C270 61, 284 54, 300 54' stroke='%23C0CC95' stroke-width='0.95' stroke-opacity='0.18'/%3E%3Cpath d='M94 31 C82 14, 62 18, 66 32 C69 40, 78 39, 78 33' stroke='%23B1A591' stroke-width='0.85' stroke-opacity='0.17'/%3E%3Cpath d='M154 34 C172 16, 198 20, 192 36 C188 45, 178 42, 180 35' stroke='%23C0CC95' stroke-width='0.85' stroke-opacity='0.16'/%3E%3Cpath d='M238 62 C254 76, 274 72, 268 58 C264 51, 256 53, 258 58' stroke='%23B1A591' stroke-width='0.85' stroke-opacity='0.16'/%3E%3Cpath d='M26 51 C18 39, 30 32, 38 41 C34 48, 30 50, 26 51 Z' stroke='%23A6AE81' stroke-width='0.8' stroke-opacity='0.16' fill='%23A6AE81' fill-opacity='0.04'/%3E%3Cpath d='M206 58 C198 70, 210 76, 218 67 C214 60, 210 58, 206 58 Z' stroke='%23A6AE81' stroke-width='0.8' stroke-opacity='0.16' fill='%23A6AE81' fill-opacity='0.04'/%3E%3Ccircle cx='128' cy='24' r='1.6' fill='%23B1A591' fill-opacity='0.22'/%3E%3Ccircle cx='284' cy='30' r='1.3' fill='%23C0CC95' fill-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E"); }
-.hdr.orn-2 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='88' viewBox='0 0 320 88'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 48 C56 68, 108 18, 168 38 C222 56, 268 28, 320 48' stroke='%23A6AE81' stroke-width='0.85' stroke-opacity='0.16'/%3E%3Cg transform='translate(108,34)' stroke='%23EDE8DC' stroke-width='0.85' stroke-opacity='0.17'%3E%3Cpath d='M0 -3 C-4 -13, 4 -13, 0 -3 Z'/%3E%3Cpath d='M3 -1 C13 -5, 13 3, 3 -1 Z'/%3E%3Cpath d='M2 3 C9 11, 2 15, 2 3 Z'/%3E%3Cpath d='M-2 3 C-9 11, -2 15, -2 3 Z'/%3E%3Cpath d='M-3 -1 C-13 -5, -13 3, -3 -1 Z'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23C0CC95' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3Cg transform='translate(256,42) scale(0.78)' stroke='%23B1A591' stroke-width='0.9' stroke-opacity='0.16'%3E%3Cpath d='M0 -3 C-4 -13, 4 -13, 0 -3 Z'/%3E%3Cpath d='M3 -1 C13 -5, 13 3, 3 -1 Z'/%3E%3Cpath d='M2 3 C9 11, 2 15, 2 3 Z'/%3E%3Cpath d='M-2 3 C-9 11, -2 15, -2 3 Z'/%3E%3Cpath d='M-3 -1 C-13 -5, -13 3, -3 -1 Z'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23B1A591' fill-opacity='0.22' stroke='none'/%3E%3C/g%3E%3Cpath d='M168 38 C178 22, 194 22, 192 34 C190 40, 184 39, 185 34' stroke='%23B1A591' stroke-width='0.8' stroke-opacity='0.15'/%3E%3Cpath d='M48 54 C38 66, 50 74, 58 64 C54 58, 51 56, 48 54 Z' stroke='%23C0CC95' stroke-width='0.8' stroke-opacity='0.15' fill='%23C0CC95' fill-opacity='0.03'/%3E%3Cpath d='M204 46 C214 58, 202 66, 194 56 C198 50, 201 48, 204 46 Z' stroke='%23C0CC95' stroke-width='0.8' stroke-opacity='0.15' fill='%23C0CC95' fill-opacity='0.03'/%3E%3C/g%3E%3C/svg%3E"); }
-.hdr.orn-3 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='88' viewBox='0 0 280 88'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 14 Q70 68 140 14 Q210 68 280 14' stroke='%23B1A591' stroke-width='0.9' stroke-opacity='0.17'/%3E%3Cpath d='M0 24 Q70 76 140 24 Q210 76 280 24' stroke='%23C0CC95' stroke-width='0.75' stroke-opacity='0.13'/%3E%3Cpath d='M140 14 C132 30, 120 34, 122 24 C123 19, 129 20, 128 24' stroke='%23C0CC95' stroke-width='0.85' stroke-opacity='0.17'/%3E%3Cpath d='M140 14 C148 30, 160 34, 158 24 C157 19, 151 20, 152 24' stroke='%23C0CC95' stroke-width='0.85' stroke-opacity='0.17'/%3E%3Cpath d='M70 42 C66 52, 70 58, 70 58 C70 58, 74 52, 70 42 Z' stroke='%23EDE8DC' stroke-width='0.8' stroke-opacity='0.16' fill='%23C0CC95' fill-opacity='0.04'/%3E%3Cpath d='M210 42 C206 52, 210 58, 210 58 C210 58, 214 52, 210 42 Z' stroke='%23EDE8DC' stroke-width='0.8' stroke-opacity='0.16' fill='%23C0CC95' fill-opacity='0.04'/%3E%3Cpath d='M70 66 L72 71 L77 73 L72 75 L70 80 L68 75 L63 73 L68 71 Z' stroke='%23B1A591' stroke-width='0.75' stroke-opacity='0.18'/%3E%3Cpath d='M210 66 L212 71 L217 73 L212 75 L210 80 L208 75 L203 73 L208 71 Z' stroke='%23B1A591' stroke-width='0.75' stroke-opacity='0.18'/%3E%3Ccircle cx='140' cy='46' r='1.5' fill='%23EDE8DC' fill-opacity='0.18'/%3E%3Ccircle cx='0' cy='14' r='2' fill='%23C0CC95' fill-opacity='0.20'/%3E%3Ccircle cx='280' cy='14' r='2' fill='%23C0CC95' fill-opacity='0.20'/%3E%3C/g%3E%3C/svg%3E"); }
-.hdr.orn-0 { background-image: none; }
+.hdr.orn-1::before { background-image: url("img/site/orn_1_peonies.webp"); }
+.hdr.orn-2::before { background-image: url("img/site/orn_2_lilies.webp"); }
+.hdr.orn-3::before { background-image: url("img/site/orn_3_lace.webp"); }
+.hdr.orn-0::before { background-image: none; opacity: 0; }
 
 /* Clean dark pill surfaces behind tel & socials so ornament NEVER clashes with text/icons */
 .hdr-tel {
@@ -899,11 +910,17 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 <div class="dock" id="dock">
   <div class="dock-row">
     <span class="dock-lbl">Узор шапки:</span>
-    <button class="dock-btn on" type="button" onclick="setOrn(1, this)">1. Свадебные завитки</button>
-    <button class="dock-btn" type="button" onclick="setOrn(2, this)">2. Цветочная вуаль</button>
-    <button class="dock-btn" type="button" onclick="setOrn(3, this)">3. Праздничная гирлянда</button>
+    <button class="dock-btn on" type="button" onclick="setOrn(1, this)">1. Пионы и завитки</button>
+    <button class="dock-btn" type="button" onclick="setOrn(2, this)">2. Лилии Модерн</button>
+    <button class="dock-btn" type="button" onclick="setOrn(3, this)">3. Венецианское кружево</button>
     <button class="dock-btn" type="button" onclick="setOrn(0, this)">Без</button>
     <button class="dock-hide" type="button" onclick="hideDock()">Скрыть</button>
+  </div>
+  <div class="dock-row">
+    <span class="dock-lbl">Прозрачность узора:</span>
+    <button class="dock-btn" type="button" onclick="setOrnOp(0.14, this)">Тонко 14%</button>
+    <button class="dock-btn on" type="button" onclick="setOrnOp(0.22, this)">Мягко 22%</button>
+    <button class="dock-btn" type="button" onclick="setOrnOp(0.34, this)">Заметно 34%</button>
   </div>
   <div class="dock-row">
     <span class="dock-lbl">Блок «Форматы»:</span>
@@ -954,6 +971,11 @@ function setOrn(n, btn) {
   const h = document.getElementById('siteHdr');
   h.classList.remove('orn-0', 'orn-1', 'orn-2', 'orn-3');
   h.classList.add('orn-' + n);
+  btn.parentElement.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+function setOrnOp(val, btn) {
+  document.getElementById('siteHdr').style.setProperty('--orn-op', String(val));
   btn.parentElement.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('on'));
   btn.classList.add('on');
 }
