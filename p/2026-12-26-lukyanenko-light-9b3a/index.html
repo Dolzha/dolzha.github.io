@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лукьяненко Event - Светлые макеты и 3 новых формата</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #232B19; color: #FAF8F2; font-family: 'Golos Text', system-ui, sans-serif; overflow: hidden; }
+.bar {
+  background: #232B19;
+  border-bottom: 1px solid rgba(221, 230, 204, 0.25);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #C1CE9F; margin-right: 6px; }
+.tab {
+  padding: 9px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(221, 230, 204, 0.28);
+  background: rgba(250, 248, 242, 0.06);
+  color: #E7ECD9;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+.tab:hover { border-color: #DDE6CC; background: rgba(221, 230, 204, 0.16); color: #FFFFFF; }
+.tab.on { background: #DDE6CC; color: #1E2418; border-color: #DDE6CC; }
+.ext {
+  padding: 9px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(221, 230, 204, 0.36);
+  color: #DDE6CC;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.ext:hover { background: rgba(221, 230, 204, 0.14); }
+iframe { width: 100%; height: calc(100% - 62px); border: none; display: block; background: #FAF8F2; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="tabs" id="tabs">
+    <span class="lbl">Светлая версия:</span>
+    <button class="tab on" data-src="light_by_screens/index.html">1. Светлый макет по твоим скриншотам</button>
+    <button class="tab" data-src="light_by_refs/index.html">2. Светлый макет (Mironova + Matthew Oliver)</button>
+    <button class="tab" data-src="formats_3_new/index.html">3. Три новых варианта «Форматов» (F1 / F2 / F3)</button>
+  </div>
+  <a class="ext" id="ext" href="light_by_screens/index.html" target="_blank">Открыть отдельно</a>
+</div>
+<iframe id="fr" src="light_by_screens/index.html"></iframe>
+<script>
+const fr = document.getElementById('fr');
+const ext = document.getElementById('ext');
+document.querySelectorAll('#tabs .tab').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#tabs .tab').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  fr.src = btn.dataset.src;
+  ext.href = btn.dataset.src;
+}));
+</script>
+</body>
+</html>
