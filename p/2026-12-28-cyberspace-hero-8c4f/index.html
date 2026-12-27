@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Cyber Space - Космическая главная страница v4</title>
+<title>Cyber Space - Космическая главная страница v5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,7 +42,7 @@
   button { font-family: inherit; cursor: pointer; }
   img { display: block; max-width: 100%; }
 
-  /* ================= БЕЗГРАНИЧНЫЙ КОСМОС (0 КАРТОЧКИ ВОКРУГ) ================= */
+  /* ================= БЕЗГРАНИЧНЫЙ КОСМОС ================= */
   .cosmos-stage {
     position: relative;
     width: 100vw;
@@ -61,17 +61,17 @@
     pointer-events: none;
   }
 
-  /* Утверждённое небо "Сияние" + глубина и мягкое дыхание авроры */
+  /* Утверждённое небо "Сияние" + космическая глубина */
   .aurora-layer {
     position: absolute;
     inset: -6%;
     z-index: 2;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 78% 42% at 50% 12%, rgba(126, 186, 242, 0.22) 0%, rgba(44, 78, 124, 0.11) 46%, transparent 76%),
-      radial-gradient(ellipse 52% 48% at 18% 36%, rgba(88, 148, 212, 0.14) 0%, transparent 66%),
-      radial-gradient(ellipse 56% 46% at 82% 28%, rgba(146, 204, 250, 0.14) 0%, transparent 66%),
-      radial-gradient(ellipse 54% 44% at 50% 62%, rgba(114, 178, 236, 0.20) 0%, transparent 64%);
+      radial-gradient(ellipse 78% 42% at 50% 10%, rgba(126, 186, 242, 0.22) 0%, rgba(44, 78, 124, 0.11) 46%, transparent 76%),
+      radial-gradient(ellipse 52% 48% at 16% 36%, rgba(88, 148, 212, 0.13) 0%, transparent 66%),
+      radial-gradient(ellipse 56% 46% at 84% 28%, rgba(146, 204, 250, 0.13) 0%, transparent 66%),
+      radial-gradient(ellipse 54% 44% at 50% 62%, rgba(114, 178, 236, 0.17) 0%, transparent 64%);
     animation: auroraBreathe 15s ease-in-out infinite alternate;
   }
 
@@ -80,7 +80,7 @@
     100% { transform: scale(1.05) translate3d(0, 12px, 0); opacity: 1; }
   }
 
-  /* Далёкие микропланетки в глубине космоса (благородный дальний план + параллакс) */
+  /* 4 разноцветные далёкие микропланетки БЕЗ колец, на расстоянии от центральной "земли" */
   .planets-layer {
     position: absolute;
     inset: 0;
@@ -89,73 +89,92 @@
     will-change: transform;
   }
 
-  /* Планета 1: далёкая планета с тонким наклонным ледяным кольцом (слева вверху) */
-  .planet-ringed {
+  /* 1. Далёкая марсианско-терракотовая планета (далеко слева вверху) */
+  .p-mars {
     position: absolute;
-    left: 11%;
-    top: 23%;
-    width: 64px;
-    height: 64px;
-    opacity: 0.78;
-  }
-
-  .planet-ringed .p-sphere {
-    position: absolute;
-    left: 50%; top: 50%;
-    width: 30px; height: 30px;
-    transform: translate(-50%, -50%);
+    left: 4.8%;
+    top: 25%;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    background: radial-gradient(circle at 28% 26%, #D8EEFF 0%, #6D93BC 38%, #152236 74%, #060B14 100%);
-    box-shadow: -3px -3px 16px rgba(186, 224, 255, 0.28);
+    background: radial-gradient(circle at 28% 26%, #F2B18C 0%, #B85D3E 42%, #3A1612 74%, #07060C 100%);
+    box-shadow: -3px -2px 18px rgba(226, 130, 92, 0.34);
+    opacity: 0.88;
   }
 
-  .planet-ringed .p-ring {
+  /* 2. Далёкая бирюзово-нептуновая планета (далеко справа вверху) */
+  .p-neptune {
     position: absolute;
-    left: 50%; top: 50%;
-    width: 72px; height: 18px;
-    transform: translate(-50%, -50%) rotate(-18deg);
+    right: 5.2%;
+    top: 22%;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
-    border: 1.2px solid rgba(200, 229, 251, 0.42);
-    box-shadow: 0 0 10px rgba(164, 212, 250, 0.22);
+    background: radial-gradient(circle at 72% 28%, #BFF8F4 0%, #3E9EA8 44%, #0E3342 76%, #04080F 100%);
+    box-shadow: 3px -2px 18px rgba(96, 212, 218, 0.36);
+    opacity: 0.86;
   }
 
-  /* Планета 2: маленькая луна-серп справа вдали */
-  .planet-crescent {
+  /* 3. Далёкая золотисто-песчаная планетка (далеко слева ниже) */
+  .p-amber {
     position: absolute;
-    right: 12%;
-    top: 29%;
-    width: 22px;
-    height: 22px;
+    left: 7.5%;
+    top: 66%;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
-    background: radial-gradient(circle at 72% 30%, #EFF8FF 0%, #90BCE4 28%, #101B2D 64%, #04070D 100%);
-    box-shadow: 4px -2px 18px rgba(200, 229, 251, 0.36);
-    opacity: 0.85;
+    background: radial-gradient(circle at 30% 26%, #FCE3B4 0%, #C69352 46%, #452E15 78%, #07070D 100%);
+    box-shadow: -2px -2px 14px rgba(226, 178, 108, 0.32);
+    opacity: 0.82;
   }
 
-  /* Планета 3: крошечный далёкий голубой спутник слева ниже */
-  .planet-tiny {
+  /* 4. Далёкая аметистово-лиловая планетка (далеко справа внизу-средне) */
+  .p-amethyst {
     position: absolute;
-    left: 16%;
-    bottom: 24%;
-    width: 12px;
-    height: 12px;
+    right: 6.8%;
+    top: 56%;
+    width: 17px;
+    height: 17px;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #E4F4FF 0%, #6B94BE 52%, #0B1320 100%);
-    box-shadow: 0 0 14px rgba(176, 218, 252, 0.35);
-    opacity: 0.72;
+    background: radial-gradient(circle at 70% 30%, #DEC9FF 0%, #8766C4 46%, #281B49 78%, #06060E 100%);
+    box-shadow: 2px -2px 16px rgba(164, 130, 228, 0.34);
+    opacity: 0.84;
   }
 
-  /* ================= ОБЩИЕ ЭЛЕМЕНТЫ КОСМИЧЕСКИХ ШАПОК (0 УГЛОВ И КОРОБОК!) ================= */
+  /* ================= УТВЕРЖДЁННАЯ ШАПКА 1: ЗВЁЗДНАЯ ДУГА С ПУНКТАМИ СТРОГО ПО ДУГЕ ================= */
   .site-header {
     position: absolute;
-    inset: 0 0 auto 0;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 30;
-    display: none;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    padding: 20px var(--pad) 0;
   }
 
-  .cosmos-stage[data-header="1"] .hdr-v1 { display: grid; }
-  .cosmos-stage[data-header="2"] .hdr-v2 { display: block; }
-  .cosmos-stage[data-header="3"] .hdr-v3 { display: grid; }
+  /* Широкая орбитальная дуга света по верху */
+  .orbit-arc-bg {
+    position: absolute;
+    top: -210px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1140px, 84vw);
+    height: 312px;
+    border-radius: 50%;
+    border-bottom: 1px solid rgba(200, 229, 251, 0.28);
+    background: radial-gradient(ellipse 68% 58% at 50% 100%, rgba(146, 202, 248, 0.12) 0%, transparent 72%);
+    box-shadow: 0 10px 38px rgba(156, 203, 248, 0.11);
+    pointer-events: none;
+  }
+
+  .hdr-left {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+  }
 
   .cs-halo-logo {
     position: relative;
@@ -168,12 +187,12 @@
   .cs-halo-logo::before {
     content: "";
     position: absolute;
-    width: 78px;
-    height: 78px;
+    width: 82px;
+    height: 82px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(190, 226, 255, 0.18) 0%, transparent 70%);
     pointer-events: none;
-    transition: transform 0.5s var(--ease), opacity 0.4s ease;
+    transition: transform 0.5s var(--ease);
   }
 
   .cs-halo-logo:hover {
@@ -181,57 +200,40 @@
     filter: drop-shadow(0 0 18px rgba(200, 229, 251, 0.55));
   }
 
-  .cs-halo-logo:hover::before {
-    transform: scale(1.25);
-  }
+  .cs-halo-logo:hover::before { transform: scale(1.22); }
 
-  .soc-clean {
-    display: inline-flex;
+  /* Пункты меню широко расставлены и выгнуты СТРОГО ПО КРИВОЙ ДУГИ! */
+  .arc-nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
     align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    color: var(--tx2);
-    transition: color 0.3s ease, transform 0.35s var(--ease), filter 0.35s ease;
+    gap: clamp(32px, 3.2vw, 54px);
+    padding-top: 26px;
   }
 
-  .soc-clean:hover {
-    color: var(--ice-bright);
-    transform: translateY(-2px);
-    filter: drop-shadow(0 0 12px rgba(200, 229, 251, 0.55));
-  }
-
-  .soc-clean svg { width: 24px; height: 24px; fill: currentColor; }
-
-  .phone-clean {
-    font-size: 14.5px;
-    font-weight: 500;
-    color: var(--tx1);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-    transition: color 0.3s ease, text-shadow 0.3s ease;
-  }
-
-  .phone-clean:hover {
-    color: var(--ice-bright);
-    text-shadow: 0 0 14px rgba(200, 229, 251, 0.45);
-  }
-
-  /* Полюбившийся звёздный ховер на пунктах меню (без рамок, живая искра-звезда!) */
-  .star-link {
+  .arc-nav a {
     position: relative;
     font-family: var(--font-display);
     font-size: 15.5px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--tx2);
-    padding: 12px 2px;
+    padding: 10px 2px 14px;
     transition: color 0.35s ease, text-shadow 0.4s ease;
     white-space: nowrap;
   }
 
-  .star-link::before {
+  /* Точный изгиб 6 пунктов вдоль параболы орбитальной дуги */
+  .arc-nav a:nth-child(1) { transform: translateY(-22px); }
+  .arc-nav a:nth-child(2) { transform: translateY(-6px); }
+  .arc-nav a:nth-child(3) { transform: translateY(4px); }
+  .arc-nav a:nth-child(4) { transform: translateY(4px); }
+  .arc-nav a:nth-child(5) { transform: translateY(-6px); }
+  .arc-nav a:nth-child(6) { transform: translateY(-22px); }
+
+  .arc-nav a::before {
     content: "";
     position: absolute;
     left: 50%;
@@ -240,258 +242,188 @@
     height: 7px;
     transform: translateX(-50%) rotate(45deg) scale(0);
     background: var(--ice-bright);
-    box-shadow: 0 0 14px rgba(200, 229, 251, 1), 0 0 28px rgba(146, 204, 250, 0.8);
+    box-shadow: 0 0 14px rgba(200, 229, 251, 1), 0 0 28px rgba(146, 204, 250, 0.85);
     transition: transform 0.4s var(--ease);
   }
 
-  .star-link::after {
+  .arc-nav a::after {
     content: "";
     position: absolute;
     left: 50%;
     bottom: 4px;
-    width: 34px;
+    width: 36px;
     height: 1px;
     transform: translateX(-50%) scaleX(0);
-    background: linear-gradient(90deg, transparent, rgba(232, 245, 255, 0.9), transparent);
+    background: linear-gradient(90deg, transparent, rgba(232, 245, 255, 0.92), transparent);
     transition: transform 0.45s var(--ease);
   }
 
-  .star-link:hover {
+  .arc-nav a:hover {
     color: var(--ice-bright);
-    text-shadow: 0 0 22px rgba(200, 229, 251, 0.58);
+    text-shadow: 0 0 22px rgba(200, 229, 251, 0.6);
   }
 
-  .star-link:hover::before { transform: translateX(-50%) rotate(45deg) scale(1); }
-  .star-link:hover::after { transform: translateX(-50%) scaleX(1); }
+  .arc-nav a:hover::before { transform: translateX(-50%) rotate(45deg) scale(1); }
+  .arc-nav a:hover::after { transform: translateX(-50%) scaleX(1); }
 
-  /* Лунная бесконтурная кнопка "Забронировать" (жидкое стекло без острых углов!) */
-  .btn-lunar-book {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-    padding: 0 26px;
-    border-radius: 999px;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--ice-bright);
-    white-space: nowrap;
-    background: radial-gradient(ellipse 100% 140% at 50% 0%, rgba(200, 229, 251, 0.34) 0%, rgba(44, 78, 120, 0.24) 68%, rgba(12, 22, 38, 0.38) 100%);
-    border: 1px solid rgba(200, 229, 251, 0.32);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.45),
-      0 0 26px rgba(156, 203, 248, 0.18);
-    backdrop-filter: blur(16px);
-    transition: transform 0.45s var(--ease), box-shadow 0.45s ease, border-color 0.35s ease;
-  }
-
-  .btn-lunar-book:hover {
-    transform: translateY(-2px);
-    border-color: rgba(232, 245, 255, 0.72);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.65),
-      0 0 38px rgba(184, 224, 255, 0.42);
-  }
-
-  /* ---------- ШАПКА 1: НЕВЕСОМАЯ ЗВЁЗДНАЯ ДУГА (ОРБИТА) ---------- */
-  .hdr-v1 {
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    padding: 20px var(--pad) 0;
-  }
-
-  .orbit-arc-bg {
-    position: absolute;
-    top: -135px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(980px, 80vw);
-    height: 224px;
-    border-radius: 50%;
-    border-bottom: 1px solid rgba(200, 229, 251, 0.26);
-    background: radial-gradient(ellipse 68% 60% at 50% 100%, rgba(146, 202, 248, 0.12) 0%, transparent 72%);
-    box-shadow: 0 8px 34px rgba(156, 203, 248, 0.10);
-    pointer-events: none;
-  }
-
-  .hdr-v1-nav {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-  }
-
-  .hdr-right-row {
+  /* Правая часть шапки: укрупнённые соцсети (TG + VK) + 2 варианта выделения телефона (БЕЗ кнопки Забронировать!) */
+  .hdr-right {
     position: relative;
     z-index: 2;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 12px;
+    gap: 20px;
+    padding-top: 6px;
   }
 
-  /* ---------- ШАПКА 2: БОКОВОЙ ОРБИТАЛЬНЫЙ МЕРИДИАН (АБСОЛЮТНЫЙ ЭКСПЕРИМЕНТ) ---------- */
-  .hdr-v2-top {
-    display: flex;
+  .hdr-socials {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 22px var(--pad) 0;
-  }
-
-  .meridian-nav {
-    position: fixed;
-    left: var(--pad);
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 30;
-    display: flex;
-    flex-direction: column;
     gap: 16px;
-    padding-left: 20px;
   }
 
-  .meridian-nav::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: -28px;
-    bottom: -28px;
-    width: 1px;
-    background: linear-gradient(180deg, transparent 0%, rgba(200, 229, 251, 0.36) 24%, rgba(200, 229, 251, 0.36) 76%, transparent 100%);
+  .soc-big {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    color: var(--tx1);
+    opacity: 0.88;
+    transition: color 0.3s ease, opacity 0.3s ease, transform 0.35s var(--ease), filter 0.35s ease;
   }
 
-  .meridian-nav a {
-    position: relative;
+  .soc-big:hover {
+    color: var(--ice-bright);
+    opacity: 1;
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 14px rgba(200, 229, 251, 0.65));
+  }
+
+  .soc-big svg { width: 32px; height: 32px; fill: currentColor; }
+
+  /* Два варианта красивого выделения телефона */
+  .phone-opt { display: none; }
+  .cosmos-stage[data-phone="1"] .phone-v1 { display: inline-flex; }
+  .cosmos-stage[data-phone="2"] .phone-v2 { display: inline-flex; }
+
+  /* Телефон 1: Лунная стеклянная орбита-капсула с мягким бликом и иконкой */
+  .phone-v1 {
+    align-items: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 22px 0 18px;
+    border-radius: 999px;
     font-family: var(--font-display);
-    font-size: 14.5px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ice-bright);
+    white-space: nowrap;
+    background: radial-gradient(ellipse 100% 140% at 50% 0%, rgba(200, 229, 251, 0.28) 0%, rgba(36, 66, 104, 0.22) 66%, rgba(10, 18, 32, 0.44) 100%);
+    border: 1px solid rgba(200, 229, 251, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 0 24px rgba(156, 203, 248, 0.18);
+    backdrop-filter: blur(16px);
+    transition: transform 0.4s var(--ease), border-color 0.35s ease, box-shadow 0.4s ease;
+  }
+
+  .phone-v1:hover {
+    transform: translateY(-2px);
+    border-color: rgba(232, 245, 255, 0.8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68), 0 0 36px rgba(184, 224, 255, 0.42);
+  }
+
+  .phone-v1 svg { width: 17px; height: 17px; fill: var(--ice); flex-shrink: 0; }
+
+  /* Телефон 2: Световой титановый акцент на звёздах с затухающей орбитальной дугой снизу */
+  .phone-v2 {
+    position: relative;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    padding: 4px 2px 8px;
+    white-space: nowrap;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .phone-v2-num {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, #FFFFFF 0%, #C8E5FB 68%, #8ABBE4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 14px rgba(184, 224, 255, 0.38));
+  }
+
+  .phone-v2-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--tx2);
-    padding: 6px 0;
-    transition: color 0.35s ease, transform 0.4s var(--ease), text-shadow 0.35s ease;
   }
 
-  .meridian-nav a::before {
+  .phone-v2::after {
     content: "";
     position: absolute;
-    left: -23.5px;
-    top: 50%;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    transform: translateY(-50%) scale(0.45);
-    background: rgba(200, 229, 251, 0.45);
-    transition: transform 0.4s var(--ease), background 0.3s ease, box-shadow 0.4s ease;
+    left: 0; right: 0; bottom: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent 0%, rgba(200, 229, 251, 0.72) 55%, rgba(232, 245, 255, 0.95) 100%);
+    box-shadow: 0 0 12px rgba(184, 224, 255, 0.55);
+    transition: opacity 0.35s ease;
   }
 
-  .meridian-nav a:hover {
-    color: var(--ice-bright);
-    transform: translateX(6px);
-    text-shadow: 0 0 18px rgba(200, 229, 251, 0.55);
-  }
+  .phone-v2:hover { transform: translateY(-2px); }
 
-  .meridian-nav a:hover::before {
-    transform: translateY(-50%) scale(1.25);
-    background: var(--ice-bright);
-    box-shadow: 0 0 14px rgba(200, 229, 251, 1), 0 0 26px rgba(156, 203, 248, 0.8);
-  }
-
-  /* ---------- ШАПКА 3: ЛУННОЕ ЗАТМЕНИЕ (ГРАВИТАЦИОННЫЙ ГОРИЗОНТ) ---------- */
-  .hdr-v3 {
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    padding: 18px var(--pad) 0;
-  }
-
-  .eclipse-glow {
-    position: absolute;
-    top: -92px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 240px;
-    height: 180px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 62%, rgba(220, 242, 255, 0.24) 0%, rgba(102, 160, 218, 0.10) 48%, transparent 74%);
-    border-bottom: 1px solid rgba(200, 229, 251, 0.34);
-    pointer-events: none;
-  }
-
-  .hdr-v3-left {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-right: 42px;
-  }
-
-  .hdr-v3-right {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-left: 42px;
-  }
-
-  .hdr-v3-nav {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-  }
-
-  /* ================= ЕЩЁ БОЛЕЕ КРУПНЫЙ ФИРМЕННЫЙ ВОРДМАРК CYBER SPACE ================= */
+  /* ================= УТВЕРЖДЁННЫЙ ФИРМЕННЫЙ ВОРДМАРК CYBER SPACE ================= */
   .brand-wordmark-wrap {
     position: absolute;
-    top: clamp(72px, 8.6vh, 100px);
+    top: clamp(92px, 11.2vh, 128px);
     left: 50%;
     transform: translateX(-50%);
-    z-index: 14;
-    width: min(820px, 58vw);
+    z-index: 10;
+    width: min(860px, 60vw);
     pointer-events: none;
     user-select: none;
-    transition: top 0.5s var(--ease);
-  }
-
-  .cosmos-stage[data-header="2"] .brand-wordmark-wrap {
-    top: clamp(46px, 5.8vh, 72px);
-    width: min(880px, 62vw);
-  }
-
-  .cosmos-stage[data-header="3"] .brand-wordmark-wrap {
-    top: clamp(86px, 10.2vh, 114px);
   }
 
   .brand-wordmark-svg {
     width: 100%;
     height: auto;
     display: block;
-    filter: drop-shadow(0 10px 40px rgba(142, 198, 248, 0.26));
+    filter: drop-shadow(0 10px 42px rgba(142, 198, 248, 0.28));
   }
 
-  /* ================= БОЛЬШОЙ ЦЕНТРАЛЬНЫЙ КАМЕНЬ С КРИСТАЛЛАМИ + 0-БАГОВОЕ ПАРЕНИЕ ================= */
+  /* ================= ПРОШЛЫЙ УЛЬТИМАТИВНЫЙ КАМЕНЬ (КРУПНЕЕ, ЦЕНТРЕЕ, 0 БАГОВ, ОБВОДКА СФЕРЫ) ================= */
   .island-stage {
     position: absolute;
     left: 50%;
-    top: 63%;
-    transform: translate(-50%, -44%);
+    bottom: clamp(-74px, -5.5vh, -26px);
+    transform: translateX(-50%);
     z-index: 12;
-    width: min(740px, 50vw, 68svh);
-    aspect-ratio: 634 / 621;
+    width: min(1240px, 86vw);
+    aspect-ratio: 1344 / 756;
     pointer-events: none;
     will-change: transform;
   }
 
-  /* Гравитационная мягкая орбита под камнем (еле заметное космическое поле) */
+  /* Тонкая космическая обводка сферы / орбитальное кольцо вокруг основания камня */
   .island-gravity-ring {
     position: absolute;
     left: 50%;
-    top: 66%;
-    width: 126%;
+    top: 67%;
+    width: 96%;
     height: 36%;
-    transform: translate(-50%, -50%) rotate(-3deg);
+    transform: translate(-50%, -50%) rotate(-2.5deg);
     border-radius: 50%;
-    border: 1px solid rgba(200, 229, 251, 0.14);
-    box-shadow: 0 0 36px rgba(132, 194, 248, 0.10), inset 0 0 28px rgba(132, 194, 248, 0.06);
+    border: 1px solid rgba(200, 229, 251, 0.16);
+    box-shadow: 0 0 40px rgba(132, 194, 248, 0.11), inset 0 0 30px rgba(132, 194, 248, 0.06);
     pointer-events: none;
     z-index: 1;
   }
@@ -506,276 +438,177 @@
 
   @keyframes mainIslandFloat {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-9px); }
+    50% { transform: translateY(-7px); }
   }
 
   .island-base-img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.72));
+    filter: drop-shadow(0 28px 54px rgba(0, 0, 0, 0.72));
   }
 
-  /* 6 ОТДЕЛЬНЫХ ЦЕЛЬНЫХ 3D-КАМНЕЙ И КРИСТАЛЛОВ (0 статических дублей под ними!) */
-  .free-rock {
+  /* Живое дыхание ледяной энергии в нижних и верхних разломах камня */
+  .energy-pulse {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(204, 236, 255, 0.56) 0%, rgba(114, 182, 242, 0.20) 48%, transparent 74%);
+    mix-blend-mode: screen;
+    filter: blur(7px);
+    animation: energyBreathe 4.6s ease-in-out infinite;
+  }
+
+  .ep-tl { left: 29.5%; top: 18.0%; width: 9%; height: 6%; animation-delay: 0s; }
+  .ep-tr { left: 53.5%; top: 14.5%; width: 9%; height: 6%; animation-delay: -1.6s; }
+  .ep-bl { left: 25.0%; top: 65.5%; width: 9%; height: 6%; animation-delay: -2.4s; }
+  .ep-br { left: 72.5%; top: 59.5%; width: 9%; height: 6%; animation-delay: -0.9s; }
+
+  @keyframes energyBreathe {
+    0%, 100% { opacity: 0.45; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.14); }
+  }
+
+  /* 2 верхние ЦЕЛЬНЫЕ парящие плиты (полностью вырезаны и стёрты с базы -> 0 двоения!) */
+  .hover-slab {
+    position: absolute;
+    will-change: transform, filter;
+  }
+
+  .slab-top-l {
+    left: 26.93%; top: 11.64%; width: 13.10%; height: 10.19%;
+    animation: topSlabA 5.2s ease-in-out infinite;
+  }
+
+  .slab-top-r {
+    left: 50.07%; top: 8.86%; width: 13.10%; height: 8.86%;
+    animation: topSlabB 6.1s ease-in-out infinite -1.7s;
+  }
+
+  @keyframes topSlabA {
+    0%, 100% { transform: translateY(0px); filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45)); }
+    50% { transform: translateY(-13px); filter: drop-shadow(0 16px 14px rgba(140, 204, 255, 0.36)); }
+  }
+
+  @keyframes topSlabB {
+    0%, 100% { transform: translateY(0px); filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45)); }
+    50% { transform: translateY(-11px); filter: drop-shadow(0 14px 12px rgba(140, 204, 255, 0.34)); }
+  }
+
+  /* 9 мелких осколков вокруг (все полностью стёрты с базы -> 0 статических остатков!) */
+  .floating-shard {
     position: absolute;
     will-change: transform;
-    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.65));
   }
 
-  /* Крупные базальтовые плиты у левого и правого края поверхности (поднимаются вверх и обратно) */
-  .rock-slab-left {
-    left: -14%; top: 34%; width: 22%;
-    animation: rockHoverA 5.6s ease-in-out infinite;
-  }
+  .sh-1 { left: 23.29%; top: 14.15%; width: 4.17%; height: 7.54%; animation: shFloat1 5.4s ease-in-out infinite -0.6s; }
+  .sh-2 { left: 62.80%; top: 10.58%; width: 4.24%; height: 7.94%; animation: shFloat2 6.2s ease-in-out infinite -1.8s; }
+  .sh-3 { left: 9.90%;  top: 53.57%; width: 3.94%; height: 6.35%; animation: shFloat1 5.8s ease-in-out infinite -2.4s; }
+  .sh-4 { left: 11.83%; top: 67.46%; width: 6.85%; height: 9.66%; animation: shFloat2 6.9s ease-in-out infinite -1.1s; }
+  .sh-5 { left: 85.49%; top: 51.59%; width: 5.13%; height: 8.86%; animation: shFloat1 5.6s ease-in-out infinite -3.1s; }
+  .sh-6 { left: 85.49%; top: 60.05%; width: 3.94%; height: 5.56%; animation: shFloat2 7.1s ease-in-out infinite -2.0s; }
+  .sh-7 { left: 65.25%; top: 83.47%; width: 3.20%; height: 5.03%; animation: shFloat1 6.4s ease-in-out infinite -0.9s; }
+  .sh-8 { left: 81.25%; top: 71.30%; width: 3.60%; height: 6.60%; animation: shFloat2 5.9s ease-in-out infinite -2.8s; }
+  .sh-9 { left: 84.10%; top: 49.47%; width: 2.38%; height: 3.70%; animation: shFloat1 6.7s ease-in-out infinite -1.4s; }
 
-  .rock-slab-right {
-    right: -13%; top: 38%; width: 21%;
-    animation: rockHoverB 6.4s ease-in-out infinite -1.9s;
-  }
-
-  /* Камни со светящимися ледяными кристаллами (наш космический аналог флоры!) */
-  .rock-cryst-left {
-    left: -18%; top: 60%; width: 15%;
-    animation: rockHoverB 6.8s ease-in-out infinite -0.8s;
-  }
-
-  .rock-cryst-right {
-    right: -15%; top: 64%; width: 12.5%;
-    animation: rockHoverA 5.9s ease-in-out infinite -2.7s;
-  }
-
-  /* Мелкие острые осколки в невесомости */
-  .rock-shard-top-l {
-    left: -4%; top: 17%; width: 9%;
-    animation: shardFloatA 5.2s ease-in-out infinite -1.1s;
-  }
-
-  .rock-shard-top-r {
-    right: -6%; top: 20%; width: 10%;
-    animation: shardFloatB 6.1s ease-in-out infinite -3.2s;
-  }
-
-  .rock-shard-bot {
-    left: 16%; bottom: 6%; width: 9.5%;
-    animation: shardFloatA 6.9s ease-in-out infinite -2.0s;
-  }
-
-  @keyframes rockHoverA {
+  @keyframes shFloat1 {
     0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-13px) rotate(1.5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
   }
 
-  @keyframes rockHoverB {
+  @keyframes shFloat2 {
     0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-11px) rotate(-1.8deg); }
+    50% { transform: translateY(12px) rotate(-5deg); }
   }
 
-  @keyframes shardFloatA {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-16px) rotate(5deg); }
-  }
-
-  @keyframes shardFloatB {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(13px) rotate(-5deg); }
-  }
-
-  /* ================= ТРИ НОВЫЕ КОСМИЧЕСКИЕ КНОПКИ «СВЯЗАТЬСЯ» (0 УГЛОВ И ЩИТОВ!) ================= */
-  .fab-wrap {
+  /* ================= УТВЕРЖДЁННАЯ КНОПКА «СВЯЗАТЬСЯ» (КРУПНЕЕ ПЛАНЕТКА + ТЕКСТ НИЖЕ) ================= */
+  .fab-planet {
     position: fixed;
-    right: clamp(26px, 2.8vw, 46px);
-    bottom: clamp(24px, 2.6vw, 38px);
+    right: clamp(28px, 3vw, 48px);
+    bottom: clamp(22px, 2.5vw, 34px);
     z-index: 40;
-  }
-
-  .fab-opt { display: none; }
-  .cosmos-stage[data-fab="1"] .fab-v1 { display: inline-flex; }
-  .cosmos-stage[data-fab="2"] .fab-v2 { display: inline-flex; }
-  .cosmos-stage[data-fab="3"] .fab-v3 { display: inline-flex; }
-
-  /* Кнопка 1: Сфера затмения с орбитой (лунный серп + наклонное кольцо) */
-  .fab-v1 {
+    display: inline-flex;
+    flex-direction: column;
     align-items: center;
-    gap: 16px;
-    padding: 6px 8px;
+    gap: 10px;
+    padding: 6px 10px;
     color: var(--tx1);
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     transition: color 0.35s ease, text-shadow 0.35s ease;
   }
 
-  .eclipse-orb {
+  .planet-orb {
     position: relative;
-    width: 58px;
-    height: 58px;
+    width: 84px;
+    height: 84px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
 
-  .eclipse-orb-core {
+  .planet-orb-core {
     position: absolute;
     inset: 6px;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 28%, #1D3049 0%, #070D17 72%, #03060C 100%);
+    background: radial-gradient(circle at 30% 28%, #213754 0%, #080F1B 70%, #03060C 100%);
     box-shadow:
-      inset 2px 2px 6px rgba(226, 244, 255, 0.78),
-      -3px -3px 20px rgba(174, 218, 252, 0.34),
-      0 10px 26px rgba(0, 0, 0, 0.65);
+      inset 3px 3px 8px rgba(230, 245, 255, 0.84),
+      -4px -4px 26px rgba(174, 218, 252, 0.38),
+      0 14px 32px rgba(0, 0, 0, 0.68);
     transition: box-shadow 0.45s var(--ease), transform 0.45s var(--ease);
   }
 
-  .eclipse-orb-ring {
+  .planet-orb-ring {
     position: absolute;
-    width: 78px;
-    height: 22px;
+    width: 118px;
+    height: 32px;
     border-radius: 50%;
-    border: 1.2px solid rgba(200, 229, 251, 0.52);
-    transform: rotate(-22deg);
-    box-shadow: 0 0 14px rgba(168, 214, 252, 0.30);
+    border: 1.5px solid rgba(204, 232, 255, 0.58);
+    transform: rotate(-20deg);
+    box-shadow: 0 0 18px rgba(168, 214, 252, 0.34);
     transition: transform 0.6s var(--ease), border-color 0.4s ease;
     pointer-events: none;
   }
 
-  .eclipse-orb svg {
+  .planet-orb svg {
     position: relative;
     z-index: 2;
-    width: 21px;
-    height: 21px;
+    width: 30px;
+    height: 30px;
     fill: var(--ice-bright);
+    transition: transform 0.45s var(--ease);
   }
 
-  .fab-v1:hover {
+  .fab-planet-label {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--tx1);
+  }
+
+  .fab-planet:hover {
     color: var(--ice-bright);
-    text-shadow: 0 0 20px rgba(200, 229, 251, 0.55);
+    text-shadow: 0 0 18px rgba(200, 229, 251, 0.6);
   }
 
-  .fab-v1:hover .eclipse-orb-core {
+  .fab-planet:hover .planet-orb-core {
     transform: scale(1.06);
     box-shadow:
-      inset 3px 3px 10px rgba(255, 255, 255, 0.95),
-      -4px -4px 28px rgba(190, 228, 255, 0.62),
-      0 12px 30px rgba(0, 0, 0, 0.72);
+      inset 4px 4px 12px rgba(255, 255, 255, 0.96),
+      -5px -5px 34px rgba(190, 228, 255, 0.65),
+      0 16px 36px rgba(0, 0, 0, 0.74);
   }
 
-  .fab-v1:hover .eclipse-orb-ring {
-    transform: rotate(12deg) scale(1.08);
-    border-color: rgba(232, 245, 255, 0.88);
+  .fab-planet:hover .planet-orb-ring {
+    transform: rotate(10deg) scale(1.08);
+    border-color: rgba(238, 248, 255, 0.92);
   }
 
-  /* Кнопка 2: Жидкое гравитационное стекло (мягкая космическая капля света) */
-  .fab-v2 {
-    position: relative;
-    align-items: center;
-    gap: 12px;
-    height: 62px;
-    padding: 0 30px 0 24px;
-    border-radius: 999px;
-    color: var(--ice-bright);
-    font-family: var(--font-display);
-    font-size: 16.5px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    background:
-      radial-gradient(ellipse 90% 120% at 24% 0%, rgba(200, 229, 251, 0.36) 0%, transparent 62%),
-      radial-gradient(ellipse 80% 110% at 84% 100%, rgba(114, 174, 232, 0.28) 0%, transparent 66%),
-      rgba(10, 17, 30, 0.68);
-    border: 1px solid rgba(200, 229, 251, 0.34);
-    box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.52),
-      0 14px 38px rgba(0, 0, 0, 0.55),
-      0 0 34px rgba(146, 202, 248, 0.22);
-    backdrop-filter: blur(22px);
-    transition: transform 0.45s var(--ease), box-shadow 0.45s ease, border-color 0.35s ease;
-  }
-
-  .fab-v2::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
-    border-radius: 999px;
-    border: 1px solid rgba(200, 229, 251, 0.16);
-    opacity: 0;
-    transform: scale(0.95);
-    transition: opacity 0.45s ease, transform 0.55s var(--ease);
-    pointer-events: none;
-  }
-
-  .fab-v2:hover {
-    transform: translateY(-3px);
-    border-color: rgba(232, 245, 255, 0.75);
-    box-shadow:
-      inset 0 1px 1px rgba(255, 255, 255, 0.72),
-      0 18px 44px rgba(0, 0, 0, 0.62),
-      0 0 46px rgba(176, 220, 255, 0.42);
-  }
-
-  .fab-v2:hover::after {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-
-  .fab-v2 svg { width: 22px; height: 22px; fill: var(--ice-bright); }
-
-  /* Кнопка 3: Звёздный пульсар (двойной световой ореол + парящая подпись) */
-  .fab-v3 {
-    align-items: center;
-    gap: 16px;
-    padding: 8px 10px;
-    color: var(--tx1);
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: color 0.35s ease, text-shadow 0.35s ease;
-  }
-
-  .pulsar-ring {
-    position: relative;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(circle, rgba(164, 212, 252, 0.24) 0%, rgba(16, 28, 46, 0.55) 68%, transparent 100%);
-    border: 1px solid rgba(200, 229, 251, 0.54);
-    box-shadow: 0 0 26px rgba(156, 203, 248, 0.32), inset 0 0 14px rgba(200, 229, 251, 0.22);
-    transition: transform 0.5s var(--ease), box-shadow 0.45s ease;
-  }
-
-  .pulsar-ring::before {
-    content: "";
-    position: absolute;
-    inset: -9px;
-    border-radius: 50%;
-    border: 1px solid rgba(200, 229, 251, 0.22);
-    animation: pulsarWave 3.8s ease-in-out infinite;
-  }
-
-  @keyframes pulsarWave {
-    0%, 100% { transform: scale(0.94); opacity: 0.25; }
-    50% { transform: scale(1.12); opacity: 0.72; }
-  }
-
-  .pulsar-ring svg { width: 21px; height: 21px; fill: var(--ice-bright); }
-
-  .fab-v3:hover {
-    color: var(--ice-bright);
-    text-shadow: 0 0 20px rgba(200, 229, 251, 0.60);
-  }
-
-  .fab-v3:hover .pulsar-ring {
+  .fab-planet:hover .planet-orb svg {
     transform: scale(1.08);
-    box-shadow: 0 0 42px rgba(190, 228, 255, 0.62), inset 0 0 18px rgba(232, 245, 255, 0.45);
   }
 
-  /* ================= СКРЫВАЕМАЯ ПАНЕЛЬ ВЫБОРА (ШАПКА 1-3 + КНОПКА 1-3) ================= */
+  /* ================= СКРЫВАЕМАЯ МИНИ-ПАНЕЛЬ ВЫБОРА 2 ВАРИАНТОВ ТЕЛЕФОНА ================= */
   .lab-dock {
     position: fixed;
     left: 22px;
@@ -784,8 +617,8 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    padding: 14px 16px;
-    border-radius: 18px;
+    padding: 12px 14px;
+    border-radius: 16px;
     background: rgba(5, 9, 16, 0.84);
     border: 1px solid rgba(200, 229, 251, 0.20);
     backdrop-filter: blur(18px);
@@ -793,68 +626,42 @@
     transition: opacity 0.35s ease, transform 0.35s var(--ease);
   }
 
-  .lab-dock.is-hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(16px);
-  }
-
+  .lab-dock.is-hidden { opacity: 0; pointer-events: none; transform: translateY(16px); }
   .lab-row { display: flex; align-items: center; gap: 6px; }
   .lab-lbl {
-    width: 66px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--tx3);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: 11.5px; font-weight: 600; color: var(--tx3);
+    text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px;
   }
 
   .lab-btn {
-    height: 30px;
-    padding: 0 12px;
-    border-radius: 999px;
+    height: 30px; padding: 0 12px; border-radius: 999px;
     border: 1px solid rgba(200, 229, 251, 0.16);
-    background: rgba(16, 26, 42, 0.62);
-    color: var(--tx2);
-    font-size: 12.5px;
-    font-weight: 500;
-    transition: all 0.25s ease;
+    background: rgba(16, 26, 42, 0.62); color: var(--tx2);
+    font-size: 12.5px; font-weight: 500; transition: all 0.25s ease;
   }
-
   .lab-btn:hover { color: var(--tx1); border-color: rgba(200, 229, 251, 0.44); }
   .lab-btn.is-active {
-    background: rgba(200, 229, 251, 0.22);
-    border-color: rgba(200, 229, 251, 0.68);
-    color: var(--tx1);
+    background: rgba(200, 229, 251, 0.22); border-color: rgba(200, 229, 251, 0.68); color: var(--tx1);
   }
 
   .lab-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 4px;
-    border-top: 1px solid rgba(200, 229, 251, 0.10);
-    font-size: 12px;
-    color: var(--tx3);
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 4px; border-top: 1px solid rgba(200, 229, 251, 0.10);
+    font-size: 12px; color: var(--tx3);
   }
-
-  .lab-hide-btn {
-    border: none; background: none; color: var(--ice); font-size: 12px; padding: 2px 4px;
-  }
-
+  .lab-hide-btn { border: none; background: none; color: var(--ice); font-size: 12px; padding: 2px 4px; }
   .lab-toggle-min {
     position: fixed; left: 22px; bottom: 22px; z-index: 79;
-    height: 36px; padding: 0 16px; border-radius: 999px;
+    height: 34px; padding: 0 14px; border-radius: 999px;
     border: 1px solid rgba(200, 229, 251, 0.24);
     background: rgba(5, 9, 16, 0.80); color: var(--tx2);
-    font-size: 12.5px; backdrop-filter: blur(14px); display: none;
+    font-size: 12px; backdrop-filter: blur(14px); display: none;
   }
   .lab-toggle-min.is-visible { display: inline-flex; align-items: center; }
 </style>
 </head>
 <body>
 
-  <!-- Общие титановые градиенты логотипа CS и вордмарка -->
   <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
     <defs>
       <linearGradient id="csChrome" x1="6" y1="4" x2="60" y2="70" gradientUnits="userSpaceOnUse">
@@ -879,58 +686,24 @@
     </defs>
   </svg>
 
-  <main class="cosmos-stage" id="stage" data-header="1" data-fab="1">
-    <!-- Небо "Сияние+" на Canvas (звёзды + дрейф пыли + падающие звёзды + космические искры от кристаллов) -->
+  <main class="cosmos-stage" id="stage" data-phone="1">
+    <!-- Небо "Сияние+" с падающими звёздами и искрами энергии -->
     <canvas id="skyCanvas" aria-hidden="true"></canvas>
     <div class="aurora-layer" aria-hidden="true"></div>
 
-    <!-- Далёкие микропланетки с параллаксом -->
+    <!-- 4 далёкие разноцветные микропланетки БЕЗ колец, на расстоянии от центральной земли -->
     <div class="planets-layer" id="planetsLayer" aria-hidden="true">
-      <div class="planet-ringed">
-        <span class="p-sphere"></span>
-        <span class="p-ring"></span>
-      </div>
-      <div class="planet-crescent"></div>
-      <div class="planet-tiny"></div>
+      <div class="p-mars"></div>
+      <div class="p-neptune"></div>
+      <div class="p-amber"></div>
+      <div class="p-amethyst"></div>
     </div>
 
-    <!-- ===================== ШАПКА 1: НЕВЕСОМАЯ ЗВЁЗДНАЯ ДУГА (ОРБИТА) ===================== -->
-    <header class="site-header hdr-v1">
+    <!-- ===================== УТВЕРЖДЁННАЯ ШАПКА 1: ДУГА + ПУНКТЫ ПО ДУГЕ + КРУПНЫЕ СОЦСЕТИ + 2 ВАРИАНТА ТЕЛЕФОНА ===================== -->
+    <header class="site-header">
       <div class="orbit-arc-bg" aria-hidden="true"></div>
-      <div style="position:relative;z-index:2;">
-        <a class="cs-halo-logo" href="#top" aria-label="Cyber Space">
-          <svg width="54" height="62" viewBox="0 0 64 74" fill="none">
-            <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
-            <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
-            <circle cx="32" cy="8" r="8" fill="url(#sparkFlare)"/>
-          </svg>
-        </a>
-      </div>
 
-      <nav class="hdr-v1-nav" aria-label="Меню">
-        <a class="star-link" href="#zones">Зоны</a>
-        <a class="star-link" href="#hardware">Железо</a>
-        <a class="star-link" href="#prices">Цены</a>
-        <a class="star-link" href="#lounge">Лаундж</a>
-        <a class="star-link" href="#offers">Акции</a>
-        <a class="star-link" href="#contacts">Контакты</a>
-      </nav>
-
-      <div class="hdr-right-row">
-        <a class="soc-clean" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Telegram">
-          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        </a>
-        <a class="soc-clean" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener" aria-label="ВКонтакте">
-          <svg viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
-        </a>
-        <a class="phone-clean" href="tel:+79117282134">+7 (911) 728-21-34</a>
-        <a class="btn-lunar-book" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
-      </div>
-    </header>
-
-    <!-- ===================== ШАПКА 2: БОКОВОЙ ОРБИТАЛЬНЫЙ МЕРИДИАН ===================== -->
-    <header class="site-header hdr-v2">
-      <div class="hdr-v2-top">
+      <div class="hdr-left">
         <a class="cs-halo-logo" href="#top" aria-label="Cyber Space">
           <svg width="56" height="64" viewBox="0 0 64 74" fill="none">
             <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
@@ -938,19 +711,9 @@
             <circle cx="32" cy="8" r="8" fill="url(#sparkFlare)"/>
           </svg>
         </a>
-        <div class="hdr-right-row">
-          <a class="soc-clean" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Telegram">
-            <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          </a>
-          <a class="soc-clean" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener" aria-label="ВКонтакте">
-            <svg viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
-          </a>
-          <a class="phone-clean" href="tel:+79117282134">+7 (911) 728-21-34</a>
-          <a class="btn-lunar-book" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
-        </div>
       </div>
 
-      <nav class="meridian-nav" aria-label="Орбитальное меню">
+      <nav class="arc-nav" aria-label="Меню">
         <a href="#zones">Зоны</a>
         <a href="#hardware">Железо</a>
         <a href="#prices">Цены</a>
@@ -958,50 +721,32 @@
         <a href="#offers">Акции</a>
         <a href="#contacts">Контакты</a>
       </nav>
-    </header>
 
-    <!-- ===================== ШАПКА 3: ЛУННОЕ ЗАТМЕНИЕ (ГРАВИТАЦИОННЫЙ ГОРИЗОНТ) ===================== -->
-    <header class="site-header hdr-v3">
-      <div class="eclipse-glow" aria-hidden="true"></div>
-
-      <div class="hdr-v3-left">
-        <a class="phone-clean" href="tel:+79117282134">+7 (911) 728-21-34</a>
-        <nav class="hdr-v3-nav" aria-label="Меню слева">
-          <a class="star-link" href="#zones">Зоны</a>
-          <a class="star-link" href="#hardware">Железо</a>
-          <a class="star-link" href="#prices">Цены</a>
-        </nav>
-      </div>
-
-      <div style="position:relative;z-index:2;padding:4px 12px 0;">
-        <a class="cs-halo-logo" href="#top" aria-label="Cyber Space">
-          <svg width="56" height="64" viewBox="0 0 64 74" fill="none">
-            <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
-            <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
-            <circle cx="32" cy="8" r="8" fill="url(#sparkFlare)"/>
-          </svg>
-        </a>
-      </div>
-
-      <div class="hdr-v3-right">
-        <nav class="hdr-v3-nav" aria-label="Меню справа">
-          <a class="star-link" href="#lounge">Лаундж</a>
-          <a class="star-link" href="#offers">Акции</a>
-          <a class="star-link" href="#contacts">Контакты</a>
-        </nav>
-        <div class="hdr-right-row">
-          <a class="soc-clean" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Telegram">
+      <div class="hdr-right">
+        <div class="hdr-socials">
+          <a class="soc-big" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Telegram Cyber Space">
             <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
           </a>
-          <a class="soc-clean" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener" aria-label="ВКонтакте">
+          <a class="soc-big" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener" aria-label="ВКонтакте Cyber Space">
             <svg viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
           </a>
-          <a class="btn-lunar-book" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
         </div>
+
+        <!-- Вариант телефона 1: Лунная стеклянная капсула -->
+        <a class="phone-opt phone-v1" href="tel:+79117282134">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          <span>+7 (911) 728-21-34</span>
+        </a>
+
+        <!-- Вариант телефона 2: Световой титановый акцент на звёздах -->
+        <a class="phone-opt phone-v2" href="tel:+79117282134">
+          <span class="phone-v2-num">+7 (911) 728-21-34</span>
+          <span class="phone-v2-sub">Открыто 24/7</span>
+        </a>
       </div>
     </header>
 
-    <!-- ===================== УТВЕРЖДЁННЫЙ И УВЕЛИЧЕННЫЙ ФИРМЕННЫЙ ВОРДМАРК CYBER SPACE ===================== -->
+    <!-- ===================== УТВЕРЖДЁННЫЙ ФИРМЕННЫЙ ВОРДМАРК CYBER SPACE ===================== -->
     <div class="brand-wordmark-wrap" role="img" aria-label="Cyber Space">
       <svg class="brand-wordmark-svg" viewBox="0 0 920 198" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g fill="url(#wordChrome)">
@@ -1023,72 +768,60 @@
       </svg>
     </div>
 
-    <!-- ===================== БОЛЬШОЙ ЦЕНТРАЛЬНЫЙ КАМЕНЬ С КРИСТАЛЛАМИ И ЦЕЛЬНЫМИ ПАРЯЩИМИ ГЛЫБАМИ ===================== -->
+    <!-- ===================== ПРОШЛЫЙ УЛЬТИМАТИВНЫЙ КАМЕНЬ (КРУПНЕЕ, БЕЗ ДВОЕНИЯ И БЕЗ ОРЕОЛА) ===================== -->
     <div class="island-stage" id="islandStage">
       <div class="island-gravity-ring" aria-hidden="true"></div>
 
       <div class="island-float-group">
-        <!-- Цельный, дорисованный до самого низа остров с кристаллами лунного льда -->
-        <img class="island-base-img" src="assets/island_v4_full.png" alt="Парящая лунная платформа с кристаллами льда и игровым компьютером Cyber Space">
+        <!-- Базовая чистая вырезка камня (0 верхних дублей, 0 статических осколков) -->
+        <img class="island-base-img" src="assets/island_v5_base.png" alt="Парящая базальтовая платформа с игровым компьютером Cyber Space">
 
-        <!-- 7 отдельных ЦЕЛЬНЫХ 3D-камней и кристаллов (0 статических дублей и 0 обрезков под ними!) -->
-        <img class="free-rock rock-slab-left" src="assets/rock_slab_1.png" alt="" aria-hidden="true">
-        <img class="free-rock rock-slab-right" src="assets/rock_slab_2.png" alt="" aria-hidden="true">
-        <img class="free-rock rock-cryst-left" src="assets/rock_crystal_1.png" alt="" aria-hidden="true">
-        <img class="free-rock rock-cryst-right" src="assets/rock_crystal_2.png" alt="" aria-hidden="true">
-        <img class="free-rock rock-shard-top-l" src="assets/rock_shard_1.png" alt="" aria-hidden="true">
-        <img class="free-rock rock-shard-top-r" src="assets/rock_shard_2.png" alt="" aria-hidden="true">
-        <img class="free-rock rock-shard-bot" src="assets/rock_shard_1.png" alt="" aria-hidden="true">
+        <!-- Дыхание энергии в разломах камня -->
+        <div class="energy-pulse ep-tl" aria-hidden="true"></div>
+        <div class="energy-pulse ep-tr" aria-hidden="true"></div>
+        <div class="energy-pulse ep-bl" aria-hidden="true"></div>
+        <div class="energy-pulse ep-br" aria-hidden="true"></div>
+
+        <!-- 2 верхние ЦЕЛЬНЫЕ парящие плиты над чистой энергией (0 двоения!) -->
+        <img class="hover-slab slab-top-l" src="assets/slab_top_l.png" alt="" aria-hidden="true">
+        <img class="hover-slab slab-top-r" src="assets/slab_top_r.png" alt="" aria-hidden="true">
+
+        <!-- 9 полностью отделённых парящих осколков (0 статических остатков!) -->
+        <img class="floating-shard sh-1" src="assets/shard_1.png" alt="" aria-hidden="true">
+        <img class="floating-shard sh-2" src="assets/shard_2.png" alt="" aria-hidden="true">
+        <img class="floating-shard sh-3" src="assets/shard_3.png" alt="" aria-hidden="true">
+        <img class="floating-shard sh-4" src="assets/shard_4.png" alt="" aria-hidden="true">
+        <img class="floating-shard sh-5" src="assets/shard_5.png" alt="" aria-hidden="true">
+        <img class="floating-shard sh-6" src="assets/shard_6.png" alt="" aria-hidden="true">
+        <img class="floating-shard sh-7" src="assets/shard_7.png" alt="" aria-hidden="true">
+        <img class="floating-shard sh-8" src="assets/shard_8.png" alt="" aria-hidden="true">
+        <img class="floating-shard sh-9" src="assets/shard_9.png" alt="" aria-hidden="true">
       </div>
     </div>
 
-    <!-- ===================== ТРИ КОСМИЧЕСКИЕ КНОПКИ «СВЯЗАТЬСЯ» (БЕЗ ОСТРЫХ УГЛОВ!) ===================== -->
-    <div class="fab-wrap">
-      <!-- Кнопка 1: Сфера затмения с орбитой -->
-      <a class="fab-opt fab-v1" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Связаться в Telegram">
-        <span>Связаться</span>
-        <span class="eclipse-orb" aria-hidden="true">
-          <span class="eclipse-orb-core"></span>
-          <span class="eclipse-orb-ring"></span>
-          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        </span>
-      </a>
-
-      <!-- Кнопка 2: Жидкое гравитационное стекло -->
-      <a class="fab-opt fab-v2" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Связаться в Telegram">
+    <!-- ===================== УТВЕРЖДЁННАЯ КНОПКА «СВЯЗАТЬСЯ» (УВЕЛИЧЕННАЯ ПЛАНЕТКА + ТЕКСТ НИЖЕ) ===================== -->
+    <a class="fab-planet" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Связаться в Telegram">
+      <span class="planet-orb" aria-hidden="true">
+        <span class="planet-orb-core"></span>
+        <span class="planet-orb-ring"></span>
         <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        <span>Связаться</span>
-      </a>
+      </span>
+      <span class="fab-planet-label">Связаться</span>
+    </a>
 
-      <!-- Кнопка 3: Звёздный пульсар -->
-      <a class="fab-opt fab-v3" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Связаться в Telegram">
-        <span>Связаться</span>
-        <span class="pulsar-ring" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-        </span>
-      </a>
-    </div>
-
-    <!-- Скрываемая панель переключения новых космических шапок и кнопок -->
-    <div class="lab-dock" id="labDock" role="region" aria-label="Выбор космических вариантов">
+    <!-- Скрываемая мини-панель выбора 2 вариантов оформления телефона -->
+    <div class="lab-dock" id="labDock" role="region" aria-label="Выбор оформления телефона">
       <div class="lab-row">
-        <span class="lab-lbl">Шапка</span>
-        <button type="button" class="lab-btn is-active" data-set="header" data-val="1">1. Орбита-дуга</button>
-        <button type="button" class="lab-btn" data-set="header" data-val="2">2. Меридиан слева</button>
-        <button type="button" class="lab-btn" data-set="header" data-val="3">3. Затмение</button>
-      </div>
-      <div class="lab-row">
-        <span class="lab-lbl">Кнопка</span>
-        <button type="button" class="lab-btn is-active" data-set="fab" data-val="1">1. Сфера с орбитой</button>
-        <button type="button" class="lab-btn" data-set="fab" data-val="2">2. Жидкое стекло</button>
-        <button type="button" class="lab-btn" data-set="fab" data-val="3">3. Пульсар</button>
+        <span class="lab-lbl">Телефон</span>
+        <button type="button" class="lab-btn is-active" data-phone="1">1. Лунная капсула</button>
+        <button type="button" class="lab-btn" data-phone="2">2. Титан на звёздах</button>
       </div>
       <div class="lab-foot">
-        <a href="v2/fonts.html" style="color:var(--tx2);">Примерка шрифтов и 3D-план Зон</a>
-        <button type="button" class="lab-hide-btn" id="hideDockBtn">Скрыть панель</button>
+        <a href="v2/fonts.html" style="color:var(--tx2);">3D-план Зон и шрифты</a>
+        <button type="button" class="lab-hide-btn" id="hideDockBtn">Скрыть</button>
       </div>
     </div>
-    <button type="button" class="lab-toggle-min" id="showDockBtn">Показать варианты</button>
+    <button type="button" class="lab-toggle-min" id="showDockBtn">Телефон 1 / 2</button>
   </main>
 
 <script>
@@ -1097,12 +830,10 @@
   const hideDockBtn = document.getElementById('hideDockBtn');
   const showDockBtn = document.getElementById('showDockBtn');
 
-  document.querySelectorAll('.lab-btn').forEach(btn => {
+  document.querySelectorAll('[data-phone].lab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.set;
-      const val = btn.dataset.val;
-      stage.dataset[key] = val;
-      document.querySelectorAll('.lab-btn[data-set="' + key + '"]').forEach(b => b.classList.toggle('is-active', b === btn));
+      stage.dataset.phone = btn.dataset.phone;
+      document.querySelectorAll('[data-phone].lab-btn').forEach(b => b.classList.toggle('is-active', b === btn));
     });
   });
 
@@ -1116,7 +847,6 @@
     showDockBtn.classList.remove('is-visible');
   });
 
-  // Параллакс камня и микропланеток от курсора
   const islandStage = document.getElementById('islandStage');
   const planetsLayer = document.getElementById('planetsLayer');
   let mouseX = 0.5, mouseY = 0.5, curX = 0.5, curY = 0.5;
@@ -1125,10 +855,10 @@
     mouseY = e.clientY / window.innerHeight;
   });
 
-  // ================= ЖИВОЕ НЕБО «СИЯНИЕ+» (ЗВЁЗДЫ + ПАДАЮЩИЕ ЗВЁЗДЫ + ИСКРЫ ОТ КРИСТАЛЛОВ) =================
+  // Живое небо "Сияние+" с падающими звёздами и космическими искрами энергии
   const canvas = document.getElementById('skyCanvas');
   const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, stars = [], meteors = [], crystalSparks = [];
+  let W = 0, H = 0, stars = [], meteors = [], energySparks = [];
 
   function initSky() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1157,15 +887,14 @@
       });
     }
 
-    // Космические светлячки-искры, поднимающиеся от лунных кристаллов (альтернатива бабочкам Monterey)
-    crystalSparks = [];
-    for (let i = 0; i < 38; i++) {
-      crystalSparks.push({
-        x: W * (0.32 + Math.random() * 0.36),
-        y: H * (0.45 + Math.random() * 0.38),
-        vy: -0.22 - Math.random() * 0.38,
-        vx: (Math.random() - 0.5) * 0.25,
-        r: 1.0 + Math.random() * 1.8,
+    energySparks = [];
+    for (let i = 0; i < 32; i++) {
+      energySparks.push({
+        x: W * (0.28 + Math.random() * 0.44),
+        y: H * (0.46 + Math.random() * 0.38),
+        vy: -0.20 - Math.random() * 0.34,
+        vx: (Math.random() - 0.5) * 0.22,
+        r: 0.9 + Math.random() * 1.6,
         phase: Math.random() * Math.PI * 2,
         life: Math.random()
       });
@@ -1190,12 +919,11 @@
 
     const px = (curX - 0.5) * -18;
     const py = (curY - 0.5) * -10;
-    islandStage.style.transform = 'translate3d(calc(-50% + ' + px.toFixed(1) + 'px), calc(-44% + ' + py.toFixed(1) + 'px), 0)';
-    planetsLayer.style.transform = 'translate3d(' + ((curX - 0.5) * -9).toFixed(1) + 'px, ' + ((curY - 0.5) * -6).toFixed(1) + 'px, 0)';
+    islandStage.style.transform = 'translate3d(calc(-50% + ' + px.toFixed(1) + 'px), ' + py.toFixed(1) + 'px, 0)';
+    planetsLayer.style.transform = 'translate3d(' + ((curX - 0.5) * -8).toFixed(1) + 'px, ' + ((curY - 0.5) * -5).toFixed(1) + 'px, 0)';
 
     ctx.clearRect(0, 0, W, H);
 
-    // 1. Звёзды и дрейф звёздной пыли
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
       s.x += s.vx;
@@ -1227,8 +955,7 @@
       }
     }
 
-    // 2. Регулярные падающие звёзды-метеоры в "Сиянии+"
-    if (frame % 150 === 35 && meteors.length < 3) spawnMeteor();
+    if (frame % 145 === 35 && meteors.length < 3) spawnMeteor();
     for (let i = meteors.length - 1; i >= 0; i--) {
       const m = meteors[i];
       m.x += m.vx;
@@ -1247,18 +974,17 @@
       ctx.stroke();
     }
 
-    // 3. Парящие космические искры от кристаллов лунного льда
-    for (let i = 0; i < crystalSparks.length; i++) {
-      const c = crystalSparks[i];
+    for (let i = 0; i < energySparks.length; i++) {
+      const c = energySparks[i];
       c.y += c.vy;
-      c.x += c.vx + Math.sin(frame * 0.02 + c.phase) * 0.18;
+      c.x += c.vx + Math.sin(frame * 0.02 + c.phase) * 0.16;
       c.life += 0.004;
-      if (c.life >= 1 || c.y < H * 0.22) {
-        c.x = W * (0.33 + Math.random() * 0.34);
+      if (c.life >= 1 || c.y < H * 0.25) {
+        c.x = W * (0.28 + Math.random() * 0.44);
         c.y = H * (0.58 + Math.random() * 0.26);
         c.life = 0;
       }
-      const alpha = Math.sin(c.life * Math.PI) * 0.72;
+      const alpha = Math.sin(c.life * Math.PI) * 0.68;
       ctx.fillStyle = 'rgba(204,234,255,' + alpha.toFixed(3) + ')';
       ctx.beginPath();
       ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
