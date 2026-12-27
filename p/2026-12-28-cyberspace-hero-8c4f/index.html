@@ -211,15 +211,13 @@
   .arc-nav a {
     position: relative;
     font-family: var(--font-display);
-    font-size: clamp(16.5px, 1.28vw, 19px);
-    font-weight: 700;
-    -webkit-text-stroke: 0.35px currentColor;
-    letter-spacing: 0.08em;
+    font-size: clamp(17.5px, 1.32vw, 20px);
+    font-weight: 600;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: var(--tx1);
-    opacity: 0.86;
+    color: var(--tx2);
     padding: 10px 2px 16px;
-    transition: color 0.35s ease, opacity 0.35s ease, text-shadow 0.4s ease;
+    transition: color 0.35s ease, text-shadow 0.4s ease;
     white-space: nowrap;
   }
 
@@ -404,24 +402,26 @@
   }
 
   .slab-top-l {
-    left: 26.93%; top: 11.64%; width: 13.10%; height: 10.19%;
+    left: 27.08%; top: 11.90%; width: 12.95%; height: 9.92%;
     animation: slabFloatHighA 5.0s ease-in-out infinite;
   }
 
   .slab-top-r {
-    left: 50.07%; top: 8.86%; width: 13.10%; height: 8.86%;
+    left: 50.15%; top: 9.13%; width: 12.95%; height: 8.47%;
     animation: slabFloatHighB 5.8s ease-in-out infinite -1.5s;
   }
 
-  /* Передняя левая плита (Скрин #1 Роберта - чисто парит над светящимся гнездом!) */
+  /* Передняя левая плита (точная вырезка 3D-камня + чистое тёмное гнездо) */
   .slab-bot-l {
-    left: 22.47%; top: 60.85%; width: 11.31%; height: 6.88%;
+    left: 22.77%; top: 60.58%; width: 10.49%; height: 7.94%;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.52));
     animation: slabFloatFrontA 4.8s ease-in-out infinite -0.7s;
   }
 
-  /* Передняя правая плита (Скрин #2 Роберта - чисто парит над светящимся гнездом!) */
+  /* Передняя правая плита (точная вырезка 3D-камня + чистое тёмное гнездо) */
   .slab-bot-r {
-    left: 72.25%; top: 55.82%; width: 10.19%; height: 8.99%;
+    left: 72.84%; top: 55.69%; width: 9.00%; height: 7.80%;
+    filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.52));
     animation: slabFloatFrontB 5.5s ease-in-out infinite -2.3s;
   }
 
@@ -437,12 +437,12 @@
 
   @keyframes slabFloatFrontA {
     0%, 100% { transform: translate3d(0, 0px, 0); }
-    50% { transform: translate3d(0, -11px, 0); }
+    50% { transform: translate3d(0, -8px, 0); }
   }
 
   @keyframes slabFloatFrontB {
     0%, 100% { transform: translate3d(0, 0px, 0); }
-    50% { transform: translate3d(0, -10px, 0); }
+    50% { transform: translate3d(0, -7px, 0); }
   }
 
   /* 9 полностью отделённых мелких осколков (гладкий GPU translate3d) */
@@ -451,15 +451,15 @@
     will-change: transform;
   }
 
-  .sh-1 { left: 23.29%; top: 14.15%; width: 4.17%; height: 7.54%; animation: shFloat1 5.4s ease-in-out infinite -0.6s; }
-  .sh-2 { left: 62.80%; top: 10.58%; width: 4.24%; height: 7.94%; animation: shFloat2 6.2s ease-in-out infinite -1.8s; }
-  .sh-3 { left: 9.90%;  top: 53.57%; width: 3.94%; height: 6.35%; animation: shFloat1 5.8s ease-in-out infinite -2.4s; }
-  .sh-4 { left: 11.83%; top: 67.46%; width: 6.85%; height: 9.66%; animation: shFloat2 6.9s ease-in-out infinite -1.1s; }
-  .sh-5 { left: 85.49%; top: 51.59%; width: 5.13%; height: 8.86%; animation: shFloat1 5.6s ease-in-out infinite -3.1s; }
-  .sh-6 { left: 85.49%; top: 60.05%; width: 3.94%; height: 5.56%; animation: shFloat2 7.1s ease-in-out infinite -2.0s; }
-  .sh-7 { left: 65.25%; top: 83.47%; width: 3.20%; height: 5.03%; animation: shFloat1 6.4s ease-in-out infinite -0.9s; }
-  .sh-8 { left: 81.25%; top: 71.16%; width: 3.65%; height: 6.75%; animation: shFloat2 5.9s ease-in-out infinite -2.8s; }
-  .sh-9 { left: 84.08%; top: 49.47%; width: 2.38%; height: 3.57%; animation: shFloat1 6.7s ease-in-out infinite -1.4s; }
+  .sh-1 { left: 23.36%; top: 14.42%; width: 4.09%; height: 7.14%; animation: shFloat1 5.4s ease-in-out infinite -0.6s; }
+  .sh-2 { left: 62.87%; top: 10.85%; width: 4.17%; height: 7.54%; animation: shFloat2 6.2s ease-in-out infinite -1.8s; }
+  .sh-3 { left: 9.97%;  top: 53.84%; width: 3.87%; height: 5.95%; animation: shFloat1 5.8s ease-in-out infinite -2.4s; }
+  .sh-4 { left: 11.98%; top: 67.59%; width: 6.62%; height: 9.39%; animation: shFloat2 6.9s ease-in-out infinite -1.1s; }
+  .sh-5 { left: 85.57%; top: 51.85%; width: 5.06%; height: 8.60%; animation: shFloat1 5.6s ease-in-out infinite -3.1s; }
+  .sh-6 { left: 85.57%; top: 60.19%; width: 3.87%; height: 5.42%; animation: shFloat2 7.1s ease-in-out infinite -2.0s; }
+  .sh-7 { left: 65.40%; top: 83.60%; width: 3.05%; height: 4.76%; animation: shFloat1 6.4s ease-in-out infinite -0.9s; }
+  .sh-8 { left: 81.40%; top: 71.43%; width: 3.42%; height: 6.35%; animation: shFloat2 5.9s ease-in-out infinite -2.8s; }
+  .sh-9 { left: 84.15%; top: 49.60%; width: 2.31%; height: 3.44%; animation: shFloat1 6.7s ease-in-out infinite -1.4s; }
 
   @keyframes shFloat1 {
     0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
@@ -469,124 +469,6 @@
   @keyframes shFloat2 {
     0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
     50% { transform: translate3d(0, 12px, 0) rotate(-5deg); }
-  }
-
-  /* ================= 3 ВАРИАНТА ДЕТАЛЕЙ НА ЭТОТ ЖЕ КАМЕНЬ (НЕ МЕНЯЯ САМУ МАХИНУ!) ================= */
-  .detail-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.45s ease;
-  }
-
-  .cosmos-stage[data-detail="1"] .det-v1 { opacity: 1; }
-  .cosmos-stage[data-detail="2"] .det-v2 { opacity: 1; }
-  .cosmos-stage[data-detail="3"] .det-v3 { opacity: 1; }
-
-  /* Живой "включённый" экран монитора в точной 3D-перспективе (входит во все 3 варианта деталей!) */
-  .monitor-live-glow {
-    position: absolute;
-    left: 44.15%;
-    top: 25.4%;
-    width: 8.65%;
-    height: 12.1%;
-    transform: skewY(-10.5deg) rotate(-0.6deg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, rgba(16, 30, 50, 0.42) 0%, rgba(168, 218, 255, 0.20) 52%, rgba(12, 22, 38, 0.48) 100%);
-    overflow: hidden;
-    border-radius: 2px;
-  }
-
-  .monitor-live-glow::after {
-    content: "";
-    position: absolute;
-    inset: -40%;
-    background: linear-gradient(115deg, transparent 35%, rgba(232, 246, 255, 0.52) 50%, transparent 65%);
-    animation: screenSweep 5.2s ease-in-out infinite;
-  }
-
-  @keyframes screenSweep {
-    0%, 100% { transform: translateX(-75%); }
-    50% { transform: translateX(75%); }
-  }
-
-  .monitor-cs-icon {
-    width: 34%;
-    height: auto;
-    opacity: 0.72;
-    filter: drop-shadow(0 0 8px rgba(176, 222, 255, 0.85));
-    animation: screenLogoPulse 3.6s ease-in-out infinite;
-  }
-
-  @keyframes screenLogoPulse {
-    0%, 100% { opacity: 0.58; transform: scale(0.96); }
-    50% { opacity: 0.92; transform: scale(1.04); }
-  }
-
-  /* Деталь 1: Тонкий отражённый живой свет монитора на стол + восходящие энергетические потоки из трещин */
-  .desk-screen-cast {
-    position: absolute;
-    left: 40%; top: 38%; width: 17%; height: 9%;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(176, 222, 255, 0.24) 0%, transparent 72%);
-    mix-blend-mode: screen;
-    animation: energyBreathe 3.8s ease-in-out infinite;
-  }
-
-  /* Деталь 2: Ювелирные точечные кристаллы лунного льда, органично вырастающие из 3 тёмных расщелин */
-  .mini-crystal {
-    position: absolute;
-    filter: drop-shadow(0 0 12px rgba(170, 220, 255, 0.56));
-    opacity: 0.90;
-    -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,0.85) 18%, #000 35%);
-    mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,0.85) 18%, #000 35%);
-  }
-
-  .mc-1 { left: 19.6%; top: 53.2%; width: 3.3%; transform: rotate(-16deg); }
-  .mc-2 { left: 77.6%; top: 48.2%; width: 3.1%; transform: rotate(18deg) scaleX(-1); }
-  .mc-3 { left: 68.8%; top: 27.2%; width: 2.5%; transform: rotate(10deg); opacity: 0.84; }
-
-  /* Деталь 3: Мягкие конусные лучи антигравитации из 4 разломов + аура системного блока */
-  .holo-beam {
-    position: absolute;
-    width: 8.6%;
-    height: 19%;
-    background: linear-gradient(
-      180deg,
-      transparent 0%,
-      rgba(130, 198, 255, 0.08) 28%,
-      rgba(182, 228, 255, 0.36) 76%,
-      rgba(226, 246, 255, 0.62) 100%
-    );
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.85) 30%, #000 50%, rgba(0,0,0,0.85) 70%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.85) 30%, #000 50%, rgba(0,0,0,0.85) 70%, transparent 100%);
-    mix-blend-mode: screen;
-    filter: blur(5px);
-    transform-origin: bottom center;
-    animation: beamShimmer 4.2s ease-in-out infinite;
-  }
-
-  .hb-tl { left: 29.2%; top: 3.0%; }
-  .hb-tr { left: 52.8%; top: 0.2%; animation-delay: -1.3s; }
-  .hb-bl { left: 23.8%; top: 46.0%; height: 20%; animation-delay: -2.1s; }
-  .hb-br { left: 72.6%; top: 41.5%; height: 20%; animation-delay: -0.7s; }
-
-  .pc-tower-aura {
-    position: absolute;
-    left: 52.8%; top: 21.5%; width: 10.5%; height: 18%;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(164, 218, 255, 0.34) 0%, rgba(114, 182, 242, 0.12) 55%, transparent 76%);
-    mix-blend-mode: screen;
-    filter: blur(8px);
-    animation: energyBreathe 3.6s ease-in-out infinite -1.0s;
-  }
-
-  @keyframes beamShimmer {
-    0%, 100% { opacity: 0.56; transform: scaleY(0.92); }
-    50% { opacity: 1; transform: scaleY(1.08); }
   }
 
   /* ================= КНОПКА «СВЯЗАТЬСЯ» - ЕЩЁ КРУПНЕЕ И СЛЕДУЕТ ЗА ЧЕЛОВЕКОМ ================= */
@@ -675,57 +557,6 @@
   }
 
   .fab-planet:hover .planet-orb svg { transform: scale(1.08); }
-
-  /* ================= СКРЫВАЕМАЯ МИНИ-ПАНЕЛЬ ВЫБОРА 3 ВАРИАНТОВ ДЕТАЛЕЙ НА КАМНЕ ================= */
-  .lab-dock {
-    position: fixed;
-    left: 22px;
-    bottom: 22px;
-    z-index: 80;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 12px 14px;
-    border-radius: 16px;
-    background: rgba(5, 9, 16, 0.86);
-    border: 1px solid rgba(200, 229, 251, 0.22);
-    backdrop-filter: blur(18px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62);
-    transition: opacity 0.35s ease, transform 0.35s var(--ease);
-  }
-
-  .lab-dock.is-hidden { opacity: 0; pointer-events: none; transform: translateY(16px); }
-  .lab-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .lab-lbl {
-    font-size: 11.5px; font-weight: 600; color: var(--tx3);
-    text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px;
-  }
-
-  .lab-btn {
-    height: 30px; padding: 0 12px; border-radius: 999px;
-    border: 1px solid rgba(200, 229, 251, 0.16);
-    background: rgba(16, 26, 42, 0.62); color: var(--tx2);
-    font-size: 12.5px; font-weight: 500; transition: all 0.25s ease;
-  }
-  .lab-btn:hover { color: var(--tx1); border-color: rgba(200, 229, 251, 0.44); }
-  .lab-btn.is-active {
-    background: rgba(200, 229, 251, 0.22); border-color: rgba(200, 229, 251, 0.68); color: var(--tx1);
-  }
-
-  .lab-foot {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 4px; border-top: 1px solid rgba(200, 229, 251, 0.10);
-    font-size: 12px; color: var(--tx3);
-  }
-  .lab-hide-btn { border: none; background: none; color: var(--ice); font-size: 12px; padding: 2px 4px; }
-  .lab-toggle-min {
-    position: fixed; left: 22px; bottom: 22px; z-index: 79;
-    height: 34px; padding: 0 14px; border-radius: 999px;
-    border: 1px solid rgba(200, 229, 251, 0.24);
-    background: rgba(5, 9, 16, 0.80); color: var(--tx2);
-    font-size: 12px; backdrop-filter: blur(14px); display: none;
-  }
-  .lab-toggle-min.is-visible { display: inline-flex; align-items: center; }
 </style>
 </head>
 <body>
@@ -754,7 +585,7 @@
     </defs>
   </svg>
 
-  <main class="cosmos-stage" id="stage" data-detail="1">
+  <main class="cosmos-stage" id="stage">
     <!-- Небо с Poisson-disc звёздами (0 наложений звёзд друг на друга и на планеты!) + падающие звёзды -->
     <canvas id="skyCanvas" aria-hidden="true"></canvas>
     <div class="aurora-layer" aria-hidden="true"></div>
@@ -808,22 +639,22 @@
       </div>
     </header>
 
-    <!-- ===================== УТВЕРЖДЁННЫЙ ФИРМЕННЫЙ ВОРДМАРК CYBER SPACE ===================== -->
+    <!-- ===================== УТВЕРЖДЁННЫЙ ФИРМЕННЫЙ ВОРДМАРК CYBER SPACE (С ПОЛНОЦЕННЫМИ ЛЕВЫМИ СТОЙКАМИ B, E, R, E) ===================== -->
     <div class="brand-wordmark-wrap" role="img" aria-label="Cyber Space">
       <svg class="brand-wordmark-svg" viewBox="0 0 920 198" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g fill="url(#wordChrome)">
+        <g fill="url(#wordChrome)" fill-rule="evenodd">
           <path d="M126 30C114 21 97 16 76 16C34 16 8 38 8 66C8 94 34 116 76 116C97 116 114 111 126 102L115 88C105 95 92 99 76 99C45 99 28 85 28 66C28 47 45 33 76 33C92 33 105 37 115 44L126 30Z"/>
           <path d="M190 18H214L261 62L308 18H332L271 76V114H251V76L190 18Z"/>
-          <path d="M392 18H468C496 18 511 29 511 45C511 55 504 62 492 65C507 68 516 77 516 89C516 105 500 114 470 114H392V98H468C486 98 496 94 496 86C496 78 486 73 466 73H400V58H464C483 58 491 54 491 46C491 38 482 34 464 34H392V18Z"/>
-          <path d="M584 18H698V34H584V18ZM584 58H684V74H584V58ZM584 98H698V114H584V98Z"/>
-          <path d="M770 18H854C886 18 902 31 902 51C902 68 889 80 865 82L906 114H880L842 83H778V67H852C872 67 882 61 882 51C882 40 872 34 852 34H770V18Z"/>
+          <path d="M392 18H468C496 18 511 29 511 45C511 55 504 62 492 65C507 68 516 77 516 89C516 105 500 114 470 114H392V18ZM412 34V58H464C483 58 491 54 491 46C491 38 482 34 464 34H412ZM412 73V98H468C486 98 496 94 496 86C496 78 486 73 466 73H412Z"/>
+          <path d="M584 18H698V34H604V58H684V74H604V98H698V114H584V18Z"/>
+          <path d="M770 18H854C886 18 902 31 902 51C902 68 889 80 865 82L906 114H880L842 83H790V114H770V18ZM790 34V67H852C872 67 882 61 882 51C882 40 872 34 852 34H790Z"/>
         </g>
-        <g fill="url(#wordChrome)" opacity="0.92">
+        <g fill="url(#wordChrome)" fill-rule="evenodd" opacity="0.92">
           <path d="M90 154C84 150 75 148 64 148C50 148 42 152 42 157C42 162 49 164 66 165C88 167 98 172 98 182C98 192 85 198 63 198C47 198 35 194 27 188L33 180C40 186 50 189 63 189C78 189 87 186 87 181C87 176 80 174 62 173C41 171 31 166 31 157C31 147 43 140 64 140C78 140 89 143 96 147L90 154Z"/>
           <path d="M242 141H286C302 141 311 148 311 159C311 170 302 177 286 177H253V197H242V141ZM285 168C295 168 300 165 300 159C300 153 295 150 285 150H253V168H285Z"/>
           <path d="M460 141H472L506 197H494L486 184H446L438 197H426L460 141ZM481 175L466 151L451 175H481Z"/>
           <path d="M685 152C678 148 669 146 658 146C637 146 626 156 626 169C626 182 637 192 658 192C669 192 678 190 685 186L690 193C681 198 670 200 658 200C630 200 614 187 614 169C614 151 630 138 658 138C670 138 681 140 690 145L685 152Z"/>
-          <path d="M824 141H886V150H824V141ZM824 165H878V174H824V165ZM824 189H886V198H824V189Z"/>
+          <path d="M824 141H886V150H835V165H878V174H835V189H886V198H824V141Z"/>
         </g>
         <circle cx="486" cy="98" r="14" fill="url(#sparkFlare)" opacity="0.68"/>
         <circle cx="888" cy="144" r="10" fill="url(#sparkFlare)" opacity="0.58"/>
@@ -858,46 +689,6 @@
         <img class="floating-shard sh-7" src="assets/shard_7.png" alt="" aria-hidden="true">
         <img class="floating-shard sh-8" src="assets/shard_8.png" alt="" aria-hidden="true">
         <img class="floating-shard sh-9" src="assets/shard_9.png" alt="" aria-hidden="true">
-
-        <!-- ВАРИАНТ ДЕТАЛЕЙ 1: Живой включённый экран CS + отражённый свет на стол -->
-        <div class="detail-layer det-v1" aria-hidden="true">
-          <div class="monitor-live-glow">
-            <svg class="monitor-cs-icon" viewBox="0 0 64 74" fill="none">
-              <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
-              <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
-            </svg>
-          </div>
-          <div class="desk-screen-cast"></div>
-        </div>
-
-        <!-- ВАРИАНТ ДЕТАЛЕЙ 2: Живой экран + точечные ювелирные кристаллы лунного льда в расщелинах -->
-        <div class="detail-layer det-v2" aria-hidden="true">
-          <div class="monitor-live-glow">
-            <svg class="monitor-cs-icon" viewBox="0 0 64 74" fill="none">
-              <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
-              <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
-            </svg>
-          </div>
-          <img class="mini-crystal mc-1" src="assets/accent_crystal.png" alt="">
-          <img class="mini-crystal mc-2" src="assets/accent_crystal.png" alt="">
-          <img class="mini-crystal mc-3" src="assets/accent_crystal.png" alt="">
-        </div>
-
-        <!-- ВАРИАНТ ДЕТАЛЕЙ 3: Живой экран + голографические лучи антигравитации из 4 разломов -->
-        <div class="detail-layer det-v3" aria-hidden="true">
-          <div class="monitor-live-glow">
-            <svg class="monitor-cs-icon" viewBox="0 0 64 74" fill="none">
-              <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
-              <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
-            </svg>
-          </div>
-          <div class="desk-screen-cast"></div>
-          <div class="pc-tower-aura"></div>
-          <div class="holo-beam hb-tl"></div>
-          <div class="holo-beam hb-tr"></div>
-          <div class="holo-beam hb-bl"></div>
-          <div class="holo-beam hb-br"></div>
-        </div>
       </div>
     </div>
 
@@ -910,47 +701,9 @@
       </span>
       <span class="fab-planet-label">Связаться</span>
     </a>
-
-    <!-- Скрываемая мини-панель выбора 3 вариантов деталей на камне -->
-    <div class="lab-dock" id="labDock" role="region" aria-label="Варианты деталей камня">
-      <div class="lab-row">
-        <span class="lab-lbl">Детали</span>
-        <button type="button" class="lab-btn is-active" data-det="1">1. Живой экран</button>
-        <button type="button" class="lab-btn" data-det="2">2. Кристаллы в трещинах</button>
-        <button type="button" class="lab-btn" data-det="3">3. Лучи энергии</button>
-        <button type="button" class="lab-btn" data-det="0">Чистая база</button>
-      </div>
-      <div class="lab-foot">
-        <a href="v2/fonts.html" style="color:var(--tx2);">3D-план Зон и шрифты</a>
-        <button type="button" class="lab-hide-btn" id="hideDockBtn">Скрыть</button>
-      </div>
-    </div>
-    <button type="button" class="lab-toggle-min" id="showDockBtn">Детали 1 / 2 / 3</button>
   </main>
 
 <script>
-  const stage = document.getElementById('stage');
-  const labDock = document.getElementById('labDock');
-  const hideDockBtn = document.getElementById('hideDockBtn');
-  const showDockBtn = document.getElementById('showDockBtn');
-
-  document.querySelectorAll('[data-det].lab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      stage.dataset.detail = btn.dataset.det;
-      document.querySelectorAll('[data-det].lab-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-    });
-  });
-
-  hideDockBtn.addEventListener('click', () => {
-    labDock.classList.add('is-hidden');
-    showDockBtn.classList.add('is-visible');
-  });
-
-  showDockBtn.addEventListener('click', () => {
-    labDock.classList.remove('is-hidden');
-    showDockBtn.classList.remove('is-visible');
-  });
-
   const islandStage = document.getElementById('islandStage');
   const planetNodes = Array.from(document.querySelectorAll('.space-planet'));
   const fabPlanet = document.getElementById('fabPlanet');
