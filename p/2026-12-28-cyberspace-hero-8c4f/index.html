@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cyber Space - Экспериментальная главная страница</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05080F;
+    --ice: #C8E5FB;
+    --ice-bright: #E8F5FF;
+    --ice-mid: #8ABBE4;
+    --steel: #62799A;
+    --line: rgba(200, 229, 251, 0.16);
+    --line-hi: rgba(200, 229, 251, 0.44);
+    --tx1: #EDF4FC;
+    --tx2: #A2BAD4;
+    --tx3: #647C98;
+    --pad: clamp(24px, 3vw, 56px);
+    --font-display: 'Jura', sans-serif;
+    --font-body: 'Manrope', system-ui, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--tx1);
+    font-family: var(--font-body);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  img { display: block; max-width: 100%; }
+
+  /* ================= ПОЛНОЭКРАННАЯ КОСМИЧЕСКАЯ СЦЕНА (0 КАРТОЧКИ ВОКРУГ!) ================= */
+  .cosmos-stage {
+    position: relative;
+    width: 100vw;
+    height: 100svh;
+    min-height: 760px;
+    overflow: hidden;
+    background: #04070D;
+  }
+
+  #skyCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Дополнительные атмосферные слои для 3 вариантов звёздного неба */
+  .sky-aura {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+
+  /* Небо 1: Глубокий космос и Млечный путь */
+  .sky-aura-1 {
+    background:
+      radial-gradient(ellipse 64% 46% at 50% 68%, rgba(84, 138, 196, 0.16) 0%, transparent 66%),
+      linear-gradient(128deg, transparent 18%, rgba(72, 114, 168, 0.12) 44%, rgba(164, 210, 248, 0.09) 52%, rgba(48, 82, 128, 0.10) 64%, transparent 82%),
+      radial-gradient(ellipse 90% 70% at 50% 10%, rgba(12, 22, 38, 0.45) 0%, transparent 72%);
+  }
+
+  /* Небо 2: Орбитальное сияние (ледяная аврора) */
+  .sky-aura-2 {
+    opacity: 0;
+    background:
+      radial-gradient(ellipse 80% 42% at 50% 16%, rgba(128, 186, 240, 0.20) 0%, rgba(42, 74, 118, 0.10) 46%, transparent 76%),
+      radial-gradient(ellipse 52% 48% at 22% 34%, rgba(92, 152, 214, 0.14) 0%, transparent 65%),
+      radial-gradient(ellipse 56% 46% at 78% 28%, rgba(146, 202, 248, 0.14) 0%, transparent 65%),
+      radial-gradient(ellipse 58% 42% at 50% 72%, rgba(120, 178, 232, 0.18) 0%, transparent 64%);
+    animation: auroraDrift 14s ease-in-out infinite alternate;
+  }
+
+  @keyframes auroraDrift {
+    0% { transform: scale(1) translateY(0px); }
+    100% { transform: scale(1.06) translateY(14px); }
+  }
+
+  /* Небо 3: Кристальная бездна и созвездия */
+  .sky-aura-3 {
+    opacity: 0;
+    background:
+      radial-gradient(ellipse 54% 44% at 50% 66%, rgba(132, 192, 244, 0.15) 0%, transparent 62%),
+      radial-gradient(circle at 50% 0%, rgba(30, 52, 82, 0.28) 0%, transparent 58%);
+  }
+
+  .cosmos-stage[data-sky="1"] .sky-aura-1 { opacity: 1; }
+  .cosmos-stage[data-sky="2"] .sky-aura-1 { opacity: 0; }
+  .cosmos-stage[data-sky="2"] .sky-aura-2 { opacity: 1; }
+  .cosmos-stage[data-sky="3"] .sky-aura-1 { opacity: 0; }
+  .cosmos-stage[data-sky="3"] .sky-aura-3 { opacity: 1; }
+
+  /* ================= ОБЩИЕ ЭЛЕМЕНТЫ ШАПОК ================= */
+  .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: none;
+  }
+
+  .cosmos-stage[data-header="1"] .hdr-v1 { display: grid; }
+  .cosmos-stage[data-header="2"] .hdr-v2 { display: flex; }
+  .cosmos-stage[data-header="3"] .hdr-v3 { display: grid; }
+
+  .cs-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.4s var(--ease), filter 0.4s ease;
+  }
+
+  .cs-mark:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 18px rgba(200, 229, 251, 0.52));
+  }
+
+  .soc-clean {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    color: var(--tx2);
+    transition: color 0.3s ease, transform 0.35s var(--ease);
+  }
+
+  .soc-clean:hover {
+    color: var(--ice-bright);
+    transform: translateY(-2px);
+  }
+
+  .soc-clean svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+
+  .phone-clean {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--tx1);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+  }
+
+  .phone-clean:hover { color: var(--ice); }
+
+  /* Скошенная ледяная кнопка бронирования (в пластике CS, 0 стрелок) */
+  .btn-hex-book {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 26px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--tx1);
+    white-space: nowrap;
+    background: linear-gradient(180deg, rgba(168, 212, 248, 0.30) 0%, rgba(56, 94, 138, 0.46) 100%);
+    clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(14px);
+    transition: transform 0.4s var(--ease), background 0.35s ease, filter 0.35s ease;
+  }
+
+  .btn-hex-book::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(232, 245, 255, 0.55) 0%, rgba(200, 229, 251, 0.08) 45%, rgba(200, 229, 251, 0.35) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 1.5px;
+    clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
+  }
+
+  .btn-hex-book:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 18px rgba(176, 218, 252, 0.42));
+    background: linear-gradient(180deg, rgba(192, 226, 255, 0.42) 0%, rgba(74, 120, 172, 0.58) 100%);
+  }
+
+  /* ---------- ШАПКА 1: ПАРЯЩАЯ ОРБИТАЛЬНАЯ ЛИНЗА ---------- */
+  .hdr-v1 {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 20px var(--pad);
+  }
+
+  .hdr-v1-lens {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 52px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(24, 38, 58, 0.56) 0%, rgba(10, 16, 28, 0.72) 100%);
+    border: 1px solid rgba(200, 229, 251, 0.24);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 14px 40px rgba(0, 0, 0, 0.48),
+      0 0 30px rgba(156, 203, 248, 0.08);
+    backdrop-filter: blur(22px);
+  }
+
+  .hdr-v1-lens a {
+    position: relative;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tx2);
+    transition: color 0.3s ease, background 0.35s var(--ease);
+    white-space: nowrap;
+  }
+
+  .hdr-v1-lens a:hover {
+    color: var(--ice-bright);
+    background: rgba(200, 229, 251, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .hdr-v1-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  /* ---------- ШАПКА 2: БОРТОВОЙ КОСМИЧЕСКИЙ HUD (КРЫЛЬЯ + ЗВЁЗДНАЯ ОСЬ) ---------- */
+  .hdr-v2 {
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+  }
+
+  .hud-wing {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 76px;
+    padding: 0 38px 0 var(--pad);
+    background: linear-gradient(180deg, rgba(16, 25, 40, 0.78) 0%, rgba(8, 13, 22, 0.52) 100%);
+    border-bottom: 1px solid rgba(200, 229, 251, 0.22);
+    backdrop-filter: blur(18px);
+  }
+
+  .hud-wing-left {
+    clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%);
+    padding-right: 48px;
+  }
+
+  .hud-wing-right {
+    clip-path: polygon(26px 0, 100% 0, 100% 100%, 0 100%);
+    padding: 0 var(--pad) 0 48px;
+  }
+
+  .hud-axis-nav {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    padding: 0 16px;
+  }
+
+  .hud-axis-nav a {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tx2);
+    padding: 12px 2px;
+    transition: color 0.3s ease, text-shadow 0.35s ease;
+    white-space: nowrap;
+  }
+
+  .hud-axis-nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 6px;
+    height: 6px;
+    transform: translateX(-50%) rotate(45deg) scale(0);
+    background: var(--ice-bright);
+    box-shadow: 0 0 12px rgba(200, 229, 251, 0.95);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .hud-axis-nav a:hover {
+    color: var(--ice-bright);
+    text-shadow: 0 0 18px rgba(200, 229, 251, 0.45);
+  }
+
+  .hud-axis-nav a:hover::after {
+    transform: translateX(-50%) rotate(45deg) scale(1);
+  }
+
+  .hud-mode-tag {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--ice);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- ШАПКА 3: КРИСТАЛЛИЧЕСКИЙ МОНОЛИТ-КОЗЫРЁК (ПЛАСТИКА CS) ---------- */
+  .hdr-v3 {
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    padding: 0 var(--pad);
+  }
+
+  .hdr-v3-side {
+    display: flex;
+    align-items: center;
+    height: 76px;
+    position: relative;
+  }
+
+  .hdr-v3-side::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  .hdr-v3-left {
+    justify-content: space-between;
+    padding-right: 36px;
+  }
+
+  .hdr-v3-left::after {
+    background: linear-gradient(90deg, transparent 0%, rgba(200, 229, 251, 0.34) 100%);
+  }
+
+  .hdr-v3-right {
+    justify-content: space-between;
+    padding-left: 36px;
+  }
+
+  .hdr-v3-right::after {
+    background: linear-gradient(90deg, rgba(200, 229, 251, 0.34) 0%, transparent 100%);
+  }
+
+  .hdr-v3-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .hdr-v3-links a {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--tx2);
+    transition: color 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .hdr-v3-links a:hover {
+    color: var(--ice-bright);
+  }
+
+  .hdr-v3-monolith {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 176px;
+    height: 92px;
+    background: linear-gradient(180deg, rgba(22, 35, 56, 0.88) 0%, rgba(9, 15, 26, 0.86) 100%);
+    clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+  }
+
+  .hdr-v3-monolith::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(200, 229, 251, 0.14) 0%, rgba(200, 229, 251, 0.65) 100%);
+    clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 0 1.5px 1.5px 1.5px;
+    pointer-events: none;
+  }
+
+  /* ================= ФИРМЕННЫЙ ВОРДМАРК CYBER SPACE (1-В-1 ПО БРЕНДБУКУ!) ================= */
+  .brand-wordmark-wrap {
+    position: absolute;
+    top: clamp(92px, 11.5vh, 126px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+    width: min(740px, 56vw);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .cosmos-stage[data-header="3"] .brand-wordmark-wrap {
+    top: clamp(104px, 12.8vh, 138px);
+  }
+
+  .brand-wordmark-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 8px 34px rgba(130, 188, 240, 0.24));
+  }
+
+  /* ================= ПРИБЛИЖЁННЫЙ И ОПУЩЕННЫЙ НИЖЕ ЛУННЫЙ КАМЕНЬ + ЖИВОЕ ПАРЕНИЕ ================= */
+  .island-stage {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(-74px, -6vh, -28px);
+    transform: translateX(-50%);
+    z-index: 12;
+    width: min(1140px, 80vw);
+    aspect-ratio: 1344 / 756;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .island-float-group {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    animation: mainIslandFloat 9.5s ease-in-out infinite;
+  }
+
+  @keyframes mainIslandFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+  }
+
+  .island-base-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 28px 54px rgba(0, 0, 0, 0.72));
+  }
+
+  /* Свечение под выпирающими плитами на поверхности, усиливающееся в момент подъёма */
+  .crevice-glow {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200, 229, 251, 0.62) 0%, rgba(112, 176, 236, 0.20) 50%, transparent 74%);
+    mix-blend-mode: screen;
+    filter: blur(8px);
+  }
+
+  /* Выпирающие каменные плиты на самой поверхности острова (плавно поднимаются вверх и обратно!) */
+  .protruding-slab {
+    position: absolute;
+    will-change: transform, filter;
+  }
+
+  .slab-tl {
+    left: 27.0%; top: 12.0%; width: 12.8%; height: 10.0%;
+    animation: slabLiftA 5.2s ease-in-out infinite;
+  }
+
+  .slab-tr {
+    left: 50.2%; top: 9.0%; width: 12.6%; height: 8.5%;
+    animation: slabLiftB 6.1s ease-in-out infinite;
+    animation-delay: -1.8s;
+  }
+
+  .slab-bl {
+    left: 22.2%; top: 61.0%; width: 11.8%; height: 9.0%;
+    animation: slabLiftA 5.7s ease-in-out infinite;
+    animation-delay: -3.1s;
+  }
+
+  .slab-br {
+    left: 72.0%; top: 55.5%; width: 11.5%; height: 10.0%;
+    animation: slabLiftB 6.5s ease-in-out infinite;
+    animation-delay: -0.9s;
+  }
+
+  @keyframes slabLiftA {
+    0%, 100% { transform: translateY(0px); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
+    50% { transform: translateY(-11px); filter: drop-shadow(0 12px 14px rgba(132, 198, 252, 0.34)); }
+  }
+
+  @keyframes slabLiftB {
+    0%, 100% { transform: translateY(0px); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45)); }
+    50% { transform: translateY(-9px); filter: drop-shadow(0 10px 12px rgba(132, 198, 252, 0.32)); }
+  }
+
+  /* Мелкие парящие осколки вокруг камня (независимое разнофазное парение!) */
+  .floating-shard {
+    position: absolute;
+    will-change: transform;
+  }
+
+  .shard-l1 { left: 10.0%; top: 54.0%; width: 4.0%; height: 6.0%; animation: shardDrift1 5.4s ease-in-out infinite; }
+  .shard-l2 { left: 12.0%; top: 67.5%; width: 6.5%; height: 9.0%; animation: shardDrift2 6.8s ease-in-out infinite -1.5s; }
+  .shard-l3 { left: 23.5%; top: 14.5%; width: 4.0%; height: 6.5%; animation: shardDrift1 5.9s ease-in-out infinite -2.6s; }
+  .shard-r1 { left: 62.8%; top: 10.5%; width: 4.4%; height: 8.0%; animation: shardDrift2 6.3s ease-in-out infinite -0.7s; }
+  .shard-r2 { left: 85.5%; top: 52.0%; width: 5.0%; height: 8.0%; animation: shardDrift1 5.6s ease-in-out infinite -3.2s; }
+  .shard-r3 { left: 85.5%; top: 60.5%; width: 4.0%; height: 5.0%; animation: shardDrift2 7.2s ease-in-out infinite -2.1s; }
+
+  @keyframes shardDrift1 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(4deg); }
+  }
+
+  @keyframes shardDrift2 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(11px) rotate(-5deg); }
+  }
+
+  /* ================= ТРИ КАСТОМНЫХ ВАРИАНТА КНОПКИ «СВЯЗАТЬСЯ» В ПЛАСТИКЕ ЛОГОТИПА CS ================= */
+  .fab-wrap {
+    position: fixed;
+    right: clamp(24px, 2.4vw, 40px);
+    bottom: clamp(22px, 2.4vw, 34px);
+    z-index: 40;
+  }
+
+  .fab-opt { display: none; }
+  .cosmos-stage[data-fab="1"] .fab-v1 { display: inline-flex; }
+  .cosmos-stage[data-fab="2"] .fab-v2 { display: inline-flex; }
+  .cosmos-stage[data-fab="3"] .fab-v3 { display: inline-flex; }
+
+  /* Кнопка 1: Гранёный щит-кристалл (шестиугольные скосы логотипа CS + живой блик) */
+  .fab-v1 {
+    position: relative;
+    align-items: center;
+    gap: 14px;
+    height: 64px;
+    padding: 0 30px 0 22px;
+    color: var(--tx1);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: linear-gradient(155deg, rgba(34, 54, 82, 0.88) 0%, rgba(11, 18, 31, 0.94) 100%);
+    clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+    backdrop-filter: blur(18px);
+    filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.62));
+    transition: transform 0.45s var(--ease), filter 0.45s ease;
+  }
+
+  .fab-v1::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    background: linear-gradient(135deg, rgba(232, 245, 255, 0.82) 0%, rgba(138, 187, 228, 0.20) 48%, rgba(200, 229, 251, 0.65) 100%);
+    clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .fab-v1:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 14px 32px rgba(156, 203, 248, 0.36));
+  }
+
+  .fab-v1 svg { width: 24px; height: 24px; fill: var(--ice-bright); }
+
+  /* Кнопка 2: Рассечённый гексагон-медальон (аллюзия на разрез букв C и S в логотипе!) */
+  .fab-v2 {
+    position: relative;
+    align-items: center;
+    gap: 14px;
+    height: 68px;
+    padding: 0 28px 0 10px;
+    color: var(--tx1);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: linear-gradient(160deg, rgba(20, 33, 52, 0.86) 0%, rgba(9, 15, 26, 0.94) 100%);
+    border-radius: 14px 28px 14px 28px;
+    border: 1px solid rgba(200, 229, 251, 0.36);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(18px);
+    transition: transform 0.45s var(--ease), border-color 0.35s ease, box-shadow 0.45s ease;
+  }
+
+  .fab-v2:hover {
+    transform: translateY(-3px);
+    border-color: rgba(200, 229, 251, 0.82);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(156, 203, 248, 0.32);
+  }
+
+  .fab-v2-hex {
+    width: 48px;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .fab-v2-hex svg.hex-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .fab-v2-hex svg.tg-in {
+    position: relative;
+    z-index: 2;
+    width: 20px;
+    height: 20px;
+    fill: var(--ice-bright);
+  }
+
+  /* Кнопка 3: Двухслойная орбитальная призма (смещённая металлическая подложка со смыканием при hover) */
+  .fab-v3 {
+    position: relative;
+    align-items: center;
+    isolation: isolate;
+  }
+
+  .fab-v3-back {
+    position: absolute;
+    inset: 0;
+    transform: translate(6px, 6px);
+    background: linear-gradient(135deg, rgba(200, 229, 251, 0.65) 0%, rgba(88, 126, 168, 0.38) 100%);
+    clip-path: polygon(14px 0%, 100% 0%, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0% 100%, 0% 14px);
+    z-index: 1;
+    transition: transform 0.45s var(--ease), opacity 0.4s ease;
+  }
+
+  .fab-v3-front {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 62px;
+    padding: 0 28px 0 22px;
+    color: var(--tx1);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: linear-gradient(160deg, rgba(18, 29, 46, 0.96) 0%, rgba(8, 13, 22, 0.98) 100%);
+    clip-path: polygon(14px 0%, 100% 0%, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0% 100%, 0% 14px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    transition: transform 0.45s var(--ease);
+  }
+
+  .fab-v3-front svg { width: 22px; height: 22px; fill: var(--ice-bright); }
+
+  .fab-v3:hover .fab-v3-back {
+    transform: translate(2px, 2px);
+  }
+
+  .fab-v3:hover .fab-v3-front {
+    transform: translate(-2px, -2px);
+  }
+
+  /* ================= НЕЗАМЕТНАЯ СКРЫВАЕМАЯ ПАНЕЛЬ ВЫБОРА 3x3x3 (В ЛЕВОМ НИЖНЕМ УГЛУ) ================= */
+  .lab-dock {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(6, 10, 18, 0.86);
+    border: 1px solid rgba(200, 229, 251, 0.22);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.62);
+    transition: opacity 0.35s ease, transform 0.35s var(--ease);
+  }
+
+  .lab-dock.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(16px);
+  }
+
+  .lab-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lab-lbl {
+    width: 66px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tx3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .lab-btn {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 229, 251, 0.16);
+    background: rgba(18, 28, 44, 0.65);
+    color: var(--tx2);
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+  }
+
+  .lab-btn:hover { color: var(--tx1); border-color: var(--line-hi); }
+  .lab-btn.is-active {
+    background: rgba(200, 229, 251, 0.22);
+    border-color: rgba(200, 229, 251, 0.65);
+    color: var(--tx1);
+  }
+
+  .lab-toggle-min {
+    position: fixed;
+    left: 22px;
+    bottom: 22px;
+    z-index: 79;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(200, 229, 251, 0.24);
+    background: rgba(6, 10, 18, 0.80);
+    color: var(--tx2);
+    font-size: 12.5px;
+    backdrop-filter: blur(14px);
+    display: none;
+  }
+
+  .lab-toggle-min.is-visible { display: inline-flex; align-items: center; }
+
+  .lab-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 4px;
+    border-top: 1px solid rgba(200, 229, 251, 0.10);
+    font-size: 12px;
+    color: var(--tx3);
+  }
+
+  .lab-hide-btn {
+    border: none;
+    background: none;
+    color: var(--ice);
+    font-size: 12px;
+    padding: 2px 4px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Общие титановые градиенты для логотипа CS (1-в-1 с брендбука, с верхним разрезом) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="csChrome" x1="6" y1="4" x2="60" y2="70" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="28%" stop-color="#C8E2F8"/>
+        <stop offset="56%" stop-color="#587396"/>
+        <stop offset="80%" stop-color="#DDF0FF"/>
+        <stop offset="100%" stop-color="#6B86AA"/>
+      </linearGradient>
+      <linearGradient id="wordChrome" x1="0" y1="0" x2="0" y2="100%" gradientUnits="objectBoundingBox">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="32%" stop-color="#CCE3F8"/>
+        <stop offset="54%" stop-color="#5B7699"/>
+        <stop offset="76%" stop-color="#B9D6F0"/>
+        <stop offset="100%" stop-color="#7692B5"/>
+      </linearGradient>
+      <radialGradient id="sparkFlare" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+        <stop offset="35%" stop-color="#C8E5FB" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#C8E5FB" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <main class="cosmos-stage" id="stage" data-sky="1" data-header="1" data-fab="1">
+    <!-- Живой звёздный космос на Canvas (3 режима) -->
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+    <div class="sky-aura sky-aura-1" aria-hidden="true"></div>
+    <div class="sky-aura sky-aura-2" aria-hidden="true"></div>
+    <div class="sky-aura sky-aura-3" aria-hidden="true"></div>
+
+    <!-- ===================== ЭКСПЕРИМЕНТАЛЬНАЯ ШАПКА 1: ПАРЯЩАЯ ОРБИТАЛЬНАЯ ЛИНЗА ===================== -->
+    <header class="site-header hdr-v1">
+      <div>
+        <a class="cs-mark" href="#top" aria-label="Cyber Space">
+          <svg width="56" height="64" viewBox="0 0 64 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Левая часть C с фирменным верхним разрезом -->
+            <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
+            <!-- Правая верхняя часть S отделена фирменным узким зазором -->
+            <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
+            <!-- Звёздный блик прямо в точке верхнего разреза, как на брендбуке -->
+            <circle cx="32" cy="8" r="8" fill="url(#sparkFlare)"/>
+          </svg>
+        </a>
+      </div>
+
+      <nav class="hdr-v1-lens" aria-label="Меню">
+        <a href="#zones">Зоны</a>
+        <a href="#hardware">Железо</a>
+        <a href="#prices">Цены</a>
+        <a href="#lounge">Лаундж</a>
+        <a href="#offers">Акции</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="hdr-v1-right">
+        <a class="soc-clean" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a class="soc-clean" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener" aria-label="ВКонтакте">
+          <svg viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
+        </a>
+        <a class="phone-clean" href="tel:+79117282134">+7 (911) 728-21-34</a>
+        <a class="btn-hex-book" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
+      </div>
+    </header>
+
+    <!-- ===================== ЭКСПЕРИМЕНТАЛЬНАЯ ШАПКА 2: БОРТОВОЙ HUD (КРЫЛЬЯ + ЗВЁЗДНАЯ ОСЬ) ===================== -->
+    <header class="site-header hdr-v2">
+      <div class="hud-wing hud-wing-left">
+        <a class="cs-mark" href="#top" aria-label="Cyber Space">
+          <svg width="50" height="58" viewBox="0 0 64 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
+            <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
+            <circle cx="32" cy="8" r="8" fill="url(#sparkFlare)"/>
+          </svg>
+        </a>
+        <span class="hud-mode-tag">24/7 СПБ</span>
+      </div>
+
+      <nav class="hud-axis-nav" aria-label="Меню">
+        <a href="#zones">Зоны</a>
+        <a href="#hardware">Железо</a>
+        <a href="#prices">Цены</a>
+        <a href="#lounge">Лаундж</a>
+        <a href="#offers">Акции</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="hud-wing hud-wing-right">
+        <a class="soc-clean" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a class="soc-clean" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener" aria-label="ВКонтакте">
+          <svg viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
+        </a>
+        <a class="btn-hex-book" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
+      </div>
+    </header>
+
+    <!-- ===================== ЭКСПЕРИМЕНТАЛЬНАЯ ШАПКА 3: КРИСТАЛЛИЧЕСКИЙ МОНОЛИТ-КОЗЫРЁК ===================== -->
+    <header class="site-header hdr-v3">
+      <div class="hdr-v3-side hdr-v3-left">
+        <a class="phone-clean" href="tel:+79117282134">+7 (911) 728-21-34</a>
+        <nav class="hdr-v3-links" aria-label="Меню слева">
+          <a href="#zones">Зоны</a>
+          <a href="#hardware">Железо</a>
+          <a href="#prices">Цены</a>
+        </nav>
+      </div>
+
+      <div class="hdr-v3-monolith">
+        <a class="cs-mark" href="#top" aria-label="Cyber Space">
+          <svg width="56" height="64" viewBox="0 0 64 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
+            <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
+            <circle cx="32" cy="8" r="8" fill="url(#sparkFlare)"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hdr-v3-side hdr-v3-right">
+        <nav class="hdr-v3-links" aria-label="Меню справа">
+          <a href="#lounge">Лаундж</a>
+          <a href="#offers">Акции</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a class="soc-clean" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Telegram">
+            <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          </a>
+          <a class="soc-clean" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener" aria-label="ВКонтакте">
+            <svg viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
+          </a>
+          <a class="btn-hex-book" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== ОРИГИНАЛЬНЫЙ ФИРМЕННЫЙ ШРИФТ CYBER SPACE (1-В-1 ПО БРЕНДБУКУ) ===================== -->
+    <div class="brand-wordmark-wrap" role="img" aria-label="Cyber Space">
+      <svg class="brand-wordmark-svg" viewBox="0 0 920 198" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- ВЕРХНЯЯ СТРОКА: CYBER (широкий фирменный космический шрифт БЕЗ левой стойки у B, E, R!) -->
+        <g fill="url(#wordChrome)">
+          <!-- C: широкая открытая овальная скоба -->
+          <path d="M126 30C114 21 97 16 76 16C34 16 8 38 8 66C8 94 34 116 76 116C97 116 114 111 126 102L115 88C105 95 92 99 76 99C45 99 28 85 28 66C28 47 45 33 76 33C92 33 105 37 115 44L126 30Z"/>
+
+          <!-- Y: широкая чаша с короткой устойчивой стойкой -->
+          <path d="M190 18H214L261 62L308 18H332L271 76V114H251V76L190 18Z"/>
+
+          <!-- B: БЕЗ левой вертикальной палки! Две широкие замкнутые правые полупетли -->
+          <path d="M392 18H468C496 18 511 29 511 45C511 55 504 62 492 65C507 68 516 77 516 89C516 105 500 114 470 114H392V98H468C486 98 496 94 496 86C496 78 486 73 466 73H400V58H464C483 58 491 54 491 46C491 38 482 34 464 34H392V18Z"/>
+
+          <!-- E: БЕЗ левой вертикальной палки! Три параллельные горизонтальные полосы -->
+          <path d="M584 18H698V34H584V18ZM584 58H684V74H584V58ZM584 98H698V114H584V98Z"/>
+
+          <!-- R: БЕЗ левой вертикальной палки! Верхняя дуга и диагональная ножка -->
+          <path d="M770 18H854C886 18 902 31 902 51C902 68 889 80 865 82L906 114H880L842 83H778V67H852C872 67 882 61 882 51C882 40 872 34 852 34H770V18Z"/>
+        </g>
+
+        <!-- НИЖНЯЯ СТРОКА: S   P   A   C   E (разряженная по ширине CYBER, в фирменной пластике) -->
+        <g fill="url(#wordChrome)" opacity="0.92">
+          <!-- S -->
+          <path d="M90 154C84 150 75 148 64 148C50 148 42 152 42 157C42 162 49 164 66 165C88 167 98 172 98 182C98 192 85 198 63 198C47 198 35 194 27 188L33 180C40 186 50 189 63 189C78 189 87 186 87 181C87 176 80 174 62 173C41 171 31 166 31 157C31 147 43 140 64 140C78 140 89 143 96 147L90 154Z"/>
+
+          <!-- P -->
+          <path d="M242 141H286C302 141 311 148 311 159C311 170 302 177 286 177H253V197H242V141ZM285 168C295 168 300 165 300 159C300 153 295 150 285 150H253V168H285Z"/>
+
+          <!-- A -->
+          <path d="M460 141H472L506 197H494L486 184H446L438 197H426L460 141ZM481 175L466 151L451 175H481Z"/>
+
+          <!-- C -->
+          <path d="M685 152C678 148 669 146 658 146C637 146 626 156 626 169C626 182 637 192 658 192C669 192 678 190 685 186L690 193C681 198 670 200 658 200C630 200 614 187 614 169C614 151 630 138 658 138C670 138 681 140 690 145L685 152Z"/>
+
+          <!-- E (без левой вертикальной стойки, как в CYBER!) -->
+          <path d="M824 141H886V150H824V141ZM824 165H878V174H824V165ZM824 189H886V198H824V189Z"/>
+        </g>
+
+        <!-- Тонкий звёздный блик на гранях букв -->
+        <circle cx="486" cy="98" r="14" fill="url(#sparkFlare)" opacity="0.65"/>
+        <circle cx="888" cy="144" r="10" fill="url(#sparkFlare)" opacity="0.55"/>
+      </svg>
+    </div>
+
+    <!-- ===================== МАКСИМАЛЬНО ПРИБЛИЖЁННЫЙ И ОПУЩЕННЫЙ НИЖЕ ЛУННЫЙ КАМЕНЬ ===================== -->
+    <div class="island-stage" id="islandStage">
+      <div class="island-float-group">
+        <!-- Базовая прозрачная вырезка камня с нормальным ПК и наушниками на столе -->
+        <img class="island-base-img" src="assets/island_v3_cutout.png" alt="Парящая лунная платформа с игровым компьютером Cyber Space">
+
+        <!-- 4 выпирающие плиты на самой поверхности острова (плавно поднимаются вверх и опускаются обратно!) -->
+        <img class="protruding-slab slab-tl" src="assets/slab_tl.png" alt="" aria-hidden="true">
+        <img class="protruding-slab slab-tr" src="assets/slab_tr.png" alt="" aria-hidden="true">
+        <img class="protruding-slab slab-bl" src="assets/slab_bl.png" alt="" aria-hidden="true">
+        <img class="protruding-slab slab-br" src="assets/slab_br.png" alt="" aria-hidden="true">
+
+        <!-- 6 мелких осколков вокруг камня (независимое разнофазное парение!) -->
+        <img class="floating-shard shard-l1" src="assets/shard_left_1.png" alt="" aria-hidden="true">
+        <img class="floating-shard shard-l2" src="assets/shard_left_2.png" alt="" aria-hidden="true">
+        <img class="floating-shard shard-l3" src="assets/shard_left_3.png" alt="" aria-hidden="true">
+        <img class="floating-shard shard-r1" src="assets/shard_right_1.png" alt="" aria-hidden="true">
+        <img class="floating-shard shard-r2" src="assets/shard_right_2.png" alt="" aria-hidden="true">
+        <img class="floating-shard shard-r3" src="assets/shard_right_3.png" alt="" aria-hidden="true">
+      </div>
+    </div>
+
+    <!-- ===================== ТРИ КАСТОМНЫХ КНОПКИ «СВЯЗАТЬСЯ» В ПЛАСТИКЕ ЛОГОТИПА CS ===================== -->
+    <div class="fab-wrap">
+      <!-- Кнопка 1: Гранёный щит-кристалл -->
+      <a class="fab-opt fab-v1" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Связаться в Telegram">
+        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        <span>Связаться</span>
+      </a>
+
+      <!-- Кнопка 2: Рассечённый гексагон-медальон -->
+      <a class="fab-opt fab-v2" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Связаться в Telegram">
+        <span class="fab-v2-hex" aria-hidden="true">
+          <svg class="hex-frame" viewBox="0 0 54 60" fill="none">
+            <path d="M24.5 3.5L4 15.5V44.5L27 57.5L50 44.5V15.5L29.5 3.5" stroke="url(#csChrome)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="27" cy="4.5" r="5.5" fill="url(#sparkFlare)"/>
+          </svg>
+          <svg class="tg-in" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </span>
+        <span>Связаться</span>
+      </a>
+
+      <!-- Кнопка 3: Двухслойная орбитальная призма -->
+      <a class="fab-opt fab-v3" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Связаться в Telegram">
+        <span class="fab-v3-back" aria-hidden="true"></span>
+        <span class="fab-v3-front">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          <span>Связаться</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Скрываемая панель переключения 3x3x3 для выбора Роберта -->
+    <div class="lab-dock" id="labDock" role="region" aria-label="Выбор вариантов главной">
+      <div class="lab-row">
+        <span class="lab-lbl">Небо</span>
+        <button type="button" class="lab-btn is-active" data-set="sky" data-val="1">1. Млечный путь</button>
+        <button type="button" class="lab-btn" data-set="sky" data-val="2">2. Сияние</button>
+        <button type="button" class="lab-btn" data-set="sky" data-val="3">3. Созвездия</button>
+      </div>
+      <div class="lab-row">
+        <span class="lab-lbl">Шапка</span>
+        <button type="button" class="lab-btn is-active" data-set="header" data-val="1">1. Линза</button>
+        <button type="button" class="lab-btn" data-set="header" data-val="2">2. HUD-крылья</button>
+        <button type="button" class="lab-btn" data-set="header" data-val="3">3. Монолит CS</button>
+      </div>
+      <div class="lab-row">
+        <span class="lab-lbl">Кнопка</span>
+        <button type="button" class="lab-btn is-active" data-set="fab" data-val="1">1. Щит-кристалл</button>
+        <button type="button" class="lab-btn" data-set="fab" data-val="2">2. Гексагон CS</button>
+        <button type="button" class="lab-btn" data-set="fab" data-val="3">3. Призма</button>
+      </div>
+      <div class="lab-foot">
+        <a href="v2/fonts.html" style="color:var(--tx2);">Примерка шрифтов и прошлый v2</a>
+        <button type="button" class="lab-hide-btn" id="hideDockBtn">Скрыть панель</button>
+      </div>
+    </div>
+    <button type="button" class="lab-toggle-min" id="showDockBtn">Показать варианты</button>
+  </main>
+
+<script>
+  const stage = document.getElementById('stage');
+  const labDock = document.getElementById('labDock');
+  const hideDockBtn = document.getElementById('hideDockBtn');
+  const showDockBtn = document.getElementById('showDockBtn');
+
+  document.querySelectorAll('.lab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.set;
+      const val = btn.dataset.val;
+      stage.dataset[key] = val;
+      document.querySelectorAll('.lab-btn[data-set="' + key + '"]').forEach(b => b.classList.toggle('is-active', b === btn));
+    });
+  });
+
+  hideDockBtn.addEventListener('click', () => {
+    labDock.classList.add('is-hidden');
+    showDockBtn.classList.add('is-visible');
+  });
+
+  showDockBtn.addEventListener('click', () => {
+    labDock.classList.remove('is-hidden');
+    showDockBtn.classList.remove('is-visible');
+  });
+
+  // Деликатный параллакс острова от движения курсора
+  const islandStage = document.getElementById('islandStage');
+  let mouseX = 0.5, mouseY = 0.5;
+  let curX = 0.5, curY = 0.5;
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX / window.innerWidth;
+    mouseY = e.clientY / window.innerHeight;
+  });
+
+  // ================= ЖИВОЙ CANVAS ЗВЁЗДНОГО НЕБА (3 РЕЖИМА) =================
+  const canvas = document.getElementById('skyCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, stars = [], meteors = [];
+
+  function initSky() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = [];
+    const count = 420;
+    for (let i = 0; i < count; i++) {
+      const layer = Math.random();
+      const isDiamond = Math.random() > 0.91;
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: isDiamond ? (1.4 + Math.random() * 1.4) : (0.45 + layer * 1.25),
+        baseA: 0.22 + Math.random() * 0.72,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.008 + Math.random() * 0.022,
+        depth: 0.3 + layer * 1.4,
+        diamond: isDiamond,
+        tint: Math.random() > 0.65 ? '200,229,251' : (Math.random() > 0.4 ? '235,244,255' : '156,192,232'),
+        vx: (Math.random() - 0.5) * 0.08,
+        vy: -0.02 - Math.random() * 0.06
+      });
+    }
+  }
+
+  function spawnMeteor() {
+    meteors.push({
+      x: W * (0.2 + Math.random() * 0.75),
+      y: H * (0.04 + Math.random() * 0.25),
+      vx: -6.5 - Math.random() * 4,
+      vy: 2.6 + Math.random() * 2,
+      life: 1.0,
+      len: 70 + Math.random() * 75
+    });
+  }
+
+  let frame = 0;
+  function renderSky() {
+    frame++;
+    curX += (mouseX - curX) * 0.04;
+    curY += (mouseY - curY) * 0.04;
+
+    // Мягкий параллакс лунной платформы
+    const px = (curX - 0.5) * -18;
+    const py = (curY - 0.5) * -10;
+    islandStage.style.transform = 'translate3d(calc(-50% + ' + px.toFixed(1) + 'px), ' + py.toFixed(1) + 'px, 0)';
+
+    ctx.clearRect(0, 0, W, H);
+    const mode = stage.dataset.sky || '1';
+
+    // 1. Отрисовка звёзд
+    const visiblePts = [];
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      if (mode === '2') {
+        s.x += s.vx * 1.8;
+        s.y += s.vy * 2.2;
+        if (s.y < -10) s.y = H + 10;
+        if (s.x < -10) s.x = W + 10;
+        if (s.x > W + 10) s.x = -10;
+      }
+      const ox = (curX - 0.5) * -26 * s.depth;
+      const oy = (curY - 0.5) * -18 * s.depth;
+      const sx = (s.x + ox + W) % W;
+      const sy = (s.y + oy + H) % H;
+
+      const twinkle = 0.62 + 0.38 * Math.sin(frame * s.speed + s.phase);
+      const a = Math.min(1, s.baseA * twinkle * (mode === '3' ? 1.15 : 1.0));
+
+      ctx.fillStyle = 'rgba(' + s.tint + ',' + a.toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Четырёхлучевые алмазные искры для крупных звёзд (особенно в Небе 1 и 3)
+      if (s.diamond && (mode === '3' || (mode === '1' && a > 0.68))) {
+        const sp = s.r * (mode === '3' ? 5.2 : 3.6);
+        ctx.strokeStyle = 'rgba(220,240,255,' + (a * 0.55).toFixed(3) + ')';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(sx - sp, sy); ctx.lineTo(sx + sp, sy);
+        ctx.moveTo(sx, sy - sp); ctx.lineTo(sx, sy + sp);
+        ctx.stroke();
+        if (mode === '3') visiblePts.push({ x: sx, y: sy, a: a });
+      }
+    }
+
+    // Небо 1: редкие падающие звёзды
+    if (mode === '1') {
+      if (frame % 260 === 40 && meteors.length < 2) spawnMeteor();
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        const m = meteors[i];
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= 0.018;
+        if (m.life <= 0) { meteors.splice(i, 1); continue; }
+        const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 12, m.y - m.vy * 12);
+        g.addColorStop(0, 'rgba(232,245,255,' + (m.life * 0.85).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(200,229,251,0)');
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.vx * 12, m.y - m.vy * 12);
+        ctx.stroke();
+      }
+    }
+
+    // Небо 3: деликатные линии созвездий между яркими звёздами
+    if (mode === '3' && visiblePts.length > 1) {
+      const mx = curX * W, my = curY * H;
+      for (let i = 0; i < visiblePts.length; i++) {
+        for (let j = i + 1; j < visiblePts.length; j++) {
+          const dx = visiblePts[i].x - visiblePts[j].x;
+          const dy = visiblePts[i].y - visiblePts[j].y;
+          const d = Math.hypot(dx, dy);
+          if (d < 165) {
+            const dm = Math.hypot((visiblePts[i].x + visiblePts[j].x) * 0.5 - mx, (visiblePts[i].y + visiblePts[j].y) * 0.5 - my);
+            const boost = dm < 280 ? (1 - dm / 280) * 0.24 : 0.045;
+            ctx.strokeStyle = 'rgba(184,222,252,' + (boost * (1 - d / 165)).toFixed(3) + ')';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(visiblePts[i].x, visiblePts[i].y);
+            ctx.lineTo(visiblePts[j].x, visiblePts[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    requestAnimationFrame(renderSky);
+  }
+
+  window.addEventListener('resize', initSky);
+  initSky();
+  renderSky();
+</script>
+</body>
+</html>
