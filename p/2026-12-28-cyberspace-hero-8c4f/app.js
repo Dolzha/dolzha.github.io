@@ -53,12 +53,12 @@ function initHeroSky() {
   }
 }
 
-// ================= 2. КОСМОС 1: ЗАТМЕНИЕ-ГОРИЗОНТ (3 ДЕЛИКАТНЫХ ВАРИАНТА С 10 РОДНЫМИ АСТЕРОИДАМИ!) =================
+// ================= 2. КОСМОС 1: ЗАТМЕНИЕ-ГОРИЗОНТ (УТВЕРЖДЁННЫЙ РЕЖИМ «ПАРЕНИЕ КАМНЕЙ») =================
 const s1Stage = document.getElementById('space1Stage');
 const ecFrame = document.getElementById('eclipseFrame');
 const s1Cv = document.getElementById('space1Canvas');
 const s1Ctx = s1Cv.getContext('2d');
-let s1W = 0, s1H = 0, s1Mode = 1, s1Stars = [], s1Dust = [];
+let s1W = 0, s1H = 0, s1Stars = [];
 
 function resizeSpace1() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -67,76 +67,29 @@ function resizeSpace1() {
   s1Ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   s1Stars = [];
   for (let i = 0; i < 110; i++) {
-    s1Stars.push({ x: Math.random() * s1W, y: Math.random() * s1H * 0.58, r: 0.5 + Math.random() * 1.1, a: 0.18 + Math.random() * 0.56, ph: Math.random() * 6.28, sp: 0.015 + Math.random() * 0.025 });
-  }
-  s1Dust = [];
-  for (let i = 0; i < 42; i++) {
-    s1Dust.push({ x: Math.random() * s1W, y: s1H * (0.36 + Math.random() * 0.32), vx: 0.12 + Math.random() * 0.25, vy: (Math.random() - 0.5) * 0.14, r: 0.7 + Math.random() * 1.3, ph: Math.random() * 6.28 });
+    s1Stars.push({ x: Math.random() * s1W, y: Math.random() * s1H * 0.58, r: 0.5 + Math.random() * 1.1, a: 0.18 + Math.random() * 0.54, ph: Math.random() * 6.28, sp: 0.015 + Math.random() * 0.025 });
   }
 }
-document.querySelectorAll('[data-s1-pick]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    s1Mode = parseInt(btn.dataset.s1Pick, 10);
-    s1Stage.dataset.mode = String(s1Mode);
-    document.querySelectorAll('[data-s1-pick]').forEach(b => b.classList.toggle('is-active', b === btn));
-  });
-});
-
 function renderSpace1(t, prog) {
   const c = s1Ctx;
   c.clearRect(0, 0, s1W, s1H);
-  const px = (curX - 0.5) * (s1Mode === 3 ? -26 : -10);
-  const py = prog * (s1Mode === 3 ? -34 : -14) + (curY - 0.5) * (s1Mode === 3 ? -14 : -6);
+  const px = (curX - 0.5) * -10;
+  const py = prog * -16 + (curY - 0.5) * -6;
   ecFrame.style.transform = 'translate3d(calc(-50% + ' + px.toFixed(1) + 'px), calc(-50% + ' + py.toFixed(1) + 'px), 0)';
-
-  // Режим 2: Мягкие рассеянные лучи короны затмения + тихие звёзды
-  if (s1Mode === 2) {
-    c.save();
-    c.globalCompositeOperation = 'lighter';
-    c.filter = 'blur(22px)';
-    const cx = s1W * 0.5, cy = s1H * 0.57;
-    for (let i = 0; i < 7; i++) {
-      const ang = -Math.PI * 0.86 + i * (Math.PI * 0.72 / 6) + Math.sin(t * 0.008 + i) * 0.04;
-      const len = Math.min(s1W, s1H) * (0.46 + 0.10 * Math.sin(t * 0.014 + i * 1.3));
-      const g = c.createLinearGradient(cx, cy, cx + Math.cos(ang) * len, cy + Math.sin(ang) * len);
-      g.addColorStop(0, 'rgba(218, 242, 255, 0.14)');
-      g.addColorStop(0.45, 'rgba(130, 198, 255, 0.05)');
-      g.addColorStop(1, 'rgba(4, 7, 13, 0)');
-      c.strokeStyle = g; c.lineWidth = 34 + (i % 3) * 16; c.lineCap = 'round';
-      c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len); c.stroke();
-    }
-    c.filter = 'none';
-    c.restore();
-  }
-
-  // Тонкое мерцание звёзд в верхнем космосе (во всех 3 режимах, деликатно)
-  const starMul = s1Mode === 1 ? 0.55 : 0.92;
   for (let i = 0; i < s1Stars.length; i++) {
     const s = s1Stars[i];
-    const a = s.a * starMul * (0.52 + 0.48 * Math.sin(t * s.sp + s.ph));
+    const a = s.a * 0.58 * (0.52 + 0.48 * Math.sin(t * s.sp + s.ph));
     c.fillStyle = 'rgba(218, 240, 255, ' + a.toFixed(3) + ')';
     c.beginPath(); c.arc(s.x + px * 0.45, s.y + py * 0.35, s.r, 0, 6.283); c.fill();
   }
-
-  // Режим 3: Редкая плывущая космическая пыль в зоне горизонта
-  if (s1Mode === 3) {
-    for (let i = 0; i < s1Dust.length; i++) {
-      const d = s1Dust[i];
-      d.x += d.vx; d.y += d.vy + Math.sin(t * 0.018 + d.ph) * 0.18;
-      if (d.x > s1W + 10) d.x = -10;
-      const a = 0.25 + 0.35 * Math.sin(t * 0.025 + d.ph);
-      c.fillStyle = 'rgba(206, 236, 255, ' + a.toFixed(3) + ')';
-      c.beginPath(); c.arc(d.x, d.y, d.r, 0, 6.283); c.fill();
-    }
-  }
 }
 
-// ================= 3. КОСМОС 2: МЛЕЧНЫЙ ПУТЬ (3 КАЧЕСТВЕННЫХ ВАРИАНТА, 0 КРУЖКОВ!) =================
+// ================= 3. КОСМОС 2: МЛЕЧНЫЙ ПУТЬ (УТВЕРЖДЁННЫЙ РЕЖИМ «ДРЕЙФ ГАЛАКТИКИ») =================
 const s2Stage = document.getElementById('space2Stage');
 const mwFrame = document.getElementById('mwFrame');
 const s2Cv = document.getElementById('space2Canvas');
 const s2Ctx = s2Cv.getContext('2d');
-let s2W = 0, s2H = 0, s2Mode = 1, s2Stars = [];
+let s2W = 0, s2H = 0, s2Stars = [];
 
 function resizeSpace2() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -145,7 +98,6 @@ function resizeSpace2() {
   s2Ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   s2Stars = [];
   for (let i = 0; i < 200; i++) {
-    // Плотнее вдоль диагональной полосы Млечного Пути!
     const u = Math.random();
     const spread = (Math.random() - 0.5) * (Math.random() > 0.35 ? 0.36 : 0.92);
     const x = u * s2W;
@@ -153,23 +105,12 @@ function resizeSpace2() {
     s2Stars.push({ x, y, r: 0.45 + Math.random() * 1.25, a: 0.22 + Math.random() * 0.72, ph: Math.random() * 6.28, sp: 0.014 + Math.random() * 0.026, d: 0.35 + Math.random() * 1.15 });
   }
 }
-document.querySelectorAll('[data-s2-pick]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    s2Mode = parseInt(btn.dataset.s2Pick, 10);
-    s2Stage.dataset.mode = String(s2Mode);
-    document.querySelectorAll('[data-s2-pick]').forEach(b => b.classList.toggle('is-active', b === btn));
-  });
-});
-
 function renderSpace2(t, prog) {
   const c = s2Ctx;
   c.clearRect(0, 0, s2W, s2H);
-  const time = t * 0.010;
   const px = (curX - 0.5) * -18;
   const py = prog * -28 + (curY - 0.5) * -10;
   mwFrame.style.transform = 'translate3d(calc(-50% + ' + px.toFixed(1) + 'px), calc(-50% + ' + py.toFixed(1) + 'px), 0)';
-
-  // Живое звёздное поле с параллаксом глубины
   for (let i = 0; i < s2Stars.length; i++) {
     const s = s2Stars[i];
     const sx = s.x + px * s.d * 0.85;
@@ -178,49 +119,14 @@ function renderSpace2(t, prog) {
     c.fillStyle = 'rgba(218, 240, 255, ' + a.toFixed(3) + ')';
     c.beginPath(); c.arc(sx, sy, s.r, 0, 6.283); c.fill();
   }
-
-  // Режимы 1 и 3: Плавные перетекающие голубые световые потоки вдоль Млечного Пути (0 кружков!)
-  if (s2Mode === 1 || s2Mode === 3) {
-    c.save();
-    c.globalCompositeOperation = 'lighter';
-    const count = s2Mode === 3 ? 34 : 18;
-    const steps = 60;
-    const opScale = s2Mode === 3 ? 1.0 : 0.46;
-    const bandSpread = s2Mode === 3 ? 0.52 : 0.34;
-    for (let i = 0; i < count; i++) {
-      const norm = i / (count - 1);
-      const offset = (norm - 0.5) * s2H * bandSpread;
-      const isBright = (i % 5 === 2);
-      c.beginPath();
-      for (let s = 0; s <= steps; s++) {
-        const u = s / steps;
-        const x = -24 + u * (s2W + 48);
-        // Диагональ рукава Млечного Пути снизу-слева кверху-справа + мягкая органическая волна
-        const diagY = s2H * (0.72 - u * 0.44) + offset;
-        const pinch = 0.68 + 0.52 * Math.sin(u * Math.PI);
-        const wave = Math.sin(u * 4.6 + time + norm * 4.2) * 28 * pinch
-                   + Math.cos(u * 2.8 - time * 0.72 + norm * 5.6) * 18;
-        const y = diagY + wave + (curY - 0.5) * -18 * (norm - 0.5);
-        if (s === 0) c.moveTo(x, y); else c.lineTo(x, y);
-      }
-      const env = Math.sin(norm * Math.PI);
-      const alpha = (isBright ? 0.44 : (0.10 + env * 0.20)) * opScale;
-      c.strokeStyle = isBright
-        ? 'rgba(216, 242, 255, ' + alpha.toFixed(3) + ')'
-        : 'rgba(110, 188, 255, ' + alpha.toFixed(3) + ')';
-      c.lineWidth = isBright ? 1.65 : 1.0;
-      c.stroke();
-    }
-    c.restore();
-  }
 }
 
-// ================= 4. КОСМОС 3: РЕАЛЬНАЯ HD ЧЁРНАЯ ДЫРА (3 ДЕЛИКАТНЫХ ВАРИАНТА MOTION!) =================
+// ================= 4. КОСМОС 3: ЧЁРНАЯ ДЫРА HD (УТВЕРЖДЁННЫЙ РЕЖИМ «ОРБИТАЛЬНЫЙ БЛЕСК») =================
 const s3Stage = document.getElementById('space3Stage');
 const bhFrame = document.getElementById('bhFrame');
 const s3Cv = document.getElementById('space3Canvas');
 const s3Ctx = s3Cv.getContext('2d');
-let s3W = 0, s3H = 0, s3Mode = 1, bhStars = [];
+let s3W = 0, s3H = 0, bhStars = [];
 
 function resizeSpace3() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -230,37 +136,25 @@ function resizeSpace3() {
   bhStars = [];
   for (let i = 0; i < 95; i++) {
     const x = Math.random() * s3W, y = Math.random() * s3H;
-    // Не ставим звёзды на центр горизонта событий
     if (Math.hypot(x - s3W * 0.5, y - s3H * 0.5) < Math.min(s3W, s3H) * 0.28) continue;
     bhStars.push({ x, y, r: 0.45 + Math.random() * 1.1, a: 0.16 + Math.random() * 0.55, ph: Math.random() * 6.28, sp: 0.014 + Math.random() * 0.022 });
   }
 }
-document.querySelectorAll('[data-s3-pick]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    s3Mode = parseInt(btn.dataset.s3Pick, 10);
-    s3Stage.dataset.mode = String(s3Mode);
-    document.querySelectorAll('[data-s3-pick]').forEach(b => b.classList.toggle('is-active', b === btn));
-  });
-});
-
 function renderSpace3(t, prog) {
   const c = s3Ctx;
   c.clearRect(0, 0, s3W, s3H);
-  const mx = (curX - 0.5) * (s3Mode === 3 ? -24 : -8);
-  const my = prog * (s3Mode === 3 ? -32 : -12) + (curY - 0.5) * (s3Mode === 3 ? -16 : -6);
+  const mx = (curX - 0.5) * -10;
+  const my = prog * -14 + (curY - 0.5) * -6;
   bhFrame.style.transform = 'translate3d(calc(-50% + ' + mx.toFixed(1) + 'px), calc(-50% + ' + my.toFixed(1) + 'px), 0)';
-
-  // Режим 2 и 3: тихое мерцание далёких звёзд по периферии космоса (сам снимок чёрной дыры остаётся чистым!)
-  const mul = s3Mode === 1 ? 0.38 : 0.82;
   for (let i = 0; i < bhStars.length; i++) {
     const s = bhStars[i];
-    const a = s.a * mul * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
+    const a = s.a * 0.80 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph));
     c.fillStyle = 'rgba(210, 236, 255, ' + a.toFixed(3) + ')';
     c.beginPath(); c.arc(s.x + mx * 0.35, s.y + my * 0.35, s.r, 0, 6.283); c.fill();
   }
 }
 
-// ================= 5. ГЛАВНЫЙ ЕДИНЫЙ 60FPS ЦИКЛ (ТОЛЬКО ДЛЯ ВИДИМЫХ СЦЕН) =================
+// ================= 5. ГЛАВНЫЙ ЕДИНЫЙ 60FPS ЦИКЛ =================
 let frame = 0;
 function tickAll() {
   frame++;
@@ -324,7 +218,7 @@ window.addEventListener('resize', () => { initHeroSky(); resizeSpace1(); resizeS
 initHeroSky(); resizeSpace1(); resizeSpace2(); resizeSpace3();
 tickAll();
 
-// ================= 6. ИНТЕРАКТИВ: REVEAL, ПРОЖЕКТОР, 3D-TILT, ПЕРЕКЛЮЧАТЕЛИ =================
+// ================= 6. ИНТЕРАКТИВ: REVEAL, ПРОЖЕКТОР, 3D-TILT, ПЕРЕКЛЮЧАТЕЛИ КНОПОК =================
 const revObs = new IntersectionObserver((entries) => {
   entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('is-visible'); });
 }, { threshold: 0.08 });
@@ -348,16 +242,16 @@ document.querySelectorAll('.tilt-card').forEach(card => {
   card.addEventListener('mouseleave', () => { card.style.transform = ''; });
 });
 
-document.querySelectorAll('[data-sw-target]').forEach(sw => {
-  const target = document.getElementById(sw.dataset.swTarget);
+document.querySelectorAll('[data-btn-target]').forEach(sw => {
+  const target = document.getElementById(sw.dataset.btnTarget);
   const btns = Array.from(sw.querySelectorAll('.var-btn'));
   btns.forEach(btn => btn.addEventListener('click', () => {
-    if (target) target.dataset.v = btn.dataset.pick;
+    if (target) target.dataset.style = btn.dataset.pick;
     btns.forEach(b => b.classList.toggle('is-active', b === btn));
   }));
 });
 
-// ================= 7. ЗОНЫ (ЗАМОРОЖЕН) =================
+// ================= 7. ЗОНЫ =================
 const ZONES_INFO = {
   default:  { img: 'assets/photos_clean/reception_cs.jpg',     title: 'Cyber Space на Героев, 31',  price: 'От 140 р в час', spec: '32 игровых ПК на RTX 3090 и 4090, два буткемпа VIP, приватный зал Prime, консоли PS5 и кальянный бар 24/7' },
   standard: { img: 'assets/photos_clean/hall_stars_center.jpg',title: 'Общий зал 20 ПК',             price: 'От 140 р в час', spec: 'RTX 3090 24 ГБ, Core i7-10700F, 32 ГБ DDR4, экраны ASUS TUF 27" 165 Гц, новые механики и кресла Cougar' },
@@ -399,7 +293,7 @@ dockCards.forEach(c => {
   c.addEventListener('click', () => { activeZone = (activeZone === z) ? null : z; syncZones(); });
 });
 
-// ================= 8. ЖЕЛЕЗО (ЖИВЫЕ ТЕКСТЫ ПОСЛЕ РЕДАКТУРЫ В CHATGPT) =================
+// ================= 8. ЖЕЛЕЗО (ТЕКСТЫ CHATGPT) =================
 const HW_TIERS = {
   standard: {
     gpu: ['RTX 3090 24 ГБ', 'Core i7-10700F и 32 ГБ DDR4 Kingston Fury. Высокий FPS в CS2, Valorant и Dota 2.'],
@@ -435,7 +329,7 @@ function syncHw() {
 document.querySelectorAll('.hw-tier-btn').forEach(b => b.addEventListener('click', () => { curHwTier = b.dataset.tier; syncHw(); }));
 syncHw();
 
-// ================= 9. ЦЕНЫ (БУДНИ / ВЫХОДНЫЕ НА ЗАКРЕПЛЁННЫХ «ЧИСТЫХ ФОТО 3+1») =================
+// ================= 9. ЦЕНЫ =================
 let curDay = 'weekday';
 function syncPrices() {
   const isWe = curDay === 'weekend';

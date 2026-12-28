@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 
@@ -131,12 +131,20 @@
     </div>
   </section>
 
-  <!-- ===================== 2. ЗОНЫ (УТВЕРЖДЕНО, ЗАМОРОЖЕНО) ===================== -->
+  <!-- ===================== 2. ЗОНЫ (УКРУПНЁННАЯ КНОПКА «ЗАБРОНИРОВАТЬ» В 3 ВАРИАНТАХ) ===================== -->
   <section class="section-nebula" id="zones">
     <div class="wrap reveal-el">
       <div class="sec-bar">
         <div class="sec-head">
           <h2 class="sec-title">Зоны</h2>
+        </div>
+        <div class="sec-controls">
+          <div class="var-switcher" data-btn-target="zoneCtaBtn">
+            <span class="var-sw-lbl">Кнопка</span>
+            <button type="button" class="var-btn is-active" data-pick="1">1. Светящийся хром</button>
+            <button type="button" class="var-btn" data-pick="2">2. Ледяное стекло</button>
+            <button type="button" class="var-btn" data-pick="3">3. Орбитальный контур</button>
+          </div>
         </div>
       </div>
 
@@ -212,7 +220,7 @@
           <img class="zone-hero-img" id="zoneHeroImg" src="assets/photos_clean/reception_cs.jpg" alt="Интерьер Cyber Space на проспекте Героев, 31">
           <div class="zone-hero-shade" aria-hidden="true"></div>
           <div class="zone-hero-top">
-            <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
+            <a class="cta-xl" id="zoneCtaBtn" data-style="1" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
           </div>
           <div class="zone-hero-bottom">
             <div class="zone-hero-headrow">
@@ -251,9 +259,9 @@
     </div>
   </section>
 
-  <!-- ===================== КОСМОС 1: ЗАТМЕНИЕ-ГОРИЗОНТ (УВЕЛИЧЕНО ПО ВЫСОТЕ, 10 РОДНЫХ ПАРЯЩИХ АСТЕРОИДОВ, 3 ВАРИАНТА) ===================== -->
-  <div class="space-stage" id="space1Stage" data-mode="1">
-    <div class="space-photo-frame" id="eclipseFrame" aria-hidden="true">
+  <!-- ===================== КОСМОС 1: ЗАТМЕНИЕ-ГОРИЗОНТ (УТВЕРЖДЕНО: ПАРЕНИЕ 10 РОДНЫХ АСТЕРОИДОВ, БЕЗ ПЕРЕКЛЮЧАТЕЛЯ) ===================== -->
+  <div class="space-stage" id="space1Stage" aria-hidden="true">
+    <div class="space-photo-frame" id="eclipseFrame">
       <img class="space-base-img" src="assets/v13_space/eclipse_base_hd.jpg" alt="">
       <div class="eclipse-corona-glow"></div>
       <img class="ec-rock ec-r1" src="assets/v13_space/eclipse_rock_1.png" alt="">
@@ -267,18 +275,10 @@
       <img class="ec-rock ec-r9" src="assets/v13_space/eclipse_rock_9.png" alt="">
       <img class="ec-rock ec-r10" src="assets/v13_space/eclipse_rock_10.png" alt="">
     </div>
-    <canvas class="space-canvas" id="space1Canvas" aria-hidden="true"></canvas>
-    <div class="space-overlay-bar">
-      <div class="var-switcher">
-        <span class="var-sw-lbl">Затмение</span>
-        <button type="button" class="var-btn is-active" data-s1-pick="1">1. Парение камней</button>
-        <button type="button" class="var-btn" data-s1-pick="2">2. Свет короны</button>
-        <button type="button" class="var-btn" data-s1-pick="3">3. Глубина космоса</button>
-      </div>
-    </div>
+    <canvas class="space-canvas" id="space1Canvas"></canvas>
   </div>
 
-  <!-- ===================== 3. ЖЕЛЕЗО (БЕЗ ПОДЗАГОЛОВКА, ЖИВЫЕ ТЕКСТЫ CHATGPT, 5 ФОТО 3D) ===================== -->
+  <!-- ===================== 3. ЖЕЛЕЗО (УТВЕРЖДЕНО) ===================== -->
   <section class="section-nebula nebula-b" id="hardware">
     <div class="wrap reveal-el">
       <div class="sec-bar">
@@ -321,7 +321,7 @@
     </div>
   </section>
 
-  <!-- ===================== 4. ЦЕНЫ (ЗАКРЕПЛЁН ВАРИАНТ «ЧИСТЫЕ ФОТО 3+1», ТЕКСТЫ CHATGPT) ===================== -->
+  <!-- ===================== 4. ЦЕНЫ (УТВЕРЖДЕНО) ===================== -->
   <section class="section-nebula" id="prices">
     <div class="wrap reveal-el">
       <div class="sec-bar">
@@ -416,24 +416,16 @@
     </div>
   </section>
 
-  <!-- ===================== КОСМОС 2: МЛЕЧНЫЙ ПУТЬ (УВЕЛИЧЕНО ПО ВЫСОТЕ, 0 КРУЖКОВ, 3 ВАРИАНТА) ===================== -->
-  <div class="space-stage" id="space2Stage" data-mode="1">
-    <div class="space-photo-frame mw-frame" id="mwFrame" aria-hidden="true">
+  <!-- ===================== КОСМОС 2: МЛЕЧНЫЙ ПУТЬ (УТВЕРЖДЕНО: «2. ДРЕЙФ ГАЛАКТИКИ», БЕЗ ПЕРЕКЛЮЧАТЕЛЯ) ===================== -->
+  <div class="space-stage" id="space2Stage" aria-hidden="true">
+    <div class="space-photo-frame mw-frame" id="mwFrame">
       <img class="space-base-img mw-img" src="assets/v13_space/milkyway_clean_hd.jpg" alt="">
       <div class="mw-core-glow"></div>
     </div>
-    <canvas class="space-canvas" id="space2Canvas" aria-hidden="true"></canvas>
-    <div class="space-overlay-bar">
-      <div class="var-switcher">
-        <span class="var-sw-lbl">Млечный Путь</span>
-        <button type="button" class="var-btn is-active" data-s2-pick="1">1. Звёздные потоки</button>
-        <button type="button" class="var-btn" data-s2-pick="2">2. Дрейф галактики</button>
-        <button type="button" class="var-btn" data-s2-pick="3">3. Поток из пустоты</button>
-      </div>
-    </div>
+    <canvas class="space-canvas" id="space2Canvas"></canvas>
   </div>
 
-  <!-- ===================== 5. ЛАУНДЖ (УБРАНА ПОДПИСЬ СВЕРХУ, ТЕКСТ CHATGPT, 3 ВАРИАНТА МАРОК БЕЗ КРУЖКОВ) ===================== -->
+  <!-- ===================== 5. ЛАУНДЖ (РАСТЯНУТОЕ ФОТО НА ВСЮ КАРТОЧКУ + ТЕКСТ ПО ФОТО + КРУПНАЯ КНОПКА В 3 ВАРИАНТАХ) ===================== -->
   <section class="section-nebula nebula-b" id="lounge">
     <div class="wrap reveal-el">
       <div class="sec-bar">
@@ -441,70 +433,40 @@
           <h2 class="sec-title">Лаундж</h2>
         </div>
         <div class="sec-controls">
-          <div class="var-switcher" data-sw-target="lnBrands">
-            <span class="var-sw-lbl">Марки</span>
-            <button type="button" class="var-btn is-active" data-pick="1">1. Типографика</button>
-            <button type="button" class="var-btn" data-pick="2">2. Барная сетка</button>
-            <button type="button" class="var-btn" data-pick="3">3. Живая лента</button>
+          <div class="var-switcher" data-btn-target="loungeCtaBtn">
+            <span class="var-sw-lbl">Кнопка</span>
+            <button type="button" class="var-btn is-active" data-pick="1">1. Светящийся хром</button>
+            <button type="button" class="var-btn" data-pick="2">2. Ледяное стекло</button>
+            <button type="button" class="var-btn" data-pick="3">3. Орбитальный контур</button>
           </div>
         </div>
       </div>
 
-      <div class="lounge-wide-card">
-        <div class="lounge-wide-media">
-          <img src="assets/photos_clean/hookah_bar.jpg" alt="Кальянный лаундж Cyber Space">
-        </div>
-        <div class="lounge-wide-body">
+      <div class="lounge-full-card">
+        <img class="lounge-full-img" src="assets/photos_clean/hookah_bar.jpg" alt="Кальянный лаундж Cyber Space">
+        <div class="lounge-full-scrim" aria-hidden="true"></div>
+        <div class="lounge-full-body">
           <h3>Кальян и отдых между катками</h3>
           <p>Кальян - 1 500 р, на выбор 8 марок табака. Можно устроиться у стойки или заказать кальян к дивану в комнате с PS5. Чай и вода бесплатно.</p>
 
-          <div id="lnBrands" data-v="1">
-            <!-- Вариант 1: Чистая типографика без рамок и кружков -->
-            <div class="v-pane vp-1">
-              <div class="tb-v1">
-                <div class="tb-v1-row">
-                  <span>Black Burn</span><i>/</i><span>Darkside</span><i>/</i><span>MustHave</span><i>/</i><span>Duft</span>
-                </div>
-                <div class="tb-v1-row">
-                  <span>Banger</span><i>/</i><span>Element</span><i>/</i><span>Spectrum</span><i>/</i><span>Sebero</span>
-                </div>
-              </div>
+          <div class="tb-v1">
+            <div class="tb-v1-row">
+              <span>Black Burn</span><i>/</i><span>Darkside</span><i>/</i><span>MustHave</span><i>/</i><span>Duft</span>
             </div>
-
-            <!-- Вариант 2: Каталожная барная сетка 4x2 с тонкими линиями -->
-            <div class="v-pane vp-2">
-              <div class="tb-v2">
-                <div class="tb-v2-item"><em>01</em><strong>Black Burn</strong></div>
-                <div class="tb-v2-item"><em>02</em><strong>Darkside</strong></div>
-                <div class="tb-v2-item"><em>03</em><strong>MustHave</strong></div>
-                <div class="tb-v2-item"><em>04</em><strong>Duft</strong></div>
-                <div class="tb-v2-item"><em>05</em><strong>Banger</strong></div>
-                <div class="tb-v2-item"><em>06</em><strong>Element</strong></div>
-                <div class="tb-v2-item"><em>07</em><strong>Spectrum</strong></div>
-                <div class="tb-v2-item"><em>08</em><strong>Sebero</strong></div>
-              </div>
-            </div>
-
-            <!-- Вариант 3: Живая тихая типографическая лента -->
-            <div class="v-pane vp-3">
-              <div class="tb-v3">
-                <div class="tb-v3-track">
-                  <span>Black Burn</span><span>Darkside</span><span>MustHave</span><span>Duft</span><span>Banger</span><span>Element</span><span>Spectrum</span><span>Sebero</span>
-                  <span>Black Burn</span><span>Darkside</span><span>MustHave</span><span>Duft</span><span>Banger</span><span>Element</span><span>Spectrum</span><span>Sebero</span>
-                </div>
-              </div>
+            <div class="tb-v1-row">
+              <span>Banger</span><i>/</i><span>Element</span><i>/</i><span>Spectrum</span><i>/</i><span>Sebero</span>
             </div>
           </div>
 
           <div style="padding-top: 8px;">
-            <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Выбрать кальян</a>
+            <a class="cta-xl" id="loungeCtaBtn" data-style="1" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Выбрать кальян</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 6. АКЦИИ И ТУРНИРЫ (ЗАКРЕПЛЕНА ТИПОГРАФИКА, КНОПКИ ОДИНАКОВОЙ ДЛИНЫ, ТЕКСТЫ CHATGPT) ===================== -->
+  <!-- ===================== 6. АКЦИИ И ТУРНИРЫ (УТВЕРЖДЕНО) ===================== -->
   <section class="section-nebula" id="offers">
     <div class="wrap reveal-el">
       <div class="sec-bar">
@@ -549,145 +511,113 @@
     </div>
   </section>
 
-  <!-- ===================== КОСМОС 3: ЧЁРНАЯ ДЫРА HD (РЕАЛЬНОЕ HD-ФОТО + ДЕЛИКАТНЫЙ MOTION, УВЕЛИЧЕНО ПО ВЫСОТЕ, 3 ВАРИАНТА) ===================== -->
-  <div class="space-stage" id="space3Stage" data-mode="1">
-    <div class="space-photo-frame bh-frame" id="bhFrame" aria-hidden="true">
+  <!-- ===================== КОСМОС 3: ЧЁРНАЯ ДЫРА HD (УТВЕРЖДЕНО: «2. ОРБИТАЛЬНЫЙ БЛЕСК», БЕЗ ПЕРЕКЛЮЧАТЕЛЯ) ===================== -->
+  <div class="space-stage" id="space3Stage" aria-hidden="true">
+    <div class="space-photo-frame bh-frame" id="bhFrame">
       <img class="space-base-img bh-img" src="assets/v13_space/blackhole_hd.jpg" alt="">
       <div class="bh-halo-breathe"></div>
       <div class="bh-ring-sheen"></div>
     </div>
-    <canvas class="space-canvas" id="space3Canvas" aria-hidden="true"></canvas>
-    <div class="space-overlay-bar">
-      <div class="var-switcher">
-        <span class="var-sw-lbl">Чёрная дыра</span>
-        <button type="button" class="var-btn is-active" data-s3-pick="1">1. Дыхание света</button>
-        <button type="button" class="var-btn" data-s3-pick="2">2. Орбитальный блеск</button>
-        <button type="button" class="var-btn" data-s3-pick="3">3. Глубокое притяжение</button>
-      </div>
-    </div>
+    <canvas class="space-canvas" id="space3Canvas"></canvas>
   </div>
 
-  <!-- ===================== 7. КОНТАКТЫ (3 КАЧЕСТВЕННЫХ ВАРИАНТА НА ОСНОВЕ MONTERI, ТЕКСТЫ CHATGPT) ===================== -->
+  <!-- ===================== 7. КОНТАКТЫ (УТВЕРЖДЕНА МОЗАИКА MONTERI, РАСТЯНУТАЯ КОМПАКТНАЯ КАРТОЧКА В ОДНУ СТРОКУ) ===================== -->
   <section class="section-nebula nebula-b" id="contacts">
     <div class="wrap reveal-el">
       <div class="sec-bar">
         <div class="sec-head">
           <h2 class="sec-title">Контакты</h2>
         </div>
-        <div class="sec-controls">
-          <div class="var-switcher" data-sw-target="ctTarget">
-            <span class="var-sw-lbl">Контакты</span>
-            <button type="button" class="var-btn is-active" data-pick="1">1. Мозаика Monteri</button>
-            <button type="button" class="var-btn" data-pick="2">2. Панорама зала</button>
-            <button type="button" class="var-btn" data-pick="3">3. Двойной разворот</button>
-          </div>
-        </div>
       </div>
 
-      <div id="ctTarget" data-v="1">
-        <!-- Вариант 1: Композиция Monteri (слева большое высокое фото со стеклом внизу, справа 2 крупных кадра зала) -->
-        <div class="v-pane vp-1">
-          <div class="ct-m1-grid">
-            <div class="ct-m1-main">
-              <img src="assets/photos_clean/reception_cs.jpg" alt="Ресепшен и логотип Cyber Space на Героев, 31">
-              <div class="ct-m1-glass monterey-glass">
+      <div class="ct-m1-grid">
+        <div class="ct-m1-main">
+          <img src="assets/photos_clean/reception_cs.jpg" alt="Ресепшен и логотип Cyber Space на Героев, 31">
+          <div class="ct-m1-glass monterey-glass">
+            <div class="ct-m1-top">
+              <div class="ct-m1-titleblock">
                 <h3>Cyber Space рядом</h3>
-                <p class="ct-m-lead">пр. Героев, 31 к1, ЖК Legenda на Героев. Рядом метро Проспект Ветеранов. Открыты круглосуточно, без выходных.</p>
-                <a class="ct-m-phone" href="tel:+79117282134">+7 (911) 728-21-34</a>
-                <div style="display:flex;flex-direction:column;gap:14px;padding-top:4px;">
-                  <div><a class="btn-white-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Написать в Telegram</a></div>
-                  <div class="m-link-row">
-                    <a class="m-text-link" href="https://yandex.ru/maps/?text=Санкт-Петербург,%20проспект%20Героев,%2031%20к1%20Cyber%20Space" target="_blank" rel="noopener">Как добраться</a>
-                    <a class="m-text-link" href="https://2gis.ru/spb/firm/70000001063715093" target="_blank" rel="noopener">2ГИС</a>
-                    <a class="m-text-link" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">ВКонтакте</a>
-                  </div>
-                </div>
+                <p class="ct-m-addr">проспект Героев, 31 к1, ЖК Legenda</p>
               </div>
+              <a class="ct-m-phone" href="tel:+79117282134">+7 (911) 728-21-34</a>
             </div>
-            <div class="ct-m1-side">
-              <div class="ct-m1-tile"><img src="assets/photos_clean/hall_players_wide.jpg" alt="Игровой зал Cyber Space с игроками"></div>
-              <div class="ct-m1-tile"><img src="assets/photos_clean/hall_stars_center.jpg" alt="Ряды игровых ПК Cyber Space"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Вариант 2: Одна гигантская высокая широкоформатная фотография зала + чистая стеклянная полоса снизу -->
-        <div class="v-pane vp-2">
-          <div class="ct-m2-pano">
-            <img src="assets/photos_clean/hall_players_wide.jpg" alt="Игровой зал Cyber Space 24/7">
-            <div class="ct-m2-bar monterey-glass">
-              <div class="ct-m2-col">
-                <h3>Cyber Space рядом</h3>
-                <p class="ct-m-lead">Санкт-Петербург, пр. Героев, 31 к1, ЖК Legenda на Героев. Метро Проспект Ветеранов, 24/7.</p>
-              </div>
-              <div class="ct-m2-col ct-m2-mid">
-                <a class="ct-m-phone" href="tel:+79117282134">+7 (911) 728-21-34</a>
-                <div class="m-link-row">
-                  <a class="m-text-link" href="https://yandex.ru/maps/?text=Санкт-Петербург,%20проспект%20Героев,%2031%20к1%20Cyber%20Space" target="_blank" rel="noopener">Яндекс Карты</a>
-                  <a class="m-text-link" href="https://2gis.ru/spb/firm/70000001063715093" target="_blank" rel="noopener">2ГИС</a>
-                  <a class="m-text-link" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">ВКонтакте</a>
-                </div>
-              </div>
-              <div class="ct-m2-cta">
-                <a class="btn-white-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Написать в Telegram</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Вариант 3: Широкий архитектурный разворот (слева стекло с контактами, справа 100% чистое высокое фото клуба) -->
-        <div class="v-pane vp-3">
-          <div class="ct-m3-split">
-            <div class="ct-m3-info monterey-glass">
-              <div>
-                <h3>Cyber Space рядом</h3>
-                <p class="ct-m-lead" style="margin-top:14px;">пр. Героев, 31 к1, ЖК Legenda на Героев. Рядом метро Проспект Ветеранов. Открыты круглосуточно, без выходных.</p>
-              </div>
-              <div class="ct-m3-rows">
-                <div class="ct-m3-row"><span>Адрес</span><strong>Санкт-Петербург, пр. Героев, 31 к1</strong></div>
-                <div class="ct-m3-row"><span>Метро</span><strong>Проспект Ветеранов</strong></div>
-                <div class="ct-m3-row"><span>Режим</span><strong>24/7 без выходных</strong></div>
-                <div class="ct-m3-row"><span>Телефон</span><a href="tel:+79117282134"><strong>+7 (911) 728-21-34</strong></a></div>
-                <div class="ct-m3-row"><span>Telegram</span><a href="https://t.me/Cyberspace31" target="_blank" rel="noopener"><strong>@Cyberspace31</strong></a></div>
-              </div>
-              <div class="ct-m-actions">
-                <a class="btn-white-ice" href="https://yandex.ru/maps/?text=Санкт-Петербург,%20проспект%20Героев,%2031%20к1%20Cyber%20Space" target="_blank" rel="noopener">Как добраться</a>
-                <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Telegram</a>
+            <div class="ct-m1-bot">
+              <a class="btn-white-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Написать в Telegram</a>
+              <div class="m-link-row">
+                <a class="m-text-link" href="https://yandex.ru/maps/?text=Санкт-Петербург,%20проспект%20Героев,%2031%20к1%20Cyber%20Space" target="_blank" rel="noopener">Как добраться</a>
                 <a class="m-text-link" href="https://2gis.ru/spb/firm/70000001063715093" target="_blank" rel="noopener">2ГИС</a>
                 <a class="m-text-link" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">ВКонтакте</a>
               </div>
             </div>
-            <div class="ct-m3-photo">
-              <img src="assets/photos_clean/reception_cs.jpg" alt="Вход и стойка Cyber Space на Героев, 31">
-            </div>
           </div>
+        </div>
+        <div class="ct-m1-side">
+          <div class="ct-m1-tile"><img src="assets/photos_clean/hall_players_wide.jpg" alt="Игровой зал Cyber Space с игроками"></div>
+          <div class="ct-m1-tile"><img src="assets/photos_clean/hall_stars_center.jpg" alt="Ряды игровых ПК Cyber Space"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ФУТЕР -->
+  <!-- ===================== 8. КАЧЕСТВЕННЫЙ 4-КОЛОНОЧНЫЙ ПОДВАЛ VSKA ===================== -->
   <footer class="site-footer">
+    <div class="footer-top-line" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="footer-row">
-        <a class="footer-brand" href="#top">
-          <svg width="32" height="36" viewBox="0 0 64 74" fill="none" aria-hidden="true">
-            <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
-            <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
-          </svg>
-          <span>CYBER SPACE</span>
-        </a>
+      <div class="ftr-grid">
+        <div class="ftr-brand-col">
+          <a class="ftr-logo" href="#top">
+            <svg width="44" height="50" viewBox="0 0 64 74" fill="none" aria-hidden="true">
+              <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
+              <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
+            </svg>
+            <span class="ftr-word">CYBER SPACE</span>
+          </a>
+          <p class="ftr-note">Компьютерный клуб и кальянный лаундж в Санкт-Петербурге. 32 ПК на RTX 3090 и 4090, VIP-буткемпы, Prime и PS5. Круглосуточно 24/7.</p>
+          <div class="ftr-socials">
+            <a class="soc-big" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Telegram Cyber Space">
+              <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+            <a class="soc-big" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener" aria-label="ВКонтакте Cyber Space">
+              <svg viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.391 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>
+            </a>
+          </div>
+        </div>
 
-        <nav class="footer-nav" aria-label="Навигация в подвале">
-          <a href="#zones">Зоны</a>
-          <a href="#hardware">Железо</a>
-          <a href="#prices">Цены</a>
-          <a href="#lounge">Лаундж</a>
-          <a href="#offers">Акции</a>
-          <a href="#contacts">Контакты</a>
-        </nav>
+        <div class="ftr-col">
+          <h4>Разделы</h4>
+          <ul>
+            <li><a href="#zones">Зоны клуба</a></li>
+            <li><a href="#hardware">Железо</a></li>
+            <li><a href="#prices">Цены и пакеты</a></li>
+          </ul>
+        </div>
 
-        <span class="footer-meta">Санкт-Петербург, пр. Героев, 31 к1, 24/7</span>
+        <div class="ftr-col">
+          <h4>Клуб</h4>
+          <ul>
+            <li><a href="#lounge">Лаундж</a></li>
+            <li><a href="#offers">Акции и турниры</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div class="ftr-col">
+          <h4>Связь</h4>
+          <ul>
+            <li><a class="ftr-phone" href="tel:+79117282134">+7 (911) 728-21-34</a></li>
+            <li><a href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Telegram @Cyberspace31</a></li>
+            <li><span>пр. Героев, 31 к1, ЖК Legenda</span></li>
+            <li class="ftr-maps">
+              <a href="https://2gis.ru/spb/firm/70000001063715093" target="_blank" rel="noopener">2ГИС</a>
+              <a href="https://yandex.ru/maps/?text=Санкт-Петербург,%20проспект%20Героев,%2031%20к1%20Cyber%20Space" target="_blank" rel="noopener">Яндекс Карты</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ftr-bot">
+        <span>© 2026 Cyber Space</span>
+        <span>Санкт-Петербург, проспект Героев, 31 к1 - 24/7</span>
       </div>
     </div>
   </footer>
@@ -702,6 +632,6 @@
     <span class="fab-planet-label">Связаться</span>
   </a>
 
-<script src="app.js?v=13" defer></script>
+<script src="app.js?v=14" defer></script>
 </body>
 </html>
