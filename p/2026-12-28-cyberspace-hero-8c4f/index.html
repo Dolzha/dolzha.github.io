@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jura:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
@@ -131,13 +131,21 @@
     </div>
   </section>
 
-  <!-- ===================== 2. ЗОНЫ ===================== -->
-  <section class="zones-section" id="zones">
-    <div class="wrap">
+  <!-- ===================== 2. ЗОНЫ (УТВЕРЖДЁННАЯ КИНОЛЕНТА + ЦЕНА ПРАВЕЕ НАЗВАНИЯ ВНИЗУ!) ===================== -->
+  <section class="section-cosmic" id="zones" data-bg="1">
+    <div class="wrap reveal-el">
       <div class="sec-bar">
         <div class="sec-head">
           <h2 class="sec-title">Зоны</h2>
           <p class="sec-sub">Четыре игровых пространства и кальянный лаундж на проспекте Героев, 31</p>
+        </div>
+        <div class="sec-controls">
+          <div class="bg-switcher" data-bg-target="zones">
+            <span class="var-sw-lbl">Фон</span>
+            <button type="button" class="bg-btn is-active" data-pick="1">1. Туманность</button>
+            <button type="button" class="bg-btn" data-pick="2">2. Сетка</button>
+            <button type="button" class="bg-btn" data-pick="3">3. Лучи</button>
+          </div>
         </div>
       </div>
 
@@ -213,244 +221,200 @@
           <img class="zone-hero-img" id="zoneHeroImg" src="assets/photos_clean/reception_cs.jpg" alt="Интерьер Cyber Space на проспекте Героев, 31">
           <div class="zone-hero-shade" aria-hidden="true"></div>
           <div class="zone-hero-top">
-            <span class="zone-hero-price" id="zoneHeroPrice">От 140 р в час</span>
             <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
           </div>
           <div class="zone-hero-bottom">
-            <h3 class="zone-hero-title" id="zoneHeroTitle">Cyber Space на Героев, 31</h3>
+            <div class="zone-hero-headrow">
+              <h3 class="zone-hero-title" id="zoneHeroTitle">Cyber Space на Героев, 31</h3>
+              <span class="zone-hero-price" id="zoneHeroPrice">От 140 р в час</span>
+            </div>
             <p class="zone-hero-spec" id="zoneHeroSpec">32 игровых ПК на RTX 3090 и 4090, два буткемпа VIP, приватный зал Prime, консоли PS5 и кальянный бар 24/7</p>
           </div>
         </div>
       </div>
 
+      <!-- Утверждённая Кинолента 5 пространств -->
       <div class="zones-dock-wrap">
-        <div class="zones-dock-bar">
-          <span class="zones-dock-hint">Все пять пространств Cyber Space</span>
-          <div class="var-switcher" data-sw-target="zonesDockTarget">
-            <span class="var-sw-lbl">Нижний ряд</span>
-            <button type="button" class="var-btn is-active" data-pick="1">1. Плитки</button>
-            <button type="button" class="var-btn" data-pick="2">2. Кинолента</button>
-            <button type="button" class="var-btn" data-pick="3">3. Капсулы</button>
-          </div>
-        </div>
-
-        <div id="zonesDockTarget" data-v="1">
-          <!-- Вариант 1: Полнофото-плитки 5 в ряд -->
-          <div class="v-pane vp-1">
-            <div class="zd-v1">
-              <button type="button" class="zd-card-1" data-zone-card="standard">
-                <img src="assets/photos_clean/hall_stars_center.jpg" alt="">
-                <span class="zd-c1-top">От 140 р/ч</span>
-                <span class="zd-c1-body"><span class="zd-c1-name">Общий зал</span><span class="zd-c1-sub">20 ПК, RTX 3090, 165 Гц</span></span>
-              </button>
-              <button type="button" class="zd-card-1" data-zone-card="vip">
-                <img src="assets/photos_clean/hall_row_wide.jpg" alt="">
-                <span class="zd-c1-top">От 250 р/ч</span>
-                <span class="zd-c1-body"><span class="zd-c1-name">Буткемп VIP</span><span class="zd-c1-sub">2 зала по 5 ПК, 280 Гц</span></span>
-              </button>
-              <button type="button" class="zd-card-1" data-zone-card="prime">
-                <img src="assets/photos_clean/zone_prime_wide.jpg" alt="">
-                <span class="zd-c1-top">1 500 р/ч</span>
-                <span class="zd-c1-body"><span class="zd-c1-name">Комната Prime</span><span class="zd-c1-sub">2 ПК RTX 4090, PS5, диван</span></span>
-              </button>
-              <button type="button" class="zd-card-1" data-zone-card="ps5">
-                <img src="assets/photos_clean/zone_ps5_wide.jpg" alt="">
-                <span class="zd-c1-top">От 400 р/ч</span>
-                <span class="zd-c1-body"><span class="zd-c1-name">Приставки PS5</span><span class="zd-c1-sub">2 диванные зоны и 4K ТВ</span></span>
-              </button>
-              <button type="button" class="zd-card-1" data-zone-card="lounge">
-                <img src="assets/photos_clean/hookah_bar.jpg" alt="">
-                <span class="zd-c1-top">1 500 р</span>
-                <span class="zd-c1-body"><span class="zd-c1-name">Лаундж и бар</span><span class="zd-c1-sub">Кальяны и горячая кухня</span></span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Вариант 2: Кинолента с плавным раскрытием кадра -->
-          <div class="v-pane vp-2">
-            <div class="zd-v2">
-              <button type="button" class="zd-card-2" data-zone-card="standard">
-                <img src="assets/photos_clean/hall_stars_center.jpg" alt="">
-                <span class="zd-c2-body"><span><span class="zd-c1-name">Общий зал</span><span class="zd-c1-sub" style="display:block;">20 ПК, RTX 3090</span></span><span class="zd-c1-top" style="position:static;">От 140 р</span></span>
-              </button>
-              <button type="button" class="zd-card-2" data-zone-card="vip">
-                <img src="assets/photos_clean/hall_row_wide.jpg" alt="">
-                <span class="zd-c2-body"><span><span class="zd-c1-name">Буткемп VIP</span><span class="zd-c1-sub" style="display:block;">2 зала по 5 ПК</span></span><span class="zd-c1-top" style="position:static;">От 250 р</span></span>
-              </button>
-              <button type="button" class="zd-card-2" data-zone-card="prime">
-                <img src="assets/photos_clean/zone_prime_wide.jpg" alt="">
-                <span class="zd-c2-body"><span><span class="zd-c1-name">Комната Prime</span><span class="zd-c1-sub" style="display:block;">RTX 4090 и PS5</span></span><span class="zd-c1-top" style="position:static;">1 500 р</span></span>
-              </button>
-              <button type="button" class="zd-card-2" data-zone-card="ps5">
-                <img src="assets/photos_clean/zone_ps5_wide.jpg" alt="">
-                <span class="zd-c2-body"><span><span class="zd-c1-name">Приставки PS5</span><span class="zd-c1-sub" style="display:block;">Диваны и 4K ТВ</span></span><span class="zd-c1-top" style="position:static;">От 400 р</span></span>
-              </button>
-              <button type="button" class="zd-card-2" data-zone-card="lounge">
-                <img src="assets/photos_clean/hookah_bar.jpg" alt="">
-                <span class="zd-c2-body"><span><span class="zd-c1-name">Лаундж и бар</span><span class="zd-c1-sub" style="display:block;">Кальяны и кухня</span></span><span class="zd-c1-top" style="position:static;">1 500 р</span></span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Вариант 3: Скошенные космические фото-капсулы -->
-          <div class="v-pane vp-3">
-            <div class="zd-v3">
-              <button type="button" class="zd-card-3" data-zone-card="standard">
-                <img src="assets/photos_clean/hall_stars_center.jpg" alt="">
-                <span class="zd-c1-top">От 140 р/ч</span>
-                <span class="zd-c1-body"><span class="zd-c1-name">Общий зал</span><span class="zd-c1-sub">20 ПК, RTX 3090</span></span>
-              </button>
-              <button type="button" class="zd-card-3" data-zone-card="vip">
-                <img src="assets/photos_clean/hall_row_wide.jpg" alt="">
-                <span class="zd-c1-top">От 250 р/ч</span>
-                <span class="zd-c1-body"><span class="zd-c1-name">Буткемп VIP</span><span class="zd-c1-sub">2 зала по 5 ПК</span></span>
-              </button>
-              <button type="button" class="zd-card-3" data-zone-card="prime">
-                <img src="assets/photos_clean/zone_prime_wide.jpg" alt="">
-                <span class="zd-c1-top">1 500 р/ч</span>
-                <span class="zd-c1-body"><span class="zd-c1-name">Комната Prime</span><span class="zd-c1-sub">2 ПК 4090 и PS5</span></span>
-              </button>
-              <button type="button" class="zd-card-3" data-zone-card="ps5">
-                <img src="assets/photos_clean/zone_ps5_wide.jpg" alt="">
-                <span class="zd-c1-top">От 400 р/ч</span>
-                <span class="zd-c1-body"><span class="zd-c1-name">Приставки PS5</span><span class="zd-c1-sub">Диваны и 4K ТВ</span></span>
-              </button>
-              <button type="button" class="zd-card-3" data-zone-card="lounge">
-                <img src="assets/photos_clean/hookah_bar.jpg" alt="">
-                <span class="zd-c1-top">1 500 р</span>
-                <span class="zd-c1-body"><span class="zd-c1-name">Лаундж и бар</span><span class="zd-c1-sub">Кальяны и кухня</span></span>
-              </button>
-            </div>
-          </div>
+        <div class="zd-v2">
+          <button type="button" class="zd-card-2" data-zone-card="standard">
+            <img src="assets/photos_clean/hall_stars_center.jpg" alt="">
+            <span class="zd-c2-body"><span><span class="zd-c1-name">Общий зал</span><span class="zd-c1-sub">20 ПК, RTX 3090</span></span><span class="zd-c1-pill">От 140 р</span></span>
+          </button>
+          <button type="button" class="zd-card-2" data-zone-card="vip">
+            <img src="assets/photos_clean/hall_row_wide.jpg" alt="">
+            <span class="zd-c2-body"><span><span class="zd-c1-name">Буткемп VIP</span><span class="zd-c1-sub">2 зала по 5 ПК</span></span><span class="zd-c1-pill">От 250 р</span></span>
+          </button>
+          <button type="button" class="zd-card-2" data-zone-card="prime">
+            <img src="assets/photos_clean/zone_prime_wide.jpg" alt="">
+            <span class="zd-c2-body"><span><span class="zd-c1-name">Комната Prime</span><span class="zd-c1-sub">RTX 4090 и PS5</span></span><span class="zd-c1-pill">1 500 р</span></span>
+          </button>
+          <button type="button" class="zd-card-2" data-zone-card="ps5">
+            <img src="assets/photos_clean/zone_ps5_wide.jpg" alt="">
+            <span class="zd-c2-body"><span><span class="zd-c1-name">Приставки PS5</span><span class="zd-c1-sub">Диваны и 4K ТВ</span></span><span class="zd-c1-pill">От 400 р</span></span>
+          </button>
+          <button type="button" class="zd-card-2" data-zone-card="lounge">
+            <img src="assets/photos_clean/hookah_bar.jpg" alt="">
+            <span class="zd-c2-body"><span><span class="zd-c1-name">Лаундж и бар</span><span class="zd-c1-sub">Кальяны и кухня</span></span><span class="zd-c1-pill">1 500 р</span></span>
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- АРТ-ИНТЕРЛЮДИЯ 1: ПАРЯЩАЯ БАЗАЛЬТОВАЯ АРКА -->
-  <div class="art-interlude interlude-arch" aria-hidden="true">
-    <div class="interlude-frame">
-      <img class="interlude-img" src="assets/interlude_1_arch.jpg" alt="" loading="lazy">
+  <!-- ЖИВАЯ КОСМИЧЕСКАЯ ИНТЕРЛЮДИЯ 1: ЛУННЫЙ ГОРИЗОНТ СО СКРИНА #5 + ЗВЁЗДЫ + ПЛАНЕТЫ + 6 ЛЕВИТИРУЮЩИХ АСТЕРОИДОВ -->
+  <div class="cosmic-interlude il-moon" aria-hidden="true">
+    <div class="il-bg-wrap">
+      <img class="il-bg-img" src="assets/interlude_3_planet.jpg" alt="">
+    </div>
+    <div class="il-moon-flare"></div>
+    <canvas class="il-canvas" data-mode="moon"></canvas>
+    <div class="il-objects">
+      <!-- Планеты на небе -->
+      <div class="il-obj" data-scroll="42" data-depth="0.6" style="left: 9%; top: 14%; width: 62px; height: 62px;">
+        <div class="planet-drift"><div class="planet-sphere"><img src="assets/planet_neptune.png" alt=""><div class="planet-shader" style="background:radial-gradient(circle at 74% 72%,rgba(4,7,13,.88) 16%,transparent 76%);"></div></div></div>
+      </div>
+      <div class="il-obj" data-scroll="28" data-depth="0.9" style="right: 11%; top: 18%; width: 42px; height: 42px;">
+        <div class="planet-drift"><div class="planet-sphere"><img src="assets/planet_gold.png" alt=""><div class="planet-shader" style="background:radial-gradient(circle at 24% 72%,rgba(4,7,13,.88) 16%,transparent 76%);"></div></div></div>
+      </div>
+      <!-- 6 отдельных парящих 3D-астероидов по дуге -->
+      <div class="il-obj il-rock" data-scroll="68" data-depth="1.3" style="left: 16%; top: 54%; width: 76px; height: 76px;"><span class="il-obj-inner float-a"><img src="assets/space_rock_1.png" alt=""></span></div>
+      <div class="il-obj il-rock" data-scroll="92" data-depth="1.6" style="left: 28%; top: 38%; width: 54px; height: 54px;"><span class="il-obj-inner float-b"><img src="assets/space_rock_2.png" alt=""></span></div>
+      <div class="il-obj il-rock" data-scroll="54" data-depth="1.1" style="left: 41%; top: 28%; width: 44px; height: 44px;"><span class="il-obj-inner float-c"><img src="assets/space_rock_3.png" alt=""></span></div>
+      <div class="il-obj il-rock" data-scroll="78" data-depth="1.4" style="right: 34%; top: 27%; width: 48px; height: 48px;"><span class="il-obj-inner float-a"><img src="assets/space_rock_2.png" alt=""></span></div>
+      <div class="il-obj il-rock" data-scroll="104" data-depth="1.7" style="right: 21%; top: 41%; width: 68px; height: 68px;"><span class="il-obj-inner float-b"><img src="assets/space_rock_3.png" alt=""></span></div>
+      <div class="il-obj il-rock" data-scroll="62" data-depth="1.2" style="right: 11%; top: 58%; width: 82px; height: 82px;"><span class="il-obj-inner float-c"><img src="assets/space_rock_1.png" alt=""></span></div>
     </div>
   </div>
 
-  <!-- ===================== 3. ЖЕЛЕЗО (3 ЭКСПЕРИМЕНТАЛЬНЫХ КОНЦЕПЦИИ) ===================== -->
-  <section class="section-open" id="hardware">
-    <div class="wrap">
+  <!-- ===================== 3. ЖЕЛЕЗО (5 ОТДЕЛЬНЫХ ЧЁТКИХ ФОТО КОМПЛЕКТУЮЩИХ + 3 КОНЦЕПЦИИ + 3 ФОНА) ===================== -->
+  <section class="section-cosmic" id="hardware" data-bg="1">
+    <div class="wrap reveal-el">
       <div class="sec-bar">
         <div class="sec-head">
           <h2 class="sec-title">Железо</h2>
-          <p class="sec-sub">Сборки на RTX 3090 и RTX 4090, киберспортивные экраны до 280 Гц и свежая периферия</p>
+          <p class="sec-sub">Каждая комплектующая крупным планом: RTX 3090 и 4090, экраны до 280 Гц, механика и киберспортивный звук</p>
         </div>
-        <div class="var-switcher" data-sw-target="hwTarget">
-          <span class="var-sw-lbl">Концепция</span>
-          <button type="button" class="var-btn is-active" data-pick="1">1. Рентген</button>
-          <button type="button" class="var-btn" data-pick="2">2. Орбита</button>
-          <button type="button" class="var-btn" data-pick="3">3. Полосы</button>
+        <div class="sec-controls">
+          <div class="var-switcher" data-sw-target="hwTarget">
+            <span class="var-sw-lbl">Концепция</span>
+            <button type="button" class="var-btn is-active" data-pick="1">1. Полосы + панорама</button>
+            <button type="button" class="var-btn" data-pick="2">2. Витрина + 5 фото</button>
+            <button type="button" class="var-btn" data-pick="3">3. Все 5 фото 3D</button>
+          </div>
+          <div class="bg-switcher" data-bg-target="hardware">
+            <span class="var-sw-lbl">Фон</span>
+            <button type="button" class="bg-btn is-active" data-pick="1">1. Туманность</button>
+            <button type="button" class="bg-btn" data-pick="2">2. Сетка</button>
+            <button type="button" class="bg-btn" data-pick="3">3. Лучи</button>
+          </div>
         </div>
       </div>
 
-      <div class="hw-tier-bar" role="tablist" aria-label="Залы Cyber Space">
-        <button type="button" class="hw-tier-btn" data-tier="standard">Общий зал 20 ПК</button>
-        <button type="button" class="hw-tier-btn is-active" data-tier="vip">Буткемп VIP</button>
-        <button type="button" class="hw-tier-btn" data-tier="prime">Комната Prime</button>
+      <div class="hw-tier-wrap">
+        <div class="hw-tier-bar" role="tablist" aria-label="Залы Cyber Space">
+          <button type="button" class="hw-tier-btn" data-tier="standard">Общий зал 20 ПК</button>
+          <button type="button" class="hw-tier-btn is-active" data-tier="vip">Буткемп VIP</button>
+          <button type="button" class="hw-tier-btn" data-tier="prime">Комната Prime</button>
+        </div>
       </div>
 
       <div id="hwTarget" data-v="1">
-        <!-- Вариант 1: Интерактивный рентген игровой станции -->
+        <!-- Вариант 1: Кинетические полосы с мини-превью + огромное сверхчёткое фото справа -->
         <div class="v-pane vp-1">
-          <div class="hw-xray-stage">
-            <img class="hw-xray-bg" src="assets/photos_clean/gamer_cs2_wide.jpg" alt="Игровая станция Cyber Space">
-            <div class="hw-xray-shade" aria-hidden="true"></div>
-
-            <button type="button" class="xray-pin is-active" data-hw-part="gpu" style="left: 16%; top: 44%;" aria-label="Видеокарта и ПК">
-              <span class="xray-pin-lbl">RTX 3090 / 4090</span>
-            </button>
-            <button type="button" class="xray-pin" data-hw-part="hs" style="left: 41%; top: 53%;" aria-label="Гарнитура">
-              <span class="xray-pin-lbl">Гарнитура</span>
-            </button>
-            <button type="button" class="xray-pin" data-hw-part="mon" style="left: 58%; top: 40%;" aria-label="Монитор">
-              <span class="xray-pin-lbl">27" 165-280 Гц</span>
-            </button>
-            <button type="button" class="xray-pin" data-hw-part="kb" style="left: 55%; top: 82%;" aria-label="Клавиатура и мышь">
-              <span class="xray-pin-lbl">Периферия</span>
-            </button>
-            <button type="button" class="xray-pin" data-hw-part="ch" style="left: 24%; top: 76%;" aria-label="Посадка и зал">
-              <span class="xray-pin-lbl">Кресла и зал</span>
-            </button>
-
-            <div class="hw-xray-hud">
-              <span class="hud-kicker" id="xrayKicker">Буткемп VIP (2 зала по 5 ПК)</span>
-              <h3 class="hud-title" id="xrayTitle">NVIDIA RTX 3090 24 ГБ</h3>
-              <p class="hud-desc" id="xrayDesc">Флагманская производительность на Core i7-10700F и 32 ГБ DDR4 Kingston Fury в изолированной командной комнате.</p>
-              <div class="hud-mini-grid">
-                <button type="button" class="hud-node-btn is-active" data-hw-part="gpu">Видеокарта</button>
-                <button type="button" class="hud-node-btn" data-hw-part="mon">Монитор</button>
-                <button type="button" class="hud-node-btn" data-hw-part="kb">Клавиатура</button>
-                <button type="button" class="hud-node-btn" data-hw-part="hs">Наушники</button>
-                <button type="button" class="hud-node-btn" data-hw-part="ch">Посадка</button>
+          <div class="hw-v1-grid">
+            <div class="hw-v1-rows">
+              <div class="hw-v1-row is-active" data-hw-part="gpu">
+                <img class="hw-v1-thumb" src="assets/photos_clean/pc_rtx_blue.jpg" alt="Видеокарта и системный блок">
+                <div><span class="hw-v1-tag">Видеокарта и ПК</span><span class="hw-v1-val" id="hwRowGpu">NVIDIA RTX 3090 24 ГБ</span></div>
               </div>
-              <div style="padding-top: 6px;">
+              <div class="hw-v1-row" data-hw-part="mon">
+                <img class="hw-v1-thumb" src="assets/photos_clean/hw_monitor.jpg" alt="Игровой монитор">
+                <div><span class="hw-v1-tag">Экран</span><span class="hw-v1-val" id="hwRowMon">ASUS TUF Gaming 27" 280 Гц</span></div>
+              </div>
+              <div class="hw-v1-row" data-hw-part="kb">
+                <img class="hw-v1-thumb" src="assets/photos_clean/hw_peripherals.jpg" alt="Механическая клавиатура и мышь">
+                <div><span class="hw-v1-tag">Периферия</span><span class="hw-v1-val" id="hwRowKb">Механика MCHOSE G75 Pro</span></div>
+              </div>
+              <div class="hw-v1-row" data-hw-part="hs">
+                <img class="hw-v1-thumb" src="assets/photos_clean/hw_headset.jpg" alt="Киберспортивная гарнитура">
+                <div><span class="hw-v1-tag">Звук</span><span class="hw-v1-val" id="hwRowHs">Наушники Logitech G PRO X</span></div>
+              </div>
+              <div class="hw-v1-row" data-hw-part="ch">
+                <img class="hw-v1-thumb" src="assets/photos_clean/hw_chair.jpg" alt="Игровое кресло и место">
+                <div><span class="hw-v1-tag">Пространство</span><span class="hw-v1-val" id="hwRowCh">Закрытая комната на 5 человек</span></div>
+              </div>
+            </div>
+
+            <div class="hw-v1-stage">
+              <img id="hwV1Img" src="assets/photos_clean/pc_rtx_blue.jpg" alt="Комплектующие Cyber Space">
+              <div class="hw-v1-glass monterey-glass">
+                <div>
+                  <span class="hud-kicker" id="hwV1Kicker">Буткемп VIP (2 зала по 5 ПК)</span>
+                  <h3 id="hwV1Title">NVIDIA RTX 3090 24 ГБ</h3>
+                  <p id="hwV1Desc">Мощные сборки на Core i7-10700F и 32 ГБ DDR4 Kingston Fury в изолированной командной комнате.</p>
+                </div>
                 <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать ПК</a>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Вариант 2: Орбитальный HUD-телескоп -->
+        <!-- Вариант 2: Панорамная витрина Monterey + 5 отдельных фото комплектующих внизу -->
         <div class="v-pane vp-2">
-          <div class="hw-orbit-layout">
-            <div class="hw-orbit-ring-box">
-              <div class="hw-ring-circle hw-ring-1" aria-hidden="true"></div>
-              <div class="hw-ring-circle hw-ring-2" aria-hidden="true"></div>
-              <div class="hw-orbit-core">
-                <img id="orbImg" src="assets/photos_clean/pc_rtx_blue.jpg" alt="Железо Cyber Space">
-              </div>
-              <button type="button" class="hw-sat-btn is-active" data-hw-part="gpu" style="left: 50%; top: 7%;">RTX 3090 / 4090</button>
-              <button type="button" class="hw-sat-btn" data-hw-part="mon" style="left: 88%; top: 34%;">Монитор</button>
-              <button type="button" class="hw-sat-btn" data-hw-part="kb" style="left: 78%; top: 84%;">Периферия</button>
-              <button type="button" class="hw-sat-btn" data-hw-part="hs" style="left: 22%; top: 84%;">Наушники</button>
-              <button type="button" class="hw-sat-btn" data-hw-part="ch" style="left: 12%; top: 34%;">Посадка</button>
-            </div>
-
-            <div class="hw-orbit-readout">
-              <span class="hud-kicker" id="orbKicker">Буткемп VIP (2 зала по 5 ПК)</span>
-              <h3 class="hw-orbit-big" id="orbTitle">NVIDIA RTX 3090 24 ГБ</h3>
-              <p class="hw-orbit-copy" id="orbDesc">Флагманская производительность на Core i7-10700F и 32 ГБ DDR4 Kingston Fury в изолированной командной комнате.</p>
-              <div style="padding-top: 8px;">
-                <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать место</a>
+          <div class="hw-v2-hero">
+            <img id="hwV2Img" src="assets/photos_clean/pc_rtx_blue.jpg" alt="Комплектация игрового места Cyber Space">
+            <div class="hw-v2-glass monterey-glass">
+              <span class="hud-kicker" id="hwV2Kicker">Буткемп VIP (2 зала по 5 ПК)</span>
+              <h3 id="hwV2Title">NVIDIA RTX 3090 24 ГБ</h3>
+              <p id="hwV2Desc">Мощные сборки на Core i7-10700F и 32 ГБ DDR4 Kingston Fury в изолированной командной комнате.</p>
+              <div style="padding-top:6px;">
+                <a class="btn-white-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать место</a>
               </div>
             </div>
           </div>
+          <div class="hw-v2-strip">
+            <button type="button" class="hw-v2-card is-active" data-hw-part="gpu">
+              <img src="assets/photos_clean/pc_rtx_blue.jpg" alt=""><span class="hw-v2-card-txt"><span class="zd-c1-name">Видеокарта</span><span class="zd-c1-sub">RTX 3090 / 4090</span></span>
+            </button>
+            <button type="button" class="hw-v2-card" data-hw-part="mon">
+              <img src="assets/photos_clean/hw_monitor.jpg" alt=""><span class="hw-v2-card-txt"><span class="zd-c1-name">Экран</span><span class="zd-c1-sub">ASUS TUF 27" 165-280 Гц</span></span>
+            </button>
+            <button type="button" class="hw-v2-card" data-hw-part="kb">
+              <img src="assets/photos_clean/hw_peripherals.jpg" alt=""><span class="hw-v2-card-txt"><span class="zd-c1-name">Периферия</span><span class="zd-c1-sub">Механика и мышь</span></span>
+            </button>
+            <button type="button" class="hw-v2-card" data-hw-part="hs">
+              <img src="assets/photos_clean/hw_headset.jpg" alt=""><span class="hw-v2-card-txt"><span class="zd-c1-name">Звук</span><span class="zd-c1-sub">Гарнитура PRO X</span></span>
+            </button>
+            <button type="button" class="hw-v2-card" data-hw-part="ch">
+              <img src="assets/photos_clean/hw_chair.jpg" alt=""><span class="hw-v2-card-txt"><span class="zd-c1-name">Посадка</span><span class="zd-c1-sub">Кресла Cougar</span></span>
+            </button>
+          </div>
         </div>
 
-        <!-- Вариант 3: Кинетические полноширинные полосы Monterey -->
+        <!-- Вариант 3: Все 5 комплектующих сразу крупными 3D-tilt фото-карточками (2 + 3) -->
         <div class="v-pane vp-3">
-          <div class="hw-kinetic-grid">
-            <div class="hw-kin-rows">
-              <div class="hw-kin-row is-active" data-hw-part="gpu">
-                <span class="hw-kin-tag">Видеокарта</span>
-                <span class="hw-kin-val" id="kinGpu">NVIDIA RTX 3090 24 ГБ</span>
-              </div>
-              <div class="hw-kin-row" data-hw-part="mon">
-                <span class="hw-kin-tag">Экран</span>
-                <span class="hw-kin-val" id="kinMon">ASUS TUF Gaming 27" 280 Гц</span>
-              </div>
-              <div class="hw-kin-row" data-hw-part="kb">
-                <span class="hw-kin-tag">Периферия</span>
-                <span class="hw-kin-val" id="kinKb">Механика MCHOSE G75 Pro</span>
-              </div>
-              <div class="hw-kin-row" data-hw-part="hs">
-                <span class="hw-kin-tag">Звук</span>
-                <span class="hw-kin-val" id="kinHs">Наушники Logitech G PRO X</span>
-              </div>
-              <div class="hw-kin-row" data-hw-part="ch">
-                <span class="hw-kin-tag">Пространство</span>
-                <span class="hw-kin-val" id="kinCh">Закрытая комната на 5 человек</span>
-              </div>
+          <div class="hw-v3-top">
+            <div class="hw-v3-card tilt-card">
+              <img src="assets/photos_clean/pc_rtx_blue.jpg" alt="Видеокарта RTX">
+              <div class="hw-v3-body"><span class="hud-kicker">Видеокарта и ПК</span><h3 id="hwV3T_gpu">NVIDIA RTX 3090 24 ГБ</h3><p id="hwV3D_gpu">Мощные сборки на Core i7-10700F и 32 ГБ DDR4 Kingston Fury.</p></div>
             </div>
-            <div class="hw-kin-preview">
-              <img id="kinImg" src="assets/photos_clean/pc_rtx_blue.jpg" alt="Комплектация Cyber Space">
+            <div class="hw-v3-card tilt-card">
+              <img src="assets/photos_clean/hw_monitor.jpg" alt="Монитор ASUS TUF">
+              <div class="hw-v3-body"><span class="hud-kicker">Экран</span><h3 id="hwV3T_mon">ASUS TUF Gaming 27" 280 Гц</h3><p id="hwV3D_mon">Киберспортивная герцовка 280 Гц - максимальная плавность прицеливания.</p></div>
+            </div>
+          </div>
+          <div class="hw-v3-bot">
+            <div class="hw-v3-card tilt-card">
+              <img src="assets/photos_clean/hw_peripherals.jpg" alt="Клавиатура и мышь">
+              <div class="hw-v3-body"><span class="hud-kicker">Периферия</span><h3 id="hwV3T_kb">Механика MCHOSE G75 Pro</h3><p id="hwV3D_kb">Кастомная механика с мягким ходом клавиш.</p></div>
+            </div>
+            <div class="hw-v3-card tilt-card">
+              <img src="assets/photos_clean/hw_headset.jpg" alt="Гарнитура">
+              <div class="hw-v3-body"><span class="hud-kicker">Звук</span><h3 id="hwV3T_hs">Наушники Logitech G PRO X</h3><p id="hwV3D_hs">Турнирный стандарт шумоизоляции и связи.</p></div>
+            </div>
+            <div class="hw-v3-card tilt-card">
+              <img src="assets/photos_clean/hw_chair.jpg" alt="Кресло и зал">
+              <div class="hw-v3-body"><span class="hud-kicker">Пространство</span><h3 id="hwV3T_ch">Закрытая комната на 5 человек</h3><p id="hwV3D_ch">Кресла Cougar, бесплатный чай и вода.</p></div>
             </div>
           </div>
         </div>
@@ -458,162 +422,178 @@
     </div>
   </section>
 
-  <!-- ===================== 4. ЦЕНЫ (3 НЕСТАНДАРТНЫХ РЕШЕНИЯ) ===================== -->
-  <section class="section-open" id="prices">
-    <div class="wrap">
+  <!-- ===================== 4. ЦЕНЫ (3 СОВЕРШЕННО НОВЫХ РЕШЕНИЯ MONTEREY + 3 ФОНА) ===================== -->
+  <section class="section-cosmic" id="prices" data-bg="2">
+    <div class="wrap reveal-el">
       <div class="sec-bar">
         <div class="sec-head">
           <h2 class="sec-title">Цены</h2>
-          <p class="sec-sub">Почасовая игра, выгодные пакеты на 3, 5 и 12 часов и ночные тарифы с 22:00 до 08:00</p>
+          <p class="sec-sub">Почасовая игра, пакеты на 3, 5 и 12 часов и ночные тарифы с 22:00 до 08:00</p>
         </div>
-
-        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <div class="sec-controls">
           <div class="day-toggle" role="tablist" aria-label="Дни недели">
             <button type="button" class="day-btn is-active" data-day="weekday">Будни (Пн-Чт)</button>
             <button type="button" class="day-btn" data-day="weekend">Выходные (Пт-Вс)</button>
           </div>
           <div class="var-switcher" data-sw-target="prTarget">
             <span class="var-sw-lbl">Концепция</span>
-            <button type="button" class="var-btn is-active" data-pick="1">1. Калькулятор</button>
-            <button type="button" class="var-btn" data-pick="2">2. Табло</button>
-            <button type="button" class="var-btn" data-pick="3">3. Ночь в фокусе</button>
+            <button type="button" class="var-btn is-active" data-pick="1">1. Фото-витрины</button>
+            <button type="button" class="var-btn" data-pick="2">2. Разворот 1+2</button>
+            <button type="button" class="var-btn" data-pick="3">3. Таймлайн</button>
+          </div>
+          <div class="bg-switcher" data-bg-target="prices">
+            <span class="var-sw-lbl">Фон</span>
+            <button type="button" class="bg-btn" data-pick="1">1. Туманность</button>
+            <button type="button" class="bg-btn is-active" data-pick="2">2. Сетка</button>
+            <button type="button" class="bg-btn" data-pick="3">3. Лучи</button>
           </div>
         </div>
       </div>
 
       <div id="prTarget" data-v="1">
-        <!-- Вариант 1: Интерактивный орбитальный калькулятор -->
+        <!-- Вариант 1: 3 большие фото-витрины с матовым стеклом Monterey -->
         <div class="v-pane vp-1">
-          <div class="pr-calc-stage">
-            <div class="pr-calc-controls">
-              <div>
-                <span class="pr-calc-lbl">1. Выберите пространство</span>
-                <div class="pr-zone-pills">
-                  <button type="button" class="pr-pill is-active" data-pr-zone="standard">Общий зал 20 ПК</button>
-                  <button type="button" class="pr-pill" data-pr-zone="vip">Буткемп VIP</button>
-                  <button type="button" class="pr-pill" data-pr-zone="prime">Комната Prime</button>
-                  <button type="button" class="pr-pill" data-pr-zone="ps5">Приставки PS5</button>
+          <div class="pr-v1-grid">
+            <div class="pr-m-card tilt-card">
+              <img src="assets/photos_clean/hall_stars_center.jpg" alt="Общий зал Cyber Space">
+              <div class="pr-m-glass monterey-glass">
+                <div class="pr-m-head"><h3>Общий зал 20 ПК</h3><span class="pr-m-from" data-wd="От 140 р" data-we="От 180 р">От 140 р</span></div>
+                <div class="pr-m-rows">
+                  <div class="pr-m-row"><span>1 час</span><strong data-wd="140 р" data-we="180 р">140 р</strong></div>
+                  <div class="pr-m-row"><span>3 часа Трипл Килл</span><strong data-wd="350 р" data-we="450 р">350 р</strong></div>
+                  <div class="pr-m-row"><span>5 часов Эйс</span><strong data-wd="550 р" data-we="700 р">550 р</strong></div>
+                  <div class="pr-m-row"><span>12 часов Ультра килл</span><strong data-wd="1 150 р" data-we="1 500 р">1 150 р</strong></div>
+                  <div class="pr-m-row"><span>Утро / День</span><strong data-wd="250 / 500 р" data-we="300 / 650 р">250 / 500 р</strong></div>
+                  <div class="pr-m-row"><span>Ночь (22:00-08:00)</span><strong data-wd="950 р" data-we="1 200 р">950 р</strong></div>
                 </div>
-              </div>
-
-              <div>
-                <span class="pr-calc-lbl">2. Выберите формат времени</span>
-                <div class="pr-pack-pills">
-                  <button type="button" class="pr-pill" data-pr-pack="h1">1 час</button>
-                  <button type="button" class="pr-pill is-active" data-pr-pack="h3">3 часа Трипл Килл</button>
-                  <button type="button" class="pr-pill" data-pr-pack="h5">5 часов Эйс</button>
-                  <button type="button" class="pr-pill" data-pr-pack="h12">12 часов Ультра килл</button>
-                  <button type="button" class="pr-pill" data-pr-pack="morn">Утро 08:00-13:00</button>
-                  <button type="button" class="pr-pill" data-pr-pack="day">День 13:00-18:00</button>
-                  <button type="button" class="pr-pill" data-pr-pack="night">Ночь 22:00-08:00</button>
-                </div>
+                <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать зал</a>
               </div>
             </div>
 
-            <div class="pr-orb-display">
-              <span class="pr-orb-zone" id="prOrbZone">Общий зал 20 ПК - Пн-Чт</span>
-              <span class="pr-orb-num" id="prOrbNum">350 р</span>
-              <span class="pr-orb-sub" id="prOrbSub">3 часа Трипл Килл. Выгода на вечернюю сессию (117-150 р/час)</span>
-              <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" style="margin-top: 8px;">Забронировать</a>
+            <div class="pr-m-card tilt-card">
+              <img src="assets/photos_clean/hall_row_wide.jpg" alt="Буткемп VIP Cyber Space">
+              <div class="pr-m-glass monterey-glass">
+                <div class="pr-m-head"><h3>Буткемп VIP (5 ПК)</h3><span class="pr-m-from" data-wd="От 250 р" data-we="От 300 р">От 250 р</span></div>
+                <div class="pr-m-rows">
+                  <div class="pr-m-row"><span>1 час</span><strong data-wd="250 р" data-we="300 р">250 р</strong></div>
+                  <div class="pr-m-row"><span>3 часа</span><strong data-wd="650 р" data-we="800 р">650 р</strong></div>
+                  <div class="pr-m-row"><span>5 часов</span><strong data-wd="950 р" data-we="1 200 р">950 р</strong></div>
+                  <div class="pr-m-row"><span>12 часов</span><strong data-wd="1 550 р" data-we="2 000 р">1 550 р</strong></div>
+                  <div class="pr-m-row"><span>Утро / День</span><strong data-wd="650 / 850 р" data-we="800 / 1 100 р">650 / 850 р</strong></div>
+                  <div class="pr-m-row"><span>Ночь (22:00-08:00)</span><strong data-wd="1 550 р" data-we="1 700 р">1 550 р</strong></div>
+                </div>
+                <a class="btn-white-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Занять VIP</a>
+              </div>
+            </div>
+
+            <div class="pr-m-card tilt-card">
+              <img src="assets/photos_clean/zone_prime_wide.jpg" alt="Комната Prime и PS5">
+              <div class="pr-m-glass monterey-glass">
+                <div class="pr-m-head"><h3>Prime, PS5 и Бар</h3><span class="pr-m-from">24/7</span></div>
+                <div class="pr-m-rows">
+                  <div class="pr-m-row"><span>Комната Prime (1 час)</span><strong>1 500 р</strong></div>
+                  <div class="pr-m-row"><span>2 ПК RTX 4090 + PS5 + ТВ</span><strong>Включено</strong></div>
+                  <div class="pr-m-row"><span>Приставка PS5 (1 час)</span><strong data-wd="400 р" data-we="550 р">400 р</strong></div>
+                  <div class="pr-m-row"><span>Доп. геймпад на игру</span><strong>250 р</strong></div>
+                  <div class="pr-m-row"><span>Кальян на 8 марках</span><strong>1 500 р</strong></div>
+                  <div class="pr-m-row"><span>Чай и вода в зале</span><strong>Бесплатно</strong></div>
+                </div>
+                <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Выбрать приват</a>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Вариант 2: Полноширинное космическое табло-терминал (0 коробок!) -->
+        <!-- Вариант 2: Разворот Monterey 1+2 (как Скрин #10!) -->
         <div class="v-pane vp-2">
-          <div class="pr-term-table">
-            <div class="pr-term-head">
-              <span>Пакет времени</span>
-              <span>Общий зал (20 ПК)</span>
-              <span>Буткемп VIP (5 ПК)</span>
-              <span>Бронь</span>
+          <div class="pr-v2-grid">
+            <div class="pr-v2-main">
+              <img id="prV2Img" src="assets/photos_clean/hall_stars_center.jpg" alt="Тарифы Cyber Space">
+              <div class="pr-v2-glass monterey-glass">
+                <div class="pr-v2-tabs">
+                  <button type="button" class="pr-ztab is-active" data-prv2="standard">Общий зал</button>
+                  <button type="button" class="pr-ztab" data-prv2="vip">Буткемп VIP</button>
+                  <button type="button" class="pr-ztab" data-prv2="prime">Комната Prime</button>
+                </div>
+                <h3 id="prV2Title" style="margin:0;font-family:var(--font-display);font-size:32px;color:var(--tx1);">Общий зал 20 ПК</h3>
+                <div class="pr-m-rows" id="prV2Rows"></div>
+                <div style="padding-top:6px;">
+                  <a class="btn-white-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать место</a>
+                </div>
+              </div>
             </div>
-            <div class="pr-term-row">
-              <span class="pr-term-name">1 час<small>Базовый почасовой тариф</small></span>
-              <span class="pr-term-val" data-wd="140 р" data-we="180 р">140 р</span>
-              <span class="pr-term-val" data-wd="250 р" data-we="300 р">250 р</span>
-              <span><a class="btn-ghost" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Выбрать</a></span>
-            </div>
-            <div class="pr-term-row">
-              <span class="pr-term-name">3 часа Трипл Килл<small>Вечерний игровой пакет</small></span>
-              <span class="pr-term-val" data-wd="350 р" data-we="450 р">350 р</span>
-              <span class="pr-term-val" data-wd="650 р" data-we="800 р">650 р</span>
-              <span><a class="btn-ghost" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Выбрать</a></span>
-            </div>
-            <div class="pr-term-row">
-              <span class="pr-term-name">5 часов Эйс<small>Полноценная катка с выгодой</small></span>
-              <span class="pr-term-val" data-wd="550 р" data-we="700 р">550 р</span>
-              <span class="pr-term-val" data-wd="950 р" data-we="1 200 р">950 р</span>
-              <span><a class="btn-ghost" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Выбрать</a></span>
-            </div>
-            <div class="pr-term-row">
-              <span class="pr-term-name">12 часов Ультра килл<small>Максимум времени в зале</small></span>
-              <span class="pr-term-val" data-wd="1 150 р" data-we="1 500 р">1 150 р</span>
-              <span class="pr-term-val" data-wd="1 550 р" data-we="2 000 р">1 550 р</span>
-              <span><a class="btn-ghost" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Выбрать</a></span>
-            </div>
-            <div class="pr-term-row">
-              <span class="pr-term-name">Утро 08:00-13:00<small>5 утренних часов</small></span>
-              <span class="pr-term-val" data-wd="250 р" data-we="300 р">250 р</span>
-              <span class="pr-term-val" data-wd="650 р" data-we="800 р">650 р</span>
-              <span><a class="btn-ghost" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Выбрать</a></span>
-            </div>
-            <div class="pr-term-row">
-              <span class="pr-term-name">День 13:00-18:00<small>5 дневных часов</small></span>
-              <span class="pr-term-val" data-wd="500 р" data-we="650 р">500 р</span>
-              <span class="pr-term-val" data-wd="850 р" data-we="1 100 р">850 р</span>
-              <span><a class="btn-ghost" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Выбрать</a></span>
-            </div>
-            <div class="pr-term-row">
-              <span class="pr-term-name">Ночь 22:00-08:00<small>10 часов ночной игры</small></span>
-              <span class="pr-term-val" data-wd="950 р" data-we="1 200 р">950 р</span>
-              <span class="pr-term-val" data-wd="1 550 р" data-we="1 700 р">1 550 р</span>
-              <span><a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a></span>
-            </div>
-          </div>
 
-          <div class="pr-term-extras">
-            <div class="pr-extra-chip"><strong>1 500 р/ч</strong><span>Комната Prime (2 ПК 4090 + PS5 + диван)</span></div>
-            <div class="pr-extra-chip"><strong data-wd="400 р/ч" data-we="550 р/ч">400 р/ч</strong><span>Диванная зона с приставкой PS5</span></div>
-            <div class="pr-extra-chip"><strong>250 р</strong><span>Дополнительный геймпад на всю игру</span></div>
-            <div class="pr-extra-chip"><strong>1 500 р</strong><span>Кальян на Darkside, MustHave, Black Burn</span></div>
+            <div class="pr-v2-side">
+              <div class="pr-v2-subcard">
+                <img src="assets/photos_clean/hall_row_wide.jpg" alt="Ночной пакет Cyber Space">
+                <div class="pr-v2-subbody">
+                  <span class="hud-kicker">Хит Cyber Space - 10 часов</span>
+                  <h3 style="margin:0;font-family:var(--font-display);font-size:28px;">Ночь 22:00-08:00</h3>
+                  <div style="font-family:var(--font-display);font-size:38px;font-weight:700;color:var(--ice-bright);" data-wd="950 р / VIP 1 550 р" data-we="1 200 р / VIP 1 700 р">950 р / VIP 1 550 р</div>
+                  <p style="margin:0;font-size:14.5px;color:var(--tx2);">Компенсация такси до 300 р на игровой баланс.</p>
+                </div>
+              </div>
+
+              <div class="pr-v2-subcard">
+                <img src="assets/photos_clean/zone_ps5_wide.jpg" alt="PS5 и кальяны Cyber Space">
+                <div class="pr-v2-subbody">
+                  <span class="hud-kicker">Отдых и приставки</span>
+                  <h3 style="margin:0;font-family:var(--font-display);font-size:28px;">PS5 и Кальян</h3>
+                  <div style="font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--ice-bright);" data-wd="PS5 400 р/ч - Кальян 1 500 р" data-we="PS5 550 р/ч - Кальян 1 500 р">PS5 400 р/ч - Кальян 1 500 р</div>
+                  <p style="margin:0;font-size:14.5px;color:var(--tx2);">Дополнительный геймпад 250 р на всю игровую сессию.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Вариант 3: Ночь в фокусе + открытые типографические колонки -->
+        <!-- Вариант 3: Интерактивный таймлайн пакетов + 4 фото-карточки сравнения -->
         <div class="v-pane vp-3">
-          <div class="pr-asym-grid">
-            <div class="pr-night-hero">
-              <div>
-                <span class="hud-kicker">Хит Cyber Space - 10 часов</span>
-                <h3 style="margin:10px 0 12px;font-family:var(--font-display);font-size:32px;color:var(--tx1);">Ночь 22:00-08:00</h3>
-                <p style="margin:0;color:var(--tx2);font-size:15.5px;line-height:1.5;">Вся ночь на RTX 3090 с бесплатным чаем и водой. Горячие бургеры и кальяны работают до самого утра.</p>
-              </div>
-              <div>
-                <div class="pr-night-big" data-wd="950 р" data-we="1 200 р">950 р</div>
-                <p style="margin:8px 0 18px;font-size:14.5px;color:var(--ice);">В закрытом Буткемпе VIP: <strong data-wd="1 550 р" data-we="1 700 р">1 550 р</strong></p>
-                <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Занять ночь</a>
+          <div class="pr-v3-bar">
+            <button type="button" class="pr-tl-btn" data-tl="h1">1 час</button>
+            <button type="button" class="pr-tl-btn is-active" data-tl="h3">3 часа Трипл Килл</button>
+            <button type="button" class="pr-tl-btn" data-tl="h5">5 часов Эйс</button>
+            <button type="button" class="pr-tl-btn" data-tl="h12">12 часов Ультра килл</button>
+            <button type="button" class="pr-tl-btn" data-tl="morn">Утро 08:00-13:00</button>
+            <button type="button" class="pr-tl-btn" data-tl="day">День 13:00-18:00</button>
+            <button type="button" class="pr-tl-btn" data-tl="night">Ночь 22:00-08:00</button>
+          </div>
+          <div class="pr-v3-cards">
+            <div class="pr-v3-card tilt-card">
+              <img src="assets/photos_clean/hall_stars_center.jpg" alt="Общий зал">
+              <div class="pr-v3-top"><span class="hud-kicker">20 ПК - RTX 3090</span></div>
+              <div class="pr-v3-glass monterey-glass">
+                <h3 style="margin:0;font-family:var(--font-display);font-size:22px;">Общий зал</h3>
+                <div class="pr-v3-big" id="tlStd">350 р</div>
+                <p class="tl-note" style="margin:0;font-size:13.5px;color:var(--tx2);">Вечерний пакет «Трипл Килл» на 3 часа</p>
               </div>
             </div>
-
-            <div class="pr-open-col">
-              <h3>Общий зал 20 ПК</h3>
-              <div class="pr-open-line"><span>1 час</span><strong data-wd="140 р" data-we="180 р">140 р</strong></div>
-              <div class="pr-open-line"><span>3 часа Трипл Килл</span><strong data-wd="350 р" data-we="450 р">350 р</strong></div>
-              <div class="pr-open-line"><span>5 часов Эйс</span><strong data-wd="550 р" data-we="700 р">550 р</strong></div>
-              <div class="pr-open-line"><span>12 часов Ультра килл</span><strong data-wd="1 150 р" data-we="1 500 р">1 150 р</strong></div>
-              <div class="pr-open-line"><span>Утро (08:00-13:00)</span><strong data-wd="250 р" data-we="300 р">250 р</strong></div>
-              <div class="pr-open-line"><span>День (13:00-18:00)</span><strong data-wd="500 р" data-we="650 р">500 р</strong></div>
+            <div class="pr-v3-card tilt-card">
+              <img src="assets/photos_clean/hall_row_wide.jpg" alt="Буткемп VIP">
+              <div class="pr-v3-top"><span class="hud-kicker">2 зала по 5 ПК - 280 Гц</span></div>
+              <div class="pr-v3-glass monterey-glass">
+                <h3 style="margin:0;font-family:var(--font-display);font-size:22px;">Буткемп VIP</h3>
+                <div class="pr-v3-big" id="tlVip">650 р</div>
+                <p class="tl-note" style="margin:0;font-size:13.5px;color:var(--tx2);">Вечерний пакет «Трипл Килл» на 3 часа</p>
+              </div>
             </div>
-
-            <div class="pr-open-col">
-              <h3>VIP, Prime и PS5</h3>
-              <div class="pr-open-line"><span>VIP 1 час / 3 часа</span><strong data-wd="250 / 650 р" data-we="300 / 800 р">250 / 650 р</strong></div>
-              <div class="pr-open-line"><span>VIP 5 ч / 12 ч</span><strong data-wd="950 / 1 550 р" data-we="1 200 / 2 000 р">950 / 1 550 р</strong></div>
-              <div class="pr-open-line"><span>VIP Утро / День</span><strong data-wd="650 / 850 р" data-we="800 / 1 100 р">650 / 850 р</strong></div>
-              <div class="pr-open-line"><span>Комната Prime (1 час)</span><strong>1 500 р</strong></div>
-              <div class="pr-open-line"><span>PS5 (1 час)</span><strong data-wd="400 р" data-we="550 р">400 р</strong></div>
-              <div class="pr-open-line"><span>Доп. геймпад / Кальян</span><strong>250 / 1 500 р</strong></div>
+            <div class="pr-v3-card tilt-card">
+              <img src="assets/photos_clean/zone_prime_wide.jpg" alt="Комната Prime">
+              <div class="pr-v3-top"><span class="hud-kicker">Приват - RTX 4090 + PS5</span></div>
+              <div class="pr-v3-glass monterey-glass">
+                <h3 style="margin:0;font-family:var(--font-display);font-size:22px;">Комната Prime</h3>
+                <div class="pr-v3-big" id="tlPrime">4 500 р</div>
+                <p style="margin:0;font-size:13.5px;color:var(--tx2);">Вся комната целиком, 1 500 р в час 24/7</p>
+              </div>
+            </div>
+            <div class="pr-v3-card tilt-card">
+              <img src="assets/photos_clean/zone_ps5_wide.jpg" alt="Приставки PS5">
+              <div class="pr-v3-top"><span class="hud-kicker">2 диванные зоны 4K</span></div>
+              <div class="pr-v3-glass monterey-glass">
+                <h3 style="margin:0;font-family:var(--font-display);font-size:22px;">Приставки PS5</h3>
+                <div class="pr-v3-big" id="tlPs5">1 200 р</div>
+                <p style="margin:0;font-size:13.5px;color:var(--tx2);">Дополнительный геймпад 250 р на игру</p>
+              </div>
             </div>
           </div>
         </div>
@@ -621,383 +601,257 @@
     </div>
   </section>
 
-  <!-- АРТ-ИНТЕРЛЮДИЯ 2: МЛЕЧНЫЙ ПУТЬ И КРИСТАЛЛИЧЕСКИЕ ОСКОЛКИ -->
-  <div class="art-interlude interlude-nebula" aria-hidden="true">
-    <div class="interlude-frame">
-      <img class="interlude-img" src="assets/interlude_2_nebula.jpg" alt="" loading="lazy">
+  <!-- ЖИВАЯ КОСМИЧЕСКАЯ ИНТЕРЛЮДИЯ 2: ШИРОКИЙ МЛЕЧНЫЙ ПУТЬ 100VW + ДВИЖУЩИЕСЯ ЗВЁЗДЫ + 7 ЛЕВИТИРУЮЩИХ КРИСТАЛЛОВ -->
+  <div class="cosmic-interlude il-nebula" aria-hidden="true">
+    <div class="il-bg-wrap">
+      <img class="il-bg-img" src="assets/interlude_2_nebula.jpg" alt="">
+    </div>
+    <canvas class="il-canvas" data-mode="drift"></canvas>
+    <div class="il-objects">
+      <div class="il-obj il-crystal" data-scroll="95" data-depth="1.5" style="left: 9%; top: 56%; width: 92px; height: 92px;"><span class="il-obj-inner float-a"><img src="assets/space_crystal_1.png" alt=""></span></div>
+      <div class="il-obj il-crystal" data-scroll="62" data-depth="1.1" style="left: 23%; top: 24%; width: 64px; height: 64px;"><span class="il-obj-inner float-b"><img src="assets/space_crystal_2.png" alt=""></span></div>
+      <div class="il-obj il-crystal" data-scroll="110" data-depth="1.7" style="left: 36%; top: 64%; width: 76px; height: 76px;"><span class="il-obj-inner float-c"><img src="assets/space_crystal_3.png" alt=""></span></div>
+      <div class="il-obj il-crystal" data-scroll="50" data-depth="0.9" style="left: 52%; top: 20%; width: 56px; height: 56px;"><span class="il-obj-inner float-a"><img src="assets/space_crystal_1.png" alt=""></span></div>
+      <div class="il-obj il-crystal" data-scroll="88" data-depth="1.4" style="right: 28%; top: 52%; width: 84px; height: 84px;"><span class="il-obj-inner float-b"><img src="assets/space_crystal_2.png" alt=""></span></div>
+      <div class="il-obj il-crystal" data-scroll="115" data-depth="1.8" style="right: 14%; top: 24%; width: 96px; height: 96px;"><span class="il-obj-inner float-c"><img src="assets/space_crystal_3.png" alt=""></span></div>
+      <div class="il-obj il-crystal" data-scroll="70" data-depth="1.2" style="right: 7%; top: 66%; width: 58px; height: 58px;"><span class="il-obj-inner float-a"><img src="assets/space_crystal_1.png" alt=""></span></div>
     </div>
   </div>
 
-  <!-- ===================== 5. ЛАУНДЖ И КУХНЯ (3 АТМОСФЕРНЫХ РЕШЕНИЯ) ===================== -->
-  <section class="section-open" id="lounge">
-    <div class="wrap">
+  <!-- ===================== 5. ЛАУНДЖ И КУХНЯ (УТВЕРЖДЁННЫЙ ТРИПТИХ С НОВЫМИ СОЧНЫМИ ФОТО И СТЕКЛОМ MONTEREY!) ===================== -->
+  <section class="section-cosmic" id="lounge" data-bg="1">
+    <div class="wrap reveal-el">
       <div class="sec-bar">
         <div class="sec-head">
           <h2 class="sec-title">Лаундж и кухня</h2>
           <p class="sec-sub">Кальянный бар, горячие блюда к игровому месту по QR-коду, холодные напитки и бесплатный чай</p>
         </div>
-        <div class="var-switcher" data-sw-target="lgTarget">
-          <span class="var-sw-lbl">Концепция</span>
-          <button type="button" class="var-btn is-active" data-pick="1">1. Панорама</button>
-          <button type="button" class="var-btn" data-pick="2">2. Разворот</button>
-          <button type="button" class="var-btn" data-pick="3">3. Триптих</button>
+        <div class="sec-controls">
+          <div class="bg-switcher" data-bg-target="lounge">
+            <span class="var-sw-lbl">Фон</span>
+            <button type="button" class="bg-btn is-active" data-pick="1">1. Туманность</button>
+            <button type="button" class="bg-btn" data-pick="2">2. Сетка</button>
+            <button type="button" class="bg-btn" data-pick="3">3. Лучи</button>
+          </div>
         </div>
       </div>
 
-      <div id="lgTarget" data-v="1">
-        <!-- Вариант 1: Панорамная 21:9 сцена с 3 интерактивными главами -->
-        <div class="v-pane vp-1">
-          <div class="lg-pano-stage">
-            <img class="lg-pano-img" id="lgPanoImg" src="assets/photos_clean/hookah_bar.jpg" alt="Кальянный бар Cyber Space">
-            <div class="lg-pano-shade" aria-hidden="true"></div>
-            <div></div>
-            <div class="lg-pano-bottom">
-              <div>
-                <h3 class="zone-hero-title" id="lgPanoTitle">Кальянный бар - 1 500 р</h3>
-                <p class="zone-hero-spec" id="lgPanoDesc" style="margin-top:8px;">Собираем чаши на Black Burn, Darkside, MustHave, Duft, Banger, Element, Spectrum и Sebero. Можно отдохнуть у бара или взять кальян к дивану PS5.</p>
-              </div>
-              <div class="lg-pano-tabs">
-                <button type="button" class="lg-ptab is-active" data-lg-scene="hookah">
-                  <strong>Кальянный бар</strong>
-                  <span>1 500 р, 8 марок</span>
-                </button>
-                <button type="button" class="lg-ptab" data-lg-scene="food">
-                  <strong>Кухня к ПК</strong>
-                  <span>Бургеры, завтраки, QR</span>
-                </button>
-                <button type="button" class="lg-ptab" data-lg-scene="drinks">
-                  <strong>Бар 24/7</strong>
-                  <span>Напитки и бесплатный чай</span>
-                </button>
-              </div>
-            </div>
+      <div class="lg-triptych">
+        <div class="lg-wing">
+          <img src="assets/photos_clean/hookah_bar.jpg" alt="Кальянный бар Cyber Space">
+          <div class="lg-wing-glass monterey-glass">
+            <span class="hud-kicker">1 500 р - 8 марок</span>
+            <h3>Кальянный бар</h3>
+            <p>Black Burn, Darkside, MustHave, Duft, Banger, Element, Spectrum и Sebero. Отдых за стойкой или подача к диванам PS5.</p>
           </div>
         </div>
-
-        <!-- Вариант 2: Журнальный разворот + облако вкусов и блюд -->
-        <div class="v-pane vp-2">
-          <div class="lg-ed-grid">
-            <div class="lg-ed-media">
-              <img src="assets/photos_clean/hookah_bar.jpg" alt="Кальянная зона Cyber Space">
-              <img src="assets/photos_clean/lounge_hookah_player.jpg" alt="Отдых и кальян в Cyber Space">
-            </div>
-            <div style="display:flex;flex-direction:column;gap:18px;">
-              <span class="hud-kicker">Дым и горячая еда 24/7</span>
-              <h3 class="hw-orbit-big">Не нужно выходить из клуба между катками</h3>
-              <p class="hw-orbit-copy">Кальян собираем за 1 500 р на проверенных линейках. Горячие блюда заказываются по QR-коду прямо за компьютер, а чай и питьевая вода в зале всегда бесплатные.</p>
-              <div class="lg-chips">
-                <span class="lg-chip">Black Burn</span>
-                <span class="lg-chip">Darkside</span>
-                <span class="lg-chip">MustHave</span>
-                <span class="lg-chip">Duft</span>
-                <span class="lg-chip">Banger</span>
-                <span class="lg-chip">Element</span>
-                <span class="lg-chip">Spectrum</span>
-                <span class="lg-chip">Sebero</span>
-                <span class="lg-chip">Бургеры и бифштекс</span>
-                <span class="lg-chip">Кесадилья и завтраки</span>
-                <span class="lg-chip">Burn, Adrenaline, Lit Energy</span>
-              </div>
-            </div>
+        <div class="lg-wing">
+          <img src="assets/photos_clean/lounge_food.jpg" alt="Горячие бургеры и кухня прямо к ПК">
+          <div class="lg-wing-glass monterey-glass">
+            <span class="hud-kicker">Заказ по QR прямо к ПК</span>
+            <h3>Горячая кухня</h3>
+            <p>Сочные бургеры, бифштекс, кесадилья, английский завтрак, фри, айдахо, сэндвичи, шаверма и рамен без отрыва от катки.</p>
           </div>
         </div>
-
-        <!-- Вариант 3: Трёхстворчатый фото-экран с раскрытием -->
-        <div class="v-pane vp-3">
-          <div class="lg-triptych">
-            <div class="lg-wing">
-              <img src="assets/photos_clean/hookah_bar.jpg" alt="Кальянный бар Cyber Space">
-              <div class="lg-wing-body">
-                <span class="hud-kicker">1 500 р</span>
-                <h3>Кальянный бар</h3>
-                <p>Black Burn, Darkside, MustHave, Duft, Banger, Element, Spectrum и Sebero. Подача к бару или диванам PS5.</p>
-              </div>
-            </div>
-            <div class="lg-wing">
-              <img src="assets/photos_clean/lounge_hookah_player.jpg" alt="Кухня прямо к ПК">
-              <div class="lg-wing-body">
-                <span class="hud-kicker">Заказ по QR</span>
-                <h3>Горячая кухня к ПК</h3>
-                <p>Бургеры, бифштекс, кесадилья, английский завтрак, фри, айдахо, сэндвичи, шаверма и рамен прямо за стол.</p>
-              </div>
-            </div>
-            <div class="lg-wing">
-              <img src="assets/photos_clean/reception_cs.jpg" alt="Холодильник и чай 24/7">
-              <div class="lg-wing-body">
-                <span class="hud-kicker">Круглосуточно</span>
-                <h3>Напитки и чай</h3>
-                <p>Холодные Burn, Adrenaline Rush, Lit Energy, газировки и снэки. Чай и питьевая вода в зале бесплатные.</p>
-              </div>
-            </div>
+        <div class="lg-wing">
+          <img src="assets/photos_clean/lounge_drinks.jpg" alt="Холодные напитки и чай 24/7">
+          <div class="lg-wing-glass monterey-glass">
+            <span class="hud-kicker">Круглосуточно 24/7</span>
+            <h3>Бар и бесплатный чай</h3>
+            <p>Всегда ледяные Burn, Adrenaline Rush, Lit Energy, газировки и снэки. Чай и питьевая вода в зале для гостей бесплатные.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== 6. АКЦИИ И ТУРНИРЫ (3 НЕСТАНДАРТНЫХ РЕШЕНИЯ) ===================== -->
-  <section class="section-open" id="offers">
-    <div class="wrap">
+  <!-- ===================== 6. АКЦИИ И ТУРНИРЫ (3 СОВЕРШЕННО НОВЫХ РЕШЕНИЯ MONTEREY + 3 ФОНА) ===================== -->
+  <section class="section-cosmic" id="offers" data-bg="3">
+    <div class="wrap reveal-el">
       <div class="sec-bar">
         <div class="sec-head">
           <h2 class="sec-title">Акции и турниры</h2>
-          <p class="sec-sub">Постоянные бонусы на игровой счёт и регулярные LAN-турниры CS2 в клубе</p>
+          <p class="sec-sub">Постоянные бонусы на игровой счёт и регулярные LAN-турниры CS2 в Санкт-Петербурге</p>
         </div>
-        <div class="var-switcher" data-sw-target="ofTarget">
-          <span class="var-sw-lbl">Концепция</span>
-          <button type="button" class="var-btn is-active" data-pick="1">1. Арена и строки</button>
-          <button type="button" class="var-btn" data-pick="2">2. Веер пропусков</button>
-          <button type="button" class="var-btn" data-pick="3">3. Аккордеон</button>
+        <div class="sec-controls">
+          <div class="var-switcher" data-sw-target="ofTarget">
+            <span class="var-sw-lbl">Концепция</span>
+            <button type="button" class="var-btn is-active" data-pick="1">1. Сетка 1+2</button>
+            <button type="button" class="var-btn" data-pick="2">2. Кинолента</button>
+            <button type="button" class="var-btn" data-pick="3">3. Арена + 3D</button>
+          </div>
+          <div class="bg-switcher" data-bg-target="offers">
+            <span class="var-sw-lbl">Фон</span>
+            <button type="button" class="bg-btn" data-pick="1">1. Туманность</button>
+            <button type="button" class="bg-btn" data-pick="2">2. Сетка</button>
+            <button type="button" class="bg-btn is-active" data-pick="3">3. Лучи</button>
+          </div>
         </div>
       </div>
 
       <div id="ofTarget" data-v="1">
-        <!-- Вариант 1: Полноширинная афиша CS2 + 4 световые строки -->
+        <!-- Вариант 1: Сетка Monterey 1+2 со стеклянной панелью -->
         <div class="v-pane vp-1">
-          <div class="of-arena">
-            <img src="assets/photos_clean/hall_players_wide.jpg" alt="LAN-турниры CS2 в Cyber Space">
-            <div class="of-arena-body">
-              <span class="hud-kicker">Киберспорт в Санкт-Петербурге</span>
-              <h3 class="hw-orbit-big">LAN-турниры CS2 с призовым до 55 000 р</h3>
-              <p class="hw-orbit-copy">Регулярно проводим командные LAN-турниры 5x5 с фондом до 55 000 р, дуэли 2x2 до 30 000 р и годовую премию резидентов Cyber Space. Анонсы и регистрация команд в нашем Telegram-канале.</p>
-              <div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:6px;">
-                <a class="btn-ice" href="https://t.me/cyberspacespb" target="_blank" rel="noopener">Анонсы в Telegram</a>
-                <a class="btn-ghost" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">Группа ВКонтакте</a>
+          <div class="of-v1-grid">
+            <div class="of-v1-arena">
+              <img src="assets/photos_clean/hall_players_wide.jpg" alt="LAN-турниры CS2 Cyber Space">
+              <div class="of-v1-glass monterey-glass">
+                <span class="hud-kicker">Киберспорт на Героев, 31</span>
+                <h3><span>LAN-турниры CS2</span>до 55 000 р</h3>
+                <p style="margin:0;font-size:15px;color:#D4E4F5;line-height:1.48;">Проводим живые командные турниры в клубе: сетки 5x5 с фондом до 55 000 р, дуэли 2x2 до 30 000 р и ежегодную премию постоянных резидентов.</p>
+                <div class="m-chips">
+                  <span class="m-chip">5x5 до 55 000 р</span>
+                  <span class="m-chip">2x2 до 30 000 р</span>
+                  <span class="m-chip">Премия резидентов</span>
+                </div>
+                <div class="m-link-row" style="padding-top:4px;">
+                  <a class="btn-white-ice" href="https://t.me/cyberspacespb" target="_blank" rel="noopener">Анонсы в Telegram</a>
+                  <a class="m-text-link" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">Группа ВКонтакте</a>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="of-strip-list">
-            <div class="of-strip-row">
-              <span class="of-big-num">1 час</span>
-              <span class="of-row-title">Бесплатно новичкам</span>
-              <span class="of-row-desc">Подарочный час игры на первый визит после регистрации в системе клуба.</span>
-            </div>
-            <div class="of-strip-row">
-              <span class="of-big-num">+1 час</span>
-              <span class="of-row-title">Приведи друга</span>
-              <span class="of-row-desc">За каждого нового гостя по вашей рекомендации начисляем час на ваш баланс.</span>
-            </div>
-            <div class="of-strip-row">
-              <span class="of-big-num">До 300 р</span>
-              <span class="of-row-title">Компенсация такси</span>
-              <span class="of-row-desc">Оплачиваете ночной пакет - возвращаем до 300 р за поездку на игровой счёт.</span>
-            </div>
-            <div class="of-strip-row">
-              <span class="of-big-num">+1 час</span>
-              <span class="of-row-title">Бонус за отзыв</span>
-              <span class="of-row-desc">Покажите администратору честный отзыв в 2ГИС или Яндекс Картах и получите час игры.</span>
+            <div class="of-v1-bonuses">
+              <div class="of-b-card tilt-card">
+                <span class="of-b-num">1 час</span>
+                <div><h4>Бесплатно новичкам</h4><p>Подарочный час игры на первый визит после регистрации в системе клуба.</p></div>
+              </div>
+              <div class="of-b-card tilt-card">
+                <span class="of-b-num">+1 час</span>
+                <div><h4>Приведи друга</h4><p>За каждого нового гостя по вашей рекомендации начисляем час на баланс.</p></div>
+              </div>
+              <div class="of-b-card tilt-card">
+                <span class="of-b-num">До 300 р</span>
+                <div><h4>Компенсация такси</h4><p>При оплате ночного пакета возвращаем до 300 р за поездку на игровой счёт.</p></div>
+              </div>
+              <div class="of-b-card tilt-card">
+                <span class="of-b-num">+1 час</span>
+                <div><h4>Бонус за отзыв</h4><p>Покажите администратору отзыв в 2ГИС или Яндекс Картах и получите час.</p></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Вариант 2: Веер космических пропусков Cyber Pass -->
+        <!-- Вариант 2: Кинолента 5 фото-порталов с раскрытием -->
         <div class="v-pane vp-2">
-          <div class="of-passes">
-            <div class="cyber-pass">
-              <span class="pass-code">PASS 01 / LAN CS2</span>
-              <div>
-                <div class="pass-val">55 000 р</div>
-                <h3 style="margin-top:12px;">Турниры 5x5 и 2x2</h3>
-                <p>Регулярные LAN по CS2 в клубе с призовым до 55 000 р и премией резидентов.</p>
-              </div>
+          <div class="of-v2-strip">
+            <div class="of-v2-wing">
+              <img src="assets/photos_clean/hall_players_wide.jpg" alt="LAN CS2">
+              <span class="of-v2-top">55 000 р</span>
+              <div class="of-v2-body monterey-glass"><h3>LAN-турниры CS2</h3><p>Командные 5x5 до 55 000 р, дуэли 2x2 до 30 000 р и премия резидентов.</p></div>
             </div>
-            <div class="cyber-pass">
-              <span class="pass-code">PASS 02 / START</span>
-              <div>
-                <div class="pass-val">1 час</div>
-                <h3 style="margin-top:12px;">Новичкам бесплатно</h3>
-                <p>Дарим первый час игры на мощном ПК при первом визите и регистрации.</p>
-              </div>
+            <div class="of-v2-wing">
+              <img src="assets/photos_clean/pc_rtx_blue.jpg" alt="Первый час бесплатно">
+              <span class="of-v2-top">1 час</span>
+              <div class="of-v2-body monterey-glass"><h3>Новичкам бесплатно</h3><p>Первый час игры на RTX 3090 в подарок при первом визите в клуб.</p></div>
             </div>
-            <div class="cyber-pass">
-              <span class="pass-code">PASS 03 / SQUAD</span>
-              <div>
-                <div class="pass-val">+1 час</div>
-                <h3 style="margin-top:12px;">Приведи друга</h3>
-                <p>Пригласите товарища в Cyber Space и получите дополнительный час на баланс.</p>
-              </div>
+            <div class="of-v2-wing">
+              <img src="assets/photos_clean/hall_row_wide.jpg" alt="Приведи друга">
+              <span class="of-v2-top">+1 час</span>
+              <div class="of-v2-body monterey-glass"><h3>Приведи друга</h3><p>Начисляем дополнительный час на игровой счёт за каждого нового товарища.</p></div>
             </div>
-            <div class="cyber-pass">
-              <span class="pass-code">PASS 04 / NIGHT</span>
-              <div>
-                <div class="pass-val">300 р</div>
-                <h3 style="margin-top:12px;">Такси на баланс</h3>
-                <p>Компенсируем дорогу на такси до 300 р на счёт при покупке ночного пакета.</p>
-              </div>
+            <div class="of-v2-wing">
+              <img src="assets/photos_clean/reception_cs.jpg" alt="Компенсация такси">
+              <span class="of-v2-top">300 р</span>
+              <div class="of-v2-body monterey-glass"><h3>Такси на баланс</h3><p>Возвращаем до 300 р за дорогу на такси при покупке ночного пакета.</p></div>
             </div>
-            <div class="cyber-pass">
-              <span class="pass-code">PASS 05 / REVIEW</span>
-              <div>
-                <div class="pass-val">+1 час</div>
-                <h3 style="margin-top:12px;">Час за отзыв</h3>
-                <p>Напишите отзыв о клубе в 2ГИС или Яндекс Картах и покажите на ресепшене.</p>
-              </div>
+            <div class="of-v2-wing">
+              <img src="assets/photos_clean/zone_prime_wide.jpg" alt="Бонус за отзыв">
+              <span class="of-v2-top">+1 час</span>
+              <div class="of-v2-body monterey-glass"><h3>Час за отзыв</h3><p>Оставьте отзыв в 2ГИС или Яндекс Картах и покажите на ресепшене.</p></div>
             </div>
           </div>
         </div>
 
-        <!-- Вариант 3: Монументальный аккордеон (ВСЕ 5 ЗАКРЫТЫ ПО УМОЛЧАНИЮ!) -->
+        <!-- Вариант 3: Широкая афиша CS2 + 4 объёмных 3D-артефакта -->
         <div class="v-pane vp-3">
-          <div class="of-acc-list">
-            <div class="of-acc-item">
-              <button type="button" class="of-acc-btn">
-                <span class="of-acc-left"><span class="of-big-num">55 000 р</span><span class="of-acc-title">LAN-турниры CS2 (5x5 и 2x2)</span></span>
-                <span class="of-acc-pill" aria-hidden="true"></span>
-              </button>
-              <div class="of-acc-body">Проводим регулярные живые LAN-турниры в клубе: командные 5x5 с призовым фондом до 55 000 р, форматы 2x2 до 30 000 р и ежегодную премию постоянных игроков. Все анонсы и сетки выходят в @cyberspacespb.</div>
+          <div class="of-v3-hero">
+            <img src="assets/photos_clean/hall_players_wide.jpg" alt="LAN-турниры CS2">
+            <div style="position:relative;z-index:2;max-width:680px;display:flex;flex-direction:column;gap:12px;">
+              <span class="hud-kicker">Киберспорт в Cyber Space</span>
+              <h3 style="margin:0;font-family:var(--font-display);font-size:clamp(30px,3vw,46px);line-height:1.05;">LAN-турниры CS2 с фондом до 55 000 р</h3>
+              <p style="margin:0;font-size:15.5px;color:#D4E4F5;line-height:1.5;">Регулярные командные 5x5 до 55 000 р, дуэли 2x2 до 30 000 р и годовая премия резидентов клуба.</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:6px;">
+                <a class="btn-white-ice" href="https://t.me/cyberspacespb" target="_blank" rel="noopener">Регистрация в Telegram</a>
+                <a class="btn-ghost" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">ВКонтакте</a>
+              </div>
             </div>
-            <div class="of-acc-item">
-              <button type="button" class="of-acc-btn">
-                <span class="of-acc-left"><span class="of-big-num">1 час</span><span class="of-acc-title">Первый час бесплатно для новых гостей</span></span>
-                <span class="of-acc-pill" aria-hidden="true"></span>
-              </button>
-              <div class="of-acc-body">Если вы впервые в Cyber Space на Героев, 31 - регистрируем аккаунт на ресепшене и сразу дарим первый час игры, чтобы вы спокойно оценили железо и атмосферу.</div>
-            </div>
-            <div class="of-acc-item">
-              <button type="button" class="of-acc-btn">
-                <span class="of-acc-left"><span class="of-big-num">+1 час</span><span class="of-acc-title">Бонус по программе «Приведи друга»</span></span>
-                <span class="of-acc-pill" aria-hidden="true"></span>
-              </button>
-              <div class="of-acc-body">Приходите компанией: за каждого нового друга, который впервые регистрируется в клубе по вашей рекомендации, начисляем дополнительный час на ваш игровой баланс.</div>
-            </div>
-            <div class="of-acc-item">
-              <button type="button" class="of-acc-btn">
-                <span class="of-acc-left"><span class="of-big-num">До 300 р</span><span class="of-acc-title">Компенсация такси на ночной пакет</span></span>
-                <span class="of-acc-pill" aria-hidden="true"></span>
-              </button>
-              <div class="of-acc-body">Приезжаете на ночную катку с 22:00 до 08:00 на такси? Покажите чек поездки администратору - переведём до 300 р обратно на ваш баланс в клубе.</div>
-            </div>
-            <div class="of-acc-item">
-              <button type="button" class="of-acc-btn">
-                <span class="of-acc-left"><span class="of-big-num">+1 час</span><span class="of-acc-title">Подарочный час за отзыв на картах</span></span>
-                <span class="of-acc-pill" aria-hidden="true"></span>
-              </button>
-              <div class="of-acc-body">Оставьте честный отзыв о посещении Cyber Space в 2ГИС или на Яндекс Картах, покажите публикацию администратору и заберите подарочный час игры.</div>
-            </div>
+          </div>
+          <div class="of-v3-grid">
+            <div class="of-b-card tilt-card"><span class="of-b-num">1 час</span><div><h4>Первый час бесплатно</h4><p>Дарим час игры каждому новому гостю при регистрации.</p></div></div>
+            <div class="of-b-card tilt-card"><span class="of-b-num">+1 час</span><div><h4>Приведи друга</h4><p>Бонусный час на ваш баланс за каждого нового товарища.</p></div></div>
+            <div class="of-b-card tilt-card"><span class="of-b-num">До 300 р</span><div><h4>Такси на баланс</h4><p>Возвращаем стоимость поездки на счёт при ночном пакете.</p></div></div>
+            <div class="of-b-card tilt-card"><span class="of-b-num">+1 час</span><div><h4>Час за отзыв</h4><p>Подарочное время за честный отзыв в 2ГИС или Яндекс Картах.</p></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- АРТ-ИНТЕРЛЮДИЯ 3: ЛУННЫЙ ГОРИЗОНТ В ЗАТМЕНИИ И КОЛЬЦО ОСКОЛКОВ -->
-  <div class="art-interlude interlude-planet" aria-hidden="true">
-    <div class="interlude-frame">
-      <img class="interlude-img" src="assets/interlude_3_planet.jpg" alt="" loading="lazy">
+  <!-- ЖИВАЯ КОСМИЧЕСКАЯ ИНТЕРЛЮДИЯ 3: НОВОЕ СГЕНЕРИРОВАННОЕ ПРОСТРАНСТВО (КОСМИЧЕСКИЙ ВИХРЬ + ОРБИТАЛЬНЫЕ ЧАСТИЦЫ + 6 3D-ОБЪЕКТОВ) -->
+  <div class="cosmic-interlude il-vortex" aria-hidden="true">
+    <div class="il-bg-wrap">
+      <img class="il-bg-img" src="assets/interlude_3_vortex.jpg" alt="">
+    </div>
+    <canvas class="il-canvas" data-mode="orbit"></canvas>
+    <div class="il-objects">
+      <div class="il-obj il-rock" data-scroll="92" data-depth="1.6" style="left: 11%; top: 22%; width: 78px; height: 78px;"><span class="il-obj-inner float-a"><img src="assets/space_rock_2.png" alt=""></span></div>
+      <div class="il-obj il-crystal" data-scroll="68" data-depth="1.2" style="left: 20%; top: 68%; width: 74px; height: 74px;"><span class="il-obj-inner float-b"><img src="assets/space_crystal_2.png" alt=""></span></div>
+      <div class="il-obj il-rock" data-scroll="110" data-depth="1.8" style="left: 34%; top: 14%; width: 52px; height: 52px;"><span class="il-obj-inner float-c"><img src="assets/space_rock_3.png" alt=""></span></div>
+      <div class="il-obj il-crystal" data-scroll="82" data-depth="1.4" style="right: 26%; top: 18%; width: 68px; height: 68px;"><span class="il-obj-inner float-a"><img src="assets/space_crystal_3.png" alt=""></span></div>
+      <div class="il-obj il-rock" data-scroll="102" data-depth="1.7" style="right: 12%; top: 56%; width: 84px; height: 84px;"><span class="il-obj-inner float-b"><img src="assets/space_rock_1.png" alt=""></span></div>
+      <div class="il-obj" data-scroll="44" data-depth="0.7" style="right: 8%; top: 18%; width: 46px; height: 46px;">
+        <div class="planet-drift"><div class="planet-sphere"><img src="assets/planet_amethyst.png" alt=""><div class="planet-shader" style="background:radial-gradient(circle at 22% 72%,rgba(4,7,13,.88) 18%,transparent 76%);"></div></div></div>
+      </div>
     </div>
   </div>
 
-  <!-- ===================== 7. КОНТАКТЫ (0 ЯНДЕКС-КАРТ! 3 КОСМИЧЕСКИХ РЕШЕНИЯ) ===================== -->
-  <section class="section-open" id="contacts">
-    <div class="wrap">
+  <!-- ===================== 7. КОНТАКТЫ (100% КОМПОЗИЦИЯ MONTEREY 1+2 СО СКРИНА #10, 0 ЯНДЕКС-КАРТ!) ===================== -->
+  <section class="section-cosmic" id="contacts" data-bg="1">
+    <div class="wrap reveal-el">
       <div class="sec-bar">
         <div class="sec-head">
           <h2 class="sec-title">Контакты</h2>
           <p class="sec-sub">Открыты круглосуточно 24/7 в ЖК Legenda на Героев, отдельный вход со стороны проспекта</p>
         </div>
-        <div class="var-switcher" data-sw-target="ctTarget">
-          <span class="var-sw-lbl">Концепция</span>
-          <button type="button" class="var-btn is-active" data-pick="1">1. Панорама</button>
-          <button type="button" class="var-btn" data-pick="2">2. Радар</button>
-          <button type="button" class="var-btn" data-pick="3">3. Портал</button>
+        <div class="sec-controls">
+          <div class="bg-switcher" data-bg-target="contacts">
+            <span class="var-sw-lbl">Фон</span>
+            <button type="button" class="bg-btn is-active" data-pick="1">1. Туманность</button>
+            <button type="button" class="bg-btn" data-pick="2">2. Сетка</button>
+            <button type="button" class="bg-btn" data-pick="3">3. Лучи</button>
+          </div>
         </div>
       </div>
 
-      <div id="ctTarget" data-v="1">
-        <!-- Вариант 1: Панорама ресепшена + координаты Земли -->
-        <div class="v-pane vp-1">
-          <div class="ct-v1-grid">
-            <div class="ct-pano-box">
-              <img src="assets/photos_clean/reception_cs.jpg" alt="Вход и ресепшен компьютерного клуба Cyber Space">
-              <div class="ct-coords-tag">
-                <span class="ct-coords-num">59.8586° N / 30.1500° E</span>
-                <span class="ct-coords-addr">ЖК Legenda на Героев, 31 к1</span>
-              </div>
+      <div class="ct-monterey-grid">
+        <div class="ct-m-left">
+          <img src="assets/photos_clean/reception_cs.jpg" alt="Вход и ресепшен Cyber Space на проспекте Героев, 31">
+          <div class="ct-m-glass monterey-glass">
+            <h3 class="ct-m-title"><span>Весь Cyber Space</span>на Героев, 31</h3>
+            <p class="ct-m-desc">Работаем круглосуточно 24/7 в ЖК Legenda на Героев. Бронируем отдельные компьютеры, закрытые буткемпы VIP на 5 человек, приватную комнату Prime и диваны PS5 в любое время суток.</p>
+            <div class="m-chips">
+              <span class="m-chip">пр. Героев, 31 к1 (ст1)</span>
+              <span class="m-chip">Круглосуточно 24/7</span>
+              <span class="m-chip">ЖК Legenda</span>
+              <span class="m-chip">м. Пр. Ветеранов</span>
+              <span class="m-chip">+7 (911) 728-21-34</span>
             </div>
-
-            <div class="ct-info-col">
-              <div>
-                <div class="ct-row">
-                  <span class="ct-lbl">Адрес</span>
-                  <span class="ct-val">Санкт-Петербург, пр. Героев, 31 к1 (ст1)</span>
-                  <span class="ct-sub">Красносельский район, м. Проспект Ветеранов и Юго-Западная</span>
-                </div>
-                <div class="ct-row">
-                  <span class="ct-lbl">Режим работы</span>
-                  <span class="ct-val">Круглосуточно 24/7</span>
-                  <span class="ct-sub">Без перерывов, выходных и закрытий на ночь</span>
-                </div>
-                <div class="ct-row">
-                  <span class="ct-lbl">Телефон и бронь</span>
-                  <span class="ct-val"><a href="tel:+79117282134">+7 (911) 728-21-34</a></span>
-                  <span class="ct-sub">Telegram для брони: @Cyberspace31</span>
-                </div>
-              </div>
-
-              <div class="ct-btns">
-                <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать в Telegram</a>
-                <a class="btn-ghost" href="https://2gis.ru/spb/firm/70000001063715093" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
-                <a class="btn-ghost" href="https://yandex.ru/maps/?text=Санкт-Петербург,%20проспект%20Героев,%2031%20к1%20Cyber%20Space" target="_blank" rel="noopener">Яндекс Карты</a>
-                <a class="btn-ghost" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">ВКонтакте</a>
-              </div>
+            <div class="m-link-row" style="padding-top: 6px;">
+              <a class="btn-white-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать в Telegram</a>
+              <a class="m-text-link" href="https://2gis.ru/spb/firm/70000001063715093" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+              <a class="m-text-link" href="https://yandex.ru/maps/?text=Санкт-Петербург,%20проспект%20Героев,%2031%20к1%20Cyber%20Space" target="_blank" rel="noopener">Яндекс Карты</a>
+              <a class="m-text-link" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">ВКонтакте</a>
             </div>
           </div>
         </div>
 
-        <!-- Вариант 2: Ночной космический радар локации ЖК Legenda -->
-        <div class="v-pane vp-2">
-          <div class="ct-v2-grid">
-            <div class="radar-stage">
-              <div class="radar-sweep" aria-hidden="true"></div>
-              <div class="radar-ring rr-1" aria-hidden="true"></div>
-              <div class="radar-ring rr-2" aria-hidden="true"></div>
-              <div class="radar-ring rr-3" aria-hidden="true"></div>
-              <div class="radar-core-beacon">
-                <strong>CYBER SPACE</strong>
-                <span>пр. Героев, 31 к1</span>
-              </div>
-              <span class="radar-marker" style="left: 12%; top: 18%;">Финский залив</span>
-              <span class="radar-marker" style="right: 10%; top: 24%;">ЖК Legenda</span>
-              <span class="radar-marker" style="left: 10%; bottom: 20%;">Красносельский р-н</span>
-              <span class="radar-marker" style="right: 12%; bottom: 18%;">м. Пр. Ветеранов</span>
-            </div>
-
-            <div class="ct-info-col">
-              <div>
-                <div class="ct-row">
-                  <span class="ct-lbl">Координаты клуба</span>
-                  <span class="ct-val">пр. Героев, 31 к1 (ст1), 24/7</span>
-                  <span class="ct-sub">59.8586° N / 30.1500° E - удобный подъезд на авто и такси</span>
-                </div>
-                <div class="ct-row">
-                  <span class="ct-lbl">Прямая связь с ресепшеном</span>
-                  <span class="ct-val"><a href="tel:+79117282134">+7 (911) 728-21-34</a></span>
-                  <span class="ct-sub">Отвечаем в Telegram @Cyberspace31 и по телефону круглые сутки</span>
-                </div>
-              </div>
-              <div class="ct-btns">
-                <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Написать в Telegram</a>
-                <a class="btn-ghost" href="https://2gis.ru/spb/firm/70000001063715093" target="_blank" rel="noopener">Открыть в 2ГИС</a>
-                <a class="btn-ghost" href="https://yandex.ru/maps/?text=Санкт-Петербург,%20проспект%20Героев,%2031%20к1%20Cyber%20Space" target="_blank" rel="noopener">Яндекс Карты</a>
-              </div>
-            </div>
+        <div class="ct-m-right">
+          <div class="ct-m-photo">
+            <img src="assets/photos_clean/hall_stars_center.jpg" alt="Основной зал Cyber Space">
           </div>
-        </div>
-
-        <!-- Вариант 3: Монументальный финал-портал Monterey -->
-        <div class="v-pane vp-3">
-          <div class="ct-v3-portal">
-            <span class="hud-kicker">Открыты круглосуточно 24/7</span>
-            <h3 class="ct-v3-addr">Санкт-Петербург, пр. Героев, 31 к1</h3>
-            <a class="ct-v3-phone" href="tel:+79117282134">+7 (911) 728-21-34</a>
-            <p class="ct-v3-sub">ЖК Legenda на Героев, Красносельский район. Быстрая бронь ПК, VIP-буткемпов, Prime и PS5 в Telegram @Cyberspace31.</p>
-            <div class="ct-btns" style="justify-content:center;padding-top:10px;">
-              <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать в Telegram</a>
-              <a class="btn-ghost" href="https://2gis.ru/spb/firm/70000001063715093" target="_blank" rel="noopener">2ГИС</a>
-              <a class="btn-ghost" href="https://yandex.ru/maps/?text=Санкт-Петербург,%20проспект%20Героев,%2031%20к1%20Cyber%20Space" target="_blank" rel="noopener">Яндекс Карты</a>
-              <a class="btn-ghost" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">ВКонтакте</a>
-            </div>
+          <div class="ct-m-photo">
+            <img src="assets/photos_clean/zone_prime_wide.jpg" alt="Приватная комната Prime Cyber Space">
           </div>
         </div>
       </div>
@@ -1040,6 +894,6 @@
     <span class="fab-planet-label">Связаться</span>
   </a>
 
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=11" defer></script>
 </body>
 </html>

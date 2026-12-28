@@ -1,4 +1,4 @@
-// ================= 1. КОСМОС И ПАРАЛЛАКС =================
+// ================= 1. HERO: КОСМОС И ПАРАЛЛАКС =================
 const heroStage = document.getElementById('top');
 const islandStage = document.getElementById('islandStage');
 const planetNodes = Array.from(document.querySelectorAll('.space-planet'));
@@ -7,7 +7,7 @@ let mouseX = 0.5, mouseY = 0.5, curX = 0.5, curY = 0.5;
 window.addEventListener('mousemove', (e) => {
   mouseX = e.clientX / window.innerWidth;
   mouseY = e.clientY / window.innerHeight;
-});
+}, { passive: true });
 
 const canvas = document.getElementById('skyCanvas');
 const ctx = canvas.getContext('2d');
@@ -24,7 +24,6 @@ function measurePlanetZones() {
     };
   });
 }
-
 function isInsidePlanetZone(x, y) {
   for (let i = 0; i < planetZones.length; i++) {
     const p = planetZones[i];
@@ -32,19 +31,15 @@ function isInsidePlanetZone(x, y) {
   }
   return false;
 }
-
 function initSky() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  W = heroStage.clientWidth;
-  H = heroStage.clientHeight;
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
+  W = heroStage.clientWidth; H = heroStage.clientHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   measurePlanetZones();
-
   stars = [];
   const minDist = 28;
-  for (let attempt = 0; attempt < 5500 && stars.length < 280; attempt++) {
+  for (let attempt = 0; attempt < 5200 && stars.length < 270; attempt++) {
     const x = 10 + Math.random() * (W - 20);
     const y = 10 + Math.random() * (H - 20);
     if (isInsidePlanetZone(x, y)) continue;
@@ -66,145 +61,230 @@ function initSky() {
       tint: Math.random() > 0.55 ? '204,232,255' : (Math.random() > 0.4 ? '242,249,255' : '158,200,242')
     });
   }
-
   energySparks = [];
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 24; i++) {
     energySparks.push({
-      x: W * (0.26 + Math.random() * 0.48),
-      y: H * (0.48 + Math.random() * 0.38),
-      vy: -0.22 - Math.random() * 0.34,
-      vx: (Math.random() - 0.5) * 0.18,
-      r: 1.0 + Math.random() * 1.4,
-      phase: Math.random() * Math.PI * 2,
-      life: Math.random()
+      x: W * (0.26 + Math.random() * 0.48), y: H * (0.48 + Math.random() * 0.38),
+      vy: -0.22 - Math.random() * 0.34, vx: (Math.random() - 0.5) * 0.18,
+      r: 1.0 + Math.random() * 1.4, phase: Math.random() * Math.PI * 2, life: Math.random()
     });
   }
 }
-
 function spawnMeteor() {
-  meteors.push({
-    x: W * (0.22 + Math.random() * 0.72),
-    y: H * (0.04 + Math.random() * 0.25),
-    vx: -7.4 - Math.random() * 4.0,
-    vy: 2.5 + Math.random() * 2.0,
-    life: 1.0
+  meteors.push({ x: W * (0.22 + Math.random() * 0.72), y: H * (0.04 + Math.random() * 0.25), vx: -7.4 - Math.random() * 4.0, vy: 2.5 + Math.random() * 2.0, life: 1.0 });
+}
+
+// ================= 2. ЖИВЫЕ КОСМИЧЕСКИЕ ИНТЕРЛЮДИИ (CANVAS + SCROLL PARALLAX 3D-ОБЪЕКТОВ) =================
+const interludeSystems = Array.from(document.querySelectorAll('.cosmic-interlude')).map(el => {
+  const cv = el.querySelector('.il-canvas');
+  const c2 = cv.getContext('2d');
+  const mode = cv.dataset.mode || 'moon';
+  const objs = Array.from(el.querySelectorAll('.il-obj'));
+  const bgWrap = el.querySelector('.il-bg-wrap');
+  const state = { el, cv, c2, mode, objs, bgWrap, w: 0, h: 0, pts: [], shoots: [], visible: true };
+  return state;
+});
+
+function resizeInterludes() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  interludeSystems.forEach(s => {
+    s.w = s.el.clientWidth; s.h = s.el.clientHeight;
+    s.cv.width = s.w * dpr; s.cv.height = s.h * dpr;
+    s.c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    s.pts = [];
+    const count = s.mode === 'drift' ? 140 : 110;
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const rad = 60 + Math.random() * Math.max(s.w, s.h) * 0.44;
+      s.pts.push({
+        x: Math.random() * s.w, y: Math.random() * s.h,
+        vx: s.mode === 'drift' ? (0.25 + Math.random() * 0.55) : ((Math.random() - 0.5) * 0.12),
+        vy: s.mode === 'drift' ? (-0.12 - Math.random() * 0.24) : ((Math.random() - 0.5) * 0.08),
+        r: 0.65 + Math.random() * 1.45,
+        baseA: 0.28 + Math.random() * 0.72,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.025,
+        ang: a, rad: rad, angVel: (0.0012 + Math.random() * 0.0022) * (Math.random() > 0.2 ? 1 : -1)
+      });
+    }
   });
 }
 
 let frame = 0;
-function renderSky() {
+function tickMotion() {
   frame++;
-  curX += (mouseX - curX) * 0.04;
-  curY += (mouseY - curY) * 0.04;
+  curX += (mouseX - curX) * 0.05;
+  curY += (mouseY - curY) * 0.05;
+  const viewH = window.innerHeight;
 
-  islandStage.style.transform = 'translate3d(calc(-50% + ' + ((curX - 0.5) * -16).toFixed(1) + 'px), ' + ((curY - 0.5) * -9).toFixed(1) + 'px, 0)';
-  for (let i = 0; i < planetNodes.length; i++) {
-    const p = planetNodes[i];
-    const dep = parseFloat(p.dataset.depth || '0.8');
-    p.style.transform = 'translate3d(' + ((curX - 0.5) * -14 * dep).toFixed(1) + 'px, ' + ((curY - 0.5) * -10 * dep).toFixed(1) + 'px, 0)';
-  }
-  fabPlanet.style.transform = 'translate3d(' + ((curX - 0.5) * 8).toFixed(1) + 'px, ' + ((curY - 0.5) * 8).toFixed(1) + 'px, 0)';
-
-  ctx.clearRect(0, 0, W, H);
-  for (let i = 0; i < stars.length; i++) {
-    const s = stars[i];
-    const sx = s.x + (curX - 0.5) * -16 * s.depth;
-    const sy = s.y + (curY - 0.5) * -11 * s.depth;
-    if (isInsidePlanetZone(sx, sy)) continue;
-    const a = Math.min(1, s.baseA * (0.58 + 0.42 * Math.sin(frame * s.speed + s.phase)));
-    ctx.fillStyle = 'rgba(' + s.tint + ',' + a.toFixed(3) + ')';
-    ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
-    if (s.diamond && a > 0.60) {
-      const sp = s.r * 4.2;
-      ctx.strokeStyle = 'rgba(228,245,255,' + (a * 0.54).toFixed(3) + ')';
-      ctx.lineWidth = 0.85;
-      ctx.beginPath();
-      ctx.moveTo(sx - sp, sy); ctx.lineTo(sx + sp, sy);
-      ctx.moveTo(sx, sy - sp); ctx.lineTo(sx, sy + sp);
-      ctx.stroke();
+  // Hero анимация только пока первый экран в видимой зоне
+  if (window.scrollY < viewH * 1.3) {
+    islandStage.style.transform = 'translate3d(calc(-50% + ' + ((curX - 0.5) * -16).toFixed(1) + 'px), ' + ((curY - 0.5) * -9).toFixed(1) + 'px, 0)';
+    for (let i = 0; i < planetNodes.length; i++) {
+      const p = planetNodes[i];
+      const dep = parseFloat(p.dataset.depth || '0.8');
+      p.style.transform = 'translate3d(' + ((curX - 0.5) * -14 * dep).toFixed(1) + 'px, ' + ((curY - 0.5) * -10 * dep).toFixed(1) + 'px, 0)';
+    }
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      const sx = s.x + (curX - 0.5) * -16 * s.depth;
+      const sy = s.y + (curY - 0.5) * -11 * s.depth;
+      if (isInsidePlanetZone(sx, sy)) continue;
+      const a = Math.min(1, s.baseA * (0.58 + 0.42 * Math.sin(frame * s.speed + s.phase)));
+      ctx.fillStyle = 'rgba(' + s.tint + ',' + a.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
+      if (s.diamond && a > 0.60) {
+        const sp = s.r * 4.2;
+        ctx.strokeStyle = 'rgba(228,245,255,' + (a * 0.54).toFixed(3) + ')';
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(sx - sp, sy); ctx.lineTo(sx + sp, sy);
+        ctx.moveTo(sx, sy - sp); ctx.lineTo(sx, sy + sp);
+        ctx.stroke();
+      }
+    }
+    if (frame % 140 === 30 && meteors.length < 3) spawnMeteor();
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += m.vx; m.y += m.vy; m.life -= 0.017;
+      if (m.life <= 0) { meteors.splice(i, 1); continue; }
+      const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
+      g.addColorStop(0, 'rgba(242,250,255,' + (m.life * 0.94).toFixed(3) + ')');
+      g.addColorStop(0.35, 'rgba(184,224,255,' + (m.life * 0.50).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(146,202,248,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14); ctx.stroke();
+    }
+    for (let i = 0; i < energySparks.length; i++) {
+      const c = energySparks[i];
+      c.y += c.vy; c.x += c.vx + Math.sin(frame * 0.02 + c.phase) * 0.15; c.life += 0.004;
+      if (c.life >= 1 || c.y < H * 0.28) { c.x = W * (0.26 + Math.random() * 0.48); c.y = H * (0.58 + Math.random() * 0.26); c.life = 0; }
+      ctx.fillStyle = 'rgba(206,236,255,' + (Math.sin(c.life * Math.PI) * 0.62).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
     }
   }
 
-  if (frame % 140 === 30 && meteors.length < 3) spawnMeteor();
-  for (let i = meteors.length - 1; i >= 0; i--) {
-    const m = meteors[i];
-    m.x += m.vx; m.y += m.vy; m.life -= 0.017;
-    if (m.life <= 0) { meteors.splice(i, 1); continue; }
-    const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 14, m.y - m.vy * 14);
-    g.addColorStop(0, 'rgba(242,250,255,' + (m.life * 0.94).toFixed(3) + ')');
-    g.addColorStop(0.35, 'rgba(184,224,255,' + (m.life * 0.50).toFixed(3) + ')');
-    g.addColorStop(1, 'rgba(146,202,248,0)');
-    ctx.strokeStyle = g; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14); ctx.stroke();
+  fabPlanet.style.transform = 'translate3d(' + ((curX - 0.5) * 7).toFixed(1) + 'px, ' + ((curY - 0.5) * 7).toFixed(1) + 'px, 0)';
+
+  // Анимация 3 космических интерлюдий (только когда в зоне видимости!)
+  for (let k = 0; k < interludeSystems.length; k++) {
+    const s = interludeSystems[k];
+    const rect = s.el.getBoundingClientRect();
+    if (rect.bottom < -120 || rect.top > viewH + 120) continue;
+
+    // Прогресс прокрутки от -1 до +1 для живого scroll-parallax (как Igloo / Lusion)
+    const prog = ((rect.top + rect.height * 0.5) - viewH * 0.5) / viewH;
+    if (s.bgWrap) {
+      s.bgWrap.style.transform = 'translate3d(' + ((curX - 0.5) * -14).toFixed(1) + 'px, ' + (prog * -28).toFixed(1) + 'px, 0)';
+    }
+    for (let j = 0; j < s.objs.length; j++) {
+      const o = s.objs[j];
+      const sp = parseFloat(o.dataset.scroll || '40');
+      const dp = parseFloat(o.dataset.depth || '1');
+      const ox = (curX - 0.5) * -28 * dp;
+      const oy = prog * -sp + (curY - 0.5) * -18 * dp;
+      o.style.transform = 'translate3d(' + ox.toFixed(1) + 'px, ' + oy.toFixed(1) + 'px, 0)';
+    }
+
+    const c2 = s.c2;
+    c2.clearRect(0, 0, s.w, s.h);
+    const cx = s.w * 0.5, cy = s.h * 0.5;
+    for (let i = 0; i < s.pts.length; i++) {
+      const pt = s.pts[i];
+      let px, py;
+      if (s.mode === 'orbit') {
+        pt.ang += pt.angVel;
+        px = cx + Math.cos(pt.ang) * pt.rad;
+        py = cy + Math.sin(pt.ang) * pt.rad * 0.48;
+      } else {
+        pt.x += pt.vx; pt.y += pt.vy;
+        if (pt.x > s.w + 8) pt.x = -8;
+        if (pt.x < -8) pt.x = s.w + 8;
+        if (pt.y > s.h + 8) pt.y = -8;
+        if (pt.y < -8) pt.y = s.h + 8;
+        px = pt.x + (curX - 0.5) * -12;
+        py = pt.y + (curY - 0.5) * -8;
+      }
+      const a = Math.min(1, pt.baseA * (0.55 + 0.45 * Math.sin(frame * pt.speed + pt.phase)));
+      c2.fillStyle = 'rgba(208, 236, 255, ' + a.toFixed(3) + ')';
+      c2.beginPath(); c2.arc(px, py, pt.r, 0, Math.PI * 2); c2.fill();
+    }
+    // Падающие звёзды в лунной и млечной сценах
+    if (s.mode !== 'orbit' && frame % 165 === 45 && s.shoots.length < 2) {
+      s.shoots.push({ x: s.w * (0.2 + Math.random() * 0.7), y: s.h * (0.08 + Math.random() * 0.25), vx: -6.5 - Math.random() * 3.5, vy: 2.0 + Math.random() * 1.5, life: 1.0 });
+    }
+    for (let i = s.shoots.length - 1; i >= 0; i--) {
+      const sh = s.shoots[i];
+      sh.x += sh.vx; sh.y += sh.vy; sh.life -= 0.02;
+      if (sh.life <= 0) { s.shoots.splice(i, 1); continue; }
+      const g = c2.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 13, sh.y - sh.vy * 13);
+      g.addColorStop(0, 'rgba(244,251,255,' + (sh.life * 0.9).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(146,204,250,0)');
+      c2.strokeStyle = g; c2.lineWidth = 1.6;
+      c2.beginPath(); c2.moveTo(sh.x, sh.y); c2.lineTo(sh.x - sh.vx * 13, sh.y - sh.vy * 13); c2.stroke();
+    }
   }
 
-  for (let i = 0; i < energySparks.length; i++) {
-    const c = energySparks[i];
-    c.y += c.vy; c.x += c.vx + Math.sin(frame * 0.02 + c.phase) * 0.15; c.life += 0.004;
-    if (c.life >= 1 || c.y < H * 0.28) {
-      c.x = W * (0.26 + Math.random() * 0.48); c.y = H * (0.58 + Math.random() * 0.26); c.life = 0;
-    }
-    ctx.fillStyle = 'rgba(206,236,255,' + (Math.sin(c.life * Math.PI) * 0.62).toFixed(3) + ')';
-    ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
-  }
-  requestAnimationFrame(renderSky);
+  requestAnimationFrame(tickMotion);
 }
-window.addEventListener('resize', initSky);
+window.addEventListener('resize', () => { initSky(); resizeInterludes(); });
 initSky();
-renderSky();
+resizeInterludes();
+tickMotion();
 
-// ================= УНИВЕРСАЛЬНЫЙ ПЕРЕКЛЮЧАТЕЛЬ КОНЦЕПЦИЙ 1 / 2 / 3 =================
+// ================= 3. SCROLL REVEAL + CURSOR SPOTLIGHT + 3D TILT =================
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('is-visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal-el').forEach(el => revObs.observe(el));
+
+document.querySelectorAll('.section-cosmic').forEach(sec => {
+  sec.addEventListener('mousemove', (e) => {
+    const r = sec.getBoundingClientRect();
+    sec.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+    sec.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+  }, { passive: true });
+});
+
+document.querySelectorAll('.tilt-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    const rx = (((e.clientY - r.top) / r.height) - 0.5) * -7;
+    const ry = (((e.clientX - r.left) / r.width) - 0.5) * 7;
+    card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+// ================= 4. УНИВЕРСАЛЬНЫЕ ПЕРЕКЛЮЧАТЕЛИ КОНЦЕПЦИЙ И 3 ФОНОВ =================
 document.querySelectorAll('[data-sw-target]').forEach(sw => {
   const target = document.getElementById(sw.dataset.swTarget);
   const btns = Array.from(sw.querySelectorAll('.var-btn'));
-  btns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (target) target.dataset.v = btn.dataset.pick;
-      btns.forEach(b => b.classList.toggle('is-active', b === btn));
-    });
-  });
+  btns.forEach(btn => btn.addEventListener('click', () => {
+    if (target) target.dataset.v = btn.dataset.pick;
+    btns.forEach(b => b.classList.toggle('is-active', b === btn));
+  }));
 });
 
-// ================= 2. БЛОК ЗОНЫ: СОФИТ НА МЕСТЕ + ОГРОМНАЯ ПРАВАЯ КАРТОЧКА + 3 НИЖНИХ РЯДА =================
-const ZONES_INFO = {
-  default: {
-    img: 'assets/photos_clean/reception_cs.jpg',
-    title: 'Cyber Space на Героев, 31',
-    price: 'От 140 р в час',
-    spec: '32 игровых ПК на RTX 3090 и 4090, два буткемпа VIP, приватный зал Prime, консоли PS5 и кальянный бар 24/7'
-  },
-  standard: {
-    img: 'assets/photos_clean/hall_stars_center.jpg',
-    title: 'Общий зал 20 ПК',
-    price: 'От 140 р в час',
-    spec: 'RTX 3090 24 ГБ, Core i7-10700F, 32 ГБ DDR4, экраны ASUS TUF 27" 165 Гц, новые механики и кресла Cougar'
-  },
-  vip: {
-    img: 'assets/photos_clean/hall_row_wide.jpg',
-    title: 'Буткемп VIP (2 зала по 5 ПК)',
-    price: 'От 250 р в час',
-    spec: 'Две закрытые комнаты по 5 ПК, RTX 3090 24 ГБ, мониторы 280 Гц, клавиатуры MCHOSE G75 Pro и Logitech G PRO X'
-  },
-  prime: {
-    img: 'assets/photos_clean/zone_prime_wide.jpg',
-    title: 'Комната Prime',
-    price: '1 500 р в час',
-    spec: 'Приватный зал целиком: 2 ПК на RTX 4090 и 280 Гц, PlayStation 5, плазма 50", диван и своя акустика'
-  },
-  ps5: {
-    img: 'assets/photos_clean/zone_ps5_wide.jpg',
-    title: 'Приставки PS5',
-    price: 'От 400 р в час',
-    spec: 'Две диванные зоны с PS5, Xbox, EA FC 26, UFC 5, Mortal Kombat 1. Дополнительный геймпад 250 р на всю игру'
-  },
-  lounge: {
-    img: 'assets/photos_clean/hookah_bar.jpg',
-    title: 'Лаундж и бар',
-    price: 'Кальян 1 500 р',
-    spec: 'Кальяны на Black Burn, Darkside, MustHave и Duft, горячие бургеры и завтраки прямо к ПК, бесплатный чай'
-  }
-};
+document.querySelectorAll('[data-bg-target]').forEach(sw => {
+  const target = document.getElementById(sw.dataset.bgTarget);
+  const btns = Array.from(sw.querySelectorAll('.bg-btn'));
+  btns.forEach(btn => btn.addEventListener('click', () => {
+    if (target) target.dataset.bg = btn.dataset.pick;
+    btns.forEach(b => b.classList.toggle('is-active', b === btn));
+  }));
+});
 
+// ================= 5. БЛОК ЗОНЫ (СОФИТ НА МЕСТЕ + КИНОЛЕНТА + ЦЕНА ПРАВЕЕ НАЗВАНИЯ) =================
+const ZONES_INFO = {
+  default:  { img: 'assets/photos_clean/reception_cs.jpg',     title: 'Cyber Space на Героев, 31',  price: 'От 140 р в час', spec: '32 игровых ПК на RTX 3090 и 4090, два буткемпа VIP, приватный зал Prime, консоли PS5 и кальянный бар 24/7' },
+  standard: { img: 'assets/photos_clean/hall_stars_center.jpg',title: 'Общий зал 20 ПК',             price: 'От 140 р в час', spec: 'RTX 3090 24 ГБ, Core i7-10700F, 32 ГБ DDR4, экраны ASUS TUF 27" 165 Гц, новые механики и кресла Cougar' },
+  vip:      { img: 'assets/photos_clean/hall_row_wide.jpg',    title: 'Буткемп VIP (2 зала по 5 ПК)',price: 'От 250 р в час', spec: 'Две закрытые комнаты по 5 ПК, RTX 3090 24 ГБ, мониторы 280 Гц, клавиатуры MCHOSE G75 Pro и Logitech G PRO X' },
+  prime:    { img: 'assets/photos_clean/zone_prime_wide.jpg',  title: 'Комната Prime',               price: '1 500 р в час',  spec: 'Приватный зал целиком: 2 ПК на RTX 4090 и 280 Гц, PlayStation 5, плазма 50", диван и своя акустика' },
+  ps5:      { img: 'assets/photos_clean/zone_ps5_wide.jpg',    title: 'Приставки PS5',               price: 'От 400 р в час', spec: 'Две диванные зоны с PS5, Xbox, EA FC 26, UFC 5, Mortal Kombat 1. Дополнительный геймпад 250 р на всю игру' },
+  lounge:   { img: 'assets/photos_clean/hookah_bar.jpg',       title: 'Лаундж и бар',                price: 'Кальян 1 500 р', spec: 'Кальяны на Black Burn, Darkside, MustHave и Duft, горячие бургеры и завтраки прямо к ПК, бесплатный чай' }
+};
 const planStage = document.getElementById('planStage');
 const litRooms = Array.from(document.querySelectorAll('.lit-room'));
 const hitGroups = Array.from(document.querySelectorAll('.zone-hit-group'));
@@ -222,14 +302,12 @@ function syncZones() {
   litRooms.forEach(el => el.classList.toggle('is-lit', el.dataset.lit === focus));
   badges.forEach(b => b.classList.toggle('is-shown', b.dataset.badge === focus));
   dockCards.forEach(c => c.classList.toggle('is-lit', c.dataset.zoneCard === focus));
-
   const d = ZONES_INFO[focus || 'default'];
   if (zoneHeroImg.getAttribute('src') !== d.img) zoneHeroImg.setAttribute('src', d.img);
   zoneHeroPrice.textContent = d.price;
   zoneHeroTitle.textContent = d.title;
   zoneHeroSpec.textContent = d.spec;
 }
-
 hitGroups.forEach(g => {
   const z = g.dataset.zone;
   g.addEventListener('mouseenter', () => { hoveredZone = z; syncZones(); });
@@ -243,56 +321,70 @@ dockCards.forEach(c => {
   c.addEventListener('click', () => { activeZone = (activeZone === z) ? null : z; syncZones(); });
 });
 
-// ================= 3. ЖЕЛЕЗО: РЕНТГЕН + ОРБИТА + КИНЕТИЧЕСКИЕ ПОЛОСЫ =================
+// ================= 6. ЖЕЛЕЗО (5 ОТДЕЛЬНЫХ ЧЁТКИХ ФОТО ДЛЯ КАЖДОЙ КОМПЛЕКТУЮЩЕЙ) =================
+const HW_PHOTOS = {
+  gpu: 'assets/photos_clean/pc_rtx_blue.jpg',
+  mon: 'assets/photos_clean/hw_monitor.jpg',
+  kb:  'assets/photos_clean/hw_peripherals.jpg',
+  hs:  'assets/photos_clean/hw_headset.jpg',
+  ch:  'assets/photos_clean/hw_chair.jpg'
+};
 const HW_TIERS = {
   standard: {
     label: 'Общий зал (20 ПК)',
-    gpu: { title: 'NVIDIA RTX 3090 24 ГБ', desc: 'Стабильный высокий FPS в CS2, Valorant, Dota 2 и новинках в связке с Intel Core i7-10700F и 32 ГБ DDR4 Kingston Fury.', img: 'assets/photos_clean/pc_rtx_blue.jpg' },
-    mon: { title: 'ASUS TUF Gaming 27" 165 Гц', desc: 'Быстрая игровая IPS-матрица с минимальным откликом для чёткой картинки в динамичных шутерах.', img: 'assets/photos_clean/gamer_cs2_wide.jpg' },
-    kb:  { title: 'Новые механические клавиатуры', desc: 'Полностью обновили парк клавиатур в феврале 2026 года, в паре с проверенными мышами Logitech G102.', img: 'assets/photos_clean/seat12_closeup.jpg' },
-    hs:  { title: 'Гарнитура Redragon Zeus', desc: 'Объёмный звук для точного позиционирования шагов и чистый микрофон для командной связи.', img: 'assets/photos_clean/gamer_cs2_wide.jpg' },
-    ch:  { title: 'Кресла Cougar + бесплатный чай', desc: 'Эргономичная посадка для долгих ночных каток, бесплатная питьевая вода и чай прямо в зале.', img: 'assets/photos_clean/hall_stars_center.jpg' }
+    gpu: { title: 'NVIDIA RTX 3090 24 ГБ', desc: 'Intel Core i7-10700F и 32 ГБ DDR4 Kingston Fury. Высокий стабильный FPS в CS2, Valorant, Dota 2 и новинках.' },
+    mon: { title: 'ASUS TUF Gaming 27" 165 Гц', desc: 'Быстрая игровая IPS-матрица с точным откликом и сочной картинкой на каждом из 20 мест зала.' },
+    kb:  { title: 'Новые механики + Logitech G102', desc: 'Полностью обновили парк механических клавиатур в феврале 2026 года, в паре с проверенными мышами.' },
+    hs:  { title: 'Гарнитура Redragon Zeus', desc: 'Чистое позиционирование шагов в шутерах и чёткий микрофон для командной связи.' },
+    ch:  { title: 'Кресла Cougar + бесплатный чай', desc: 'Удобная эргономичная посадка на 4 рядах по 5 ПК, бесплатный чай и питьевая вода в зале.' }
   },
   vip: {
     label: 'Буткемп VIP (2 зала по 5 ПК)',
-    gpu: { title: 'NVIDIA RTX 3090 24 ГБ', desc: 'Флагманская производительность на Core i7-10700F и 32 ГБ DDR4 Kingston Fury в изолированной командной комнате.', img: 'assets/photos_clean/pc_rtx_blue.jpg' },
-    mon: { title: 'ASUS TUF Gaming 27" 280 Гц', desc: 'Киберспортивная герцовка 280 Гц - максимальная плавность прицеливания на турнирном уровне.', img: 'assets/photos_clean/hall_row_wide.jpg' },
-    kb:  { title: 'Механика MCHOSE G75 Pro', desc: 'Точная кастомная механика с мягким ходом клавиш, идеально подходит для праков и фейсита.', img: 'assets/photos_clean/seat12_closeup.jpg' },
-    hs:  { title: 'Наушники Logitech G PRO X', desc: 'Турнирный стандарт киберспорта: шумоизоляция и чёткий микрофон Blue VO!CE.', img: 'assets/photos_clean/gamer_cs2_wide.jpg' },
-    ch:  { title: 'Закрытая комната на 5 человек', desc: 'Два отдельных буткемпа с креслами Cougar - играете своей пятёркой без лишнего шума.', img: 'assets/photos_clean/vip_corridor.jpg' }
+    gpu: { title: 'NVIDIA RTX 3090 24 ГБ', desc: 'Мощные сборки на Core i7-10700F и 32 ГБ DDR4 Kingston Fury в изолированной командной комнате.' },
+    mon: { title: 'ASUS TUF Gaming 27" 280 Гц', desc: 'Киберспортивная герцовка 280 Гц - максимальная плавность прицеливания на турнирном уровне.' },
+    kb:  { title: 'Механика MCHOSE G75 Pro', desc: 'Точная кастомная 75% механика с мягким ходом клавиш и быстрым откликом для праков и фейсита.' },
+    hs:  { title: 'Наушники Logitech G PRO X', desc: 'Турнирный стандарт киберспорта: плотная шумоизоляция и чёткий микрофон.' },
+    ch:  { title: 'Закрытая комната на 5 человек', desc: 'Два изолированных буткемпа с креслами Cougar - играете своей пятёркой без лишнего шума.' }
   },
   prime: {
     label: 'Комната Prime (приват)',
-    gpu: { title: 'NVIDIA RTX 4090', desc: 'Два флагманских компьютера на RTX 4090, Core i7-10700F и 32 ГБ DDR4 Kingston Fury внутри приватной комнаты.', img: 'assets/photos_clean/zone_prime_wide.jpg' },
-    mon: { title: 'ASUS TUF Gaming 27" 280 Гц + ТВ 50"', desc: 'Два киберспортивных монитора 280 Гц и огромная плазма 50" с PlayStation 5 в одной комнате.', img: 'assets/photos_clean/zone_prime_wide.jpg' },
-    kb:  { title: 'Механика MCHOSE G75 Pro', desc: 'Топовая игровая периферия на каждом из двух флагманских мест комнаты Prime.', img: 'assets/photos_clean/seat12_closeup.jpg' },
-    hs:  { title: 'Logitech G PRO X + своя акустика', desc: 'Киберспортивные гарнитуры для игры и отдельная аудиосистема для отдыха компании на диване.', img: 'assets/photos_clean/zone_prime_wide.jpg' },
-    ch:  { title: 'Приватный зал с диваном и PS5', desc: 'Вся комната в вашем распоряжении за 1 500 р в час - можно играть на ПК и отдыхать на диване.', img: 'assets/photos_clean/zone_prime_wide.jpg' }
+    gpu: { title: 'NVIDIA RTX 4090', desc: 'Два флагманских компьютера на RTX 4090, Core i7-10700F и 32 ГБ DDR4 внутри приватного зала.' },
+    mon: { title: 'ASUS TUF 27" 280 Гц + плазма 50"', desc: 'Два киберспортивных монитора 280 Гц и огромная плазма 50" с PlayStation 5 в одной комнате.' },
+    kb:  { title: 'Механика MCHOSE G75 Pro', desc: 'Топовая кастомная механика и лёгкие игровые мыши на обоих флагманских станциях Prime.' },
+    hs:  { title: 'Logitech G PRO X + своя акустика', desc: 'Киберспортивные гарнитуры для игры и отдельная аудиосистема для отдыха компании.' },
+    ch:  { title: 'Приватный зал с диваном и PS5', desc: 'Вся комната в вашем распоряжении за 1 500 р в час - играйте на RTX 4090 и отдыхайте на диване.' }
   }
 };
-
 let curHwTier = 'vip', curHwPart = 'gpu';
 function syncHw() {
   const tier = HW_TIERS[curHwTier];
   const part = tier[curHwPart];
+  const img = HW_PHOTOS[curHwPart];
   document.querySelectorAll('.hw-tier-btn').forEach(b => b.classList.toggle('is-active', b.dataset.tier === curHwTier));
   document.querySelectorAll('[data-hw-part]').forEach(el => el.classList.toggle('is-active', el.dataset.hwPart === curHwPart));
 
-  document.getElementById('xrayKicker').textContent = tier.label;
-  document.getElementById('xrayTitle').textContent = part.title;
-  document.getElementById('xrayDesc').textContent = part.desc;
+  // V1 (Полосы + огромное фото)
+  document.getElementById('hwV1Img').setAttribute('src', img);
+  document.getElementById('hwV1Kicker').textContent = tier.label;
+  document.getElementById('hwV1Title').textContent = part.title;
+  document.getElementById('hwV1Desc').textContent = part.desc;
+  document.getElementById('hwRowGpu').textContent = tier.gpu.title;
+  document.getElementById('hwRowMon').textContent = tier.mon.title;
+  document.getElementById('hwRowKb').textContent = tier.kb.title;
+  document.getElementById('hwRowHs').textContent = tier.hs.title;
+  document.getElementById('hwRowCh').textContent = tier.ch.title;
 
-  document.getElementById('orbImg').setAttribute('src', part.img);
-  document.getElementById('orbKicker').textContent = tier.label;
-  document.getElementById('orbTitle').textContent = part.title;
-  document.getElementById('orbDesc').textContent = part.desc;
+  // V2 (Витрина Monterey + 5 фото снизу)
+  document.getElementById('hwV2Img').setAttribute('src', img);
+  document.getElementById('hwV2Kicker').textContent = tier.label;
+  document.getElementById('hwV2Title').textContent = part.title;
+  document.getElementById('hwV2Desc').textContent = part.desc;
 
-  document.getElementById('kinImg').setAttribute('src', part.img);
-  document.getElementById('kinGpu').textContent = tier.gpu.title;
-  document.getElementById('kinMon').textContent = tier.mon.title;
-  document.getElementById('kinKb').textContent = tier.kb.title;
-  document.getElementById('kinHs').textContent = tier.hs.title;
-  document.getElementById('kinCh').textContent = tier.ch.title;
+  // V3 (Сетка 2+3 сразу всех 5 комплектующих)
+  ['gpu','mon','kb','hs','ch'].forEach(k => {
+    document.getElementById('hwV3T_' + k).textContent = tier[k].title;
+    document.getElementById('hwV3D_' + k).textContent = tier[k].desc;
+  });
 }
 document.querySelectorAll('.hw-tier-btn').forEach(b => b.addEventListener('click', () => { curHwTier = b.dataset.tier; syncHw(); }));
 document.querySelectorAll('[data-hw-part]').forEach(el => {
@@ -301,108 +393,86 @@ document.querySelectorAll('[data-hw-part]').forEach(el => {
 });
 syncHw();
 
-// ================= 4. ЦЕНЫ: КАЛЬКУЛЯТОР + ТАБЛО + СЛОИ =================
-const PR_MATRIX = {
+// ================= 7. ЦЕНЫ (3 НОВЫХ РЕШЕНИЯ MONTEREY + ПЕРЕКЛЮЧАТЕЛЬ БУДНИ/ВЫХОДНЫЕ) =================
+const PR_ZONES_V2 = {
   standard: {
-    label: 'Общий зал 20 ПК',
-    packs: {
-      h1:    { name: '1 час',               wd: '140 р',   we: '180 р',   note: 'Базовый часовой тариф, RTX 3090 и 165 Гц' },
-      h3:    { name: '3 часа Трипл Килл',   wd: '350 р',   we: '450 р',   note: 'Выгода на вечернюю сессию (117-150 р/час)' },
-      h5:    { name: '5 часов Эйс',         wd: '550 р',   we: '700 р',   note: 'Пакет на полноценную катку (110-140 р/час)' },
-      h12:   { name: '12 часов Ультра килл',wd: '1 150 р', we: '1 500 р', note: 'Максимум времени за компьютером' },
-      morn:  { name: 'Утро (08:00-13:00)',  wd: '250 р',   we: '300 р',   note: '5 утренних часов по самой низкой цене' },
-      day:   { name: 'День (13:00-18:00)',  wd: '500 р',   we: '650 р',   note: '5 дневных часов в общем зале' },
-      night: { name: 'Ночь (22:00-08:00)',  wd: '950 р',   we: '1 200 р', note: '10 часов ночной игры с бесплатным чаем' }
-    }
+    img: 'assets/photos_clean/hall_stars_center.jpg',
+    title: 'Общий зал 20 ПК',
+    rows: [
+      ['1 час', '140 р', '180 р'],
+      ['3 часа Трипл Килл', '350 р', '450 р'],
+      ['5 часов Эйс', '550 р', '700 р'],
+      ['12 часов Ультра килл', '1 150 р', '1 500 р'],
+      ['Утро (08:00-13:00)', '250 р', '300 р'],
+      ['День (13:00-18:00)', '500 р', '650 р'],
+      ['Ночь (22:00-08:00)', '950 р', '1 200 р']
+    ]
   },
   vip: {
-    label: 'Буткемп VIP (5 ПК)',
-    packs: {
-      h1:    { name: '1 час',               wd: '250 р',   we: '300 р',   note: 'Закрытая комната, 280 Гц и Logitech G PRO X' },
-      h3:    { name: '3 часа',              wd: '650 р',   we: '800 р',   note: 'Командный пакет на 3 часа в тишине' },
-      h5:    { name: '5 часов',             wd: '950 р',   we: '1 200 р', note: '5 часов на турнирных экранах 280 Гц' },
-      h12:   { name: '12 часов',            wd: '1 550 р', we: '2 000 р', note: 'Полдня командных тренировок в VIP' },
-      morn:  { name: 'Утро (08:00-13:00)',  wd: '650 р',   we: '800 р',   note: '5 утренних часов в закрытом буткемпе' },
-      day:   { name: 'День (13:00-18:00)',  wd: '850 р',   we: '1 100 р', note: '5 дневных часов в VIP-комнате' },
-      night: { name: 'Ночь (22:00-08:00)',  wd: '1 550 р', we: '1 700 р', note: '10 часов ночной катки в закрытом зале' }
-    }
+    img: 'assets/photos_clean/hall_row_wide.jpg',
+    title: 'Буткемп VIP (5 ПК)',
+    rows: [
+      ['1 час', '250 р', '300 р'],
+      ['3 часа', '650 р', '800 р'],
+      ['5 часов', '950 р', '1 200 р'],
+      ['12 часов', '1 550 р', '2 000 р'],
+      ['Утро (08:00-13:00)', '650 р', '800 р'],
+      ['День (13:00-18:00)', '850 р', '1 100 р'],
+      ['Ночь (22:00-08:00)', '1 550 р', '1 700 р']
+    ]
   },
   prime: {
-    label: 'Комната Prime (весь зал)',
-    packs: {
-      h1:    { name: '1 час (вся комната)', wd: '1 500 р', we: '1 500 р', note: '2 ПК на RTX 4090, PS5, ТВ 50", диван и акустика' },
-      h3:    { name: '3 часа (вся комната)',wd: '4 500 р', we: '4 500 р', note: 'Приватный зал для компании на 3 часа' },
-      h5:    { name: '5 часов (вся комната)',wd:'7 500 р', we: '7 500 р', note: 'Приватный зал на весь вечер' },
-      h12:   { name: 'Почасовая бронь',     wd: '1 500 р', we: '1 500 р', note: 'Оплата за всю комнату целиком, без доплат за гостей' },
-      morn:  { name: '1 час утром',         wd: '1 500 р', we: '1 500 р', note: 'Единый тариф круглосуточно 24/7' },
-      day:   { name: '1 час днём',          wd: '1 500 р', we: '1 500 р', note: 'Единый тариф круглосуточно 24/7' },
-      night: { name: '1 час ночью',         wd: '1 500 р', we: '1 500 р', note: 'Единый тариф круглосуточно 24/7' }
-    }
-  },
-  ps5: {
-    label: 'Приставки PS5 / Xbox',
-    packs: {
-      h1:    { name: '1 час',               wd: '400 р',   we: '550 р',   note: 'Диванная зона с большим ТВ. Доп. геймпад 250 р' },
-      h3:    { name: '3 часа',              wd: '1 200 р', we: '1 650 р', note: 'EA FC 26, UFC 5, Mortal Kombat 1, NHL 25' },
-      h5:    { name: '5 часов',             wd: '2 000 р', we: '2 750 р', note: 'Большой игровой вечер компанией на диванах' },
-      h12:   { name: 'Почасовая бронь',     wd: '400 р',   we: '550 р',   note: 'Дополнительный геймпад 250 р на всю игру' },
-      morn:  { name: '1 час утром',         wd: '400 р',   we: '550 р',   note: 'Работаем круглосуточно 24/7' },
-      day:   { name: '1 час днём',          wd: '400 р',   we: '550 р',   note: 'Работаем круглосуточно 24/7' },
-      night: { name: '1 час ночью',         wd: '400 р',   we: '550 р',   note: 'Кальян можно заказать прямо к дивану (1 500 р)' }
-    }
+    img: 'assets/photos_clean/zone_prime_wide.jpg',
+    title: 'Комната Prime (весь зал)',
+    rows: [
+      ['1 час (вся комната)', '1 500 р', '1 500 р'],
+      ['3 часа (вся комната)', '4 500 р', '4 500 р'],
+      ['5 часов (вся комната)', '7 500 р', '7 500 р'],
+      ['2 ПК RTX 4090 + 280 Гц', 'Включено', 'Включено'],
+      ['PlayStation 5 + ТВ 50"', 'Включено', 'Включено'],
+      ['Кальян в комнату', '1 500 р', '1 500 р']
+    ]
   }
 };
+const PR_TL = {
+  h1:    { std: ['140 р','180 р'],     vip: ['250 р','300 р'],     prime: ['1 500 р','1 500 р'], ps5: ['400 р','550 р'],     note: 'Почасовой старт без ограничений' },
+  h3:    { std: ['350 р','450 р'],     vip: ['650 р','800 р'],     prime: ['4 500 р','4 500 р'], ps5: ['1 200 р','1 650 р'], note: 'Вечерний пакет «Трипл Килл» на 3 часа' },
+  h5:    { std: ['550 р','700 р'],     vip: ['950 р','1 200 р'],   prime: ['7 500 р','7 500 р'], ps5: ['2 000 р','2 750 р'], note: 'Пакет «Эйс» на 5 часов игры' },
+  h12:   { std: ['1 150 р','1 500 р'], vip: ['1 550 р','2 000 р'], prime: ['1 500 р/ч','1 500 р/ч'], ps5: ['400 р/ч','550 р/ч'], note: 'Марафон «Ультра килл» на 12 часов' },
+  morn:  { std: ['250 р','300 р'],     vip: ['650 р','800 р'],     prime: ['1 500 р/ч','1 500 р/ч'], ps5: ['400 р/ч','550 р/ч'], note: '5 утренних часов 08:00-13:00' },
+  day:   { std: ['500 р','650 р'],     vip: ['850 р','1 100 р'],   prime: ['1 500 р/ч','1 500 р/ч'], ps5: ['400 р/ч','550 р/ч'], note: '5 дневных часов 13:00-18:00' },
+  night: { std: ['950 р','1 200 р'],   vip: ['1 550 р','1 700 р'], prime: ['1 500 р/ч','1 500 р/ч'], ps5: ['400 р/ч','550 р/ч'], note: '10 часов ночной игры 22:00-08:00' }
+};
 
-let curDay = 'weekday', curPrZone = 'standard', curPrPack = 'h3';
+let curDay = 'weekday', curPrV2 = 'standard', curTl = 'h3';
 function syncPrices() {
   const isWe = curDay === 'weekend';
+  const idx = isWe ? 1 : 0;
   document.querySelectorAll('[data-day]').forEach(b => b.classList.toggle('is-active', b.dataset.day === curDay));
-  document.querySelectorAll('[data-pr-zone]').forEach(b => b.classList.toggle('is-active', b.dataset.prZone === curPrZone));
-  document.querySelectorAll('[data-pr-pack]').forEach(b => b.classList.toggle('is-active', b.dataset.prPack === curPrPack));
+  document.querySelectorAll('[data-wd]').forEach(el => { el.textContent = isWe ? el.dataset.we : el.dataset.wd; });
 
-  const z = PR_MATRIX[curPrZone];
-  const p = z.packs[curPrPack];
-  document.getElementById('prOrbZone').textContent = z.label + ' - ' + (isWe ? 'Пт-Вс' : 'Пн-Чт');
-  document.getElementById('prOrbNum').textContent = isWe ? p.we : p.wd;
-  document.getElementById('prOrbSub').textContent = p.name + '. ' + p.note;
+  // V2 (Разворот Monterey 1+2)
+  document.querySelectorAll('[data-prv2]').forEach(b => b.classList.toggle('is-active', b.dataset.prv2 === curPrV2));
+  const z2 = PR_ZONES_V2[curPrV2];
+  document.getElementById('prV2Img').setAttribute('src', z2.img);
+  document.getElementById('prV2Title').textContent = z2.title;
+  document.getElementById('prV2Rows').innerHTML = z2.rows.map(r =>
+    '<div class="pr-m-row"><span>' + r[0] + '</span><strong>' + (isWe ? r[2] : r[1]) + '</strong></div>'
+  ).join('');
 
-  document.querySelectorAll('[data-wd]').forEach(el => {
-    el.textContent = isWe ? el.dataset.we : el.dataset.wd;
-  });
+  // V3 (Космический таймлайн)
+  document.querySelectorAll('[data-tl]').forEach(b => b.classList.toggle('is-active', b.dataset.tl === curTl));
+  const tl = PR_TL[curTl];
+  document.getElementById('tlStd').textContent = tl.std[idx];
+  document.getElementById('tlVip').textContent = tl.vip[idx];
+  document.getElementById('tlPrime').textContent = tl.prime[idx];
+  document.getElementById('tlPs5').textContent = tl.ps5[idx];
+  document.querySelectorAll('.tl-note').forEach(el => { el.textContent = tl.note; });
 }
 document.querySelectorAll('[data-day]').forEach(b => b.addEventListener('click', () => { curDay = b.dataset.day; syncPrices(); }));
-document.querySelectorAll('[data-pr-zone]').forEach(b => b.addEventListener('click', () => { curPrZone = b.dataset.prZone; syncPrices(); }));
-document.querySelectorAll('[data-pr-pack]').forEach(b => {
-  b.addEventListener('mouseenter', () => { curPrPack = b.dataset.prPack; syncPrices(); });
-  b.addEventListener('click', () => { curPrPack = b.dataset.prPack; syncPrices(); });
+document.querySelectorAll('[data-prv2]').forEach(b => b.addEventListener('click', () => { curPrV2 = b.dataset.prv2; syncPrices(); }));
+document.querySelectorAll('[data-tl]').forEach(b => {
+  b.addEventListener('mouseenter', () => { curTl = b.dataset.tl; syncPrices(); });
+  b.addEventListener('click', () => { curTl = b.dataset.tl; syncPrices(); });
 });
 syncPrices();
-
-// ================= 5. ЛАУНДЖ: ПАНОРАМНЫЙ ПЕРЕКЛЮЧАТЕЛЬ 3 СЦЕН =================
-const LG_SCENES = {
-  hookah: { img: 'assets/photos_clean/hookah_bar.jpg', title: 'Кальянный бар - 1 500 р', desc: 'Собираем чаши на Black Burn, Darkside, MustHave, Duft, Banger, Element, Spectrum и Sebero. Можно отдохнуть у бара или взять кальян к дивану PS5.' },
-  food:   { img: 'assets/photos_clean/lounge_hookah_player.jpg', title: 'Горячая кухня прямо к ПК по QR-коду', desc: 'Принесём прямо за игровой стол бургеры, бифштекс, кесадилью, английский завтрак, картофель фри или айдахо - не нужно прерывать катку.' },
-  drinks: { img: 'assets/photos_clean/reception_cs.jpg', title: 'Бар и холодильник 24/7', desc: 'Всегда холодные Burn, Adrenaline Rush, Lit Energy, газировки, снэки, сэндвичи, шаверма и рамен. Чай и питьевая вода в зале бесплатные.' }
-};
-const lgPanoBtns = Array.from(document.querySelectorAll('[data-lg-scene]'));
-lgPanoBtns.forEach(btn => {
-  const apply = () => {
-    const d = LG_SCENES[btn.dataset.lgScene];
-    lgPanoBtns.forEach(b => b.classList.toggle('is-active', b === btn));
-    document.getElementById('lgPanoImg').setAttribute('src', d.img);
-    document.getElementById('lgPanoTitle').textContent = d.title;
-    document.getElementById('lgPanoDesc').textContent = d.desc;
-  };
-  btn.addEventListener('mouseenter', apply);
-  btn.addEventListener('click', apply);
-});
-
-// ================= 6. АКЦИИ V3: АККОРДЕОН (0 ОТКРЫТО ЗАРАНЕЕ) =================
-document.querySelectorAll('.of-acc-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const item = btn.closest('.of-acc-item');
-    const wasOpen = item.classList.contains('is-open');
-    document.querySelectorAll('.of-acc-item').forEach(i => i.classList.remove('is-open'));
-    if (!wasOpen) item.classList.add('is-open');
-  });
-});
