@@ -218,7 +218,7 @@ window.addEventListener('resize', () => { initHeroSky(); resizeSpace1(); resizeS
 initHeroSky(); resizeSpace1(); resizeSpace2(); resizeSpace3();
 tickAll();
 
-// ================= 6. ИНТЕРАКТИВ: REVEAL, ПРОЖЕКТОР, 3D-TILT, ПЕРЕКЛЮЧАТЕЛИ КНОПОК =================
+// ================= 6. ИНТЕРАКТИВ: REVEAL, ПРОЖЕКТОР, 3D-TILT =================
 const revObs = new IntersectionObserver((entries) => {
   entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('is-visible'); });
 }, { threshold: 0.08 });
@@ -240,15 +240,6 @@ document.querySelectorAll('.tilt-card').forEach(card => {
     card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-4px)';
   });
   card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-});
-
-document.querySelectorAll('[data-btn-target]').forEach(sw => {
-  const target = document.getElementById(sw.dataset.btnTarget);
-  const btns = Array.from(sw.querySelectorAll('.var-btn'));
-  btns.forEach(btn => btn.addEventListener('click', () => {
-    if (target) target.dataset.style = btn.dataset.pick;
-    btns.forEach(b => b.classList.toggle('is-active', b === btn));
-  }));
 });
 
 // ================= 7. ЗОНЫ =================
