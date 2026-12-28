@@ -11,20 +11,20 @@
 <style>
   :root {
     --bg: #04070D;
-    --panel-plan: #0A111D;
-    --card: #101926;
-    --card-hi: #142133;
+    --bg-deep: #03060B;
+    --surface: rgba(13, 21, 34, 0.62);
+    --surface-hi: rgba(18, 30, 48, 0.82);
     --ice: #C8E5FB;
     --ice-bright: #EFF8FF;
     --ice-mid: #8ABBE4;
     --steel: #62799A;
-    --line: rgba(200, 229, 251, 0.14);
+    --line: rgba(200, 229, 251, 0.13);
     --line-hi: rgba(200, 229, 251, 0.42);
     --tx1: #EDF4FC;
     --tx2: #AEC6DF;
     --tx3: #6C85A3;
-    --pad: clamp(24px, 3vw, 56px);
-    --r-panel: 28px;
+    --pad: clamp(24px, 3.6vw, 68px);
+    --maxw: 1480px;
     --r-card: 20px;
     --r-pill: 999px;
     --font-display: 'Jura', sans-serif;
@@ -58,22 +58,29 @@
   button { font-family: inherit; cursor: pointer; }
   img { display: block; max-width: 100%; }
 
-  /* ================= КНОПКИ В СЕМЬЕ ЛЕДЯНОГО СТЕКЛА (0 СТРЕЛОК) ================= */
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  /* ================= КНОПКИ В ЕДИНОЙ СЕМЬЕ ЛЕДЯНОГО СТЕКЛА (0 СТРЕЛОК) ================= */
   .btn-ice {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    padding: 0 24px;
+    min-height: 46px;
+    padding: 0 26px;
     border-radius: var(--r-pill);
-    font-size: 14.5px;
+    font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--tx1);
-    background: linear-gradient(180deg, rgba(164, 207, 244, 0.34) 0%, rgba(62, 102, 145, 0.52) 100%);
+    background: linear-gradient(180deg, rgba(164, 207, 244, 0.34) 0%, rgba(58, 98, 142, 0.52) 100%);
     border: 1px solid rgba(200, 229, 251, 0.58);
     box-shadow:
-      0 0 24px rgba(156, 203, 248, 0.22),
+      0 0 24px rgba(156, 203, 248, 0.20),
       inset 0 1px 0 rgba(255, 255, 255, 0.36),
       0 10px 24px rgba(0, 0, 0, 0.42);
     backdrop-filter: blur(14px);
@@ -90,7 +97,57 @@
       0 14px 30px rgba(0, 0, 0, 0.48);
   }
 
-  /* ================= ПЕРВЫЙ ЭКРАН: КОСМИЧЕСКОЕ НЕБО + СИЯНИЕ ================= */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: var(--r-pill);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--tx1);
+    background: rgba(14, 24, 38, 0.64);
+    border: 1px solid rgba(200, 229, 251, 0.28);
+    transition: transform 0.35s var(--ease), border-color 0.3s ease, background 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+    border-color: rgba(214, 240, 255, 0.72);
+    background: rgba(22, 38, 60, 0.80);
+  }
+
+  /* Общие заголовки открытых секций (подзаголовок ВСЕГДА СТРОГО НИЖЕ заголовка!) */
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: clamp(32px, 3.2vw, 48px);
+  }
+
+  .sec-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(42px, 4.6vw, 70px);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--tx1);
+  }
+
+  .sec-sub {
+    margin: 0;
+    font-size: clamp(17.5px, 1.3vw, 20.5px);
+    line-height: 1.48;
+    color: var(--tx2);
+    max-width: 780px;
+  }
+
+  /* ================= 1. ПЕРВЫЙ ЭКРАН: КОСМИЧЕСКОЕ НЕБО + СИЯНИЕ ================= */
   .cosmos-stage {
     position: relative;
     width: 100%;
@@ -110,10 +167,10 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: 110px;
+    height: 120px;
     z-index: 16;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(4, 7, 13, 0) 0%, rgba(4, 7, 13, 0.68) 65%, #04070D 100%);
+    background: linear-gradient(180deg, rgba(4, 7, 13, 0) 0%, rgba(4, 7, 13, 0.72) 66%, #04070D 100%);
   }
 
   #skyCanvas {
@@ -143,235 +200,112 @@
     100% { transform: translate3d(2.5%, 2.5%, 0) scale(1.06); opacity: 1; }
   }
 
-  /* ================= 5 ЖИВЫХ ОБЪЁМНЫХ КОСМИЧЕСКИХ ПЛАНЕТ ================= */
-  .planets-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  .space-planet {
-    position: absolute;
-    border-radius: 50%;
-    will-change: transform;
-  }
-
-  .planet-drift {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    will-change: transform;
-  }
-
+  /* 5 живых объёмных космических планет */
+  .planets-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .space-planet { position: absolute; border-radius: 50%; will-change: transform; }
+  .planet-drift { position: relative; width: 100%; height: 100%; border-radius: 50%; will-change: transform; }
   .planet-drift::before {
-    content: "";
-    position: absolute;
-    inset: -26%;
-    border-radius: 50%;
-    pointer-events: none;
-    opacity: 0.72;
-    animation: haloPulse 9s ease-in-out infinite alternate;
+    content: ""; position: absolute; inset: -26%; border-radius: 50%;
+    pointer-events: none; opacity: 0.72; animation: haloPulse 9s ease-in-out infinite alternate;
   }
-
   .planet-sphere {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    overflow: hidden;
-    transform: translateZ(0);
-    background: #04070D;
+    position: relative; width: 100%; height: 100%; border-radius: 50%;
+    overflow: hidden; transform: translateZ(0); background: #04070D;
   }
-
   .planet-sphere img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    transform: scale(1.06);
-    filter: contrast(1.08) saturate(1.12) brightness(0.96);
-    will-change: transform;
+    width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    transform: scale(1.06); filter: contrast(1.08) saturate(1.12) brightness(0.96); will-change: transform;
   }
+  .planet-shader { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
 
-  .planet-shader {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    pointer-events: none;
-  }
-
-  @keyframes haloPulse {
-    0% { transform: scale(0.95); opacity: 0.56; }
-    100% { transform: scale(1.08); opacity: 0.92; }
-  }
-
-  @keyframes driftA {
-    0%, 100% { transform: translate3d(0, 0px, 0); }
-    50% { transform: translate3d(4px, -7px, 0); }
-  }
-
-  @keyframes driftB {
-    0%, 100% { transform: translate3d(0, 0px, 0); }
-    50% { transform: translate3d(-5px, 6px, 0); }
-  }
-
-  @keyframes slowOrbRotate {
-    0% { transform: scale(1.07) rotate(0deg); }
-    100% { transform: scale(1.07) rotate(360deg); }
-  }
+  @keyframes haloPulse { 0% { transform: scale(0.95); opacity: 0.56; } 100% { transform: scale(1.08); opacity: 0.92; } }
+  @keyframes driftA { 0%, 100% { transform: translate3d(0, 0px, 0); } 50% { transform: translate3d(4px, -7px, 0); } }
+  @keyframes driftB { 0%, 100% { transform: translate3d(0, 0px, 0); } 50% { transform: translate3d(-5px, 6px, 0); } }
+  @keyframes slowOrbRotate { 0% { transform: scale(1.07) rotate(0deg); } 100% { transform: scale(1.07) rotate(360deg); } }
 
   .pl-moon { left: 4.2%; top: 17.5%; width: 88px; height: 88px; }
   .pl-moon .planet-drift { animation: driftA 15s ease-in-out infinite; }
-  .pl-moon .planet-drift::before {
-    background: radial-gradient(circle at 68% 36%, rgba(208, 232, 255, 0.34) 0%, rgba(128, 178, 230, 0.12) 48%, transparent 74%);
-    filter: blur(8px);
-  }
+  .pl-moon .planet-drift::before { background: radial-gradient(circle at 68% 36%, rgba(208, 232, 255, 0.34) 0%, rgba(128, 178, 230, 0.12) 48%, transparent 74%); filter: blur(8px); }
   .pl-moon .planet-sphere img { animation: slowOrbRotate 240s linear infinite; }
   .pl-moon .planet-shader {
-    background:
-      radial-gradient(circle at 74% 32%, rgba(235, 246, 255, 0.16) 0%, transparent 44%),
-      radial-gradient(circle at 24% 72%, rgba(4, 7, 13, 0.88) 12%, rgba(4, 7, 13, 0.52) 44%, transparent 72%);
+    background: radial-gradient(circle at 74% 32%, rgba(235, 246, 255, 0.16) 0%, transparent 44%), radial-gradient(circle at 24% 72%, rgba(4, 7, 13, 0.88) 12%, rgba(4, 7, 13, 0.52) 44%, transparent 72%);
     box-shadow: inset -4px 3px 10px rgba(226, 242, 255, 0.62), inset 14px -12px 22px rgba(4, 7, 13, 0.92);
   }
 
   .pl-neptune { right: 5.5%; top: 16.5%; width: 66px; height: 66px; }
   .pl-neptune .planet-drift { animation: driftB 18s ease-in-out infinite -4s; }
-  .pl-neptune .planet-drift::before {
-    background: radial-gradient(circle at 30% 42%, rgba(92, 206, 255, 0.42) 0%, rgba(46, 134, 214, 0.14) 50%, transparent 75%);
-    filter: blur(9px);
-  }
+  .pl-neptune .planet-drift::before { background: radial-gradient(circle at 30% 42%, rgba(92, 206, 255, 0.42) 0%, rgba(46, 134, 214, 0.14) 50%, transparent 75%); filter: blur(9px); }
   .pl-neptune .planet-sphere img { animation: slowOrbRotate 180s linear infinite reverse; }
   .pl-neptune .planet-shader {
-    background:
-      radial-gradient(circle at 26% 36%, rgba(164, 236, 255, 0.24) 0%, transparent 45%),
-      radial-gradient(circle at 78% 72%, rgba(4, 7, 13, 0.90) 14%, rgba(4, 7, 13, 0.48) 46%, transparent 72%);
+    background: radial-gradient(circle at 26% 36%, rgba(164, 236, 255, 0.24) 0%, transparent 45%), radial-gradient(circle at 78% 72%, rgba(4, 7, 13, 0.90) 14%, rgba(4, 7, 13, 0.48) 46%, transparent 72%);
     box-shadow: inset 4px 2px 9px rgba(154, 232, 255, 0.72), inset -12px -10px 18px rgba(4, 7, 13, 0.92);
   }
 
   .pl-mars { left: 6.2%; top: 63.5%; width: 50px; height: 50px; }
   .pl-mars .planet-drift { animation: driftA 20s ease-in-out infinite -7s; }
-  .pl-mars .planet-drift::before {
-    background: radial-gradient(circle at 68% 36%, rgba(242, 144, 96, 0.36) 0%, rgba(180, 82, 48, 0.12) 48%, transparent 74%);
-    filter: blur(7px);
-  }
+  .pl-mars .planet-drift::before { background: radial-gradient(circle at 68% 36%, rgba(242, 144, 96, 0.36) 0%, rgba(180, 82, 48, 0.12) 48%, transparent 74%); filter: blur(7px); }
   .pl-mars .planet-sphere img { animation: slowOrbRotate 210s linear infinite; }
   .pl-mars .planet-shader {
-    background:
-      radial-gradient(circle at 74% 32%, rgba(255, 204, 170, 0.20) 0%, transparent 44%),
-      radial-gradient(circle at 22% 74%, rgba(4, 7, 13, 0.90) 14%, rgba(4, 7, 13, 0.50) 46%, transparent 72%);
+    background: radial-gradient(circle at 74% 32%, rgba(255, 204, 170, 0.20) 0%, transparent 44%), radial-gradient(circle at 22% 74%, rgba(4, 7, 13, 0.90) 14%, rgba(4, 7, 13, 0.50) 46%, transparent 72%);
     box-shadow: inset -3px 2px 8px rgba(255, 184, 142, 0.68), inset 10px -9px 15px rgba(4, 7, 13, 0.92);
   }
 
   .pl-gold { right: 13.8%; top: 42.5%; width: 38px; height: 38px; }
   .pl-gold .planet-drift { animation: driftB 16s ease-in-out infinite -2s; }
-  .pl-gold .planet-drift::before {
-    background: radial-gradient(circle at 30% 38%, rgba(245, 202, 132, 0.34) 0%, rgba(188, 132, 68, 0.10) 52%, transparent 76%);
-    filter: blur(6px);
-  }
+  .pl-gold .planet-drift::before { background: radial-gradient(circle at 30% 38%, rgba(245, 202, 132, 0.34) 0%, rgba(188, 132, 68, 0.10) 52%, transparent 76%); filter: blur(6px); }
   .pl-gold .planet-sphere img { animation: slowOrbRotate 190s linear infinite reverse; }
   .pl-gold .planet-shader {
-    background:
-      radial-gradient(circle at 26% 34%, rgba(255, 232, 184, 0.22) 0%, transparent 46%),
-      radial-gradient(circle at 80% 74%, rgba(4, 7, 13, 0.92) 15%, rgba(4, 7, 13, 0.52) 48%, transparent 74%);
+    background: radial-gradient(circle at 26% 34%, rgba(255, 232, 184, 0.22) 0%, transparent 46%), radial-gradient(circle at 80% 74%, rgba(4, 7, 13, 0.92) 15%, rgba(4, 7, 13, 0.52) 48%, transparent 74%);
     box-shadow: inset 2.5px 1.5px 6px rgba(255, 224, 168, 0.68), inset -8px -7px 12px rgba(4, 7, 13, 0.92);
   }
 
   .pl-amethyst { left: 16.0%; top: 37.5%; width: 26px; height: 26px; }
   .pl-amethyst .planet-drift { animation: driftA 22s ease-in-out infinite -11s; }
-  .pl-amethyst .planet-drift::before {
-    background: radial-gradient(circle at 66% 34%, rgba(190, 162, 255, 0.40) 0%, rgba(124, 96, 206, 0.14) 50%, transparent 76%);
-    filter: blur(5px);
-  }
+  .pl-amethyst .planet-drift::before { background: radial-gradient(circle at 66% 34%, rgba(190, 162, 255, 0.40) 0%, rgba(124, 96, 206, 0.14) 50%, transparent 76%); filter: blur(5px); }
   .pl-amethyst .planet-shader {
-    background:
-      radial-gradient(circle at 72% 32%, rgba(226, 210, 255, 0.24) 0%, transparent 48%),
-      radial-gradient(circle at 24% 74%, rgba(4, 7, 13, 0.92) 16%, rgba(4, 7, 13, 0.52) 48%, transparent 76%);
+    background: radial-gradient(circle at 72% 32%, rgba(226, 210, 255, 0.24) 0%, transparent 48%), radial-gradient(circle at 24% 74%, rgba(4, 7, 13, 0.92) 16%, rgba(4, 7, 13, 0.52) 48%, transparent 76%);
     box-shadow: inset -2px 1.5px 5px rgba(214, 194, 255, 0.70), inset 6px -6px 9px rgba(4, 7, 13, 0.92);
   }
 
-  /* ================= УТВЕРЖДЁННАЯ ШАПКА-ДУГА ================= */
+  /* Утверждённая шапка-дуга */
   .site-header {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 30;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: start;
-    padding: 18px var(--pad) 0;
-    gap: 18px;
+    position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: start;
+    padding: 18px clamp(24px, 3vw, 56px) 0; gap: 18px;
   }
 
   .orbit-arc-bg {
-    position: absolute;
-    top: -222px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(1240px, 88vw);
-    height: 332px;
-    border-radius: 50%;
+    position: absolute; top: -222px; left: 50%; transform: translateX(-50%);
+    width: min(1240px, 88vw); height: 332px; border-radius: 50%;
     border-bottom: 1.2px solid rgba(200, 229, 251, 0.30);
     background: radial-gradient(ellipse 68% 58% at 50% 100%, rgba(146, 202, 248, 0.13) 0%, transparent 72%);
-    box-shadow: 0 12px 42px rgba(156, 203, 248, 0.12);
-    pointer-events: none;
+    box-shadow: 0 12px 42px rgba(156, 203, 248, 0.12); pointer-events: none;
   }
 
-  .hdr-left {
-    position: relative;
-    z-index: 2;
-    justify-self: start;
-    display: flex;
-    align-items: center;
-  }
+  .hdr-left { position: relative; z-index: 2; justify-self: start; display: flex; align-items: center; }
 
   .cs-halo-logo {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
     transition: transform 0.45s var(--ease), filter 0.45s ease;
   }
-
   .cs-halo-logo::before {
-    content: "";
-    position: absolute;
-    width: 84px; height: 84px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(190, 226, 255, 0.18) 0%, transparent 70%);
-    pointer-events: none;
+    content: ""; position: absolute; width: 84px; height: 84px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(190, 226, 255, 0.18) 0%, transparent 70%); pointer-events: none;
   }
-
-  .cs-halo-logo:hover {
-    transform: translateY(-2px);
-    filter: drop-shadow(0 0 18px rgba(200, 229, 251, 0.58));
-  }
+  .cs-halo-logo:hover { transform: translateY(-2px); filter: drop-shadow(0 0 18px rgba(200, 229, 251, 0.58)); }
 
   .arc-nav {
-    position: relative;
-    z-index: 2;
-    justify-self: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(22px, 2.5vw, 56px);
-    padding-top: 28px;
+    position: relative; z-index: 2; justify-self: center;
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(22px, 2.5vw, 56px); padding-top: 28px;
   }
 
   .arc-nav a {
-    position: relative;
-    font-family: var(--font-display);
-    font-size: clamp(17.5px, 1.32vw, 20px);
-    font-weight: 600;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--tx2);
-    padding: 10px 2px 16px;
-    transition: color 0.35s ease, text-shadow 0.4s ease;
-    white-space: nowrap;
+    position: relative; font-family: var(--font-display);
+    font-size: clamp(17.5px, 1.32vw, 20px); font-weight: 600; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--tx2); padding: 10px 2px 16px;
+    transition: color 0.35s ease, text-shadow 0.4s ease; white-space: nowrap;
   }
-
   .arc-nav a:nth-child(1) { transform: translateY(-24px); }
   .arc-nav a:nth-child(2) { transform: translateY(-7px); }
   .arc-nav a:nth-child(3) { transform: translateY(4px); }
@@ -380,190 +314,88 @@
   .arc-nav a:nth-child(6) { transform: translateY(-24px); }
 
   .arc-nav a::before {
-    content: "";
-    position: absolute;
-    left: 50%; bottom: 1px;
-    width: 8px; height: 8px;
-    transform: translateX(-50%) rotate(45deg) scale(0);
-    background: var(--ice-bright);
+    content: ""; position: absolute; left: 50%; bottom: 1px; width: 8px; height: 8px;
+    transform: translateX(-50%) rotate(45deg) scale(0); background: var(--ice-bright);
     box-shadow: 0 0 16px rgba(200, 229, 251, 1), 0 0 30px rgba(146, 204, 250, 0.88);
     transition: transform 0.4s var(--ease);
   }
-
   .arc-nav a::after {
-    content: "";
-    position: absolute;
-    left: 50%; bottom: 4.5px;
-    width: 40px; height: 1.5px;
+    content: ""; position: absolute; left: 50%; bottom: 4.5px; width: 40px; height: 1.5px;
     transform: translateX(-50%) scaleX(0);
     background: linear-gradient(90deg, transparent, rgba(232, 245, 255, 0.95), transparent);
     transition: transform 0.45s var(--ease);
   }
-
-  .arc-nav a:hover {
-    color: var(--ice-bright);
-    text-shadow: 0 0 24px rgba(200, 229, 251, 0.65);
-  }
-
+  .arc-nav a:hover { color: var(--ice-bright); text-shadow: 0 0 24px rgba(200, 229, 251, 0.65); }
   .arc-nav a:hover::before { transform: translateX(-50%) rotate(45deg) scale(1); }
   .arc-nav a:hover::after { transform: translateX(-50%) scaleX(1); }
 
-  .hdr-right {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 18px;
-    padding-top: 6px;
-  }
-
+  .hdr-right { position: relative; z-index: 2; display: flex; align-items: center; justify-content: flex-end; gap: 18px; padding-top: 6px; }
   .hdr-socials { display: inline-flex; align-items: center; gap: 14px; }
 
   .soc-big {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px; height: 36px;
-    color: var(--tx1);
-    opacity: 0.90;
+    display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+    color: var(--tx1); opacity: 0.90;
     transition: color 0.3s ease, opacity 0.3s ease, transform 0.35s var(--ease), filter 0.35s ease;
   }
-
-  .soc-big:hover {
-    color: var(--ice-bright);
-    opacity: 1;
-    transform: translateY(-2px);
-    filter: drop-shadow(0 0 14px rgba(200, 229, 251, 0.65));
-  }
-
+  .soc-big:hover { color: var(--ice-bright); opacity: 1; transform: translateY(-2px); filter: drop-shadow(0 0 14px rgba(200, 229, 251, 0.65)); }
   .soc-big svg { width: 32px; height: 32px; fill: currentColor; }
 
   .phone-capsule {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    height: 46px;
-    padding: 0 22px 0 18px;
-    border-radius: 999px;
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    font-variant-numeric: tabular-nums;
-    color: var(--ice-bright);
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px 0 18px;
+    border-radius: 999px; font-family: var(--font-display); font-size: 16px; font-weight: 700;
+    letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--ice-bright); white-space: nowrap;
     background: radial-gradient(ellipse 100% 140% at 50% 0%, rgba(200, 229, 251, 0.28) 0%, rgba(36, 66, 104, 0.22) 66%, rgba(10, 18, 32, 0.44) 100%);
     border: 1px solid rgba(200, 229, 251, 0.40);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 0 24px rgba(156, 203, 248, 0.18);
-    backdrop-filter: blur(16px);
-    transition: transform 0.4s var(--ease), border-color 0.35s ease, box-shadow 0.4s ease;
+    backdrop-filter: blur(16px); transition: transform 0.4s var(--ease), border-color 0.35s ease, box-shadow 0.4s ease;
   }
-
-  .phone-capsule:hover {
-    transform: translateY(-2px);
-    border-color: rgba(232, 245, 255, 0.82);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68), 0 0 36px rgba(184, 224, 255, 0.42);
-  }
-
+  .phone-capsule:hover { transform: translateY(-2px); border-color: rgba(232, 245, 255, 0.82); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68), 0 0 36px rgba(184, 224, 255, 0.42); }
   .phone-capsule svg { width: 17px; height: 17px; fill: var(--ice); flex-shrink: 0; }
 
-  /* ================= УТВЕРЖДЁННЫЙ ВОРДМАРК CYBER SPACE ================= */
+  /* Вордмарк CYBER SPACE */
   .brand-wordmark-wrap {
-    position: absolute;
-    top: clamp(86px, 10.4vh, 118px);
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    width: min(860px, 60vw);
-    pointer-events: none;
-    user-select: none;
+    position: absolute; top: clamp(86px, 10.4vh, 118px); left: 50%; transform: translateX(-50%);
+    z-index: 10; width: min(860px, 60vw); pointer-events: none; user-select: none;
   }
+  .brand-wordmark-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 42px rgba(142, 198, 248, 0.28)); }
 
-  .brand-wordmark-svg {
-    width: 100%; height: auto; display: block;
-    filter: drop-shadow(0 10px 42px rgba(142, 198, 248, 0.28));
-  }
-
-  /* ================= БАЗАЛЬТОВАЯ МАХИНА (ВЕРХНИЕ 2 ПЛИТЫ + 9 ОСКОЛКОВ ПАРЯТ, НИЖНИЕ 2 - РОДНЫЕ СТАТИЧНЫЕ!) ================= */
+  /* Базальтовая махина: верхние 2 + 9 осколков парят, нижние 2 - деликатная микро-левитация -3.5px! */
   .island-stage {
-    position: absolute;
-    left: 50%;
-    bottom: clamp(-118px, -8.8vh, -46px);
-    transform: translateX(-50%);
-    z-index: 12;
-    width: min(1480px, 96vw);
-    aspect-ratio: 1344 / 756;
-    pointer-events: none;
-    will-change: transform;
+    position: absolute; left: 50%; bottom: clamp(-118px, -8.8vh, -46px); transform: translateX(-50%);
+    z-index: 12; width: min(1480px, 96vw); aspect-ratio: 1344 / 756; pointer-events: none; will-change: transform;
   }
-
   .island-float-group {
-    position: relative;
-    z-index: 3;
-    width: 100%;
-    height: 100%;
-    animation: mainIslandFloat 9.5s ease-in-out infinite;
-    will-change: transform;
+    position: relative; z-index: 3; width: 100%; height: 100%;
+    animation: mainIslandFloat 9.5s ease-in-out infinite; will-change: transform;
   }
-
-  @keyframes mainIslandFloat {
-    0%, 100% { transform: translate3d(0, 0px, 0); }
-    50% { transform: translate3d(0, -6px, 0); }
-  }
-
-  .island-base-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 30px 58px rgba(0, 0, 0, 0.76));
-  }
+  @keyframes mainIslandFloat { 0%, 100% { transform: translate3d(0, 0px, 0); } 50% { transform: translate3d(0, -6px, 0); } }
+  .island-base-img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 58px rgba(0, 0, 0, 0.76)); }
 
   .energy-pulse {
-    position: absolute;
-    border-radius: 50%;
+    position: absolute; border-radius: 50%;
     background: radial-gradient(circle, rgba(214, 242, 255, 0.65) 0%, rgba(114, 186, 248, 0.24) 52%, transparent 76%);
-    mix-blend-mode: screen;
-    filter: blur(6px);
-    animation: energyBreathe 4.8s ease-in-out infinite;
+    mix-blend-mode: screen; filter: blur(6px); animation: energyBreathe 4.8s ease-in-out infinite;
   }
-
   .ep-tl { left: 29.5%; top: 18.0%; width: 9%; height: 6%; animation-delay: 0s; }
   .ep-tr { left: 53.5%; top: 14.5%; width: 9%; height: 6%; animation-delay: -1.6s; }
   .ep-bl { left: 24.0%; top: 64.2%; width: 9.5%; height: 5.5%; animation-delay: -0.9s; }
   .ep-br { left: 73.0%; top: 59.0%; width: 9.0%; height: 5.5%; animation-delay: -2.4s; }
+  @keyframes energyBreathe { 0%, 100% { opacity: 0.42; transform: scale(0.92); } 50% { opacity: 0.96; transform: scale(1.16); } }
 
-  @keyframes energyBreathe {
-    0%, 100% { opacity: 0.42; transform: scale(0.92); }
-    50% { opacity: 0.96; transform: scale(1.16); }
-  }
-
-  /* Только 2 верхние плиты с живой левитацией (нижние 2 в исходном камне выглядят естественно парящими!) */
   .hover-slab { position: absolute; will-change: transform; }
+  .slab-top-l { left: 27.08%; top: 11.90%; width: 12.95%; height: 9.92%; animation: slabFloatHighA 5.0s ease-in-out infinite; }
+  .slab-top-r { left: 50.15%; top: 9.13%; width: 12.95%; height: 8.47%; animation: slabFloatHighB 5.8s ease-in-out infinite -1.5s; }
 
-  .slab-top-l {
-    left: 27.08%; top: 11.90%; width: 12.95%; height: 9.92%;
-    animation: slabFloatHighA 5.0s ease-in-out infinite;
-  }
+  /* Деликатная микро-левитация нижних камней (-3.5px / -3px - плавно дышат без разрыва!) */
+  .slab-bot-l { left: 22.77%; top: 60.58%; width: 10.49%; height: 8.07%; animation: slabMicroA 5.2s ease-in-out infinite -0.8s; }
+  .slab-bot-r { left: 72.84%; top: 55.69%; width: 9.00%; height: 7.94%; animation: slabMicroB 5.8s ease-in-out infinite -2.4s; }
 
-  .slab-top-r {
-    left: 50.15%; top: 9.13%; width: 12.95%; height: 8.47%;
-    animation: slabFloatHighB 5.8s ease-in-out infinite -1.5s;
-  }
+  @keyframes slabFloatHighA { 0%, 100% { transform: translate3d(0, 0px, 0); } 50% { transform: translate3d(0, -14px, 0); } }
+  @keyframes slabFloatHighB { 0%, 100% { transform: translate3d(0, 0px, 0); } 50% { transform: translate3d(0, -12px, 0); } }
+  @keyframes slabMicroA { 0%, 100% { transform: translate3d(0, 0px, 0); } 50% { transform: translate3d(0, -3.5px, 0); } }
+  @keyframes slabMicroB { 0%, 100% { transform: translate3d(0, 0px, 0); } 50% { transform: translate3d(0, -3.0px, 0); } }
 
-  @keyframes slabFloatHighA {
-    0%, 100% { transform: translate3d(0, 0px, 0); }
-    50% { transform: translate3d(0, -14px, 0); }
-  }
-
-  @keyframes slabFloatHighB {
-    0%, 100% { transform: translate3d(0, 0px, 0); }
-    50% { transform: translate3d(0, -12px, 0); }
-  }
-
-  /* 9 полностью отделённых парящих осколков */
   .floating-shard { position: absolute; will-change: transform; }
-
   .sh-1 { left: 23.36%; top: 14.42%; width: 4.09%; height: 7.14%; animation: shFloat1 5.4s ease-in-out infinite -0.6s; }
   .sh-2 { left: 62.87%; top: 10.85%; width: 4.17%; height: 7.54%; animation: shFloat2 6.2s ease-in-out infinite -1.8s; }
   .sh-3 { left: 9.97%;  top: 53.84%; width: 3.87%; height: 5.95%; animation: shFloat1 5.8s ease-in-out infinite -2.4s; }
@@ -573,137 +405,34 @@
   .sh-7 { left: 65.40%; top: 83.60%; width: 3.05%; height: 4.76%; animation: shFloat1 6.4s ease-in-out infinite -0.9s; }
   .sh-8 { left: 81.40%; top: 71.43%; width: 3.42%; height: 6.35%; animation: shFloat2 5.9s ease-in-out infinite -2.8s; }
   .sh-9 { left: 84.15%; top: 49.60%; width: 2.31%; height: 3.44%; animation: shFloat1 6.7s ease-in-out infinite -1.4s; }
+  @keyframes shFloat1 { 0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); } 50% { transform: translate3d(0, -15px, 0) rotate(5deg); } }
+  @keyframes shFloat2 { 0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); } 50% { transform: translate3d(0, 12px, 0) rotate(-5deg); } }
 
-  @keyframes shFloat1 {
-    0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
-    50% { transform: translate3d(0, -15px, 0) rotate(5deg); }
-  }
-
-  @keyframes shFloat2 {
-    0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
-    50% { transform: translate3d(0, 12px, 0) rotate(-5deg); }
-  }
-
-  /* ================= БЛОК 2: ЗОНЫ (СОФИТ + ЧЁТКОЕ 3D-ВЫПИРАНИЕ КОМНАТ + 3 ВАРИАНТА ПРАВЫХ КАРТОЧЕК) ================= */
+  /* ================= 2. БЛОК ЗОНЫ (ОТКРЫТЫЙ БЕСШОВНЫЙ КОСМОС, 0 СИНЕЙ КОРОБКИ, СОФИТ БЕЗ ПЕТЛЯНИЯ, ОГРОМНОЕ ЧИСТОЕ ФОТО!) ================= */
   .zones-section {
     position: relative;
     z-index: 18;
-    padding: clamp(32px, 3vw, 52px) clamp(16px, 1.8vw, 28px) clamp(72px, 6vw, 110px);
-    background: linear-gradient(180deg, #04070D 0%, #070C15 24%, #050911 100%);
-  }
-
-  .zones-panel {
-    position: relative;
-    border-radius: var(--r-panel);
+    padding: clamp(68px, 6vw, 108px) 0 clamp(76px, 6.5vw, 118px);
     background:
-      radial-gradient(ellipse 64% 52% at 24% 52%, rgba(62, 116, 178, 0.12) 0%, transparent 70%),
-      var(--panel-plan);
-    border: 1px solid var(--line);
-    padding: clamp(32px, 3.2vw, 52px) clamp(24px, 3vw, 48px) clamp(118px, 9.5vw, 156px);
-    overflow: hidden;
+      radial-gradient(ellipse 64% 52% at 22% 48%, rgba(68, 128, 198, 0.14) 0%, transparent 68%),
+      radial-gradient(ellipse 52% 46% at 84% 38%, rgba(56, 104, 168, 0.10) 0%, transparent 68%),
+      #04070D;
   }
 
-  .sec-head-row {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 32px;
-  }
-
-  .sec-head {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .sec-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(44px, 4.8vw, 74px);
-    font-weight: 700;
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-    color: var(--tx1);
-  }
-
-  .sec-sub {
-    margin: 0;
-    font-size: clamp(18px, 1.32vw, 21px);
-    line-height: 1.45;
-    color: var(--tx2);
-    max-width: 780px;
-  }
-
-  /* Переключатель 3 вариантов дизайна правых карточек зон для Роберта */
-  .cards-switcher {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px;
-    border-radius: var(--r-pill);
-    background: rgba(6, 11, 19, 0.88);
-    border: 1px solid rgba(200, 229, 251, 0.22);
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.40);
-  }
-
-  .cards-sw-lbl {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--tx3);
-    padding: 0 8px 0 12px;
-  }
-
-  .cards-sw-btn {
-    height: 34px;
-    padding: 0 14px;
-    border-radius: var(--r-pill);
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--tx2);
-    font-size: 13.5px;
-    font-weight: 600;
-    transition: all 0.25s ease;
-    white-space: nowrap;
-  }
-
-  .cards-sw-btn:hover { color: var(--tx1); }
-
-  .cards-sw-btn.is-active {
-    background: rgba(168, 218, 255, 0.22);
-    border-color: rgba(200, 229, 251, 0.65);
-    color: var(--ice-bright);
-    box-shadow: 0 0 18px rgba(138, 202, 255, 0.26);
-  }
-
-  .zones-layout {
+  .zones-main-grid {
     display: grid;
-    grid-template-columns: minmax(480px, 1.16fr) minmax(0, 1.34fr);
-    gap: clamp(24px, 2.4vw, 40px);
-    align-items: start;
+    grid-template-columns: minmax(460px, 1.04fr) minmax(0, 1.26fr);
+    gap: clamp(28px, 3vw, 52px);
+    align-items: center;
   }
 
-  /* ================= ЛЕВАЯ ЧАСТЬ: 3D-ПЛАН С СОФИТОМ И ЯВНЫМ 3D-ВЫПИРАНИЕМ КОМНАТЫ ВВЕРХ ================= */
-  .plan-col {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .plan-visual-wrap {
+  /* Левый 3D-план парит прямо на космическом фоне (без прямоугольной синей коробки!) */
+  .plan-stage {
     position: relative;
     width: 100%;
     aspect-ratio: 891 / 738;
-    border-radius: 24px;
-    overflow: hidden;
-    background: #0B111A;
-    border: 1px solid rgba(200, 229, 251, 0.14);
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.54);
+    -webkit-mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 96% 94% at 50% 50%, #000 72%, transparent 100%);
   }
 
   .plan-3d-img {
@@ -712,126 +441,74 @@
     object-fit: cover;
     display: block;
     user-select: none;
-    transition: filter 0.45s var(--ease);
+    transition: filter 0.42s var(--ease);
   }
 
-  /* Софит: остальной план мягко приглушается при выделении любой комнаты */
-  .plan-visual-wrap.has-focus .plan-3d-img {
+  /* Чистый Софит: остальной план мягко приглушается, выделенная комната остаётся СТРОГО НА МЕСТЕ и ярко светится! */
+  .plan-stage.has-focus .plan-3d-img {
     filter: brightness(0.42) saturate(0.76);
   }
 
-  /* Базовая подсветка «гнезда» на полу, откуда выпирает комната вверх */
-  .plan-socket-svg {
+  .plan-lit-layer {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
+    z-index: 3;
     pointer-events: none;
   }
 
-  .socket-poly {
-    fill: rgba(132, 208, 255, 0);
-    stroke: transparent;
-    stroke-width: 2;
-    transition: fill 0.4s var(--ease), stroke 0.4s var(--ease), filter 0.4s var(--ease);
-  }
-
-  .socket-group.is-lit .socket-poly {
-    fill: rgba(110, 196, 255, 0.28);
-    stroke: rgba(176, 228, 255, 0.72);
-    stroke-width: 2.5;
-    filter: drop-shadow(0 0 18px rgba(114, 202, 255, 0.85));
-  }
-
-  /* 5 ВЫРЕЗАННЫХ 3D-КОМНАТ, КОТОРЫЕ ФИЗИЧЕСКИ ВЫПИРАЮТ ВВЕРХ (-24PX) С ЧЁТКИМ СВЕТОВЫМ КОНТУРОМ! */
-  .plan-lifted-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    pointer-events: none;
-  }
-
-  .lifted-room {
+  .lit-room {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transform: translate3d(0, 0, 0) scale(1);
-    transform-origin: center center;
-    transition: opacity 0.32s ease, transform 0.52s var(--ease), filter 0.45s var(--ease);
-    will-change: transform, opacity;
+    transition: opacity 0.34s var(--ease);
   }
 
-  .lifted-room img {
+  .lit-room img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
+    filter: brightness(1.18) contrast(1.06);
   }
 
-  .lifted-room-svg {
+  .lit-room-svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none;
   }
 
-  .lifted-outline {
-    fill: rgba(188, 232, 255, 0.08);
+  .lit-outline {
+    fill: rgba(164, 224, 255, 0.14);
     stroke: #EFF9FF;
-    stroke-width: 3.6;
+    stroke-width: 3.4;
     stroke-linejoin: round;
     stroke-linecap: round;
-    filter: drop-shadow(0 0 8px rgba(210, 242, 255, 0.95));
+    filter: drop-shadow(0 0 10px rgba(176, 232, 255, 0.96)) drop-shadow(0 0 24px rgba(110, 194, 255, 0.65));
   }
 
-  /* Явное высокое 3D-выпирание комнаты вверх при наведении / выборе! */
-  .lifted-room.is-lit {
-    opacity: 1;
-    transform: translate3d(0, -24px, 0) scale(1.018);
-    filter:
-      brightness(1.16)
-      contrast(1.06)
-      drop-shadow(0 28px 20px rgba(0, 0, 0, 0.88))
-      drop-shadow(0 6px 18px rgba(132, 212, 255, 0.55));
-  }
+  .lit-room.is-lit { opacity: 1; }
 
-  /* Прозрачный hit-слой сверху, чтобы курсор не терял комнату при её подъёме вверх! */
   .plan-hit-svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 6;
+    z-index: 5;
   }
 
-  .zone-hit-group {
-    cursor: pointer;
-    outline: none;
-  }
+  .zone-hit-group { cursor: pointer; outline: none; }
+  .zone-hit-poly { fill: rgba(255, 255, 255, 0.001); stroke: none; }
 
-  .zone-hit-poly {
-    fill: rgba(255, 255, 255, 0.001);
-    stroke: none;
-  }
-
-  /* Чистые подписи комнат при выделении (поднимаются вместе с комнатой!) */
-  .plan-labels-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 7;
-    pointer-events: none;
-  }
+  .plan-labels-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 
   .plan-badge {
     position: absolute;
-    transform: translate(-50%, -50%) translateY(4px) scale(0.94);
+    transform: translate(-50%, -50%) scale(0.94);
     padding: 8px 16px;
     border-radius: var(--r-pill);
-    background: rgba(7, 13, 24, 0.94);
-    border: 1px solid rgba(218, 242, 255, 0.85);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.68), 0 0 26px rgba(146, 212, 255, 0.45);
+    background: rgba(6, 12, 22, 0.92);
+    border: 1px solid rgba(214, 240, 255, 0.80);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68), 0 0 24px rgba(138, 206, 255, 0.42);
     color: var(--ice-bright);
     font-family: var(--font-display);
     font-size: 14.5px;
@@ -839,494 +516,811 @@
     letter-spacing: 0.03em;
     white-space: nowrap;
     opacity: 0;
-    transition: opacity 0.32s var(--ease), transform 0.45s var(--ease);
+    transition: opacity 0.3s var(--ease), transform 0.35s var(--ease);
     backdrop-filter: blur(12px);
   }
 
-  .plan-badge.is-shown {
-    opacity: 1;
-    transform: translate(-50%, -50%) translateY(-22px) scale(1);
-  }
+  .plan-badge.is-shown { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
-  .plan-caption {
+  /* Правая витрина: ОГРОМНАЯ ЧИСТАЯ ФОТОГРАФИЯ (0 простыней текста поверх фото!) + компактная строка-подпись СРАЗУ ПОД фото */
+  .zone-showcase {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 0 4px;
+    gap: 18px;
   }
 
-  .plan-caption-title {
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--tx1);
-  }
-
-  .plan-caption-sub {
-    font-size: 15px;
-    color: var(--tx2);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ================= ПРАВАЯ ЧАСТЬ: 3 НАТИВНЫХ ВАРИАНТА ДИЗАЙНА КАРТОЧЕК ЗОН ================= */
-  .zones-right-col {
-    min-width: 0;
-  }
-
-  .cards-variant { display: none; }
-  .zones-right-col[data-cards="1"] .cv-1 { display: flex; }
-  .zones-right-col[data-cards="2"] .cv-2 { display: flex; }
-  .zones-right-col[data-cards="3"] .cv-3 { display: flex; }
-
-  /* ---------- ВАРИАНТ 1: ШИРОКАЯ БЕНТО-МОЗАИКА (2 КРУПНЫХ ЗАЛА СВЕРХУ + 3 ПРОСТРАНСТВА СНИЗУ) ---------- */
-  .cv-1 {
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 14px;
-  }
-
-  .bento-card {
+  .zone-photo-frame {
     position: relative;
-    border-radius: var(--r-card);
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 22px;
     overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--card);
-    cursor: pointer;
-    min-height: 246px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    transition: transform 0.42s var(--ease), border-color 0.35s ease, box-shadow 0.42s ease;
+    background: #080E18;
+    border: 1px solid rgba(200, 229, 251, 0.18);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62);
   }
 
-  .bento-card.span-3 { grid-column: span 3; min-height: 266px; }
-  .bento-card.span-2 { grid-column: span 2; min-height: 244px; }
-
-  .bento-card:hover,
-  .bento-card.is-linked {
-    transform: translateY(-4px);
-    border-color: rgba(206, 236, 255, 0.72);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52), 0 0 28px rgba(138, 206, 255, 0.24);
-  }
-
-  .bento-card.is-active {
-    border-color: var(--ice-bright);
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.60), 0 0 34px rgba(154, 218, 255, 0.36);
-  }
-
-  .bento-img {
-    position: absolute;
-    inset: 0;
+  .zone-photo-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.75s var(--ease);
+    transition: opacity 0.3s ease, transform 0.7s var(--ease);
   }
 
-  .bento-card:hover .bento-img,
-  .bento-card.is-linked .bento-img { transform: scale(1.04); }
+  .zone-photo-frame:hover .zone-photo-img { transform: scale(1.02); }
 
-  .bento-shade {
+  /* Крошечный чистый ценник в правом верхнем углу фото - сама фотка открыта на 100%! */
+  .zone-photo-price-tag {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(6, 10, 18, 0.10) 0%, rgba(6, 10, 18, 0.36) 46%, rgba(6, 10, 18, 0.94) 100%);
-  }
-
-  .bento-body {
-    position: relative;
-    z-index: 2;
-    padding: 18px 20px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .bento-top-price {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 3;
-    padding: 6px 12px;
+    top: 16px;
+    right: 16px;
+    padding: 8px 16px;
     border-radius: var(--r-pill);
-    background: rgba(7, 13, 24, 0.84);
-    border: 1px solid rgba(200, 229, 251, 0.38);
-    backdrop-filter: blur(10px);
-    font-size: 13.5px;
+    background: rgba(5, 10, 18, 0.80);
+    border: 1px solid rgba(206, 234, 255, 0.44);
+    backdrop-filter: blur(12px);
+    font-family: var(--font-display);
+    font-size: 15.5px;
     font-weight: 700;
     color: var(--ice-bright);
     font-variant-numeric: tabular-nums;
   }
 
-  .bento-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.15;
-    color: var(--tx1);
-  }
-
-  .bento-card.span-2 .bento-title { font-size: 19px; }
-
-  .bento-meta {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.38;
-    color: var(--tx2);
-  }
-
-  /* Выдвижная карточка деталей выбранного зала под мозаикой (закрыта при старте!) */
-  .bento-detail-bar {
-    display: none;
-    padding: 20px 24px;
-    border-radius: var(--r-card);
-    background: linear-gradient(145deg, rgba(18, 30, 48, 0.92) 0%, rgba(10, 17, 29, 0.96) 100%);
-    border: 1px solid rgba(200, 229, 251, 0.42);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  /* Компактная, лаконичная подпись СТРОГО ПОД фотографией (не закрывает ни пикселя фото!) */
+  .zone-caption-bar {
+    display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 20px;
-    animation: fadeSlideUp 0.35s var(--ease);
+    padding: 4px 2px 0;
   }
 
-  .bento-detail-bar.is-open { display: grid; }
-
-  @keyframes fadeSlideUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .bento-detail-copy {
+  .zone-caption-copy {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    max-width: 520px;
+    gap: 5px;
+    min-width: 0;
   }
 
-  .bento-detail-title {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--ice-bright);
-  }
-
-  .bento-detail-specs {
-    font-size: 14.5px;
-    line-height: 1.48;
-    color: var(--tx2);
-  }
-
-  .bento-detail-specs strong { color: var(--tx1); font-weight: 600; }
-
-  .bento-detail-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
-  }
-
-  .bento-detail-tariffs {
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--ice);
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ---------- ВАРИАНТ 2: ЖИВАЯ ВИТРИНА ПРОСТРАНСТВА + 5 ШИРОКИХ ПЛАШЕК-ПРЕВЬЮ ---------- */
-  .cv-2 {
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .showcase-stage {
-    position: relative;
-    border-radius: 22px;
-    overflow: hidden;
-    min-height: 368px;
-    border: 1px solid rgba(200, 229, 251, 0.24);
-    background: var(--card);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.50);
-  }
-
-  .showcase-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: opacity 0.35s ease, transform 0.7s var(--ease);
-  }
-
-  .showcase-shade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(6, 10, 18, 0.08) 0%, rgba(6, 10, 18, 0.36) 38%, rgba(7, 12, 22, 0.94) 68%, rgba(7, 12, 22, 0.99) 100%);
-  }
-
-  .showcase-body {
-    position: relative;
-    z-index: 2;
-    padding: 26px 28px 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .showcase-head-line {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .showcase-title {
+  .zone-caption-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 32px;
+    font-size: clamp(24px, 2vw, 30px);
     font-weight: 700;
     line-height: 1.1;
     color: var(--tx1);
   }
 
-  .showcase-price {
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--ice-bright);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .showcase-lead {
+  .zone-caption-spec {
     margin: 0;
-    font-size: 16px;
-    color: var(--tx1);
-  }
-
-  .showcase-specs {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 14.5px;
-    line-height: 1.45;
+    font-size: 15px;
+    line-height: 1.42;
     color: var(--tx2);
   }
 
-  .showcase-specs strong { color: var(--tx1); font-weight: 600; }
-
-  .showcase-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-top: 8px;
-    flex-wrap: wrap;
-  }
-
-  .showcase-tariff {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ice);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .showcase-strip {
+  /* Грамотная нижняя линейка 5 пространств на всю ширину секции */
+  .zones-bottom-dock {
+    margin-top: clamp(28px, 3vw, 42px);
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
+    gap: 14px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(200, 229, 251, 0.12);
   }
 
-  .strip-tile {
+  .zone-tab {
     position: relative;
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 8px;
-    border-radius: 16px;
-    background: rgba(13, 21, 34, 0.88);
-    border: 1px solid var(--line);
-    cursor: pointer;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(11, 18, 30, 0.56);
+    border: 1px solid rgba(200, 229, 251, 0.11);
     text-align: left;
     transition: transform 0.35s var(--ease), border-color 0.3s ease, background 0.3s ease, box-shadow 0.35s ease;
   }
 
-  .strip-tile:hover,
-  .strip-tile.is-linked {
+  .zone-tab::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--ice-bright), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .zone-tab:hover,
+  .zone-tab.is-lit {
     transform: translateY(-3px);
-    border-color: rgba(206, 236, 255, 0.65);
-    background: rgba(20, 34, 54, 0.92);
+    background: rgba(18, 30, 48, 0.84);
+    border-color: rgba(200, 229, 251, 0.52);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(138, 206, 255, 0.18);
   }
 
-  .strip-tile.is-active {
-    border-color: var(--ice-bright);
-    background: rgba(26, 46, 72, 0.95);
-    box-shadow: 0 0 24px rgba(146, 212, 255, 0.28);
-  }
+  .zone-tab.is-active,
+  .zone-tab.is-lit { border-color: rgba(214, 240, 255, 0.72); }
 
-  .strip-thumb {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: 10px;
+  .zone-tab.is-active::after,
+  .zone-tab.is-lit::after { opacity: 1; }
+
+  .zone-tab-thumb {
+    width: 66px;
+    height: 52px;
+    border-radius: 11px;
     object-fit: cover;
+    flex-shrink: 0;
   }
 
-  .strip-name {
+  .zone-tab-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .zone-tab-name {
     font-family: var(--font-display);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     line-height: 1.15;
     color: var(--tx1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .strip-price {
-    font-size: 12.5px;
-    font-weight: 600;
+  .zone-tab-sub {
+    font-size: 13px;
+    color: var(--tx3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .zone-tab-price {
+    font-size: 13.5px;
+    font-weight: 700;
     color: var(--ice);
     font-variant-numeric: tabular-nums;
   }
 
-  /* ---------- ВАРИАНТ 3: 5 ГОРИЗОНТАЛЬНЫХ КАРТОЧЕК-СТРОК С ПРЕВЬЮ СЛЕВА И МЯГКИМ РАСКРЫТИЕМ ---------- */
-  .cv-3 {
-    flex-direction: column;
-    gap: 12px;
+  /* ================= 3. БЛОК ЖЕЛЕЗО (АВТОРСКАЯ ТЕХНИЧЕСКАЯ ВИТРИНА, БЕЗ ШАБЛОННЫХ 1PX-КОРОБОК) ================= */
+  .hardware-section {
+    position: relative;
+    z-index: 18;
+    padding: clamp(76px, 6.5vw, 118px) 0;
+    background:
+      radial-gradient(ellipse 56% 48% at 78% 44%, rgba(72, 134, 206, 0.13) 0%, transparent 70%),
+      #04070D;
+    border-top: 1px solid rgba(200, 229, 251, 0.08);
   }
 
-  .row-card {
-    border-radius: 20px;
-    background: linear-gradient(145deg, rgba(16, 25, 38, 0.90) 0%, rgba(10, 17, 29, 0.96) 100%);
-    border: 1px solid var(--line);
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.38s var(--ease), border-color 0.32s ease, box-shadow 0.38s ease, background 0.32s ease;
-  }
-
-  .row-card:hover,
-  .row-card.is-linked {
-    transform: translateX(4px);
-    border-color: rgba(206, 236, 255, 0.68);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(138, 206, 255, 0.20);
-  }
-
-  .row-card.is-open {
-    border-color: var(--ice-bright);
-    background: linear-gradient(145deg, rgba(22, 36, 56, 0.95) 0%, rgba(12, 20, 34, 0.98) 100%);
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.54), 0 0 30px rgba(154, 218, 255, 0.28);
-  }
-
-  .row-card-head {
+  .hw-grid {
     display: grid;
-    grid-template-columns: 164px 1fr auto;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    gap: clamp(32px, 3.6vw, 60px);
     align-items: center;
-    gap: 18px;
-    padding: 12px 22px 12px 12px;
   }
 
-  .row-thumb {
-    width: 164px;
-    height: 92px;
-    border-radius: 14px;
+  .hw-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .hw-photo {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(200, 229, 251, 0.14);
+    background: #080E18;
+  }
+
+  .hw-photo.wide { grid-column: span 2; aspect-ratio: 16 / 9; }
+  .hw-photo.sq { aspect-ratio: 4 / 3; }
+
+  .hw-photo img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    transition: transform 0.6s var(--ease);
+    transition: transform 0.7s var(--ease);
   }
 
-  .row-card:hover .row-thumb,
-  .row-card.is-linked .row-thumb { transform: scale(1.04); }
+  .hw-photo:hover img { transform: scale(1.03); }
 
-  .row-info {
+  .hw-specs-panel {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    min-width: 0;
+    gap: 26px;
   }
 
-  .row-title {
-    margin: 0;
+  .hw-tier-tabs {
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 6px;
+    padding: 5px;
+    border-radius: var(--r-pill);
+    background: rgba(10, 17, 29, 0.85);
+    border: 1px solid rgba(200, 229, 251, 0.18);
+  }
+
+  .hw-tab {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: var(--r-pill);
+    border: 1px solid transparent;
+    background: transparent;
     font-family: var(--font-display);
-    font-size: 22px;
+    font-size: 15px;
     font-weight: 700;
-    line-height: 1.15;
+    color: var(--tx2);
+    transition: all 0.28s ease;
+  }
+
+  .hw-tab:hover { color: var(--tx1); }
+  .hw-tab.is-active {
+    background: rgba(164, 214, 255, 0.20);
+    border-color: rgba(206, 234, 255, 0.62);
+    color: var(--ice-bright);
+  }
+
+  .hw-spec-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hw-spec-row {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(200, 229, 251, 0.11);
+    align-items: baseline;
+  }
+
+  .hw-spec-row:first-child { border-top: 1px solid rgba(200, 229, 251, 0.11); }
+
+  .hw-spec-key {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tx3);
+  }
+
+  .hw-spec-val {
+    font-family: var(--font-display);
+    font-size: clamp(19px, 1.55vw, 23px);
+    font-weight: 700;
+    line-height: 1.25;
     color: var(--tx1);
   }
 
-  .row-short {
+  .hw-note {
     margin: 0;
-    font-size: 14.5px;
-    line-height: 1.38;
+    font-size: 15.5px;
+    line-height: 1.5;
     color: var(--tx2);
   }
 
-  .row-price-col {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
+  /* ================= 4. БЛОК ЦЕНЫ (ЧИСТАЯ МАТРИЦА ТАРИФОВ, БУДНИ / ВЫХОДНЫЕ, БЕЗ ЗНАКА РУБЛЯ) ================= */
+  .prices-section {
+    position: relative;
+    z-index: 18;
+    padding: clamp(76px, 6.5vw, 118px) 0;
+    background:
+      radial-gradient(ellipse 62% 48% at 24% 36%, rgba(64, 122, 192, 0.12) 0%, transparent 68%),
+      #04070D;
+    border-top: 1px solid rgba(200, 229, 251, 0.08);
   }
 
-  .row-price {
+  .prices-top-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(32px, 3vw, 46px);
+  }
+
+  .prices-top-bar .sec-head { margin-bottom: 0; }
+
+  .day-toggle {
+    display: inline-flex;
+    gap: 6px;
+    padding: 5px;
+    border-radius: var(--r-pill);
+    background: rgba(10, 17, 29, 0.88);
+    border: 1px solid rgba(200, 229, 251, 0.20);
+  }
+
+  .day-btn {
+    height: 42px;
+    padding: 0 22px;
+    border-radius: var(--r-pill);
+    border: 1px solid transparent;
+    background: transparent;
     font-family: var(--font-display);
-    font-size: 19px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--tx2);
+    transition: all 0.28s ease;
+  }
+
+  .day-btn:hover { color: var(--tx1); }
+  .day-btn.is-active {
+    background: rgba(164, 214, 255, 0.22);
+    border-color: rgba(206, 234, 255, 0.65);
+    color: var(--ice-bright);
+    box-shadow: 0 0 20px rgba(138, 202, 255, 0.22);
+  }
+
+  .prices-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(22px, 2.4vw, 38px);
+  }
+
+  .price-col {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 28px 30px;
+    border-radius: 24px;
+    background: linear-gradient(165deg, rgba(14, 23, 38, 0.72) 0%, rgba(8, 13, 22, 0.84) 100%);
+    border: 1px solid rgba(200, 229, 251, 0.14);
+  }
+
+  .price-col.is-featured {
+    background: linear-gradient(165deg, rgba(22, 38, 62, 0.82) 0%, rgba(10, 17, 30, 0.90) 100%);
+    border-color: rgba(200, 229, 251, 0.36);
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.45), 0 0 36px rgba(132, 198, 252, 0.10);
+  }
+
+  .price-col-title {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--tx1);
+  }
+
+  .price-col-sub {
+    margin: 0 0 22px;
+    font-size: 14.5px;
+    color: var(--tx3);
+  }
+
+  .price-rows {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(200, 229, 251, 0.09);
+  }
+
+  .price-row:last-child { border-bottom: none; }
+
+  .price-name {
+    font-size: 15.5px;
+    color: var(--tx2);
+  }
+
+  .price-name small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--tx3);
+    margin-top: 2px;
+  }
+
+  .price-val {
+    font-family: var(--font-display);
+    font-size: 20px;
     font-weight: 700;
     color: var(--ice-bright);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  .row-unit {
-    font-size: 12.5px;
-    color: var(--tx3);
-  }
-
-  .row-card-extra {
-    display: none;
-    padding: 0 22px 18px 194px;
-    flex-direction: column;
-    gap: 12px;
-    border-top: 1px solid rgba(200, 229, 251, 0.10);
-    padding-top: 14px;
-    margin-top: 2px;
-  }
-
-  .row-card.is-open .row-card-extra { display: flex; }
-
-  .row-specs {
+  .prices-foot {
+    margin-top: 32px;
     display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 14.5px;
-    line-height: 1.45;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .prices-pay-note {
+    font-size: 15px;
     color: var(--tx2);
   }
 
-  .row-specs strong { color: var(--tx1); font-weight: 600; }
+  /* ================= 5. БЛОК ЛАУНДЖ И КУХНЯ ================= */
+  .lounge-section {
+    position: relative;
+    z-index: 18;
+    padding: clamp(76px, 6.5vw, 118px) 0;
+    background:
+      radial-gradient(ellipse 58% 50% at 74% 50%, rgba(68, 128, 198, 0.13) 0%, transparent 70%),
+      #04070D;
+    border-top: 1px solid rgba(200, 229, 251, 0.08);
+  }
 
-  .row-extra-foot {
+  .lounge-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+    gap: clamp(32px, 3.6vw, 60px);
+    align-items: center;
+  }
+
+  .lounge-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .lounge-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid rgba(200, 229, 251, 0.10);
+  }
+
+  .lounge-block:last-of-type { border-bottom: none; padding-bottom: 0; }
+
+  .lounge-block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .lounge-block h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--tx1);
+  }
+
+  .lounge-price-inline {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ice-bright);
+    white-space: nowrap;
+  }
+
+  .lounge-block p {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--tx2);
+  }
+
+  .lounge-photos {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .lounge-photo-main,
+  .lounge-photo-side {
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid rgba(200, 229, 251, 0.16);
+    background: #080E18;
+    min-height: 430px;
+  }
+
+  .lounge-photo-main img,
+  .lounge-photo-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s var(--ease);
+  }
+
+  .lounge-photo-main:hover img,
+  .lounge-photo-side:hover img { transform: scale(1.03); }
+
+  /* ================= 6. БЛОК АКЦИИ И ТУРНИРЫ ================= */
+  .offers-section {
+    position: relative;
+    z-index: 18;
+    padding: clamp(76px, 6.5vw, 118px) 0;
+    background:
+      radial-gradient(ellipse 60% 48% at 28% 52%, rgba(62, 118, 188, 0.13) 0%, transparent 70%),
+      #04070D;
+    border-top: 1px solid rgba(200, 229, 251, 0.08);
+  }
+
+  .offers-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1.12fr);
+    gap: clamp(24px, 2.8vw, 44px);
+    align-items: stretch;
+  }
+
+  /* Крупный акцентный блок LAN-турниров CS2 */
+  .tourney-banner {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 430px;
+    border: 1px solid rgba(200, 229, 251, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: #080E18;
+  }
+
+  .tourney-banner img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tourney-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 9, 17, 0.14) 0%, rgba(5, 9, 17, 0.45) 42%, rgba(5, 9, 17, 0.96) 100%);
+  }
+
+  .tourney-body {
+    position: relative;
+    z-index: 2;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .tourney-kicker {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ice);
+  }
+
+  .tourney-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 2.4vw, 38px);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--tx1);
+  }
+
+  .tourney-desc {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--tx2);
+    max-width: 520px;
+  }
+
+  .tourney-actions {
+    padding-top: 8px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* 4 постоянных бонуса клуба (открытая сетка 2x2 с крупными ледяными акцентами) */
+  .offers-list-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .offer-slot {
+    padding: 26px 24px;
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(14, 23, 38, 0.74) 0%, rgba(8, 13, 22, 0.88) 100%);
+    border: 1px solid rgba(200, 229, 251, 0.14);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: transform 0.38s var(--ease), border-color 0.32s ease;
+  }
+
+  .offer-slot:hover {
+    transform: translateY(-3px);
+    border-color: rgba(206, 234, 255, 0.45);
+  }
+
+  .offer-big-val {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 2.8vw, 44px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ice-bright);
+    text-shadow: 0 0 26px rgba(142, 206, 255, 0.34);
+  }
+
+  .offer-slot h3 {
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--tx1);
+  }
+
+  .offer-slot p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.48;
+    color: var(--tx2);
+  }
+
+  /* ================= 7. БЛОК КОНТАКТЫ И КАРТА + ФУТЕР ================= */
+  .contacts-section {
+    position: relative;
+    z-index: 18;
+    padding: clamp(76px, 6.5vw, 118px) 0 clamp(60px, 5vw, 96px);
+    background:
+      radial-gradient(ellipse 64% 48% at 50% 100%, rgba(66, 124, 192, 0.16) 0%, transparent 72%),
+      #04070D;
+    border-top: 1px solid rgba(200, 229, 251, 0.08);
+  }
+
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    gap: clamp(28px, 3.2vw, 56px);
+    align-items: stretch;
+  }
+
+  .contacts-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .contact-rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact-row {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(200, 229, 251, 0.11);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .contact-row:first-child { border-top: 1px solid rgba(200, 229, 251, 0.11); }
+
+  .contact-lbl {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tx3);
+  }
+
+  .contact-val {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 1.7vw, 25px);
+    font-weight: 700;
+    color: var(--tx1);
+    line-height: 1.25;
+  }
+
+  .contact-val a:hover { color: var(--ice-bright); }
+
+  .contact-hint {
+    font-size: 14.5px;
+    color: var(--tx2);
+  }
+
+  .contacts-actions {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 14px;
     flex-wrap: wrap;
   }
 
-  .row-tariff {
+  .map-box {
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    min-height: 440px;
+    border: 1px solid rgba(200, 229, 251, 0.18);
+    background: #080E18;
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.56);
+  }
+
+  .map-iframe {
+    width: 100%;
+    height: calc(100% + 42px);
+    min-height: 482px;
+    border: 0;
+    display: block;
+    filter: invert(91%) hue-rotate(186deg) brightness(0.88) contrast(1.06) saturate(0.85);
+  }
+
+  .map-links-bar {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    z-index: 4;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Футер */
+  .site-footer {
+    position: relative;
+    z-index: 18;
+    padding: 34px 0 46px;
+    border-top: 1px solid rgba(200, 229, 251, 0.10);
+    background: #03060B;
+  }
+
+  .footer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-right: 120px;
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    color: var(--tx1);
+  }
+
+  .footer-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
     font-size: 14.5px;
-    font-weight: 600;
-    color: var(--ice);
-    font-variant-numeric: tabular-nums;
+    color: var(--tx2);
+  }
+
+  .footer-nav a:hover { color: var(--ice-bright); }
+
+  .footer-meta {
+    font-size: 13.5px;
+    color: var(--tx3);
   }
 
   /* ================= КНОПКА «СВЯЗАТЬСЯ» ================= */
   .fab-planet {
     position: fixed;
-    right: clamp(24px, 2.8vw, 44px);
-    bottom: clamp(18px, 2.2vw, 32px);
+    right: clamp(22px, 2.6vw, 42px);
+    bottom: clamp(18px, 2.2vw, 30px);
     z-index: 60;
     display: inline-flex;
     flex-direction: column;
@@ -1338,80 +1332,41 @@
     will-change: transform;
   }
 
-  .planet-orb {
-    position: relative;
-    width: 104px;
-    height: 104px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
+  .planet-orb { position: relative; width: 104px; height: 104px; display: inline-flex; align-items: center; justify-content: center; }
 
   .planet-orb-core {
-    position: absolute;
-    inset: 6px;
-    border-radius: 50%;
+    position: absolute; inset: 6px; border-radius: 50%;
     background: radial-gradient(circle at 30% 28%, #243C5C 0%, #080F1B 70%, #03060C 100%);
-    box-shadow:
-      inset 3.5px 3.5px 10px rgba(232, 246, 255, 0.86),
-      -5px -5px 32px rgba(174, 218, 252, 0.42),
-      0 16px 38px rgba(0, 0, 0, 0.72);
+    box-shadow: inset 3.5px 3.5px 10px rgba(232, 246, 255, 0.86), -5px -5px 32px rgba(174, 218, 252, 0.42), 0 16px 38px rgba(0, 0, 0, 0.72);
     transition: box-shadow 0.45s var(--ease), transform 0.45s var(--ease);
   }
 
   .planet-orb-ring {
-    position: absolute;
-    width: 148px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1.6px solid rgba(208, 234, 255, 0.62);
-    transform: rotate(-20deg);
+    position: absolute; width: 148px; height: 40px; border-radius: 50%;
+    border: 1.6px solid rgba(208, 234, 255, 0.62); transform: rotate(-20deg);
     box-shadow: 0 0 22px rgba(168, 214, 252, 0.38);
-    transition: transform 0.6s var(--ease), border-color 0.4s ease;
-    pointer-events: none;
+    transition: transform 0.6s var(--ease), border-color 0.4s ease; pointer-events: none;
   }
 
-  .planet-orb svg {
-    position: relative;
-    z-index: 2;
-    width: 38px;
-    height: 38px;
-    fill: var(--ice-bright);
-    transition: transform 0.45s var(--ease);
-  }
+  .planet-orb svg { position: relative; z-index: 2; width: 38px; height: 38px; fill: var(--ice-bright); transition: transform 0.45s var(--ease); }
 
   .fab-planet-label {
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--tx1);
+    font-family: var(--font-display); font-size: 15px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx1);
   }
 
-  .fab-planet:hover {
-    color: var(--ice-bright);
-    text-shadow: 0 0 20px rgba(200, 229, 251, 0.65);
-  }
-
+  .fab-planet:hover { color: var(--ice-bright); text-shadow: 0 0 20px rgba(200, 229, 251, 0.65); }
   .fab-planet:hover .planet-orb-core {
     transform: scale(1.06);
-    box-shadow:
-      inset 4.5px 4.5px 14px rgba(255, 255, 255, 0.96),
-      -6px -6px 40px rgba(190, 228, 255, 0.68),
-      0 18px 42px rgba(0, 0, 0, 0.78);
+    box-shadow: inset 4.5px 4.5px 14px rgba(255, 255, 255, 0.96), -6px -6px 40px rgba(190, 228, 255, 0.68), 0 18px 42px rgba(0, 0, 0, 0.78);
   }
-
-  .fab-planet:hover .planet-orb-ring {
-    transform: rotate(10deg) scale(1.08);
-    border-color: rgba(238, 248, 255, 0.95);
-  }
-
+  .fab-planet:hover .planet-orb-ring { transform: rotate(10deg) scale(1.08); border-color: rgba(238, 248, 255, 0.95); }
   .fab-planet:hover .planet-orb svg { transform: scale(1.08); }
 
   @media (max-width: 1220px) {
-    .zones-layout { grid-template-columns: 1fr; }
-    .showcase-strip { grid-template-columns: repeat(3, 1fr); }
+    .zones-main-grid, .hw-grid, .lounge-grid, .offers-layout, .contacts-grid { grid-template-columns: 1fr; }
+    .zones-bottom-dock { grid-template-columns: repeat(3, 1fr); }
+    .prices-columns { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -1441,12 +1396,11 @@
     </defs>
   </svg>
 
-  <!-- ===================== ПЕРВЫЙ ЭКРАН: КОСМИЧЕСКАЯ ГЛАВНАЯ ===================== -->
+  <!-- ===================== 1. ПЕРВЫЙ ЭКРАН ===================== -->
   <section class="cosmos-stage" id="top">
     <canvas id="skyCanvas" aria-hidden="true"></canvas>
     <div class="aurora-layer" aria-hidden="true"></div>
 
-    <!-- 5 живых объёмных космических планет -->
     <div class="planets-layer" id="planetsLayer" aria-hidden="true">
       <div class="space-planet pl-moon" data-depth="0.5"><div class="planet-drift"><div class="planet-sphere"><img src="assets/planet_moon.png" alt=""><div class="planet-shader"></div></div></div></div>
       <div class="space-planet pl-neptune" data-depth="0.9"><div class="planet-drift"><div class="planet-sphere"><img src="assets/planet_neptune.png" alt=""><div class="planet-shader"></div></div></div></div>
@@ -1455,7 +1409,6 @@
       <div class="space-planet pl-amethyst" data-depth="1.0"><div class="planet-drift"><div class="planet-sphere"><img src="assets/planet_amethyst.png" alt=""><div class="planet-shader"></div></div></div></div>
     </div>
 
-    <!-- УТВЕРЖДЁННАЯ ШАПКА-ДУГА -->
     <header class="site-header">
       <div class="orbit-arc-bg" aria-hidden="true"></div>
 
@@ -1471,11 +1424,11 @@
 
       <nav class="arc-nav" aria-label="Меню">
         <a href="#zones">Зоны</a>
-        <a href="#zones">Железо</a>
-        <a href="#zones">Цены</a>
-        <a href="#zones">Лаундж</a>
-        <a href="#zones">Акции</a>
-        <a href="#zones">Контакты</a>
+        <a href="#hardware">Железо</a>
+        <a href="#prices">Цены</a>
+        <a href="#lounge">Лаундж</a>
+        <a href="#offers">Акции</a>
+        <a href="#contacts">Контакты</a>
       </nav>
 
       <div class="hdr-right">
@@ -1495,7 +1448,6 @@
       </div>
     </header>
 
-    <!-- УТВЕРЖДЁННЫЙ ВОРДМАРК CYBER SPACE -->
     <div class="brand-wordmark-wrap" role="img" aria-label="Cyber Space">
       <svg class="brand-wordmark-svg" viewBox="0 0 920 198" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g fill="url(#wordChrome)" fill-rule="evenodd">
@@ -1517,7 +1469,6 @@
       </svg>
     </div>
 
-    <!-- УВЕЛИЧЕННАЯ БАЗАЛЬТОВАЯ МАХИНА (НИЖНИЕ 2 КАМНЯ РОДНЫЕ СТАТИЧНЫЕ, ВЕРХНИЕ 2 + 9 ОСКОЛКОВ ЛЕВИТИРУЮТ) -->
     <div class="island-stage" id="islandStage">
       <div class="island-float-group">
         <img class="island-base-img" src="assets/island_v6_base.png" alt="Парящая базальтовая платформа с игровым компьютером Cyber Space">
@@ -1529,6 +1480,8 @@
 
         <img class="hover-slab slab-top-l" src="assets/slab_top_l.png" alt="" aria-hidden="true">
         <img class="hover-slab slab-top-r" src="assets/slab_top_r.png" alt="" aria-hidden="true">
+        <img class="hover-slab slab-bot-l" src="assets/slab_bot_l.png" alt="" aria-hidden="true">
+        <img class="hover-slab slab-bot-r" src="assets/slab_bot_r.png" alt="" aria-hidden="true">
 
         <img class="floating-shard sh-1" src="assets/shard_1.png" alt="" aria-hidden="true">
         <img class="floating-shard sh-2" src="assets/shard_2.png" alt="" aria-hidden="true">
@@ -1543,369 +1496,463 @@
     </div>
   </section>
 
-  <!-- ===================== БЛОК 2: ЗОНЫ (СОФИТ + 3D-ВЫПИРАНИЕ КОМНАТ + 3 ВАРИАНТА ПРАВЫХ КАРТОЧЕК) ===================== -->
+  <!-- ===================== 2. ЗОНЫ (ОТКРЫТЫЙ КОСМИЧЕСКИЙ ФОН БЕЗ КОРОБКИ + СОФИТ НА МЕСТЕ + ОГРОМНОЕ ЧИСТОЕ ФОТО!) ===================== -->
   <section class="zones-section" id="zones">
-    <div class="zones-panel">
-      <div class="sec-head-row">
-        <div class="sec-head">
-          <h2 class="sec-title">Зоны</h2>
-          <p class="sec-sub">Четыре игровых пространства и кальянный лаундж на проспекте Героев, 31</p>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Зоны</h2>
+        <p class="sec-sub">Четыре игровых пространства и кальянный лаундж на проспекте Героев, 31</p>
+      </div>
+
+      <div class="zones-main-grid">
+        <!-- СЛЕВА: 3D-план клуба на открытом фоне с чётким Софитом (комната подсвечивается ровно на месте!) -->
+        <div class="plan-stage" id="planStage">
+          <img class="plan-3d-img" src="assets/club_3d_plan_tight.jpg" alt="Объёмный 3D-план компьютерного клуба Cyber Space">
+
+          <div class="plan-lit-layer" aria-hidden="true">
+            <div class="lit-room" data-lit="vip">
+              <img src="assets/zone_cut_vip.png" alt="">
+              <svg class="lit-room-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <polygon class="lit-outline" points="49,366 260,216 389,314 389,412 244,516 182,470 138,498 49,434"/>
+                <polygon class="lit-outline" points="264,214 481,56 608,152 506,232 506,332 393,412 393,314"/>
+              </svg>
+            </div>
+            <div class="lit-room" data-lit="prime">
+              <img src="assets/zone_cut_prime.png" alt="">
+              <svg class="lit-room-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <polygon class="lit-outline" points="508,232 656,118 816,246 816,322 684,434 684,476 528,354 508,334"/>
+              </svg>
+            </div>
+            <div class="lit-room" data-lit="standard">
+              <img src="assets/zone_cut_standard.png" alt="">
+              <svg class="lit-room-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <polygon class="lit-outline" points="392,412 512,334 684,478 684,538 482,706 244,524"/>
+              </svg>
+            </div>
+            <div class="lit-room" data-lit="lounge">
+              <img src="assets/zone_cut_lounge.png" alt="">
+              <svg class="lit-room-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <polygon class="lit-outline" points="818,248 980,372 980,456 768,610 684,540 684,436 818,322"/>
+              </svg>
+            </div>
+            <div class="lit-room" data-lit="ps5">
+              <img src="assets/zone_cut_ps5.png" alt="">
+              <svg class="lit-room-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+                <polygon class="lit-outline" points="32,574 182,470 282,546 282,608 332,646 332,614 438,696 438,782 314,868 32,656"/>
+              </svg>
+            </div>
+          </div>
+
+          <svg class="plan-hit-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="group" aria-label="Выбор пространства на 3D-плане">
+            <g class="zone-hit-group" data-zone="vip" tabindex="0" role="button" aria-label="Буткемп VIP - два зала">
+              <polygon class="zone-hit-poly" points="49,366 260,216 389,314 389,412 244,516 182,470 138,498 49,434"/>
+              <polygon class="zone-hit-poly" points="264,214 481,56 608,152 506,232 506,332 393,412 393,314"/>
+            </g>
+            <g class="zone-hit-group" data-zone="prime" tabindex="0" role="button" aria-label="Комната Prime">
+              <polygon class="zone-hit-poly" points="508,232 656,118 816,246 816,322 684,434 684,476 528,354 508,334"/>
+            </g>
+            <g class="zone-hit-group" data-zone="standard" tabindex="0" role="button" aria-label="Общий зал 20 ПК">
+              <polygon class="zone-hit-poly" points="392,412 512,334 684,478 684,538 482,706 244,524"/>
+            </g>
+            <g class="zone-hit-group" data-zone="lounge" tabindex="0" role="button" aria-label="Лаундж и бар">
+              <polygon class="zone-hit-poly" points="818,248 980,372 980,456 768,610 684,540 684,436 818,322"/>
+            </g>
+            <g class="zone-hit-group" data-zone="ps5" tabindex="0" role="button" aria-label="Приставки PS5">
+              <polygon class="zone-hit-poly" points="32,574 182,470 282,546 282,608 332,646 332,614 438,696 438,782 314,868 32,656"/>
+            </g>
+          </svg>
+
+          <div class="plan-labels-layer" aria-hidden="true">
+            <div class="plan-badge" data-badge="vip" style="left: 34%; top: 24%;">Буткемп VIP (2 зала)</div>
+            <div class="plan-badge" data-badge="prime" style="left: 66%; top: 27%;">Комната Prime</div>
+            <div class="plan-badge" data-badge="standard" style="left: 48%; top: 52%;">Общий зал 20 ПК</div>
+            <div class="plan-badge" data-badge="lounge" style="left: 82%; top: 44%;">Лаундж и бар</div>
+            <div class="plan-badge" data-badge="ps5" style="left: 23%; top: 68%;">Приставки PS5</div>
+          </div>
         </div>
 
-        <div class="cards-switcher" role="group" aria-label="Варианты дизайна карточек зон">
-          <span class="cards-sw-lbl">Карточки</span>
-          <button type="button" class="cards-sw-btn is-active" data-cards-pick="1">1. Мозаика 2+3</button>
-          <button type="button" class="cards-sw-btn" data-cards-pick="2">2. Витрина зала</button>
-          <button type="button" class="cards-sw-btn" data-cards-pick="3">3. Список с превью</button>
+        <!-- СПРАВА: ОГРОМНАЯ ЧИСТАЯ ФОТОГРАФИЯ ЗАЛА + КОМПАКТНАЯ СТРОКА СРАЗУ ПОД НЕЙ -->
+        <div class="zone-showcase">
+          <div class="zone-photo-frame">
+            <img class="zone-photo-img" id="zonePhoto" src="assets/photos_clean/reception_cs.jpg" alt="Интерьер Cyber Space на проспекте Героев, 31">
+            <span class="zone-photo-price-tag" id="zonePriceTag">От 140 р в час</span>
+          </div>
+
+          <div class="zone-caption-bar">
+            <div class="zone-caption-copy">
+              <h3 class="zone-caption-title" id="zoneTitle">Cyber Space на Героев, 31</h3>
+              <p class="zone-caption-spec" id="zoneSpec">32 игровых ПК, два закрытых буткемпа VIP, комната Prime, консоли PS5 и кальянный бар 24/7</p>
+            </div>
+            <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
+          </div>
         </div>
       </div>
 
-      <div class="zones-layout">
-        <!-- ЛЕВАЯ ЧАСТЬ: 3D-ПЛАН С СОФИТОМ И ЯВНЫМ ВЫСОКИМ 3D-ВЫПИРАНИЕМ КОМНАТ -->
-        <div class="plan-col">
-          <div class="plan-visual-wrap" id="planWrap">
-            <img class="plan-3d-img" src="assets/club_3d_plan_tight.jpg" alt="Объёмный 3D-план компьютерного клуба Cyber Space">
+      <!-- ГРАМОТНАЯ НИЖНЯЯ ЛИНЕЙКА 5 ПРОСТРАНСТВ НА ВСЮ ШИРИНУ -->
+      <div class="zones-bottom-dock" role="group" aria-label="Выбор пространства Cyber Space">
+        <button type="button" class="zone-tab" data-zone="standard">
+          <img class="zone-tab-thumb" src="assets/photos_clean/hall_stars_center.jpg" alt="">
+          <span class="zone-tab-info">
+            <span class="zone-tab-name">Общий зал</span>
+            <span class="zone-tab-sub">20 ПК, RTX 3090</span>
+            <span class="zone-tab-price">От 140 р/ч</span>
+          </span>
+        </button>
 
-            <!-- Светящееся основание под поднятой комнатой -->
-            <svg class="plan-socket-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-              <g class="socket-group" data-socket="vip">
-                <polygon class="socket-poly" points="49,366 260,216 389,314 389,412 244,516 182,470 138,498 49,434"/>
-                <polygon class="socket-poly" points="264,214 481,56 608,152 506,232 506,332 393,412 393,314"/>
-              </g>
-              <g class="socket-group" data-socket="prime">
-                <polygon class="socket-poly" points="508,232 656,118 816,246 816,322 684,434 684,476 528,354 508,334"/>
-              </g>
-              <g class="socket-group" data-socket="standard">
-                <polygon class="socket-poly" points="392,412 512,334 684,478 684,538 482,706 244,524"/>
-              </g>
-              <g class="socket-group" data-socket="lounge">
-                <polygon class="socket-poly" points="818,248 980,372 980,456 768,610 684,540 684,436 818,322"/>
-              </g>
-              <g class="socket-group" data-socket="ps5">
-                <polygon class="socket-poly" points="32,574 182,470 282,546 282,608 332,646 332,614 438,696 438,782 314,868 32,656"/>
-              </g>
-            </svg>
+        <button type="button" class="zone-tab" data-zone="vip">
+          <img class="zone-tab-thumb" src="assets/photos_clean/hall_row_wide.jpg" alt="">
+          <span class="zone-tab-info">
+            <span class="zone-tab-name">Буткемп VIP</span>
+            <span class="zone-tab-sub">2 зала по 5 ПК</span>
+            <span class="zone-tab-price">От 250 р/ч</span>
+          </span>
+        </button>
 
-            <!-- 5 РЕАЛЬНЫХ ВЫРЕЗАННЫХ 3D-КОМНАТ, КОТОРЫЕ ФИЗИЧЕСКИ ВЫПИРАЮТ ВВЕРХ ПРИ НАВЕДЕНИИ! -->
-            <div class="plan-lifted-layer" aria-hidden="true">
-              <div class="lifted-room" data-lift="vip">
-                <img src="assets/zone_cut_vip.png" alt="">
-                <svg class="lifted-room-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-                  <polygon class="lifted-outline" points="49,366 260,216 389,314 389,412 244,516 182,470 138,498 49,434"/>
-                  <polygon class="lifted-outline" points="264,214 481,56 608,152 506,232 506,332 393,412 393,314"/>
-                </svg>
-              </div>
-              <div class="lifted-room" data-lift="prime">
-                <img src="assets/zone_cut_prime.png" alt="">
-                <svg class="lifted-room-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-                  <polygon class="lifted-outline" points="508,232 656,118 816,246 816,322 684,434 684,476 528,354 508,334"/>
-                </svg>
-              </div>
-              <div class="lifted-room" data-lift="standard">
-                <img src="assets/zone_cut_standard.png" alt="">
-                <svg class="lifted-room-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-                  <polygon class="lifted-outline" points="392,412 512,334 684,478 684,538 482,706 244,524"/>
-                </svg>
-              </div>
-              <div class="lifted-room" data-lift="lounge">
-                <img src="assets/zone_cut_lounge.png" alt="">
-                <svg class="lifted-room-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-                  <polygon class="lifted-outline" points="818,248 980,372 980,456 768,610 684,540 684,436 818,322"/>
-                </svg>
-              </div>
-              <div class="lifted-room" data-lift="ps5">
-                <img src="assets/zone_cut_ps5.png" alt="">
-                <svg class="lifted-room-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-                  <polygon class="lifted-outline" points="32,574 182,470 282,546 282,608 332,646 332,614 438,696 438,782 314,868 32,656"/>
-                </svg>
-              </div>
-            </div>
+        <button type="button" class="zone-tab" data-zone="prime">
+          <img class="zone-tab-thumb" src="assets/photos_clean/zone_prime_wide.jpg" alt="">
+          <span class="zone-tab-info">
+            <span class="zone-tab-name">Комната Prime</span>
+            <span class="zone-tab-sub">2 ПК 4090 и PS5</span>
+            <span class="zone-tab-price">1 500 р/ч</span>
+          </span>
+        </button>
 
-            <!-- Стабильный интерактивный hit-слой сверху -->
-            <svg class="plan-hit-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="group" aria-label="Выбор зала на 3D-плане">
-              <g class="zone-hit-group" data-zone="vip" tabindex="0" role="button" aria-label="Буткемп VIP - два зала по 5 ПК">
-                <polygon class="zone-hit-poly" points="49,366 260,216 389,314 389,412 244,516 182,470 138,498 49,434"/>
-                <polygon class="zone-hit-poly" points="264,214 481,56 608,152 506,232 506,332 393,412 393,314"/>
-              </g>
-              <g class="zone-hit-group" data-zone="prime" tabindex="0" role="button" aria-label="Комната Prime">
-                <polygon class="zone-hit-poly" points="508,232 656,118 816,246 816,322 684,434 684,476 528,354 508,334"/>
-              </g>
-              <g class="zone-hit-group" data-zone="standard" tabindex="0" role="button" aria-label="Общий зал 20 ПК">
-                <polygon class="zone-hit-poly" points="392,412 512,334 684,478 684,538 482,706 244,524"/>
-              </g>
-              <g class="zone-hit-group" data-zone="lounge" tabindex="0" role="button" aria-label="Лаундж и бар">
-                <polygon class="zone-hit-poly" points="818,248 980,372 980,456 768,610 684,540 684,436 818,322"/>
-              </g>
-              <g class="zone-hit-group" data-zone="ps5" tabindex="0" role="button" aria-label="Приставки PS5">
-                <polygon class="zone-hit-poly" points="32,574 182,470 282,546 282,608 332,646 332,614 438,696 438,782 314,868 32,656"/>
-              </g>
-            </svg>
+        <button type="button" class="zone-tab" data-zone="ps5">
+          <img class="zone-tab-thumb" src="assets/photos_clean/zone_ps5_wide.jpg" alt="">
+          <span class="zone-tab-info">
+            <span class="zone-tab-name">Приставки PS5</span>
+            <span class="zone-tab-sub">Диваны и 4K ТВ</span>
+            <span class="zone-tab-price">От 400 р/ч</span>
+          </span>
+        </button>
 
-            <div class="plan-labels-layer" aria-hidden="true">
-              <div class="plan-badge" data-badge="vip" style="left: 34%; top: 24%;">Буткемп VIP (2 зала)</div>
-              <div class="plan-badge" data-badge="prime" style="left: 66%; top: 26%;">Комната Prime</div>
-              <div class="plan-badge" data-badge="standard" style="left: 48%; top: 51%;">Общий зал 20 ПК</div>
-              <div class="plan-badge" data-badge="lounge" style="left: 82%; top: 43%;">Лаундж и бар</div>
-              <div class="plan-badge" data-badge="ps5" style="left: 23%; top: 67%;">Приставки PS5</div>
-            </div>
+        <button type="button" class="zone-tab" data-zone="lounge">
+          <img class="zone-tab-thumb" src="assets/photos_clean/hookah_bar.jpg" alt="">
+          <span class="zone-tab-info">
+            <span class="zone-tab-name">Лаундж и бар</span>
+            <span class="zone-tab-sub">Кальяны и кухня</span>
+            <span class="zone-tab-price">1 500 р</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. ЖЕЛЕЗО ===================== -->
+  <section class="hardware-section" id="hardware">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Железо</h2>
+        <p class="sec-sub">Сборки на RTX 3090 и RTX 4090, экраны до 280 Гц и свежая периферия во всех залах</p>
+      </div>
+
+      <div class="hw-grid">
+        <div class="hw-gallery">
+          <div class="hw-photo wide">
+            <img src="assets/photos_clean/pc_rtx_blue.jpg" alt="Игровые компьютеры Cyber Space на базе NVIDIA RTX">
           </div>
-
-          <div class="plan-caption">
-            <span class="plan-caption-title">План клуба на Героев, 31</span>
-            <span class="plan-caption-sub">32 игровых ПК, две комнаты VIP, комната Prime, диваны PS5 и кальянный бар</span>
+          <div class="hw-photo sq">
+            <img src="assets/photos_clean/gamer_cs2_wide.jpg" alt="Игрок за монитором 280 Гц в CS2">
+          </div>
+          <div class="hw-photo sq">
+            <img src="assets/photos_clean/seat12_closeup.jpg" alt="Обновлённые механические клавиатуры в зале Cyber Space">
           </div>
         </div>
 
-        <!-- ПРАВАЯ ЧАСТЬ: 3 НАТИВНЫХ ВАРИАНТА КАРТОЧЕК ЗОН -->
-        <div class="zones-right-col" id="zonesRight" data-cards="1">
+        <div class="hw-specs-panel">
+          <div class="hw-tier-tabs" role="tablist" aria-label="Комплектации ПК">
+            <button type="button" class="hw-tab is-active" data-hw="standard">Общий зал</button>
+            <button type="button" class="hw-tab" data-hw="vip">Буткемп VIP</button>
+            <button type="button" class="hw-tab" data-hw="prime">Комната Prime</button>
+          </div>
 
-          <!-- ========== ВАРИАНТ 1: ШИРОКАЯ БЕНТО-МОЗАИКА (2 КРУПНЫХ ЗАЛА + 3 ПРОСТРАНСТВА) ========== -->
-          <div class="cards-variant cv-1">
-            <div class="bento-grid">
-              <article class="bento-card span-3" data-zone="standard">
-                <img class="bento-img" src="assets/photos_clean/hall_players_wide.jpg" alt="Общий зал Cyber Space на 20 компьютеров">
-                <div class="bento-shade" aria-hidden="true"></div>
-                <span class="bento-top-price">От 140 р/ч</span>
-                <div class="bento-body">
-                  <h3 class="bento-title">Общий зал 20 ПК</h3>
-                  <p class="bento-meta">RTX 3090 24 ГБ, Core i7, 165 Гц и кресла Cougar</p>
-                </div>
-              </article>
-
-              <article class="bento-card span-3" data-zone="vip">
-                <img class="bento-img" src="assets/photos_clean/vip2_room.jpg" style="object-position: center 42%;" alt="Два закрытых буткемпа VIP">
-                <div class="bento-shade" aria-hidden="true"></div>
-                <span class="bento-top-price">От 250 р/ч</span>
-                <div class="bento-body">
-                  <h3 class="bento-title">Буткемп VIP</h3>
-                  <p class="bento-meta">Две закрытые комнаты по 5 ПК, экраны 280 Гц</p>
-                </div>
-              </article>
-
-              <article class="bento-card span-2" data-zone="prime">
-                <img class="bento-img" src="assets/photos_clean/vip1_room.jpg" style="object-position: center 62%;" alt="Приватная комната Prime">
-                <div class="bento-shade" aria-hidden="true"></div>
-                <span class="bento-top-price">1 500 р/ч</span>
-                <div class="bento-body">
-                  <h3 class="bento-title">Комната Prime</h3>
-                  <p class="bento-meta">2 ПК на RTX 4090, PS5, ТВ 50" и диван</p>
-                </div>
-              </article>
-
-              <article class="bento-card span-2" data-zone="ps5">
-                <img class="bento-img" src="assets/photos_clean/ps5_lounge.jpg" alt="Приставки PlayStation 5">
-                <div class="bento-shade" aria-hidden="true"></div>
-                <span class="bento-top-price">От 400 р/ч</span>
-                <div class="bento-body">
-                  <h3 class="bento-title">Приставки PS5</h3>
-                  <p class="bento-meta">Диванные зоны с PS5, Xbox и хитами</p>
-                </div>
-              </article>
-
-              <article class="bento-card span-2" data-zone="lounge">
-                <img class="bento-img" src="assets/photos_clean/hookah_bar.jpg" alt="Кальянный лаундж и бар">
-                <div class="bento-shade" aria-hidden="true"></div>
-                <span class="bento-top-price">1 500 р</span>
-                <div class="bento-body">
-                  <h3 class="bento-title">Лаундж и бар</h3>
-                  <p class="bento-meta">Кальяны, бар и горячая еда прямо к ПК</p>
-                </div>
-              </article>
+          <div class="hw-spec-list">
+            <div class="hw-spec-row">
+              <span class="hw-spec-key">Видеокарта</span>
+              <span class="hw-spec-val" id="hwGpu">NVIDIA GeForce RTX 3090 24 ГБ</span>
             </div>
-
-            <!-- Подробности выбранной зоны (открываются по клику!) -->
-            <div class="bento-detail-bar" id="bentoDetailBar">
-              <div class="bento-detail-copy">
-                <div class="bento-detail-title" id="bdTitle"></div>
-                <div class="bento-detail-specs" id="bdSpecs"></div>
-              </div>
-              <div class="bento-detail-right">
-                <span class="bento-detail-tariffs" id="bdTariff"></span>
-                <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
-              </div>
+            <div class="hw-spec-row">
+              <span class="hw-spec-key">Процессор</span>
+              <span class="hw-spec-val" id="hwCpu">Intel Core i7-10700F</span>
+            </div>
+            <div class="hw-spec-row">
+              <span class="hw-spec-key">Память</span>
+              <span class="hw-spec-val" id="hwRam">32 ГБ DDR4 Kingston Fury</span>
+            </div>
+            <div class="hw-spec-row">
+              <span class="hw-spec-key">Монитор</span>
+              <span class="hw-spec-val" id="hwMon">ASUS TUF Gaming 27" 165 Гц</span>
+            </div>
+            <div class="hw-spec-row">
+              <span class="hw-spec-key">Периферия</span>
+              <span class="hw-spec-val" id="hwPer">Новые механики, Redragon Zeus, Logitech G102</span>
+            </div>
+            <div class="hw-spec-row">
+              <span class="hw-spec-key">Посадка</span>
+              <span class="hw-spec-val" id="hwSeat">Кресла Cougar, бесплатный чай и вода</span>
             </div>
           </div>
 
-          <!-- ========== ВАРИАНТ 2: КИНО-ВИТРИНА ЗАЛА + 5 ПЛАШЕК-ПРЕВЬЮ СНИЗУ ========== -->
-          <div class="cards-variant cv-2">
-            <div class="showcase-stage" id="showcaseStage">
-              <img class="showcase-bg" id="scImg" src="assets/photos_clean/hall_stars_center.jpg" alt="Интерьер Cyber Space">
-              <div class="showcase-shade" aria-hidden="true"></div>
-              <div class="showcase-body">
-                <div class="showcase-head-line">
-                  <h3 class="showcase-title" id="scTitle">Cyber Space на Героев, 31</h3>
-                  <span class="showcase-price" id="scPrice">От 140 р в час</span>
-                </div>
-                <p class="showcase-lead" id="scLead">32 игровых ПК, два закрытых буткемпа VIP, комната Prime с RTX 4090, консоли PS5 и кальянный бар 24/7</p>
-                <div class="showcase-specs" id="scSpecs">
-                  <span><strong>Форматы:</strong> общий зал 20 ПК, две команды по 5 ПК в VIP и приватный лаундж Prime</span>
-                  <span><strong>Сервис:</strong> свежая периферия, горячая кухня и напитки с подачей прямо за игровой стол</span>
-                </div>
-                <div class="showcase-foot">
-                  <span class="showcase-tariff" id="scTariff">Круглосуточно 24/7, ЖК Legenda на Героев</span>
-                  <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="showcase-strip">
-              <button type="button" class="strip-tile" data-zone="standard">
-                <img class="strip-thumb" src="assets/photos_clean/hall_players_wide.jpg" alt="">
-                <span class="strip-name">Общий зал</span>
-                <span class="strip-price">От 140 р/ч</span>
-              </button>
-              <button type="button" class="strip-tile" data-zone="vip">
-                <img class="strip-thumb" src="assets/photos_clean/vip2_room.jpg" style="object-position: center 42%;" alt="">
-                <span class="strip-name">Буткемп VIP</span>
-                <span class="strip-price">От 250 р/ч</span>
-              </button>
-              <button type="button" class="strip-tile" data-zone="prime">
-                <img class="strip-thumb" src="assets/photos_clean/vip1_room.jpg" style="object-position: center 44%;" alt="">
-                <span class="strip-name">Комната Prime</span>
-                <span class="strip-price">1 500 р/ч</span>
-              </button>
-              <button type="button" class="strip-tile" data-zone="ps5">
-                <img class="strip-thumb" src="assets/photos_clean/ps5_lounge.jpg" alt="">
-                <span class="strip-name">Приставки PS5</span>
-                <span class="strip-price">От 400 р/ч</span>
-              </button>
-              <button type="button" class="strip-tile" data-zone="lounge">
-                <img class="strip-thumb" src="assets/photos_clean/hookah_bar.jpg" alt="">
-                <span class="strip-name">Лаундж и бар</span>
-                <span class="strip-price">1 500 р</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- ========== ВАРИАНТ 3: 5 ГОРИЗОНТАЛЬНЫХ КАРТОЧЕК-СТРОК С ПРЕВЬЮ СЛЕВА ========== -->
-          <div class="cards-variant cv-3">
-            <article class="row-card" data-zone="standard">
-              <div class="row-card-head">
-                <img class="row-thumb" src="assets/photos_clean/hall_players_wide.jpg" alt="Общий зал 20 ПК">
-                <div class="row-info">
-                  <h3 class="row-title">Общий зал 20 ПК</h3>
-                  <p class="row-short">RTX 3090 24 ГБ, Core i7-10700F, экраны TUF Gaming 27" 165 Гц</p>
-                </div>
-                <div class="row-price-col">
-                  <span class="row-price">От 140 р</span>
-                  <span class="row-unit">за час</span>
-                </div>
-              </div>
-              <div class="row-card-extra">
-                <div class="row-specs">
-                  <span><strong>Железо:</strong> RTX 3090 24 ГБ, Core i7-10700F, 32 ГБ DDR4</span>
-                  <span><strong>Комфорт:</strong> кресла Cougar, свежие клавиатуры, бесплатный чай и вода</span>
-                </div>
-                <div class="row-extra-foot">
-                  <span class="row-tariff">Будни 140 р, Пт-Вс 180 р, Ночь от 950 р</span>
-                  <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="row-card" data-zone="vip">
-              <div class="row-card-head">
-                <img class="row-thumb" src="assets/photos_clean/vip2_room.jpg" style="object-position: center 42%;" alt="Буткемп VIP">
-                <div class="row-info">
-                  <h3 class="row-title">Буткемп VIP</h3>
-                  <p class="row-short">Две закрытые комнаты по 5 ПК, RTX 3090, 280 Гц и Logitech G PRO X</p>
-                </div>
-                <div class="row-price-col">
-                  <span class="row-price">От 250 р</span>
-                  <span class="row-unit">за час</span>
-                </div>
-              </div>
-              <div class="row-card-extra">
-                <div class="row-specs">
-                  <span><strong>Железо:</strong> RTX 3090 24 ГБ, Core i7-10700F, 32 ГБ DDR4</span>
-                  <span><strong>Периферия:</strong> TUF Gaming 27" 280 Гц, MCHOSE G75 Pro, Logitech G PRO X</span>
-                </div>
-                <div class="row-extra-foot">
-                  <span class="row-tariff">Будни 250 р, Пт-Вс 300 р, Ночь от 1 550 р</span>
-                  <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="row-card" data-zone="prime">
-              <div class="row-card-head">
-                <img class="row-thumb" src="assets/photos_clean/vip1_room.jpg" style="object-position: center 44%;" alt="Комната Prime">
-                <div class="row-info">
-                  <h3 class="row-title">Комната Prime</h3>
-                  <p class="row-short">Приватный зал целиком: 2 ПК на RTX 4090, PlayStation 5, ТВ 50" и диван</p>
-                </div>
-                <div class="row-price-col">
-                  <span class="row-price">1 500 р</span>
-                  <span class="row-unit">вся комната</span>
-                </div>
-              </div>
-              <div class="row-card-extra">
-                <div class="row-specs">
-                  <span><strong>Два ПК:</strong> RTX 4090, 280 Гц, MCHOSE G75 Pro, Logitech G PRO X</span>
-                  <span><strong>Внутри комнаты:</strong> PlayStation 5, плазма 50", мягкий диван и своя акустика</span>
-                </div>
-                <div class="row-extra-foot">
-                  <span class="row-tariff">Вся приватная комната 1 500 р в час</span>
-                  <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="row-card" data-zone="ps5">
-              <div class="row-card-head">
-                <img class="row-thumb" src="assets/photos_clean/ps5_lounge.jpg" alt="Приставки PS5">
-                <div class="row-info">
-                  <h3 class="row-title">Приставки PS5</h3>
-                  <p class="row-short">Мягкие диванные зоны с PS5, Xbox, EA FC 26, UFC 5 и Mortal Kombat 1</p>
-                </div>
-                <div class="row-price-col">
-                  <span class="row-price">От 400 р</span>
-                  <span class="row-unit">за час</span>
-                </div>
-              </div>
-              <div class="row-card-extra">
-                <div class="row-specs">
-                  <span><strong>Библиотека:</strong> EA FC 26, UFC 5, Mortal Kombat 1, NHL 25, новинки</span>
-                  <span><strong>Для компании:</strong> дополнительный геймпад 250 р на всю игру</span>
-                </div>
-                <div class="row-extra-foot">
-                  <span class="row-tariff">Будни 400 р, Пт-Вс 550 р в час</span>
-                  <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="row-card" data-zone="lounge">
-              <div class="row-card-head">
-                <img class="row-thumb" src="assets/photos_clean/hookah_bar.jpg" alt="Лаундж и бар">
-                <div class="row-info">
-                  <h3 class="row-title">Лаундж и бар</h3>
-                  <p class="row-short">Кальяны Darkside, MustHave, Black Burn, бургеры и завтраки прямо к ПК</p>
-                </div>
-                <div class="row-price-col">
-                  <span class="row-price">1 500 р</span>
-                  <span class="row-unit">кальян</span>
-                </div>
-              </div>
-              <div class="row-card-extra">
-                <div class="row-specs">
-                  <span><strong>Кальяны:</strong> Darkside, MustHave, Black Burn, Duft, Banger</span>
-                  <span><strong>Еда и бар:</strong> горячие бургеры и завтраки к столу, энергетики и бесплатный чай</span>
-                </div>
-                <div class="row-extra-foot">
-                  <span class="row-tariff">Подача к дивану в лаундже или за игровой ПК</span>
-                  <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать</a>
-                </div>
-              </div>
-            </article>
-          </div>
-
+          <p class="hw-note" id="hwNote">20 мест в общем зале (4 ряда по 5 ПК). Механические клавиатуры полностью обновлены в феврале 2026 года.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- УВЕЛИЧЕННАЯ КНОПКА «СВЯЗАТЬСЯ» -->
+  <!-- ===================== 4. ЦЕНЫ ===================== -->
+  <section class="prices-section" id="prices">
+    <div class="wrap">
+      <div class="prices-top-bar">
+        <div class="sec-head">
+          <h2 class="sec-title">Цены</h2>
+          <p class="sec-sub">Почасовая игра, выгодные пакеты и ночные сессии с 22:00 до 08:00</p>
+        </div>
+
+        <div class="day-toggle" role="group" aria-label="Дни недели">
+          <button type="button" class="day-btn is-active" data-day="weekday">Будни (Пн-Чт)</button>
+          <button type="button" class="day-btn" data-day="weekend">Выходные (Пт-Вс)</button>
+        </div>
+      </div>
+
+      <div class="prices-columns">
+        <!-- Общий зал -->
+        <div class="price-col">
+          <h3 class="price-col-title">Общий зал</h3>
+          <p class="price-col-sub">20 ПК на RTX 3090 и 165 Гц</p>
+          <div class="price-rows">
+            <div class="price-row"><span class="price-name">1 час</span><span class="price-val" data-wd="140 р" data-we="180 р">140 р</span></div>
+            <div class="price-row"><span class="price-name">3 часа «Трипл Килл»</span><span class="price-val" data-wd="350 р" data-we="450 р">350 р</span></div>
+            <div class="price-row"><span class="price-name">5 часов «Эйс»</span><span class="price-val" data-wd="550 р" data-we="700 р">550 р</span></div>
+            <div class="price-row"><span class="price-name">12 часов «Ультра килл»</span><span class="price-val" data-wd="1 150 р" data-we="1 500 р">1 150 р</span></div>
+            <div class="price-row"><span class="price-name">Утро<small>08:00 - 13:00</small></span><span class="price-val" data-wd="250 р" data-we="300 р">250 р</span></div>
+            <div class="price-row"><span class="price-name">День<small>13:00 - 18:00</small></span><span class="price-val" data-wd="500 р" data-we="650 р">500 р</span></div>
+            <div class="price-row"><span class="price-name">Ночь<small>22:00 - 08:00</small></span><span class="price-val" data-wd="950 р" data-we="1 200 р">950 р</span></div>
+          </div>
+        </div>
+
+        <!-- Буткемп VIP -->
+        <div class="price-col is-featured">
+          <h3 class="price-col-title">Буткемп VIP</h3>
+          <p class="price-col-sub">2 закрытые комнаты по 5 ПК, 280 Гц</p>
+          <div class="price-rows">
+            <div class="price-row"><span class="price-name">1 час</span><span class="price-val" data-wd="250 р" data-we="300 р">250 р</span></div>
+            <div class="price-row"><span class="price-name">3 часа</span><span class="price-val" data-wd="650 р" data-we="800 р">650 р</span></div>
+            <div class="price-row"><span class="price-name">5 часов</span><span class="price-val" data-wd="950 р" data-we="1 200 р">950 р</span></div>
+            <div class="price-row"><span class="price-name">12 часов</span><span class="price-val" data-wd="1 550 р" data-we="2 000 р">1 550 р</span></div>
+            <div class="price-row"><span class="price-name">Утро<small>08:00 - 13:00</small></span><span class="price-val" data-wd="650 р" data-we="800 р">650 р</span></div>
+            <div class="price-row"><span class="price-name">День<small>13:00 - 18:00</small></span><span class="price-val" data-wd="850 р" data-we="1 100 р">850 р</span></div>
+            <div class="price-row"><span class="price-name">Ночь<small>22:00 - 08:00</small></span><span class="price-val" data-wd="1 550 р" data-we="1 700 р">1 550 р</span></div>
+          </div>
+        </div>
+
+        <!-- Prime, Консоли и Лаундж -->
+        <div class="price-col">
+          <h3 class="price-col-title">Prime, PS5 и Лаундж</h3>
+          <p class="price-col-sub">Приватный зал, приставки и бар</p>
+          <div class="price-rows">
+            <div class="price-row"><span class="price-name">Комната Prime<small>2 ПК на RTX 4090, PS5, ТВ 50" и диван</small></span><span class="price-val" data-wd="1 500 р" data-we="1 500 р">1 500 р</span></div>
+            <div class="price-row"><span class="price-name">Приставки PS5 / Xbox<small>За 1 час на диванной зоне</small></span><span class="price-val" data-wd="400 р" data-we="550 р">400 р</span></div>
+            <div class="price-row"><span class="price-name">Дополнительный геймпад<small>На всё время игры</small></span><span class="price-val" data-wd="250 р" data-we="250 р">250 р</span></div>
+            <div class="price-row"><span class="price-name">Кальян в лаундже<small>Darkside, MustHave, Black Burn, Duft</small></span><span class="price-val" data-wd="1 500 р" data-we="1 500 р">1 500 р</span></div>
+            <div class="price-row"><span class="price-name">Вода и чай в зале<small>Для всех гостей клуба</small></span><span class="price-val" data-wd="Бесплатно" data-we="Бесплатно">Бесплатно</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prices-foot">
+        <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Забронировать место</a>
+        <span class="prices-pay-note">Принимаем карты, наличные, переводы и оплату по QR-коду.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. ЛАУНДЖ И КУХНЯ ===================== -->
+  <section class="lounge-section" id="lounge">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Лаундж и кухня</h2>
+        <p class="sec-sub">Кальянный бар, напитки и горячая еда с подачей прямо за игровой стол по QR-коду</p>
+      </div>
+
+      <div class="lounge-grid">
+        <div class="lounge-copy">
+          <div class="lounge-block">
+            <div class="lounge-block-head">
+              <h3>Кальянный бар</h3>
+              <span class="lounge-price-inline">1 500 р</span>
+            </div>
+            <p>Собираем чаши на Black Burn, Darkside, MustHave, Duft, Banger, Element, Spectrum и Sebero. Можно отдохнуть в мягкой зоне у бара или взять кальян к дивану с PS5.</p>
+          </div>
+
+          <div class="lounge-block">
+            <div class="lounge-block-head">
+              <h3>Горячая кухня к ПК</h3>
+              <span class="lounge-price-inline">По QR-коду</span>
+            </div>
+            <p>Не нужно прерывать катку: принесём прямо к компьютеру бургеры, бифштекс, кесадилью, английский завтрак, картофель фри или айдахо.</p>
+          </div>
+
+          <div class="lounge-block">
+            <div class="lounge-block-head">
+              <h3>Холодильник и напитки</h3>
+              <span class="lounge-price-inline">24/7</span>
+            </div>
+            <p>В баре всегда есть Burn, Adrenaline Rush, Lit Energy, газировки, снэки, сэндвичи, шаверма и рамен. Чай и питьевая вода в зале бесплатные.</p>
+          </div>
+        </div>
+
+        <div class="lounge-photos">
+          <div class="lounge-photo-main">
+            <img src="assets/photos_clean/hookah_bar.jpg" alt="Кальянная стойка в Cyber Space">
+          </div>
+          <div class="lounge-photo-side">
+            <img src="assets/photos_clean/lounge_hookah_player.jpg" alt="Отдых и кальян в лаундже Cyber Space">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. АКЦИИ И ТУРНИРЫ ===================== -->
+  <section class="offers-section" id="offers">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Акции и турниры</h2>
+        <p class="sec-sub">Постоянные бонусы для гостей и регулярные LAN-турниры по CS2 в клубе</p>
+      </div>
+
+      <div class="offers-layout">
+        <div class="tourney-banner">
+          <img src="assets/photos_clean/hall_players_wide.jpg" alt="LAN-турниры по CS2 в клубе Cyber Space">
+          <div class="tourney-shade" aria-hidden="true"></div>
+          <div class="tourney-body">
+            <span class="tourney-kicker">Киберспорт в клубе</span>
+            <h3 class="tourney-title">LAN-турниры CS2 с призовым фондом до 55 000 р</h3>
+            <p class="tourney-desc">Проводим регулярные турниры 5x5 (фонд 55 000 р) и 2x2 (фонд 30 000 р), а каждый месяц награждаем лучших резидентов клуба за наигранные часы.</p>
+            <div class="tourney-actions">
+              <a class="btn-ice" href="https://t.me/cyberspacespb" target="_blank" rel="noopener">Расписание в Telegram</a>
+              <a class="btn-ghost" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">Группа ВКонтакте</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="offers-list-grid">
+          <div class="offer-slot">
+            <span class="offer-big-val">1 час</span>
+            <div>
+              <h3>Первый час бесплатно</h3>
+              <p>Для всех новых гостей Cyber Space - приходите протестировать железо и атмосферу клуба.</p>
+            </div>
+          </div>
+
+          <div class="offer-slot">
+            <span class="offer-big-val">+1 час</span>
+            <div>
+              <h3>Приведи друга</h3>
+              <p>Начислим 1 час на игровой счёт, когда ваш друг оплатит первую сессию от одного часа.</p>
+            </div>
+          </div>
+
+          <div class="offer-slot">
+            <span class="offer-big-val">300 р</span>
+            <div>
+              <h3>Компенсация такси</h3>
+              <p>Вернём стоимость поездки до клуба бонусами до 300 р прямо на ваш игровой баланс.</p>
+            </div>
+          </div>
+
+          <div class="offer-slot">
+            <span class="offer-big-val">Бонус</span>
+            <div>
+              <h3>Час за отзыв</h3>
+              <p>Подарим дополнительный игровой час за честный отзыв о клубе на Яндекс Картах и в 2ГИС.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. КОНТАКТЫ ===================== -->
+  <section class="contacts-section" id="contacts">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title">Контакты</h2>
+        <p class="sec-sub">ЖК Legenda на Героев, 2 минуты от остановки «Катерников», рядом 5 парковок</p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contacts-info">
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span class="contact-lbl">Адрес</span>
+              <span class="contact-val">Санкт-Петербург, проспект Героев, 31 к1 (ст1)</span>
+              <span class="contact-hint">Красносельский район, ЖК Legenda на Героев</span>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-lbl">Режим работы</span>
+              <span class="contact-val">Круглосуточно 24/7</span>
+              <span class="contact-hint">Без выходных и перерывов</span>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-lbl">Телефон и бронь</span>
+              <span class="contact-val"><a href="tel:+79117282134">+7 (911) 728-21-34</a></span>
+              <span class="contact-hint">Telegram для быстрой брони: @Cyberspace31</span>
+            </div>
+          </div>
+
+          <div class="contacts-actions">
+            <a class="btn-ice" href="https://t.me/Cyberspace31" target="_blank" rel="noopener">Написать в Telegram</a>
+            <a class="btn-ghost" href="https://vk.ru/cyberspacespb" target="_blank" rel="noopener">ВКонтакте</a>
+            <a class="btn-ghost" href="https://t.me/cyberspacespb" target="_blank" rel="noopener">Канал клуба</a>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <iframe
+            class="map-iframe"
+            title="Карта расположения клуба Cyber Space на проспекте Героев, 31 к1"
+            loading="lazy"
+            src="https://yandex.ru/map-widget/v1/?ll=30.149988%2C59.858654&z=16&pt=30.149988,59.858654,pm2blm">
+          </iframe>
+          <div class="map-links-bar">
+            <a class="btn-ghost" href="https://2gis.ru/spb/firm/70000001063715093" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+            <a class="btn-ghost" href="https://yandex.ru/maps/?text=Санкт-Петербург,%20проспект%20Героев,%2031%20к1%20Cyber%20Space" target="_blank" rel="noopener">Яндекс Карты</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <a class="footer-brand" href="#top">
+          <svg width="32" height="36" viewBox="0 0 64 74" fill="none" aria-hidden="true">
+            <path d="M29.5 6.5L7 19.5V54.5L32 69L57 54.5V39.5L35 26.8V36L49 44.1V50L32 59.8L15 50V24L29.5 15.6V6.5Z" fill="url(#csChrome)"/>
+            <path d="M34.5 6.5L57 19.5V31.2L49 26.5V24L34.5 15.6V6.5Z" fill="url(#csChrome)"/>
+          </svg>
+          <span>CYBER SPACE</span>
+        </a>
+
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#zones">Зоны</a>
+          <a href="#hardware">Железо</a>
+          <a href="#prices">Цены</a>
+          <a href="#lounge">Лаундж</a>
+          <a href="#offers">Акции</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+
+        <span class="footer-meta">Санкт-Петербург, пр. Героев, 31 к1, 24/7</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ПЛАВАЮЩАЯ КНОПКА «СВЯЗАТЬСЯ» -->
   <a class="fab-planet" id="fabPlanet" href="https://t.me/Cyberspace31" target="_blank" rel="noopener" aria-label="Связаться в Telegram">
     <span class="planet-orb" aria-hidden="true">
       <span class="planet-orb-core"></span>
@@ -1916,7 +1963,7 @@
   </a>
 
 <script>
-  // ================= ПЕРВЫЙ ЭКРАН: ПАРАЛЛАКС + POISSON-DISC ЗВЁЗДЫ + МЕТЕОРЫ =================
+  // ================= 1. КОСМОС И ПАРАЛЛАКС =================
   const heroStage = document.getElementById('top');
   const islandStage = document.getElementById('islandStage');
   const planetNodes = Array.from(document.querySelectorAll('.space-planet'));
@@ -1962,23 +2009,15 @@
 
     stars = [];
     const minDist = 28;
-    const maxAttempts = 5500;
-    const targetStars = 280;
-
-    for (let attempt = 0; attempt < maxAttempts && stars.length < targetStars; attempt++) {
+    for (let attempt = 0; attempt < 5500 && stars.length < 280; attempt++) {
       const x = 10 + Math.random() * (W - 20);
       const y = 10 + Math.random() * (H - 20);
       if (isInsidePlanetZone(x, y)) continue;
-
       let tooClose = false;
       for (let j = 0; j < stars.length; j++) {
-        if (Math.hypot(x - stars[j].x, y - stars[j].y) < minDist) {
-          tooClose = true;
-          break;
-        }
+        if (Math.hypot(x - stars[j].x, y - stars[j].y) < minDist) { tooClose = true; break; }
       }
       if (tooClose) continue;
-
       const layer = Math.random();
       const isDiamond = Math.random() > 0.89;
       stars.push({
@@ -2023,34 +2062,23 @@
     curX += (mouseX - curX) * 0.04;
     curY += (mouseY - curY) * 0.04;
 
-    const px = (curX - 0.5) * -16;
-    const py = (curY - 0.5) * -9;
-    islandStage.style.transform = 'translate3d(calc(-50% + ' + px.toFixed(1) + 'px), ' + py.toFixed(1) + 'px, 0)';
-
+    islandStage.style.transform = 'translate3d(calc(-50% + ' + ((curX - 0.5) * -16).toFixed(1) + 'px), ' + ((curY - 0.5) * -9).toFixed(1) + 'px, 0)';
     for (let i = 0; i < planetNodes.length; i++) {
       const p = planetNodes[i];
       const dep = parseFloat(p.dataset.depth || '0.8');
       p.style.transform = 'translate3d(' + ((curX - 0.5) * -14 * dep).toFixed(1) + 'px, ' + ((curY - 0.5) * -10 * dep).toFixed(1) + 'px, 0)';
     }
-
     fabPlanet.style.transform = 'translate3d(' + ((curX - 0.5) * 8).toFixed(1) + 'px, ' + ((curY - 0.5) * 8).toFixed(1) + 'px, 0)';
 
     ctx.clearRect(0, 0, W, H);
-
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
       const sx = s.x + (curX - 0.5) * -16 * s.depth;
       const sy = s.y + (curY - 0.5) * -11 * s.depth;
       if (isInsidePlanetZone(sx, sy)) continue;
-
-      const twinkle = 0.58 + 0.42 * Math.sin(frame * s.speed + s.phase);
-      const a = Math.min(1, s.baseA * twinkle);
-
+      const a = Math.min(1, s.baseA * (0.58 + 0.42 * Math.sin(frame * s.speed + s.phase)));
       ctx.fillStyle = 'rgba(' + s.tint + ',' + a.toFixed(3) + ')';
-      ctx.beginPath();
-      ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
-      ctx.fill();
-
+      ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
       if (s.diamond && a > 0.60) {
         const sp = s.r * 4.5;
         ctx.strokeStyle = 'rgba(228,245,255,' + (a * 0.58).toFixed(3) + ')';
@@ -2071,31 +2099,19 @@
       g.addColorStop(0, 'rgba(242,250,255,' + (m.life * 0.94).toFixed(3) + ')');
       g.addColorStop(0.35, 'rgba(184,224,255,' + (m.life * 0.50).toFixed(3) + ')');
       g.addColorStop(1, 'rgba(146,202,248,0)');
-      ctx.strokeStyle = g;
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(m.x, m.y);
-      ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14);
-      ctx.stroke();
+      ctx.strokeStyle = g; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 14, m.y - m.vy * 14); ctx.stroke();
     }
 
     for (let i = 0; i < energySparks.length; i++) {
       const c = energySparks[i];
-      c.y += c.vy;
-      c.x += c.vx + Math.sin(frame * 0.02 + c.phase) * 0.15;
-      c.life += 0.004;
+      c.y += c.vy; c.x += c.vx + Math.sin(frame * 0.02 + c.phase) * 0.15; c.life += 0.004;
       if (c.life >= 1 || c.y < H * 0.28) {
-        c.x = W * (0.26 + Math.random() * 0.48);
-        c.y = H * (0.58 + Math.random() * 0.26);
-        c.life = 0;
+        c.x = W * (0.26 + Math.random() * 0.48); c.y = H * (0.58 + Math.random() * 0.26); c.life = 0;
       }
-      const alpha = Math.sin(c.life * Math.PI) * 0.65;
-      ctx.fillStyle = 'rgba(206,236,255,' + alpha.toFixed(3) + ')';
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.fillStyle = 'rgba(206,236,255,' + (Math.sin(c.life * Math.PI) * 0.65).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
     }
-
     requestAnimationFrame(renderSky);
   }
 
@@ -2103,178 +2119,164 @@
   initSky();
   renderSky();
 
-  // ================= БЛОК ЗОНЫ: СОФИТ + 3D-ВЫПИРАНИЕ КОМНАТ + 3 ВАРИАНТА ПРАВЫХ КАРТОЧЕК =================
-  const ZONES_DATA = {
+  // ================= 2. БЛОК ЗОНЫ: ЧИСТЫЙ СОФИТ НА МЕСТЕ + ОГРОМНАЯ ЧИСТАЯ ФОТО-ВИТРИНА =================
+  const ZONES_INFO = {
     default: {
-      img: 'assets/photos_clean/hall_stars_center.jpg',
-      pos: 'center center',
+      img: 'assets/photos_clean/reception_cs.jpg',
+      alt: 'Ресепшен и интерьер Cyber Space',
       title: 'Cyber Space на Героев, 31',
       price: 'От 140 р в час',
-      lead: '32 игровых ПК, два закрытых буткемпа VIP, комната Prime с RTX 4090, консоли PS5 и кальянный бар 24/7',
-      spec1: '<strong>Форматы:</strong> общий зал 20 ПК, две команды по 5 ПК в VIP и приватный лаундж Prime',
-      spec2: '<strong>Сервис:</strong> свежая периферия, горячая кухня и напитки с подачей прямо за игровой стол',
-      tariff: 'Круглосуточно 24/7, ЖК Legenda на Героев'
+      spec: '32 игровых ПК, два закрытых буткемпа VIP, комната Prime, консоли PS5 и кальянный бар 24/7'
     },
     standard: {
-      img: 'assets/photos_clean/hall_players_wide.jpg',
-      pos: 'center center',
+      img: 'assets/photos_clean/hall_stars_center.jpg',
+      alt: 'Общий игровой зал Cyber Space на 20 компьютеров',
       title: 'Общий зал 20 ПК',
       price: 'От 140 р в час',
-      lead: 'Основное пространство на 20 игровых мест со свежими клавиатурами и креслами Cougar',
-      spec1: '<strong>Железо:</strong> RTX 3090 24 ГБ, Core i7-10700F, 32 ГБ DDR4',
-      spec2: '<strong>Экран и комфорт:</strong> TUF Gaming 27" 165 Гц, кресла Cougar, бесплатный чай и вода',
-      tariff: 'Будни 140 р, Пт-Вс 180 р, Ночь от 950 р'
+      spec: 'RTX 3090 24 ГБ, Core i7-10700F, 32 ГБ DDR4, мониторы TUF 27" 165 Гц, кресла Cougar'
     },
     vip: {
-      img: 'assets/photos_clean/vip2_room.jpg',
-      pos: 'center 42%',
-      title: 'Буткемп VIP (2 зала)',
+      img: 'assets/photos_clean/hall_row_wide.jpg',
+      alt: 'Закрытые командные буткемпы VIP в Cyber Space',
+      title: 'Буткемп VIP (2 зала по 5 ПК)',
       price: 'От 250 р в час',
-      lead: 'Две изолированные комнаты по 5 компьютеров для командных каток без лишнего шума',
-      spec1: '<strong>Железо:</strong> RTX 3090 24 ГБ, Core i7-10700F, 32 ГБ DDR4',
-      spec2: '<strong>Периферия:</strong> TUF Gaming 27" 280 Гц, MCHOSE G75 Pro, Logitech G PRO X',
-      tariff: 'Будни 250 р, Пт-Вс 300 р, Ночь от 1 550 р'
+      spec: 'Две изолированные комнаты по 5 ПК, RTX 3090, 280 Гц, MCHOSE G75 Pro и Logitech G PRO X'
     },
     prime: {
-      img: 'assets/photos_clean/vip1_room.jpg',
-      pos: 'center 44%',
+      img: 'assets/photos_clean/zone_prime_wide.jpg',
+      alt: 'Приватная комната Prime с двумя ПК на RTX 4090 и диваном',
       title: 'Комната Prime',
       price: '1 500 р в час',
-      lead: 'Приватное пространство целиком для компании: мощнейшие ПК и консольная зона в одной комнате',
-      spec1: '<strong>Два ПК:</strong> RTX 4090, 280 Гц, MCHOSE G75 Pro, Logitech G PRO X',
-      spec2: '<strong>Внутри комнаты:</strong> PlayStation 5, плазма 50", диван и своя акустика',
-      tariff: 'Вся приватная комната 1 500 р в час'
+      spec: 'Приватный зал целиком: 2 ПК на RTX 4090 и 280 Гц, PlayStation 5, плазма 50" и диван'
     },
     ps5: {
-      img: 'assets/photos_clean/ps5_lounge.jpg',
-      pos: 'center center',
+      img: 'assets/photos_clean/zone_ps5_wide.jpg',
+      alt: 'Диванная консольная зона с PlayStation 5 и 4K ТВ',
       title: 'Приставки PS5',
       price: 'От 400 р в час',
-      lead: 'Две просторные диванные зоны с большими экранами, PS5, Xbox и свежими релизами',
-      spec1: '<strong>Игры:</strong> EA FC 26, UFC 5, Mortal Kombat 1, NHL 25, новинки',
-      spec2: '<strong>Для компании:</strong> дополнительный геймпад 250 р на всю игру',
-      tariff: 'Будни 400 р, Пт-Вс 550 р в час'
+      spec: 'Две диванные зоны с PS5, Xbox, EA FC 26, UFC 5, Mortal Kombat 1. Доп. геймпад 250 р'
     },
     lounge: {
       img: 'assets/photos_clean/hookah_bar.jpg',
-      pos: 'center center',
+      alt: 'Кальянная стойка и бар Cyber Space',
       title: 'Лаундж и бар',
       price: 'Кальян 1 500 р',
-      lead: 'Кальянный бар, мягкие кресла и горячая кухня с подачей в лаундж или прямо к компьютеру',
-      spec1: '<strong>Кальяны:</strong> Darkside, MustHave, Black Burn, Duft, Banger',
-      spec2: '<strong>Еда и бар:</strong> бургеры и завтраки прямо к ПК, энергетики и бесплатный чай',
-      tariff: 'Подача к дивану или за игровой стол'
+      spec: 'Darkside, MustHave, Black Burn, Duft, горячие бургеры и завтраки к ПК, бесплатный чай'
     }
   };
 
-  const planWrap = document.getElementById('planWrap');
-  const zonesRight = document.getElementById('zonesRight');
-  const liftedRooms = Array.from(document.querySelectorAll('.lifted-room'));
-  const socketGroups = Array.from(document.querySelectorAll('.socket-group'));
+  const planStage = document.getElementById('planStage');
+  const litRooms = Array.from(document.querySelectorAll('.lit-room'));
   const hitGroups = Array.from(document.querySelectorAll('.zone-hit-group'));
   const badges = Array.from(document.querySelectorAll('.plan-badge'));
+  const zoneTabs = Array.from(document.querySelectorAll('.zone-tab'));
 
-  const bentoCards = Array.from(document.querySelectorAll('.bento-card'));
-  const bentoDetailBar = document.getElementById('bentoDetailBar');
-  const bdTitle = document.getElementById('bdTitle');
-  const bdSpecs = document.getElementById('bdSpecs');
-  const bdTariff = document.getElementById('bdTariff');
-
-  const stripTiles = Array.from(document.querySelectorAll('.strip-tile'));
-  const scImg = document.getElementById('scImg');
-  const scTitle = document.getElementById('scTitle');
-  const scPrice = document.getElementById('scPrice');
-  const scLead = document.getElementById('scLead');
-  const scSpecs = document.getElementById('scSpecs');
-  const scTariff = document.getElementById('scTariff');
-
-  const rowCards = Array.from(document.querySelectorAll('.row-card'));
-  const cardsSwBtns = Array.from(document.querySelectorAll('[data-cards-pick]'));
+  const zonePhoto = document.getElementById('zonePhoto');
+  const zonePriceTag = document.getElementById('zonePriceTag');
+  const zoneTitle = document.getElementById('zoneTitle');
+  const zoneSpec = document.getElementById('zoneSpec');
 
   let activeZone = null;
   let hoveredZone = null;
 
-  function renderShowcase(key) {
-    const d = ZONES_DATA[key || 'default'];
-    if (scImg.getAttribute('src') !== d.img) scImg.setAttribute('src', d.img);
-    scImg.style.objectPosition = d.pos;
-    scTitle.textContent = d.title;
-    scPrice.textContent = d.price;
-    scLead.textContent = d.lead;
-    scSpecs.innerHTML = '<span>' + d.spec1 + '</span><span>' + d.spec2 + '</span>';
-    scTariff.textContent = d.tariff;
-  }
-
   function syncZones() {
     const focusZone = hoveredZone || activeZone;
-    planWrap.classList.toggle('has-focus', Boolean(focusZone));
+    planStage.classList.toggle('has-focus', Boolean(focusZone));
 
-    // 3D-выпирание комнаты вверх + подсветка гнезда + плашка
-    liftedRooms.forEach(el => el.classList.toggle('is-lit', el.dataset.lift === focusZone));
-    socketGroups.forEach(el => el.classList.toggle('is-lit', el.dataset.socket === focusZone));
+    litRooms.forEach(el => el.classList.toggle('is-lit', el.dataset.lit === focusZone));
     badges.forEach(b => b.classList.toggle('is-shown', b.dataset.badge === focusZone));
-
-    // Вариант 1: Бенто-мозаика + панель деталей по клику
-    bentoCards.forEach(c => {
-      const z = c.dataset.zone;
-      c.classList.toggle('is-active', z === activeZone);
-      c.classList.toggle('is-linked', Boolean(focusZone) && z === focusZone && z !== activeZone);
-    });
-    if (activeZone && ZONES_DATA[activeZone]) {
-      const d = ZONES_DATA[activeZone];
-      bdTitle.textContent = d.title;
-      bdSpecs.innerHTML = d.spec1 + '<br>' + d.spec2;
-      bdTariff.textContent = d.tariff;
-      bentoDetailBar.classList.add('is-open');
-    } else {
-      bentoDetailBar.classList.remove('is-open');
-    }
-
-    // Вариант 2: Живая витрина + 5 плашек
-    renderShowcase(focusZone);
-    stripTiles.forEach(t => {
+    zoneTabs.forEach(t => {
       const z = t.dataset.zone;
       t.classList.toggle('is-active', z === activeZone);
-      t.classList.toggle('is-linked', Boolean(focusZone) && z === focusZone && z !== activeZone);
+      t.classList.toggle('is-lit', z === focusZone);
     });
 
-    // Вариант 3: 5 горизонтальных карточек-строк с раскрытием
-    rowCards.forEach(r => {
-      const z = r.dataset.zone;
-      r.classList.toggle('is-open', z === activeZone);
-      r.classList.toggle('is-linked', Boolean(focusZone) && z === focusZone && z !== activeZone);
-    });
+    const d = ZONES_INFO[focusZone || 'default'];
+    if (zonePhoto.getAttribute('src') !== d.img) {
+      zonePhoto.setAttribute('src', d.img);
+      zonePhoto.setAttribute('alt', d.alt);
+    }
+    zonePriceTag.textContent = d.price;
+    zoneTitle.textContent = d.title;
+    zoneSpec.textContent = d.spec;
   }
 
-  function toggleZone(zoneKey) {
-    activeZone = (activeZone === zoneKey) ? null : zoneKey;
-    syncZones();
-  }
-
-  function bindZoneInteractive(nodes) {
+  function bindZoneNodes(nodes) {
     nodes.forEach(el => {
       const z = el.dataset.zone;
       el.addEventListener('mouseenter', () => { hoveredZone = z; syncZones(); });
       el.addEventListener('mouseleave', () => { if (hoveredZone === z) hoveredZone = null; syncZones(); });
-      el.addEventListener('click', (e) => {
-        if (e.target.closest('a')) return;
-        toggleZone(z);
+      el.addEventListener('click', () => {
+        activeZone = (activeZone === z) ? null : z;
+        syncZones();
       });
       el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleZone(z); }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activeZone = (activeZone === z) ? null : z;
+          syncZones();
+        }
       });
     });
   }
 
-  bindZoneInteractive(hitGroups);
-  bindZoneInteractive(bentoCards);
-  bindZoneInteractive(stripTiles);
-  bindZoneInteractive(rowCards);
+  bindZoneNodes(hitGroups);
+  bindZoneNodes(zoneTabs);
 
-  cardsSwBtns.forEach(btn => {
+  // ================= 3. БЛОК ЖЕЛЕЗО: ПЕРЕКЛЮЧАТЕЛЬ КОМПЛЕКТАЦИЙ =================
+  const HW_DATA = {
+    standard: {
+      gpu: 'NVIDIA GeForce RTX 3090 24 ГБ',
+      cpu: 'Intel Core i7-10700F',
+      ram: '32 ГБ DDR4 Kingston Fury',
+      mon: 'ASUS TUF Gaming 27" 165 Гц',
+      per: 'Новые механики, Redragon Zeus, Logitech G102',
+      seat: 'Кресла Cougar, бесплатный чай и вода',
+      note: '20 мест в общем зале (4 ряда по 5 ПК). Механические клавиатуры полностью обновлены в феврале 2026 года.'
+    },
+    vip: {
+      gpu: 'NVIDIA GeForce RTX 3090 24 ГБ',
+      cpu: 'Intel Core i7-10700F',
+      ram: '32 ГБ DDR4 Kingston Fury',
+      mon: 'ASUS TUF Gaming 27" 280 Гц',
+      per: 'MCHOSE G75 Pro, Logitech G PRO X',
+      seat: 'Две закрытые комнаты по 5 ПК, кресла Cougar',
+      note: 'Идеально для командных тренировок и праков в тишине без шума основного зала.'
+    },
+    prime: {
+      gpu: 'NVIDIA GeForce RTX 4090',
+      cpu: 'Intel Core i7-10700F',
+      ram: '32 ГБ DDR4 Kingston Fury',
+      mon: 'ASUS TUF Gaming 27" 280 Гц',
+      per: 'MCHOSE G75 Pro, Logitech G PRO X',
+      seat: 'Приватный зал: 2 ПК, PS5, ТВ 50", диван и акустика',
+      note: 'Вся приватная комната в вашем распоряжении: можно играть на флагманских ПК и отдыхать на диване с PS5.'
+    }
+  };
+
+  const hwTabs = Array.from(document.querySelectorAll('[data-hw]'));
+  hwTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const d = HW_DATA[tab.dataset.hw];
+      hwTabs.forEach(t => t.classList.toggle('is-active', t === tab));
+      document.getElementById('hwGpu').textContent = d.gpu;
+      document.getElementById('hwCpu').textContent = d.cpu;
+      document.getElementById('hwRam').textContent = d.ram;
+      document.getElementById('hwMon').textContent = d.mon;
+      document.getElementById('hwPer').textContent = d.per;
+      document.getElementById('hwSeat').textContent = d.seat;
+      document.getElementById('hwNote').textContent = d.note;
+    });
+  });
+
+  // ================= 4. БЛОК ЦЕНЫ: ПЕРЕКЛЮЧАТЕЛЬ БУДНИ / ВЫХОДНЫЕ =================
+  const dayBtns = Array.from(document.querySelectorAll('[data-day]'));
+  const priceVals = Array.from(document.querySelectorAll('.price-val[data-wd]'));
+  dayBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      zonesRight.dataset.cards = btn.dataset.cardsPick;
-      cardsSwBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+      const isWe = btn.dataset.day === 'weekend';
+      dayBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+      priceVals.forEach(v => { v.textContent = isWe ? v.dataset.we : v.dataset.wd; });
     });
   });
 </script>
