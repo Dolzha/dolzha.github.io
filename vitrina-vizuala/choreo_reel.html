@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Choreo Labs - Ребрендинг-ролик 1:1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060811;
+  --panel:#101320;
+  --line:rgba(255,255,255,.09);
+  --muted:#8b92a8;
+  --cobalt:#1F5BFF;
+  --red:#E8321C;
+  --ink:#f3f5fc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* Topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);background:rgba(10,13,24,.88);backdrop-filter:blur(12px);flex-wrap:wrap;z-index:20}
+.back{color:#cfd6ee;text-decoration:none;font-size:13px;font-weight:600;padding:7px 14px;border:1px solid var(--line);border-radius:999px;transition:.2s}
+.back:hover{border-color:rgba(255,255,255,.3);color:#fff}
+.title-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.title-box h1{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.badge{font-size:11px;font-family:'JetBrains Mono',monospace;background:rgba(31,91,255,.18);color:#7ea4ff;border:1px solid rgba(31,91,255,.35);padding:3px 9px;border-radius:999px}
+.chapters{display:flex;gap:6px;flex-wrap:wrap}
+.ch-btn{background:transparent;border:1px solid var(--line);color:#9aa3be;font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 10px;border-radius:8px;cursor:pointer;transition:.2s}
+.ch-btn:hover{border-color:rgba(255,255,255,.28);color:#fff}
+.ch-btn.active{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+
+/* Main workspace */
+.main{flex:1;display:flex;align-items:center;justify-content:center;gap:36px;padding:24px;flex-wrap:wrap}
+
+/* 9:16 Stage */
+.stage-shell{position:relative;width:min(410px, 92vw);aspect-ratio:9/16;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.1);background:#070B18;user-select:none}
+.stage{position:absolute;inset:0;overflow:hidden;background:#070B18;transition:background-color .22s ease}
+.stage.bg-black{background:#04060E}
+.stage.bg-cobalt{background:var(--cobalt)}
+
+/* Camera HUD */
+.hud{position:absolute;inset:16px;pointer-events:none;z-index:30}
+.corner{position:absolute;width:12px;height:12px;border-color:rgba(255,255,255,.26);border-style:solid;border-width:0}
+.c-tl{top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
+.c-tr{top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
+.c-bl{bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
+.c-br{bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
+.hud-top{position:absolute;top:14px;left:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.hud-bl{position:absolute;bottom:14px;left:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.45)}
+.hud-br{position:absolute;bottom:14px;right:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:rgba(255,255,255,.45)}
+.stage.bg-cobalt .hud{opacity:.35;transition:opacity .4s}
+.stage.hide-hud .hud{opacity:0}
+
+/* Scene containers */
+.sc{position:absolute;inset:0;opacity:0;pointer-events:none}
+.sc.on{opacity:1;pointer-events:auto}
+
+/* SCENE 1: NEW POST */
+.sc1-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px}
+.post-card{width:100%;background:#fff;color:#111524;border-radius:14px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);transform-origin:center}
+.pc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pc-user{display:flex;align-items:center;gap:10px}
+.pc-ava{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#1f5bff,#0c1b4d);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+.pc-name{font-size:13px;font-weight:700;color:#121626}
+.pc-sub{font-size:11px;color:#7a8299}
+.pc-follow{font-size:11px;font-weight:700;color:var(--cobalt);opacity:0}
+.pc-body{font-size:17px;line-height:1.45;font-weight:500;min-height:66px;color:#141828;letter-spacing:-.01em}
+.pc-body .hl{background:#dce9ff;color:#1553ff;padding:1px 5px;border-radius:4px;font-weight:700}
+.pc-body .tags-line{display:block;margin-top:8px;font-size:12px;color:#1f5bff;font-weight:600}
+.cursor{display:inline-block;width:2px;height:18px;background:#1f5bff;vertical-align:-3px;margin-left:1px}
+.pc-reacts{display:none;align-items:center;gap:6px;font-size:11px;color:#7a8299;margin-top:10px;padding-bottom:10px;border-bottom:1px solid #eef0f6}
+.pc-reacts .dots{display:flex}
+.pc-reacts .dots i{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:-4px;border:1.5px solid #fff}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #eef0f6}
+.pc-icons{display:flex;gap:12px;color:#8e96ad;font-size:13px;font-weight:600}
+.pc-btn{background:#9ebaff;color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:999px;transition:.2s}
+.pc-btn.ready{background:var(--cobalt)}
+.pc-actions{display:none;width:100%;justify-content:space-between;color:#626b84;font-size:11px;font-weight:600}
+.float-pill{position:absolute;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:700;color:#fff;box-shadow:0 12px 26px rgba(0,0,0,.45);white-space:nowrap}
+.pill-blue{background:var(--cobalt)}
+.pill-red{background:var(--red)}
+.pill-purple{background:#7337FF}
+
+/* SCENE 2: 3D CARDS CASCADE */
+.sc2-layer{position:absolute;inset:0;perspective:900px}
+.fcard{position:absolute;border-radius:12px;padding:13px 15px;box-shadow:0 22px 48px rgba(0,0,0,.6);font-size:12px}
+.fc-light{background:#fff;color:#141828}
+.fc-dark{background:#0e1222;color:#eef2ff;border:1px solid rgba(255,255,255,.1)}
+.fc-gray{background:#23283b;color:#dce2f5;border:1px solid rgba(255,255,255,.08)}
+.fc-qr{background:#f7f9ff;color:#0e1222;padding:10px}
+.qr-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:8px}
+.qr-cell{aspect-ratio:1;border-radius:1px}
+.mini-banner{background:#070B18;border-radius:8px;padding:16px 12px;margin:8px 0;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:700;font-size:14px}
+.mini-dots{display:grid;grid-template-columns:repeat(3,6px);gap:3px}
+.mini-dots i{width:6px;height:4px;border-radius:2px;background:#fff;display:block}
+
+/* SCENE 3: FEED WALL + PIXEL MOSAIC */
+.feed-wall{position:absolute;inset:-40px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px;transform-origin:center}
+.fw-col{display:flex;flex-direction:column;gap:10px}
+.fw-item{border-radius:8px;padding:10px;font-size:9px;line-height:1.35}
+.fw-item.dark{background:#111629;color:#cfd6ee;border:1px solid rgba(255,255,255,.08)}
+.fw-item.light{background:#fff;color:#141828}
+.fw-item b{display:block;font-size:10px;margin-bottom:3px}
+.fw-item .tag{display:inline-block;background:var(--cobalt);color:#fff;padding:1px 5px;border-radius:3px;font-size:8px;margin-top:4px}
+.fw-item .tag.r{background:var(--red)}
+
+#mosaicCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* SCENE 4 & 5: PIXEL LOGO + BRAND REVEAL */
+#logoCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.brand-lockup{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.brand-row{display:flex;align-items:center;gap:14px}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center}
+.brand-word{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:32px;font-weight:700;letter-spacing:-.025em;color:#fff;display:flex}
+.brand-word span{display:inline-block;opacity:0;transform:translateY(10px)}
+.brand-url{position:absolute;bottom:34%;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.05em;color:rgba(255,255,255,.88);min-height:16px}
+
+/* Right Controls Panel */
+.ctrl-panel{width:min(360px, 92vw);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.ctrl-panel h2{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.ctrl-panel p{font-size:13px;color:var(--muted);line-height:1.55}
+.play-row{display:flex;align-items:center;gap:10px}
+.play-btn{flex:1;background:var(--cobalt);color:#fff;border:0;border-radius:12px;padding:12px 16px;font:700 14px Inter,sans-serif;cursor:pointer;transition:.2s}
+.play-btn:hover{filter:brightness(1.1)}
+.rst-btn{background:#1b2035;color:#d7ddf5;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+.rst-btn:hover{border-color:rgba(255,255,255,.3);color:#fff}
+.scrub-box{display:flex;flex-direction:column;gap:8px}
+.scrub-meta{display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9ea7c2}
+input[type=range]{width:100%;accent-color:var(--cobalt);cursor:pointer}
+.timeline-list{display:flex;flex-direction:column;gap:6px}
+.tl-item{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.02);cursor:pointer;font-size:12px;color:#b8c0da;transition:.18s}
+.tl-item:hover{border-color:rgba(255,255,255,.22);color:#fff}
+.tl-item.active{background:rgba(31,91,255,.16);border-color:rgba(31,91,255,.55);color:#fff}
+.tl-item span:last-child{font-family:'JetBrains Mono',monospace;font-size:11px;color:#7e87a3}
+.tl-item.active span:last-child{color:#8eb0ff}
+
+@media (max-width:760px){
+  .topbar{padding:12px 14px}
+  .main{padding:14px;gap:20px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="title-box">
+    <a class="back" href="vitrina.html">← Витрина</a>
+    <h1>Choreo Labs - Ребрендинг-ролик 1:1</h1>
+    <span class="badge">Пост #17 · 20.0s · 9:16</span>
+  </div>
+  <div class="chapters" id="topChapters">
+    <button class="ch-btn active" data-t="0">01 Post</button>
+    <button class="ch-btn" data-t="4.5">02 Cards</button>
+    <button class="ch-btn" data-t="10.7">03 Feed/Mosaic</button>
+    <button class="ch-btn" data-t="12.9">04 Signal</button>
+    <button class="ch-btn" data-t="15.3">05 Logo</button>
+  </div>
+</header>
+
+<main class="main">
+  <div class="stage-shell">
+    <div class="stage" id="stage">
+      <!-- Camera HUD -->
+      <div class="hud">
+        <div class="corner c-tl"></div>
+        <div class="corner c-tr"></div>
+        <div class="corner c-bl"></div>
+        <div class="corner c-br"></div>
+        <div class="hud-top" id="hudLabel">01 / NEW POST</div>
+        <div class="hud-bl">CHOREOLABS.COM</div>
+        <div class="hud-br" id="hudTime">00:00:00:00</div>
+      </div>
+
+      <!-- SCENE 1: NEW POST -->
+      <div class="sc on" id="sc1">
+        <div class="sc1-wrap">
+          <div class="post-card" id="postCard">
+            <div class="pc-head">
+              <div class="pc-user">
+                <div class="pc-ava">SA</div>
+                <div>
+                  <div class="pc-name">Solutions Architect</div>
+                  <div class="pc-sub" id="pcSub">Post to everyone</div>
+                </div>
+              </div>
+              <div class="pc-follow" id="pcFollow">+ Follow</div>
+            </div>
+            <div class="pc-body" id="pcBody"></div>
+            <div class="pc-reacts" id="pcReacts">
+              <span class="dots"><i style="background:#1F5BFF"></i><i style="background:#E8321C"></i><i style="background:#FFB800"></i></span>
+              <span>You and others</span>
+            </div>
+            <div class="pc-foot">
+              <div class="pc-icons" id="pcIcons"><span>Img</span><span>Vid</span><span>#</span><span>@</span></div>
+              <div class="pc-btn" id="pcBtn">Post</div>
+              <div class="pc-actions" id="pcActions">
+                <span>Like</span><span>Comment</span><span>Repost</span><span>Send</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-pill pill-blue" id="p1a" style="top:13%;right:18px;opacity:0">#ChoreoLabs</div>
+        <div class="float-pill pill-blue" id="p1b" style="bottom:16%;right:24px;opacity:0">#NewName</div>
+      </div>
+
+      <!-- SCENE 2: 3D CARDS CASCADE -->
+      <div class="sc" id="sc2">
+        <div class="sc2-layer">
+          <!-- Phase 2A -->
+          <div class="fcard fc-light" id="c2_top" style="top:11%;left:7%;width:44%;transform:rotate(-4deg)">
+            <b style="font-size:10px">Solutions Architect</b>
+            <div style="font-size:9px;color:#626b84;margin-top:3px">Big news today: WSO2 is now Choreo Labs</div>
+          </div>
+          <div class="float-pill pill-blue" id="c2_p1" style="top:15%;right:12%;font-size:11px">@choreolabs</div>
+          <div class="fcard fc-dark" id="c2_mid" style="top:31%;left:7%;width:84%">
+            <div style="font-size:10px;color:#8a94b0;margin-bottom:6px"><b style="color:#fff">API Engineer</b> @api_engineer · 1h</div>
+            <div style="font-size:13px;line-height:1.4">New name just dropped.<br>WSO2 is now <span style="color:#5388ff;font-weight:700">@choreolabs</span><br><span style="color:#5388ff">#ChoreoLabs</span></div>
+          </div>
+          <div class="fcard fc-qr" id="c2_qr" style="bottom:12%;left:-4%;width:64%;transform:rotate(-5deg)">
+            <div style="font-size:10px;font-weight:800;color:#111">choreolabs</div>
+            <div class="qr-grid" id="qrGrid"></div>
+          </div>
+          <div class="float-pill pill-blue" id="c2_p2" style="bottom:20%;right:10%;font-size:11px">#ChoreoLabs</div>
+
+          <!-- Phase 2B -->
+          <div class="fcard fc-gray" id="c2_b1" style="top:12%;left:8%;width:52%;transform:rotate(-2deg)">
+            <div style="font-size:10px;opacity:.7;margin-bottom:6px">choreolabs.com</div>
+            <div style="font-size:14px;font-weight:700">Choreo Labs</div>
+          </div>
+          <div class="fcard fc-dark" id="c2_b2" style="top:29%;left:7%;width:86%;padding:14px">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+              <div class="mini-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div>
+                <div style="font-size:14px;font-weight:800">WSO2 is now</div>
+                <div style="display:inline-block;background:var(--cobalt);color:#fff;padding:2px 8px;border-radius:4px;font-weight:800;font-size:14px;margin-top:2px">Choreo Labs</div>
+              </div>
+            </div>
+            <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:8px;font-size:10px;color:#9da7c5;display:grid;gap:6px">
+              <div><b style="color:#fff">@devops_daily</b> · 2h<br>Wait, WSO2 is <span style="color:#5c8eff">@choreolabs</span> now?</div>
+              <div><b style="color:#fff">@cloud_architect</b> · 1h<br>Updating my bookmarks: <span style="color:#5c8eff">choreolabs.com</span></div>
+            </div>
+          </div>
+          <div class="float-pill pill-red" id="c2_r1" style="top:17%;right:14%;transform:rotate(-3deg)">#ChoreoLabs</div>
+          <div class="float-pill pill-red" id="c2_r2" style="top:30%;right:12%;transform:rotate(4deg)">@choreolabs</div>
+          <div class="float-pill pill-red" id="c2_r3" style="bottom:28%;left:22%;transform:rotate(5deg)">choreolabs.com</div>
+          <div class="float-pill pill-purple" id="c2_r4" style="bottom:21%;right:10%;transform:rotate(-2deg)">@choreolabs</div>
+
+          <!-- Phase 2C -->
+          <div class="fcard fc-light" id="c2_c1" style="top:24%;left:6%;width:86%">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div><b>Engineering Lead</b><div style="font-size:10px;color:#7a8299">3h · Public</div></div>
+              <span style="color:var(--cobalt);font-weight:700;font-size:11px">+ Follow</span>
+            </div>
+            <div style="font-size:12px;margin-bottom:6px">Heads up, team: WSO2 is now <span style="color:var(--cobalt);font-weight:700">Choreo Labs.</span></div>
+            <div class="mini-banner">
+              <div class="mini-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span>Choreo Labs</span>
+            </div>
+            <div style="font-size:10px;color:#626b84">CHOREOLABS.COM · <b style="color:#141828">Meet Choreo Labs</b></div>
+          </div>
+          <div class="fcard fc-light" id="c2_c2" style="bottom:14%;left:8%;width:78%;transform:rotate(-2deg)">
+            <div style="font-size:10px;font-weight:700;color:#ff4500;margin-bottom:8px">r/devops · 18m</div>
+            <div style="display:flex;justify-content:center;padding:8px 0">
+              <span class="float-pill pill-blue" style="position:static;box-shadow:none">@choreolabs</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:#7a8299;margin-top:8px;border-top:1px solid #eef0f6;padding-top:6px">
+              <span>↑ Vote ↓</span><span>Comments</span><span>Share</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 3: FEED WALL + MOSAIC -->
+      <div class="sc" id="sc3">
+        <div class="feed-wall" id="feedWall"></div>
+        <canvas id="mosaicCanvas"></canvas>
+      </div>
+
+      <!-- SCENE 4 & 5: PIXEL SIGNAL + BRAND REVEAL -->
+      <div class="sc" id="sc4">
+        <canvas id="logoCanvas"></canvas>
+        <div class="brand-lockup" id="brandLockup">
+          <div class="brand-row" id="brandRow">
+            <div class="brand-mark" id="brandMark"></div>
+            <div class="brand-word" id="brandWord"></div>
+          </div>
+          <div class="brand-url" id="brandUrl"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="ctrl-panel">
+    <h2>Повтор 1-в-1 (@choreo.labs)</h2>
+    <p>Точная кодовая реплика 20-секундного вертикального ребрендинг-ролика WSO2 -> Choreo Labs: видоискатель с таймкодом, набор поста, 3D-каскад карточек соцсетей с красными/синими плашками, стена постов, пиксельная мозаика, сборка орбитального сигнала и кобальтовый финал.</p>
+    <div class="play-row">
+      <button class="play-btn" id="playBtn">⏸ Пауза</button>
+      <button class="rst-btn" id="rstBtn">↺ Сначала</button>
+    </div>
+    <div class="scrub-box">
+      <div class="scrub-meta"><span id="curSec">00.00 s</span><span>20.00 s</span></div>
+      <input type="range" id="scrubber" min="0" max="20" step="0.02" value="0">
+    </div>
+    <div class="timeline-list" id="tlList">
+      <div class="tl-item active" data-t="0"><span>01 / NEW POST - Набор и публикация</span><span>0.0 - 4.4s</span></div>
+      <div class="tl-item" data-t="4.5"><span>02 / @CHOREOLABS - 3D-каскад постов</span><span>4.4 - 10.6s</span></div>
+      <div class="tl-item" data-t="10.7"><span>03 / THE FEED - Стена + мозаика</span><span>10.6 - 12.8s</span></div>
+      <div class="tl-item" data-t="12.9"><span>04 / SIGNAL - Пиксельный знак</span><span>12.8 - 15.2s</span></div>
+      <div class="tl-item" data-t="15.3"><span>05 / CHOREO LABS - Кобальтовый финал</span><span>15.2 - 20.0s</span></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+(function(){
+  const TOTAL = 20.0;
+  let t = 0;
+  let playing = true;
+  let lastTs = performance.now();
+
+  const stage = document.getElementById('stage');
+  const hudLabel = document.getElementById('hudLabel');
+  const hudTime = document.getElementById('hudTime');
+  const sc1 = document.getElementById('sc1');
+  const sc2 = document.getElementById('sc2');
+  const sc3 = document.getElementById('sc3');
+  const sc4 = document.getElementById('sc4');
+  const scrubber = document.getElementById('scrubber');
+  const curSec = document.getElementById('curSec');
+  const playBtn = document.getElementById('playBtn');
+  const rstBtn = document.getElementById('rstBtn');
+
+  // Build QR pattern for card 2A
+  const qr = document.getElementById('qrGrid');
+  const qrPattern = [
+    1,1,0,2,2,0,1,1,
+    1,0,0,2,2,0,0,1,
+    0,0,1,0,0,2,0,0,
+    2,2,0,1,1,0,2,2,
+    0,1,0,1,0,2,2,0,
+    1,1,0,0,2,0,1,0,
+    1,0,2,2,0,1,1,0,
+    0,0,1,0,0,0,1,1
+  ];
+  qrPattern.forEach(v => {
+    const d = document.createElement('div');
+    d.className = 'qr-cell';
+    d.style.background = v===1 ? '#0e1326' : (v===2 ? '#1F5BFF' : '#e6ecff');
+    qr.appendChild(d);
+  });
+
+  // Build Feed Wall for Scene 3
+  const wall = document.getElementById('feedWall');
+  const sampleItems = [
+    {t:'dark', h:'WSO2 is now Choreo Labs', p:'Updating my bookmarks: choreolabs.com', tag:'@choreolabs', r:false},
+    {t:'light', h:'WSO2 just rebranded to Choreo Labs', p:'Big news today for API and agent teams.', tag:'#NewName', r:true},
+    {t:'dark', h:'API Engineer · 1h', p:'New name just dropped. WSO2 is now @choreolabs', tag:'#ChoreoLabs', r:false},
+    {t:'light', h:'Engineering Lead', p:'Heads up, team: Meet Choreo Labs', tag:'choreolabs.com', r:false},
+    {t:'dark', h:'Developer Advocate', p:'Watch: WSO2 is now Choreo Labs', tag:'0:42', r:true},
+    {t:'light', h:'r/devops', p:'Anyone else see the new Choreo Labs identity?', tag:'@choreolabs', r:false}
+  ];
+  for (let col = 0; col < 3; col++) {
+    const c = document.createElement('div');
+    c.className = 'fw-col';
+    c.id = 'fwCol' + col;
+    for (let i = 0; i < 8; i++) {
+      const it = sampleItems[(i + col * 2) % sampleItems.length];
+      const div = document.createElement('div');
+      div.className = 'fw-item ' + it.t;
+      div.innerHTML = `<b>${it.h}</b>${it.p}<br><span class="tag ${it.r?'r':''}">${it.tag}</span>`;
+      c.appendChild(div);
+    }
+    wall.appendChild(c);
+  }
+
+  // Build Brand Word spans
+  const brandWord = document.getElementById('brandWord');
+  const wordStr = 'Choreo Labs';
+  [...wordStr].forEach(ch => {
+    const s = document.createElement('span');
+    s.textContent = ch === ' ' ? '\u00A0' : ch;
+    brandWord.appendChild(s);
+  });
+
+  // Mini SVG brand mark for Scene 5
+  document.getElementById('brandMark').innerHTML = `
+    <svg viewBox="0 0 40 40" width="34" height="34" fill="#fff">
+      <ellipse cx="22" cy="6" rx="5.5" ry="2.2"/>
+      <ellipse cx="12" cy="11" rx="5.5" ry="2.4"/>
+      <ellipse cx="28" cy="13" rx="5.5" ry="2.4"/>
+      <ellipse cx="8" cy="20" rx="5.5" ry="2.4"/>
+      <ellipse cx="12" cy="29" rx="5.5" ry="2.4"/>
+      <ellipse cx="28" cy="27" rx="5.5" ry="2.4"/>
+      <ellipse cx="22" cy="34" rx="5.5" ry="2.2"/>
+    </svg>`;
+
+  // Canvases setup
+  const mosaicCanvas = document.getElementById('mosaicCanvas');
+  const mctx = mosaicCanvas.getContext('2d');
+  const logoCanvas = document.getElementById('logoCanvas');
+  const lctx = logoCanvas.getContext('2d');
+
+  function resizeCanvases(){
+    const w = 360, h = 640;
+    mosaicCanvas.width = w; mosaicCanvas.height = h;
+    logoCanvas.width = w; logoCanvas.height = h;
+  }
+  resizeCanvases();
+
+  // Deterministic pseudo-random for crisp mosaic
+  function hash2(x, y, seed){
+    let n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function easeOut(x){ return 1 - Math.pow(1 - clamp(x,0,1), 3); }
+  function easeBack(x){
+    const c1 = 1.70158, c3 = c1 + 1;
+    const t = clamp(x,0,1);
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+
+  // Scene 1 elements
+  const postCard = document.getElementById('postCard');
+  const pcSub = document.getElementById('pcSub');
+  const pcFollow = document.getElementById('pcFollow');
+  const pcBody = document.getElementById('pcBody');
+  const pcReacts = document.getElementById('pcReacts');
+  const pcIcons = document.getElementById('pcIcons');
+  const pcBtn = document.getElementById('pcBtn');
+  const pcActions = document.getElementById('pcActions');
+  const p1a = document.getElementById('p1a');
+  const p1b = document.getElementById('p1b');
+
+  // Scene 2 elements
+  const phaseA = ['c2_top','c2_p1','c2_mid','c2_qr','c2_p2'].map(id => document.getElementById(id));
+  const phaseB = ['c2_b1','c2_b2','c2_r1','c2_r2','c2_r3','c2_r4'].map(id => document.getElementById(id));
+  const phaseC = ['c2_c1','c2_c2'].map(id => document.getElementById(id));
+
+  const brandLockup = document.getElementById('brandLockup');
+  const brandMark = document.getElementById('brandMark');
+  const brandUrl = document.getElementById('brandUrl');
+
+  function drawMosaic(localT){
+    const w = mosaicCanvas.width, h = mosaicCanvas.height;
+    const cell = 10;
+    const cols = Math.ceil(w / cell);
+    const rows = Math.ceil(h / cell);
+    const step = Math.floor(localT * 14);
+    const palette = ['#E8321C', '#1F5BFF', '#FFFFFF', '#070B18', '#070B18', '#E8321C', '#1F5BFF'];
+    mctx.clearRect(0, 0, w, h);
+    const cx = cols / 2, cy = rows / 2;
+    const radius = 5.2 + Math.sin(localT * 8) * 0.5;
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const dist = Math.hypot(x - cx, y - cy);
+        let col;
+        if (dist < radius) {
+          const r = hash2(x, y, step);
+          col = r > 0.85 ? '#1F5BFF' : (r > 0.78 ? '#E8321C' : '#FFFFFF');
+        } else {
+          const idx = Math.floor(hash2(x, y, step) * palette.length);
+          col = palette[idx];
+        }
+        mctx.fillStyle = col;
+        mctx.fillRect(x * cell, y * cell, cell - 1, cell - 1);
+      }
+    }
+  }
+
+  function drawSignalLogo(localT, isCobalt){
+    const w = logoCanvas.width, h = logoCanvas.height;
+    lctx.clearRect(0, 0, w, h);
+    // 7 flattened orbital discs forming Choreo C-mark
+    const discs = [
+      {x:0.56, y:0.385, rx:0.08, ry:0.012},
+      {x:0.35, y:0.435, rx:0.09, ry:0.020},
+      {x:0.65, y:0.455, rx:0.09, ry:0.020},
+      {x:0.29, y:0.500, rx:0.095, ry:0.022},
+      {x:0.35, y:0.565, rx:0.09, ry:0.020},
+      {x:0.65, y:0.545, rx:0.09, ry:0.020},
+      {x:0.56, y:0.615, rx:0.08, ry:0.012}
+    ];
+    const cell = 6;
+    const grow = easeOut(localT / 0.75);
+    const pulse = 1 + Math.sin(localT * 6) * 0.03;
+    const color = isCobalt ? 'rgba(218,233,255,0.95)' : '#FFFFFF';
+    lctx.fillStyle = color;
+
+    for (let y = Math.floor(h*0.32); y < Math.ceil(h*0.68); y += cell) {
+      for (let x = Math.floor(w*0.14); x < Math.ceil(w*0.86); x += cell) {
+        const nx = x / w, ny = y / h;
+        let hit = false;
+        for (let i = 0; i < discs.length; i++) {
+          const d = discs[i];
+          const s = grow * pulse;
+          const dx = (nx - d.x) / (d.rx * s + 0.0001);
+          const dy = (ny - d.y) / (d.ry * s + 0.0001);
+          if (dx*dx + dy*dy <= 1.0) { hit = true; break; }
+        }
+        if (hit) {
+          lctx.fillRect(x, y, cell - 1.5, cell - 1.5);
+        }
+      }
+    }
+  }
+
+  function renderAt(sec){
+    t = clamp(sec, 0, TOTAL);
+    scrubber.value = t.toFixed(2);
+    curSec.textContent = t.toFixed(2).padStart(5,'0') + ' s';
+
+    const whole = Math.floor(t);
+    const frames = Math.floor((t - whole) * 30);
+    hudTime.textContent = `00:00:${String(whole).padStart(2,'0')}:${String(frames).padStart(2,'0')}`;
+
+    // Highlight active chapter button
+    let activeIdx = 0;
+    if (t >= 15.2) activeIdx = 4;
+    else if (t >= 12.8) activeIdx = 3;
+    else if (t >= 10.6) activeIdx = 2;
+    else if (t >= 4.4) activeIdx = 1;
+    document.querySelectorAll('#topChapters .ch-btn').forEach((b,i)=>b.classList.toggle('active', i===activeIdx));
+    document.querySelectorAll('#tlList .tl-item').forEach((b,i)=>b.classList.toggle('active', i===activeIdx));
+
+    // Reset scene visibility & stage classes
+    [sc1, sc2, sc3, sc4].forEach(s => s.classList.remove('on'));
+    stage.classList.remove('bg-black', 'bg-cobalt', 'hide-hud');
+
+    if (t < 4.4) {
+      // SCENE 1: NEW POST
+      sc1.classList.add('on');
+      hudLabel.textContent = '01 / NEW POST';
+      const entry = easeOut(t / 0.5);
+      const shrink = t > 2.8 ? 1 - 0.08 * easeOut((t - 2.8) / 0.45) : 1;
+      postCard.style.transform = `scale(${(0.92 + 0.08 * entry) * shrink})`;
+      postCard.style.opacity = entry;
+
+      const line1 = 'Big news today:';
+      const line2 = 'WSO2 is now ';
+      const brand = 'Choreo Labs';
+      const tags = '#ChoreoLabs #NewName';
+      const blink = Math.floor(t * 4) % 2 === 0 ? '<span class="cursor"></span>' : '';
+
+      if (t < 0.9) {
+        const n = Math.floor((t / 0.85) * line1.length);
+        pcBody.innerHTML = line1.slice(0, n) + blink;
+      } else if (t < 1.7) {
+        const n = Math.floor(((t - 0.9) / 0.75) * line2.length);
+        pcBody.innerHTML = line1 + '<br>' + line2.slice(0, n) + blink;
+      } else if (t < 2.5) {
+        const n = Math.floor(((t - 1.7) / 0.7) * brand.length);
+        pcBody.innerHTML = line1 + '<br>' + line2 + `<span class="hl">${brand.slice(0, n)}</span>` + blink;
+      } else if (t < 3.1) {
+        const n = Math.floor(((t - 2.5) / 0.5) * tags.length);
+        pcBody.innerHTML = line1 + '<br>' + line2 + `<span class="hl">${brand}</span><span class="tags-line">${tags.slice(0, n)}${blink}</span>`;
+      } else {
+        pcBody.innerHTML = line1 + '<br>' + line2 + `<span class="hl">${brand}</span><span class="tags-line">${tags}</span>`;
+      }
+
+      const published = t >= 3.15;
+      pcBtn.classList.toggle('ready', t >= 2.2);
+      pcSub.textContent = published ? 'Integration · now' : 'Post to everyone';
+      pcFollow.style.opacity = published ? '1' : '0';
+      pcReacts.style.display = published ? 'flex' : 'none';
+      pcIcons.style.display = published ? 'none' : 'flex';
+      pcBtn.style.display = published ? 'none' : 'block';
+      pcActions.style.display = published ? 'flex' : 'none';
+
+      const pillP = easeBack((t - 3.25) / 0.45);
+      p1a.style.opacity = t > 3.25 ? 1 : 0;
+      p1a.style.transform = `translateY(${(1 - pillP) * 24}px) scale(${0.8 + 0.2 * pillP})`;
+      p1b.style.opacity = t > 3.45 ? 1 : 0;
+      const pillP2 = easeBack((t - 3.45) / 0.45);
+      p1b.style.transform = `translateY(${(1 - pillP2) * 24}px) scale(${0.8 + 0.2 * pillP2})`;
+    }
+    else if (t < 10.6) {
+      // SCENE 2: 3D CARDS CASCADE
+      sc2.classList.add('on');
+      hudLabel.textContent = '02 / @CHOREOLABS';
+      const lt = t - 4.4; // 0 .. 6.2s
+
+      const showGroup = (els, start, end) => {
+        const active = lt >= start && lt < end;
+        els.forEach((el, idx) => {
+          if (!active) { el.style.opacity = '0'; return; }
+          const p = easeOut((lt - start - idx * 0.08) / 0.35);
+          const outP = lt > end - 0.25 ? 1 - easeOut((lt - (end - 0.25)) / 0.25) : 1;
+          const drift = (lt - start) * 7 * (idx % 2 === 0 ? -1 : 1);
+          el.style.opacity = (p * outP).toFixed(3);
+          el.style.marginTop = `${(1 - p) * 28 + drift * 0.4}px`;
+        });
+      };
+
+      showGroup(phaseA, 0.0, 2.1);
+      showGroup(phaseB, 2.0, 4.2);
+      showGroup(phaseC, 4.1, 6.2);
+    }
+    else if (t < 12.8) {
+      // SCENE 3: FEED WALL + PIXEL MOSAIC
+      sc3.classList.add('on');
+      const lt = t - 10.6;
+      if (lt < 1.15) {
+        hudLabel.textContent = '03 / THE FEED';
+        wall.style.opacity = '1';
+        mosaicCanvas.style.opacity = '0';
+        const p = easeOut(lt / 1.15);
+        wall.style.transform = `scale(${1.18 - 0.24 * p})`;
+        document.getElementById('fwCol0').style.transform = `translateY(${-lt * 55}px)`;
+        document.getElementById('fwCol1').style.transform = `translateY(${-30 + lt * 45}px)`;
+        document.getElementById('fwCol2').style.transform = `translateY(${-lt * 65}px)`;
+      } else {
+        hudLabel.textContent = '03 / SIGNAL BURST';
+        wall.style.opacity = '0';
+        mosaicCanvas.style.opacity = '1';
+        drawMosaic(lt - 1.15);
+      }
+    }
+    else {
+      // SCENE 4 & 5: PIXEL SIGNAL -> COBALT -> CHOREO LABS
+      sc4.classList.add('on');
+      const lt = t - 12.8; // 0 .. 7.2s
+      if (lt < 1.2) {
+        stage.classList.add('bg-black');
+        hudLabel.textContent = '04 / SIGNAL';
+        logoCanvas.style.opacity = '1';
+        brandLockup.style.opacity = '0';
+        drawSignalLogo(lt, false);
+      } else if (lt < 2.45) {
+        stage.classList.add('bg-cobalt');
+        hudLabel.textContent = '04 / SIGNAL';
+        logoCanvas.style.opacity = '1';
+        brandLockup.style.opacity = '0';
+        drawSignalLogo(lt, true);
+      } else {
+        stage.classList.add('bg-cobalt', 'hide-hud');
+        const ft = lt - 2.45; // 0 .. 4.75s
+        logoCanvas.style.opacity = Math.max(0, 1 - ft / 0.25).toFixed(3);
+        brandLockup.style.opacity = '1';
+        const markP = easeBack(ft / 0.45);
+        brandMark.style.transform = `scale(${0.4 + 0.6 * markP}) rotate(${(1 - markP) * -45}deg)`;
+        const letters = brandWord.querySelectorAll('span');
+        letters.forEach((sp, idx) => {
+          const lp = easeOut((ft - 0.15 - idx * 0.045) / 0.3);
+          sp.style.opacity = lp.toFixed(3);
+          sp.style.transform = `translateY(${(1 - lp) * 14}px)`;
+        });
+        const urlStr = 'choreolabs.com';
+        const urlCount = ft > 0.9 ? Math.floor(clamp((ft - 0.9) / 0.65, 0, 1) * urlStr.length) : 0;
+        brandUrl.textContent = urlStr.slice(0, urlCount);
+      }
+    }
+  }
+
+  function tick(now){
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    if (playing) {
+      t += dt;
+      if (t >= TOTAL) t = 0;
+      renderAt(t);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  playBtn.addEventListener('click', () => {
+    playing = !playing;
+    playBtn.textContent = playing ? '⏸ Пауза' : '▶ Проиграть';
+    lastTs = performance.now();
+  });
+  rstBtn.addEventListener('click', () => {
+    t = 0; playing = true;
+    playBtn.textContent = '⏸ Пауза';
+    renderAt(0);
+  });
+  scrubber.addEventListener('input', () => {
+    playing = false;
+    playBtn.textContent = '▶ Проиграть';
+    renderAt(parseFloat(scrubber.value));
+  });
+  document.querySelectorAll('[data-t]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      renderAt(parseFloat(btn.dataset.t));
+    });
+  });
+
+  renderAt(0);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

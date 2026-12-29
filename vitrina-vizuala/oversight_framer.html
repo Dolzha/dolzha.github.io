@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oversight Studio - 3 Framer-шаблона 1:1 (Iris, Openbrief, Reviews)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090D;
+  --frame-purple:#6B26F7;
+  --line:rgba(255,255,255,.1);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#f3f4f8;font-family:Inter,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 24px;background:rgba(9,9,13,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tb-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.back{color:#cfd3e4;text-decoration:none;font-size:13px;font-weight:600;padding:6px 14px;border:1px solid var(--line);border-radius:999px;transition:.2s}
+.back:hover{border-color:rgba(255,255,255,.3);color:#fff}
+.tb-left h1{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab-btn{background:transparent;border:1px solid var(--line);color:#a0a5bc;font:600 12px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.25s var(--ease)}
+.tab-btn:hover{border-color:rgba(255,255,255,.3);color:#fff}
+.tab-btn.active{background:#fff;border-color:#fff;color:#0a0a0f}
+
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:48px}
+.showcase{display:none}
+.showcase.show{display:block;animation:fadeUp .5s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Showcase purple frame (exact Framer preview style) */
+.purple-frame{background:linear-gradient(135deg,#7630FF,#5C1CE6);padding:20px;border-radius:28px;box-shadow:0 30px 70px -20px rgba(92,28,230,.45)}
+
+/* ================= 01. IRIS DARK PHONE ================= */
+.iris-screen{background:#050507;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.08)}
+.iris-nav{display:flex;align-items:center;justify-content:space-between;padding:22px 42px;border-bottom:1px solid rgba(255,255,255,.05);gap:16px;flex-wrap:wrap}
+.iris-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:#fff}
+.iris-logo i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;display:inline-block;box-shadow:0 0 12px rgba(132,76,255,.6)}
+.iris-links{display:flex;gap:26px;font-size:13px;color:#9ea2b4;align-items:center;flex-wrap:wrap}
+.iris-links a{color:inherit;text-decoration:none;transition:.2s}
+.iris-links a:hover{color:#fff}
+.iris-cta{background:#fff;color:#07070b;font-weight:600;font-size:13px;padding:9px 18px;border-radius:999px;text-decoration:none;transition:.25s var(--ease)}
+.iris-cta:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(255,255,255,.2)}
+
+.iris-body{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:56px 56px 68px;min-height:560px}
+.iris-steps{display:flex;flex-direction:column;gap:34px}
+.iris-step{display:flex;align-items:center;gap:22px;cursor:pointer;opacity:.42;transition:all .4s var(--ease);padding:12px 16px;border-radius:18px;border:1px solid transparent}
+.iris-step:hover{opacity:.75}
+.iris-step.active{opacity:1;background:rgba(255,255,255,.025);border-color:rgba(132,76,255,.28)}
+.step-orb{width:48px;height:48px;border-radius:50%;flex-shrink:0;background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.24), rgba(255,255,255,.04) 60%, #09090d);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;color:#d6d8e4;box-shadow:inset 0 2px 6px rgba(255,255,255,.12)}
+.iris-step.active .step-orb{border-color:rgba(155,108,255,.65);box-shadow:0 0 24px rgba(124,68,255,.45), inset 0 2px 6px rgba(255,255,255,.25);color:#fff}
+.iris-step h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:clamp(22px,2.5vw,31px);font-weight:500;letter-spacing:-.025em;line-height:1.18;color:#f4f5fa}
+
+/* iPhone Mockup */
+.phone-col{display:flex;justify-content:center;position:relative}
+.phone-glow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, rgba(114,56,255,.32), transparent 68%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.iphone{position:relative;width:274px;height:548px;border-radius:46px;background:#07070a;border:2px solid rgba(255,255,255,.22);box-shadow:0 30px 70px rgba(0,0,0,.85), inset 0 0 0 5px #0f1016;padding:16px 15px 18px;display:flex;flex-direction:column;overflow:hidden}
+.island{width:82px;height:22px;border-radius:999px;background:#000;margin:0 auto 14px;border:1px solid rgba(255,255,255,.06)}
+.ph-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#cfd2e2;padding:0 4px 14px}
+.ph-top span{display:flex;align-items:center;gap:6px;font-weight:600}
+.ph-screen{flex:1;position:relative;display:flex;flex-direction:column;justify-content:center}
+.ph-pane{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px) scale(.97);pointer-events:none;transition:all .45s var(--ease)}
+.ph-pane.on{opacity:1;transform:none;pointer-events:auto}
+
+/* Phone Pane 2: 2x2 AI Art Grid (exact ref!) */
+.gen-frame{border:1px solid rgba(154,104,255,.45);border-radius:14px;padding:10px;background:radial-gradient(circle at 50% 0%, rgba(132,76,255,.22), rgba(14,12,22,.92));box-shadow:0 0 38px rgba(114,56,255,.28)}
+.gen-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gen-tile{aspect-ratio:1;border-radius:9px;position:relative;overflow:hidden;cursor:pointer;transition:transform .3s var(--ease)}
+.gen-tile:hover{transform:scale(1.04)}
+.gt1{background:radial-gradient(circle at 50% 34%, #ffe588 0%, #c89d58 26%, #2c2d42 68%, #10111a)}
+.gt2{background:radial-gradient(circle at 46% 36%, #ff99d6 0%, #983bff 40%, #241240 80%)}
+.gt3{background:radial-gradient(circle at 52% 38%, #d7f2ff 0%, #7d86a8 42%, #1d202e 82%)}
+.gt4{background:radial-gradient(circle at 50% 42%, #fff2c4 0%, #866dff 48%, #18162a 85%)}
+.gen-tile::after{content:"";position:absolute;left:50%;bottom:-8%;transform:translateX(-50%);width:54%;height:68%;border-radius:50% 50% 24% 24%;background:rgba(12,10,20,.42);box-shadow:inset 0 6px 14px rgba(255,255,255,.32)}
+.gen-cap{margin-top:10px;font-size:11px;color:#b2b6cc;display:flex;justify-content:space-between;align-items:center}
+
+/* Phone Pane 1 & 3 */
+.chat-bubble{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;font-size:12px;line-height:1.45;color:#e5e7f2;margin-bottom:10px}
+.chat-bubble.ai{background:linear-gradient(135deg, rgba(114,56,255,.26), rgba(34,24,66,.55));border-color:rgba(154,104,255,.4)}
+.hist-item{padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:8px;font-size:12px}
+.hist-item b{display:block;color:#fff;margin-bottom:2px}
+.hist-item span{color:#8c91a8;font-size:11px}
+
+/* ================= 02. OPENBRIEF CARDS ================= */
+.ob-screen{background:#EFEEE8;color:#141614;border-radius:20px;overflow:hidden;box-shadow:0 28px 64px rgba(0,0,0,.45)}
+.ob-nav{background:#fff;padding:16px 34px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(20,22,20,.07);flex-wrap:wrap}
+.ob-logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;letter-spacing:-.02em}
+.ob-logo-mark{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #557b46, #182716);display:inline-block}
+.ob-links{display:flex;gap:24px;font-size:13px;color:#4a4f4a;font-weight:500;flex-wrap:wrap}
+.ob-links a{color:inherit;text-decoration:none}
+.ob-links a:hover{color:#111}
+.ob-cta{display:inline-flex;align-items:center;gap:10px;background:#121412;color:#fff;border-radius:999px;padding:6px 6px 6px 16px;font-size:13px;font-weight:600;text-decoration:none;transition:.25s var(--ease)}
+.ob-cta:hover{transform:translateY(-1px);background:#202420}
+.ob-cta i{width:26px;height:26px;border-radius:50%;background:#C9EF46;color:#111;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+
+.ob-grid-wrap{padding:44px 36px 52px}
+.ob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ob-card{background:#fff;border-radius:22px;padding:14px 14px 26px;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 4px 18px rgba(20,24,18,.04);transition:transform .4s var(--ease), box-shadow .4s var(--ease)}
+.ob-card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -18px rgba(20,28,18,.16)}
+.ob-img-box{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/11;margin-bottom:18px;background:#d8dbd4}
+.ob-img-box img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.ob-card:hover .ob-img-box img{transform:scale(1.05)}
+.ob-tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.78);backdrop-filter:blur(8px);color:#1f241f;font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px}
+.ob-meta{font-size:12px;color:#82877e;padding:0 8px;margin-bottom:10px}
+.ob-card h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:#141714;padding:0 8px;margin-bottom:10px}
+.ob-card p{font-size:13.5px;line-height:1.5;color:#5e635b;padding:0 8px}
+
+/* Openbrief Article Drawer */
+.ob-modal{position:fixed;inset:0;z-index:60;background:rgba(10,12,10,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.ob-modal.open{display:flex}
+.ob-dialog{background:#fff;color:#141614;max-width:560px;width:100%;border-radius:24px;padding:28px;box-shadow:0 32px 80px rgba(0,0,0,.45)}
+.ob-dialog h3{font-size:24px;margin:10px 0 12px;letter-spacing:-.02em}
+.ob-dialog p{font-size:14.5px;line-height:1.65;color:#464b44;margin-bottom:16px}
+.ob-close{background:#121412;color:#fff;border:0;border-radius:999px;padding:9px 18px;font:600 13px Inter,sans-serif;cursor:pointer}
+
+/* ================= 03. DARK REVIEWS MASONRY ================= */
+.rev-screen{background:#050508;border-radius:20px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,.08)}
+.rev-nav{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:20px 36px;background:linear-gradient(to bottom, #050508 60%, transparent)}
+.rev-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.rev-links{display:flex;gap:18px;font-size:12px;color:#82879d}
+.rev-stage{position:relative;height:590px;overflow:hidden;padding:12px 36px 24px}
+.rev-stage::before,.rev-stage::after{content:"";position:absolute;left:0;right:0;height:86px;z-index:3;pointer-events:none}
+.rev-stage::before{top:0;background:linear-gradient(to bottom, #050508, transparent)}
+.rev-stage::after{bottom:0;background:linear-gradient(to top, #050508 25%, transparent)}
+.rev-aurora{position:absolute;left:6%;right:6%;bottom:-90px;height:210px;background:radial-gradient(ellipse at 50% 60%, rgba(102,42,245,.52), rgba(70,22,190,.16) 55%, transparent 75%);pointer-events:none;z-index:2}
+
+.masonry{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;height:100%}
+.m-col{display:flex;flex-direction:column;gap:18px;animation:scrollCol 26s linear infinite}
+.m-col.c2{animation-duration:31s;animation-direction:reverse}
+.m-col.c3{animation-duration:28s}
+.rev-stage:hover .m-col{animation-play-state:paused}
+@keyframes scrollCol{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+
+.rcard{background:#0E0E14;border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;transition:border-color .25s}
+.rcard:hover{border-color:rgba(104,96,255,.45)}
+.r-head{display:flex;align-items:center;gap:12px}
+.r-ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.r-name{font-size:14px;font-weight:700;color:#f3f4fa}
+.r-role{font-size:10.5px;letter-spacing:.06em;color:#747a96;text-transform:uppercase;margin-top:2px}
+.rcard p{font-size:13px;line-height:1.6;color:#9ea3b8}
+.love-btn{align-self:flex-start;background:#4F58FF;color:#fff;border:0;border-radius:999px;padding:8px 16px;font:600 12px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:transform .25s var(--ease), background .2s}
+.love-btn:hover{background:#626aff;transform:scale(1.04)}
+.love-btn.liked{background:#ff3b77;transform:scale(1.06)}
+
+@media (max-width:960px){
+  .iris-body{grid-template-columns:1fr;padding:34px 24px 44px}
+  .ob-grid{grid-template-columns:1fr}
+  .masonry{grid-template-columns:1fr}
+  .m-col.c2,.m-col.c3{display:none}
+  .purple-frame{padding:10px;border-radius:20px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-left">
+    <a class="back" href="vitrina.html">← Витрина</a>
+    <h1>Oversight Studio - 3 Framer-шаблона 1:1</h1>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab-btn active" data-show="all">Все 3 шаблона</button>
+    <button class="tab-btn" data-show="iris">01 Iris (Dark Phone)</button>
+    <button class="tab-btn" data-show="openbrief">02 Openbrief (Cards)</button>
+    <button class="tab-btn" data-show="reviews">03 Waiting (Reviews)</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 01. IRIS -->
+  <section class="showcase show" data-id="iris">
+    <div class="purple-frame">
+      <div class="iris-screen">
+        <div class="iris-nav">
+          <div class="iris-logo"><i></i>Iris.</div>
+          <div class="iris-links">
+            <a href="#!">Features</a><a href="#!">About</a><a href="#!">Blog</a><a href="#!">Contact</a>
+            <a class="iris-cta" href="#!">Get Started ›</a>
+          </div>
+        </div>
+        <div class="iris-body">
+          <div class="iris-steps" id="irisSteps">
+            <div class="iris-step" data-step="0">
+              <div class="step-orb">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>
+              </div>
+              <h3>Generate visuals and concepts instantly</h3>
+            </div>
+            <div class="iris-step active" data-step="1">
+              <div class="step-orb">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3"/></svg>
+              </div>
+              <h3>Refine prompts and responses with clarity</h3>
+            </div>
+            <div class="iris-step" data-step="2">
+              <div class="step-orb">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </div>
+              <h3>Return to past chats without losing context</h3>
+            </div>
+          </div>
+
+          <div class="phone-col">
+            <div class="phone-glow"></div>
+            <div class="iphone">
+              <div class="island"></div>
+              <div class="ph-top">
+                <span>◎ Super Chat</span>
+                <span style="opacity:.6">•••</span>
+              </div>
+              <div class="ph-screen">
+                <!-- Step 0 -->
+                <div class="ph-pane" data-pane="0">
+                  <div class="chat-bubble">Create a moody editorial concept for a midnight tech launch.</div>
+                  <div class="chat-bubble ai">Generating 4 high-contrast visual directions with violet rim-lighting and clean typography...</div>
+                </div>
+                <!-- Step 1 (default 1:1 ref) -->
+                <div class="ph-pane on" data-pane="1">
+                  <div class="gen-frame">
+                    <div class="gen-grid">
+                      <div class="gen-tile gt1" title="Variant 1"></div>
+                      <div class="gen-tile gt2" title="Variant 2"></div>
+                      <div class="gen-tile gt3" title="Variant 3"></div>
+                      <div class="gen-tile gt4" title="Variant 4"></div>
+                    </div>
+                    <div class="gen-cap"><span>4 variations ready</span><span style="color:#a984ff">HD</span></div>
+                  </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="ph-pane" data-pane="2">
+                  <div class="hist-item"><b>Brand Launch Q4</b><span>14 messages · Context saved</span></div>
+                  <div class="hist-item"><b>Hero Motion Tokens</b><span>9 messages · 2h ago</span></div>
+                  <div class="hist-item"><b>Mobile Onboarding</b><span>21 messages · Yesterday</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. OPENBRIEF -->
+  <section class="showcase show" data-id="openbrief">
+    <div class="purple-frame">
+      <div class="ob-screen">
+        <div class="ob-nav">
+          <div class="ob-logo"><span class="ob-logo-mark"></span>Openbrief</div>
+          <div class="ob-links">
+            <a href="#!">Services</a><a href="#!">About</a><a href="#!">Approach</a><a href="#!">Insights</a><a href="#!">Contact</a>
+          </div>
+          <a class="ob-cta" href="#!">Book a call <i>→</i></a>
+        </div>
+        <div class="ob-grid-wrap">
+          <div class="ob-grid">
+            <article class="ob-card" data-art="0">
+              <div class="ob-img-box">
+                <img src="assets/batch_v/openbrief_1.jpg" alt="Strategy facade">
+                <span class="ob-tag">Strategy</span>
+              </div>
+              <div class="ob-meta">Oct 3, 2025 · 6 min read</div>
+              <h3>The quiet cost of slow decisions</h3>
+              <p>Why delayed clarity, not bad strategy, is the most expensive tax on most leadership agendas.</p>
+            </article>
+            <article class="ob-card" data-art="1">
+              <div class="ob-img-box">
+                <img src="assets/batch_v/openbrief_2.jpg" alt="Operations courtyard">
+                <span class="ob-tag">Operations</span>
+              </div>
+              <div class="ob-meta">Sep 19, 2025 · 8 min read</div>
+              <h3>Operating models that survive contact with reality</h3>
+              <p>A field guide to redesigning how work gets done without stalling the business you already run.</p>
+            </article>
+            <article class="ob-card" data-art="2">
+              <div class="ob-img-box">
+                <img src="assets/batch_v/openbrief_3.jpg" alt="Leadership object">
+                <span class="ob-tag">Leadership</span>
+              </div>
+              <div class="ob-meta">Sep 2, 2025 · 5 min read</div>
+              <h3>What great executive teams do in their first 100 days</h3>
+              <p>The habits we see again and again in teams that turn a new mandate into momentum.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. DARK REVIEWS MASONRY -->
+  <section class="showcase show" data-id="reviews">
+    <div class="purple-frame">
+      <div class="rev-screen">
+        <div class="rev-nav">
+          <div class="rev-brand">✦ Waiting</div>
+          <div class="rev-links"><span>Landing</span><span>P1</span><span>P2</span><span>P3</span><span>P4</span><span>P5</span><span>P6</span></div>
+        </div>
+        <div class="rev-stage">
+          <div class="masonry" id="masonry"></div>
+          <div class="rev-aurora"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="ob-modal" id="obModal">
+  <div class="ob-dialog">
+    <small id="mMeta" style="color:#6d736a;font-weight:600"></small>
+    <h3 id="mTitle"></h3>
+    <p id="mBody"></p>
+    <button class="ob-close" id="mClose">Закрыть</button>
+  </div>
+</div>
+
+<script>
+// Tabs filter
+document.querySelectorAll('#tabs .tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#tabs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const mode = btn.dataset.show;
+    document.querySelectorAll('.showcase').forEach(sec => {
+      sec.classList.toggle('show', mode === 'all' || sec.dataset.id === mode);
+    });
+  });
+});
+
+// Iris Steps interaction
+const steps = document.querySelectorAll('#irisSteps .iris-step');
+const panes = document.querySelectorAll('.ph-pane');
+steps.forEach(st => {
+  st.addEventListener('click', () => {
+    const idx = st.dataset.step;
+    steps.forEach(s => s.classList.toggle('active', s.dataset.step === idx));
+    panes.forEach(p => p.classList.toggle('on', p.dataset.pane === idx));
+  });
+});
+
+// Openbrief article modal
+const articles = [
+  { meta: 'Strategy · Oct 3, 2025 · 6 min read', title: 'The quiet cost of slow decisions', body: 'Every week a leadership team postpones a clear directional choice, two hidden costs compound: teams hedge their bets across competing initiatives, and top performers lose trust in the cadence of execution. Speed without recklessness comes from defining reversible vs irreversible calls upfront.' },
+  { meta: 'Operations · Sep 19, 2025 · 8 min read', title: 'Operating models that survive contact with reality', body: 'Most org redesigns fail not on the slide deck, but in the weekly handoffs between product, delivery, and client teams. Start with three concrete workflows, map every approval bottleneck, and ship changes in 30-day cycles.' },
+  { meta: 'Leadership · Sep 2, 2025 · 5 min read', title: 'What great executive teams do in their first 100 days', body: 'High-performing teams resist the urge to announce grand transformations on day one. Instead they listen directly to frontline builders, remove two painful blockers in the first month, and lock a shared weekly scorecard.' }
+];
+const obModal = document.getElementById('obModal');
+document.querySelectorAll('.ob-card').forEach(c => {
+  c.addEventListener('click', () => {
+    const a = articles[+c.dataset.art];
+    document.getElementById('mMeta').textContent = a.meta;
+    document.getElementById('mTitle').textContent = a.title;
+    document.getElementById('mBody').textContent = a.body;
+    obModal.classList.add('open');
+  });
+});
+document.getElementById('mClose').addEventListener('click', () => obModal.classList.remove('open'));
+obModal.addEventListener('click', e => { if (e.target === obModal) obModal.classList.remove('open'); });
+
+// Dark Reviews Masonry (3 scrolling columns with interactive Love it buttons)
+const reviewsCols = [
+  [
+    { n:'Daniel Brooks', r:'VP SALES, LINEAR CO', av:'DB', bg:'linear-gradient(135deg,#c98448,#4d2a16)', t:'Waiting has significantly boosted our sales team productivity. Its real-time analytics and clean interface have given us reliable insights, empowering our team to make data-driven decisions and close deals faster.' },
+    { n:'Elena Rostova', r:'HEAD OF PRODUCT, VECTRA', av:'ER', bg:'linear-gradient(135deg,#5a67ff,#261b66)', t:'The onboarding took less than twenty minutes. Every stakeholder finally looks at the same numbers without chasing spreadsheets.' }
+  ],
+  [
+    { n:'Marcus Vance', r:'FOUNDER, ORBITAL', av:'MV', bg:'linear-gradient(135deg,#45b592,#173f33)', t:'Cleanest dark interface our engineering team has used all year. Zero visual clutter.' },
+    { n:'Lisa Martinez', r:'CEO, APPLE INC', av:'LM', bg:'linear-gradient(135deg,#999,#2b2b33)', t:'Exceptional customer support is what sets Waiting apart. Whenever we had questions or needed assistance, their support team was quick to respond.' }
+  ],
+  [
+    { n:'David Chen', r:'COO, NORTHSTAR', av:'DC', bg:'linear-gradient(135deg,#8d7463,#2e251f)', t:'Our journey with Waiting has been transformative. As the COO, I seek tools that align with our vision for excellence. It not only met but exceeded our expectations, fostering collaboration and providing a 360-degree view of our operations.' },
+    { n:'Sophie Laurent', r:'DESIGN LEAD, ATELIER', av:'SL', bg:'linear-gradient(135deg,#d15b8b,#4a1930)', t:'Subtle typography, crisp hierarchy, and thoughtful micro-interactions across every single screen.' }
+  ]
+];
+
+const masonry = document.getElementById('masonry');
+reviewsCols.forEach((colData, ci) => {
+  const col = document.createElement('div');
+  col.className = 'm-col c' + (ci + 1);
+  // Duplicate items for seamless vertical loop
+  [...colData, ...colData].forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'rcard';
+    card.innerHTML = `
+      <div class="r-head">
+        <div class="r-ava" style="background:${item.bg}">${item.av}</div>
+        <div><div class="r-name">${item.n}</div><div class="r-role">${item.r}</div></div>
+      </div>
+      <p>${item.t}</p>
+      <button class="love-btn" type="button">♡ Love it</button>
+    `;
+    col.appendChild(card);
+  });
+  masonry.appendChild(col);
+});
+
+masonry.addEventListener('click', e => {
+  const b = e.target.closest('.love-btn');
+  if (!b) return;
+  const liked = b.classList.toggle('liked');
+  b.textContent = liked ? '♥ Loved!' : '♡ Love it';
+});
+</script>
+</body>
+</html>
