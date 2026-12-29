@@ -34,6 +34,8 @@ section{margin-top:80px}
 .go{color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
 .video{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
 .video video{display:block;height:min(72vh,660px);aspect-ratio:9/16;border-radius:16px;background:#090A0F;box-shadow:0 20px 44px -16px rgba(0,0,0,.7)}
+.video.wide{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.video.wide video{width:100%;height:auto;aspect-ratio:16/9}
 .video h3{font-size:24px;font-weight:800;letter-spacing:-.02em}
 .video p{color:#c9c9cf;margin-top:10px;font-size:15px;max-width:560px}
 .video .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
@@ -44,7 +46,7 @@ section{margin-top:80px}
   .wrap{padding:36px 16px 72px}
   section{margin-top:56px}
   .grid{grid-template-columns:1fr}
-  .video{grid-template-columns:1fr;padding:16px}
+  .video,.video.wide{grid-template-columns:1fr;padding:16px}
   .video video{height:auto;width:100%}
 }
 </style>
@@ -52,12 +54,13 @@ section{margin-top:80px}
 <body>
 <div class="wrap">
   <h1>Витрина визуала</h1>
-  <p class="lead">Единый живой стенд Должа: палитры, объёмная 3D-инфографика, 60 FPS ролик HyperFrames, генеративные градиенты, стеклянная панель управления, три направления одного магазина и WebGL/Lottie стенды.</p>
+  <p class="lead">Единый живой стенд Должа: палитры, объёмная 3D-инфографика, 60 FPS ролик HyperFrames, 3D-шоурил Blender Cycles, генеративные градиенты, стеклянная панель управления, три направления одного магазина, WebGL/Lottie стенды и наши прототипы.</p>
   <nav class="jump">
     <a href="#cveta">Цвета и палитры</a>
     <a href="#dvizhenie">Движение и видео</a>
     <a href="#priemy">Приёмы и эффекты</a>
     <a href="#3d">3D и стенды</a>
+    <a href="#nashi">Наши проекты</a>
   </nav>
 
   <section id="cveta">
@@ -80,7 +83,21 @@ section{margin-top:80px}
   </section>
 
   <section id="dvizhenie">
-    <div class="sec-h"><h2>Движение и видео</h2><span>HyperFrames 60 FPS + интерактив</span></div>
+    <div class="sec-h"><h2>Движение и видео</h2><span>HyperFrames 60 FPS, Blender Cycles и интерактив</span></div>
+    <div class="video wide">
+      <video src="vitrina/motion_benchmark_cycles_v2.mp4" poster="vitrina/motion_benchmark_poster.jpg" controls playsinline preload="metadata"></video>
+      <div>
+        <h3>3D+2D шоурил «Motion is dead» (Blender Cycles CUDA, 1:1)</h3>
+        <p>Повтор 27-секундного эталона 1-в-1 в Path Tracing (Blender 4.2 Cycles CUDA + OpenImageDenoise): заводские CAD-детали LDraw LEGO, рельефное лицо, пиксельный 3D-трекинг инверт-рамок, 24 летящие головы с пролётом сквозь полую голову, угольные подушки, хромированный череп с открывающейся челюстью и танец с Shadow Catcher.</p>
+        <div class="tags">
+          <span>1920x1080</span>
+          <span>27 секунд</span>
+          <span>30 кадров/с</span>
+          <span>Blender Cycles CUDA</span>
+          <span>LDraw CAD + 2D</span>
+        </div>
+      </div>
+    </div>
     <div class="video">
       <video src="vitrina/nedelya_pro.mp4" poster="vitrina/nedelya_poster.jpg" controls muted loop playsinline autoplay preload="metadata"></video>
       <div>
@@ -118,6 +135,17 @@ section{margin-top:80px}
             <li>Тумблер 100%, 7-кадровый монтаж по центру и готовый MP4 1920x1080</li>
           </ul>
           <div class="meta"><span>Пачка А, №4 (Canvas + MP4)</span><span class="go">Открыть →</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://wz-logo3.vercel.app/animacii3.html" target="_blank" rel="noopener">
+        <img src="vitrina/wzanim.jpg" alt="WORLD ZERO: знак и неон букв" loading="lazy">
+        <div class="b">
+          <h3>WORLD ZERO: знак и неон букв</h3>
+          <ul>
+            <li>Анимации названия со знаком</li>
+            <li>Розжиг букв неоном на тёмном фоне</li>
+          </ul>
+          <div class="meta"><span>наш клуб, 28.10</span><span class="go">Открыть →</span></div>
         </div>
       </a>
     </div>
@@ -210,6 +238,18 @@ section{margin-top:80px}
           <div class="meta"><span>Пачка Б, №10 (@cansaasagency 1:1)</span><span class="go">Открыть →</span></div>
         </div>
       </a>
+      <a class="card" href="biblioteka.html">
+        <img src="vitrina/biblioteka.jpg" alt="Сводка дизайн-решений 28.10" loading="lazy">
+        <div class="b">
+          <h3>Сводка дизайн-решений 28.10 (Библиотека)</h3>
+          <ul>
+            <li>Карточки по разбору видео №11-22</li>
+            <li>Живые мини-демо окон Roblox и поиска с подсказками</li>
+            <li>Интерактивный тренажёр Auto Layout</li>
+          </ul>
+          <div class="meta"><span>Должа, 28.10</span><span class="go">Открыть →</span></div>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -250,6 +290,56 @@ section{margin-top:80px}
             <li>Живое покачивание при наведении, карточки применения в VSKA и закладки</li>
           </ul>
           <div class="meta"><span>Пачка Б, №9 (@joyus22 1:1)</span><span class="go">Открыть →</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="nashi">
+    <div class="sec-h"><h2>Наши проекты</h2><span>свои пробы и прототипы</span></div>
+    <div class="grid">
+      <a class="card" href="https://dolzha-library.vercel.app" target="_blank" rel="noopener">
+        <img src="vitrina/library.jpg" alt="Конструктор сайтов Должа" loading="lazy">
+        <div class="b">
+          <h3>Конструктор сайтов Должа</h3>
+          <ul>
+            <li>Блоки первого и второго уровня</li>
+            <li>Сборки под пять бизнесов</li>
+          </ul>
+          <div class="meta"><span>библиотека блоков</span><span class="go">Открыть →</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://wz-club.vercel.app" target="_blank" rel="noopener">
+        <img src="vitrina/wzclub.jpg" alt="Сайт клуба WORLD ZERO" loading="lazy">
+        <div class="b">
+          <h3>Сайт клуба WORLD ZERO</h3>
+          <ul>
+            <li>Герой «Ноль лагов» с фото</li>
+            <li>Неон на тёмном фоне</li>
+          </ul>
+          <div class="meta"><span>26-28.10</span><span class="go">Открыть →</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://wz-logo3.vercel.app/itog.html" target="_blank" rel="noopener">
+        <img src="vitrina/wzitog.jpg" alt="WORLD ZERO: раскраска названия" loading="lazy">
+        <div class="b">
+          <h3>WORLD ZERO: раскраска названия</h3>
+          <ul>
+            <li>Эталон с разделениями</li>
+            <li>Варианты раскраски букв</li>
+          </ul>
+          <div class="meta"><span>28.10</span><span class="go">Открыть →</span></div>
+        </div>
+      </a>
+      <a class="card" href="https://planer-proto.vercel.app/v6.html" target="_blank" rel="noopener">
+        <img src="vitrina/planer.jpg" alt="Планер, Стекло" loading="lazy">
+        <div class="b">
+          <h3>Планер, «Стекло»</h3>
+          <ul>
+            <li>Наш стартап: день и неделя</li>
+            <li>Стеклянный интерфейс на телефоне</li>
+          </ul>
+          <div class="meta"><span>30.10</span><span class="go">Открыть →</span></div>
         </div>
       </a>
     </div>
