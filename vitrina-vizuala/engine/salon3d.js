@@ -34,7 +34,7 @@ export function createSalon3D({
   const N = rooms.length;
   const stepAngle = (Math.PI * 2) / N;
 
-  // 1. Renderer (ACES Filmic + sRGB)
+  // 1. Renderer (ACES Filmic + sRGB + Soft Architectural Shadows)
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -45,6 +45,8 @@ export function createSalon3D({
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   const bgColor = new THREE.Color(rooms[0]?.bg || '#14110e');
@@ -86,8 +88,17 @@ export function createSalon3D({
   const ambLight = new THREE.AmbientLight(0xffffff, 0.38);
   scene.add(ambLight);
 
-  const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.05);
-  keyLight.position.set(-4.5, 4.8, 3.8);
+  const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.15);
+  keyLight.position.set(-4.5, 5.4, 4.2);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.camera.near = 1;
+  keyLight.shadow.camera.far = 26;
+  keyLight.shadow.camera.left = -9;
+  keyLight.shadow.camera.right = 9;
+  keyLight.shadow.camera.top = 8;
+  keyLight.shadow.camera.bottom = -6;
+  keyLight.shadow.bias = -0.0005;
   scene.add(keyLight);
 
   const rimLight = new THREE.PointLight(0xffdfaa, 14.0, 12, 2.0);
@@ -110,18 +121,19 @@ export function createSalon3D({
   reflector.position.set(0, -1.55, -2.1);
   scene.add(reflector);
 
-  // Subtle floor tint overlay to blend reflection softly into each room's palette
+  // Shadow-catching subtle floor overlay (adds real grounded shadows on top of mirror reflection!)
   const floorOverlayMat = new THREE.MeshStandardMaterial({
     color: 0x221c16,
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.44,
     roughness: 0.35,
-    metalness: 0.2,
+    metalness: 0.18,
     depthWrite: false
   });
-  const floorOverlay = new THREE.Mesh(new THREE.CircleGeometry(6.82, 72), floorOverlayMat);
+  const floorOverlay = new THREE.Mesh(new THREE.CircleGeometry(6.82, 96), floorOverlayMat);
   floorOverlay.rotation.x = -Math.PI / 2;
   floorOverlay.position.set(0, -1.545, -2.1);
+  floorOverlay.receiveShadow = true;
   scene.add(floorOverlay);
 
   // Foreground dark pit apron (exact dark bottom third framing under the curved text!)
@@ -140,13 +152,10 @@ export function createSalon3D({
   const titles = rooms.map(r => r.titleLines);
   const textCylinder = createCurvedTextCylinder({
     radius: ringRadius,
-    height: 1.16,
+    height: 1.18,
     titles
   });
-  textCylinder.position.y = ringY;
-  textCylinder.renderOrder = 6;
-  // Align slot 0 (u = 0.5/N) directly to +Z (front camera)
-  textCylinder.rotation.y = -Math.PI / N;
+  textCylinder.position.y = ringY + 0.12;
   salonGroup.add(textCylinder);
 
   // Build N Room Backdrops positioned at angles around salonGroup, and N Exhibits at center
@@ -290,7 +299,7 @@ export function createSalon3D({
     isDragging = true;
     dragLastX = e.clientX;
     dragLastY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
+    try { canvas.setPointerCapture(e.pointerId); } catch {}
   });
   window.addEventListener('pointerup', () => { isDragging = false; });
   window.addEventListener('pointermove', e => {
@@ -313,6 +322,15 @@ export function createSalon3D({
       exhibitTargetYaw = 0;
     }
   });
+
+  // Macro / Loupe close-up inspection mode
+  let macroMode = false;
+  let camZ = 8.2;
+  let textOp = 1.0;
+
+  function setMacro(on) {
+    macroMode = !!on;
+  }
 
   // Smoothly notify UI of continuous rotation angle so compass hand never jumps backwards on wrap-around
   let onFrame = null;
@@ -388,28 +406,37 @@ export function createSalon3D({
     exhibitYaw += (exhibitTargetYaw - exhibitYaw) * 0.1;
     exhibitPitch += (exhibitTargetPitch - exhibitPitch) * 0.1;
 
-    // Update ALL exhibit clock hands continuously (never reset to zero on room switch!)
+    // Update ALL exhibit clock hands & pass drag velocity for inertial automatic rotor physics!
+    const dragVel = exhibitTargetYaw - exhibitYaw;
     exhibitGroups.forEach((grp, idx) => {
-      if (exhibitUpdaters[idx]) exhibitUpdaters[idx](elapsed, dt);
+      if (exhibitUpdaters[idx]) exhibitUpdaters[idx](elapsed, dt, dragVel);
       const isCur = idx === activeIdx;
       grp.visible = isCur;
       if (isCur) {
         const turnScale = exhibitScale * Math.max(0.62, 1.0 - frac * 0.72);
         grp.scale.setScalar(turnScale);
-        grp.position.y = exhibitY + Math.sin(elapsed * 1.15) * 0.032;
-        grp.rotation.y = exhibitYaw + Math.sin(elapsed * 0.55) * 0.055 + pointerNX * 0.11;
-        grp.rotation.x = exhibitPitch + pointerNY * 0.045;
+        grp.position.y = exhibitY + Math.sin(elapsed * 1.15) * (macroMode ? 0.012 : 0.032);
+        grp.rotation.y = exhibitYaw + Math.sin(elapsed * 0.55) * (macroMode ? 0.02 : 0.055) + pointerNX * (macroMode ? 0.06 : 0.11);
+        grp.rotation.x = exhibitPitch + pointerNY * (macroMode ? 0.03 : 0.045);
       }
     });
 
     if (onFrame) onFrame({ curRoomFloat, activeIdx });
 
-    // Subtle pointer parallax on camera
-    const targetCamX = pointerNX * 0.34;
-    const targetCamY = 0.36 - pointerNY * 0.16;
+    // Smooth Macro / Loupe zoom + subtle fade of curved 3D title so it never obstructs close-up
+    const targetZ = macroMode ? 5.35 : 8.2;
+    camZ += (targetZ - camZ) * 0.08;
+    const targetTextOp = macroMode ? 0.12 : 1.0;
+    textOp += (targetTextOp - textOp) * 0.08;
+    if (textCylinder.userData.setOpacity) textCylinder.userData.setOpacity(textOp);
+
+    const macroOffsetX = (macroMode && window.innerWidth > 740) ? -0.56 : 0;
+    const targetCamX = macroOffsetX + pointerNX * (macroMode ? 0.14 : 0.34);
+    const targetCamY = (macroMode ? exhibitY : 0.36) - pointerNY * (macroMode ? 0.10 : 0.16);
     camera.position.x += (targetCamX - camera.position.x) * 0.06;
     camera.position.y += (targetCamY - camera.position.y) * 0.06;
-    camera.lookAt(0, -0.1, 0);
+    camera.position.z = camZ;
+    camera.lookAt(macroOffsetX * 0.85, macroMode ? exhibitY - 0.02 : -0.1, 0);
 
     composer.render();
   }
@@ -420,7 +447,9 @@ export function createSalon3D({
   return {
     goToRoom,
     setSound,
+    setMacro,
     setOnFrame,
+    setExhibitAngle: (yaw, pitch = 0) => { exhibitTargetYaw = yaw; exhibitTargetPitch = pitch; },
     resetExhibitView: () => { exhibitTargetYaw = 0; exhibitTargetPitch = 0; },
     getActiveIndex: () => activeIdx,
     getSalonRotation: () => curRoomFloat

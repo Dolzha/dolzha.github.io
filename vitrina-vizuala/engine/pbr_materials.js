@@ -552,65 +552,86 @@ export function createCasebackTexture({
 }
 
 /**
- * Curved 3D Typography Cylinder (4K crisp Cormorant Garamond with exact 2*PI*R/H aspect compensation)
+ * Ultra-sharp 2K Curved 3D Typography Arcs (one dedicated 2048x1024 texture per room!)
+ * Eliminates all blur/aliasing caused by compressing 4 titles into one narrow strip.
  */
 export function createCurvedTextCylinder({
   radius = 3.58,
-  height = 1.16,
+  height = 1.18,
   titles = [],
   fontFamily = '"Cormorant Garamond", Georgia, serif',
-  color = 'rgba(235, 232, 224, 0.90)',
-  strokeColor = 'rgba(255, 255, 255, 0.22)'
+  color = 'rgba(238, 235, 228, 0.92)'
 } = {}) {
-  const W = 4096, H = 512;
-  const c = document.createElement('canvas');
-  c.width = W; c.height = H;
-  const ctx = c.getContext('2d');
-  ctx.clearRect(0, 0, W, H);
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.font = `300 220px ${fontFamily}`;
-
-  const worldAspect = (2 * Math.PI * radius) / height;
-  const canvasAspect = W / H;
-  const scaleX = canvasAspect / worldAspect;
-
+  const group = new THREE.Group();
   const n = titles.length || 1;
+  const arcAngle = (Math.PI * 2) / n;
+  // Slightly inset arc width so adjacent titles breathe cleanly
+  const spanAngle = arcAngle * 0.92;
+
   titles.forEach((lines, idx) => {
-    const slot = (n - idx) % n;
-    const u = (slot + 0.5) / n;
-    const cx = u * W;
-    const l1 = lines[0] || '';
-    const l2 = lines[1] || '';
+    const W = 2048, H = 1024;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, W, H);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
     ctx.fillStyle = color;
 
-    const drawScaled = (text, y) => {
+    // Exact 1:1 physical aspect ratio of this single curved arc
+    const worldWidth = radius * spanAngle;
+    const worldAspect = worldWidth / height;
+    const canvasAspect = W / H; // 2.0
+    const scaleX = canvasAspect / worldAspect;
+
+    const l1 = lines[0] || '';
+    const l2 = lines[1] || '';
+    ctx.font = `300 420px ${fontFamily}`;
+
+    const drawSharp = (text, y) => {
       ctx.save();
-      ctx.translate(cx, y);
+      ctx.translate(W * 0.5, y);
       ctx.scale(scaleX, 1.0);
       ctx.fillText(text, 0, 0);
       ctx.restore();
     };
+
     if (l2) {
-      drawScaled(l1, H * 0.30);
-      drawScaled(l2, H * 0.72);
+      drawSharp(l1, H * 0.30);
+      drawSharp(l2, H * 0.72);
     } else {
-      drawScaled(l1, H * 0.52);
+      drawSharp(l1, H * 0.52);
     }
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 16;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = true;
+
+    // Place idx=0 facing +Z (theta=0), idx=1 to the left (-90 deg), idx=3 to the right (+90 deg)
+    const centerAngle = -idx * arcAngle;
+    const geo = new THREE.CylinderGeometry(
+      radius, radius, height, 64, 1, true,
+      centerAngle - spanAngle / 2, spanAngle
+    );
+    const mat = new THREE.MeshBasicMaterial({
+      map: tex,
+      transparent: true,
+      opacity: 1.0,
+      side: THREE.FrontSide,
+      depthWrite: false
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.renderOrder = 6;
+    group.add(mesh);
   });
 
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 16;
-
-  const geo = new THREE.CylinderGeometry(radius, radius, height, 128, 1, true);
-  const mat = new THREE.MeshBasicMaterial({
-    map: tex,
-    transparent: true,
-    side: THREE.FrontSide,
-    depthWrite: false
-  });
-  return new THREE.Mesh(geo, mat);
+  group.userData.setOpacity = (op) => {
+    group.children.forEach(m => { m.material.opacity = op; });
+  };
+  return group;
 }
 
 /**
@@ -631,6 +652,26 @@ export function makeFilmGrainDataURL(size = 160) {
   }
   ctx.putImageData(img, 0, 0);
   return c.toDataURL('image/png');
+}
+
+/**
+ * Procedural radial soft contact shadow decal for grounding architectural backdrops on the floor
+ */
+export function createContactShadowMesh({ radiusX = 1.0, radiusZ = 1.0, opacity = 0.52 } = {}) {
+  const S = 256;
+  const c = document.createElement('canvas');
+  c.width = S; c.height = S;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(128, 128, 12, 128, 128, 126);
+  g.addColorStop(0, `rgba(0,0,0,${opacity})`);
+  g.addColorStop(0.55, `rgba(0,0,0,${opacity * 0.45})`);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, S, S);
+  const tex = new THREE.CanvasTexture(c);
+  const geo = new THREE.PlaneGeometry(radiusX * 2, radiusZ * 2);
+  geo.rotateX(-Math.PI / 2);
+  return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
 }
 
 export { makeNoise2D };
