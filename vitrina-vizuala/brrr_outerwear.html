@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Brrr Outerwear - Winter Clothing Store 3D Rail (VSKA 360° Volumetric)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Figtree:wght@400;500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+<style>
+:root{
+  --ink:#17181b;
+  --ink-soft:#2a2e35;
+  --muted:#3b3f45;
+  --tag-bg:#fff12f;
+  --tag-ink:#111214;
+  --bfg:#2b2e33;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  width:100%;height:100%;overflow:hidden;
+  background:#959ca5;
+  color:var(--ink);
+  font-family:'Figtree',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  user-select:none;
+}
+
+.wall{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:none}
+#scene.is-drag{cursor:grabbing !important}
+
+.grain{
+  position:fixed;inset:0;z-index:3;pointer-events:none;
+  opacity:.065;mix-blend-mode:overlay;background-repeat:repeat;
+}
+
+/* Soft subtle boutique vignette tying 3D render and HUD together */
+.vignette{
+  position:fixed;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 84% 80% at 50% 46%, transparent 58%, rgba(22,25,30,.18) 100%);
+}
+
+/* ================= TOP LEFT OVAL BADGE LOGO ================= */
+.top-left{
+  position:fixed;top:14px;left:18px;z-index:20;
+  display:flex;align-items:center;gap:12px;
+}
+.brr-logo{
+  display:block;width:104px;height:66px;
+  color:var(--bfg);
+  text-decoration:none;
+  transition:transform .4s var(--ease), color .45s var(--ease);
+  cursor:pointer;
+}
+.brr-logo:hover{transform:rotate(-6deg) scale(1.06)}
+.brr-logo svg{width:100%;height:100%;display:block;overflow:visible}
+
+.back-v{
+  font:600 10px/1 'Figtree',sans-serif;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(23,24,27,.72);text-decoration:none;
+  border:1px solid rgba(23,24,27,.24);
+  background:rgba(255,255,255,.22);
+  backdrop-filter:blur(8px);
+  padding:7px 12px;border-radius:999px;
+  transition:all .25s var(--ease);
+}
+.back-v:hover{color:#111;border-color:rgba(23,24,27,.55);background:rgba(255,255,255,.45)}
+
+/* ================= STUDIO WALL TYPOGRAPHY ================= */
+.emboss{
+  position:fixed;left:50%;top:9.5vh;z-index:4;
+  transform:translate(-50%, 0);
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  pointer-events:none;
+  will-change:transform, opacity;
+  transition:top .7s var(--ease), opacity .45s var(--ease);
+}
+.wall.is-close .emboss{top:2.2vh}
+.wall.is-macro .emboss{opacity:0.14}
+.emboss-stars{width:42px;height:16px;margin-bottom:5px;color:var(--ink)}
+.emboss h1{
+  font-family:'Archivo',sans-serif;
+  font-weight:900;font-stretch:125%;
+  font-size:clamp(28px, 4.0vw, 58px);
+  line-height:0.96;letter-spacing:-0.015em;
+  color:var(--ink);white-space:nowrap;
+  transition:transform .65s var(--ease);
+}
+.emboss p{
+  margin-top:8px;
+  font-family:'Figtree',sans-serif;
+  font-weight:500;font-size:clamp(12.5px, 1.05vw, 15.5px);
+  line-height:1.32;color:var(--ink-soft);
+}
+.wall.is-close .emboss h1{transform:scale(0.90)}
+.wall.is-close .emboss p{margin-top:4px}
+
+/* ================= TOP RIGHT SOUND BUTTON ================= */
+.sound-btn{
+  position:fixed;top:22px;right:22px;z-index:20;
+  width:40px;height:40px;border:1px solid rgba(23,24,27,.14);border-radius:50%;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(8px);
+  color:#24272c;
+  display:grid;place-items:center;cursor:pointer;
+  transition:transform .25s var(--ease), background-color .25s ease;
+}
+.sound-btn:hover{background:rgba(255,255,255,.42);transform:scale(1.06)}
+.sound-btn .ico-waves{display:none}
+.sound-btn[aria-pressed="true"] .ico-mute{display:none}
+.sound-btn[aria-pressed="true"] .ico-waves{display:block}
+
+/* ================= FLOATING GARMENT PRICE TAG ================= */
+.tag-wrap{
+  position:fixed;left:50%;top:74%;z-index:14;
+  transform:translate(-50%, 0);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .32s var(--ease);
+  will-change:left, top, opacity;
+}
+.tag-wrap.show{opacity:1}
+.tag{
+  background:var(--tag-bg);color:var(--tag-ink);
+  font-family:'Figtree',sans-serif;
+  font-weight:800;font-size:15px;line-height:1;
+  letter-spacing:.035em;text-transform:uppercase;
+  padding:8px 15px 7px;border-radius:2px;
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+  white-space:nowrap;
+}
+.meta{
+  display:flex;align-items:center;gap:12px;
+  font-family:'Figtree',sans-serif;
+  font-weight:600;font-size:11.5px;line-height:1;
+  letter-spacing:.04em;color:#1e2126;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 6px rgba(255,255,255,.35);
+}
+.meta-angle{
+  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:2px 6px;border-radius:3px;
+  background:rgba(23,24,27,.12);color:#17181b;
+}
+
+/* ================= INTERACTIVE 360° INSPECT DOCK ================= */
+.inspect-dock{
+  position:fixed;left:50%;bottom:20px;z-index:20;
+  transform:translate(-50%, 14px);
+  display:flex;align-items:center;gap:6px;
+  padding:5px;border-radius:999px;
+  background:rgba(24,26,30,.86);
+  backdrop-filter:blur(14px);
+  box-shadow:0 12px 32px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
+  opacity:0;pointer-events:none;
+  transition:opacity .38s var(--ease), transform .38s var(--ease);
+}
+.wall.is-close .inspect-dock{
+  opacity:1;pointer-events:auto;
+  transform:translate(-50%, 0);
+}
+.dock-btn{
+  border:0;background:transparent;color:rgba(244,245,247,.84);
+  font-family:'Figtree',sans-serif;font-weight:600;font-size:11.5px;
+  letter-spacing:.04em;text-transform:uppercase;
+  padding:8px 13px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:6px;
+  cursor:pointer;white-space:nowrap;
+  transition:background-color .2s ease, color .2s ease, transform .2s var(--ease);
+}
+.dock-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.dock-btn:active{transform:scale(.96)}
+.dock-btn[aria-pressed="true"]{
+  background:var(--tag-bg);color:var(--tag-ink);
+}
+.dock-sep{width:1px;height:18px;background:rgba(255,255,255,.14);margin:0 2px}
+.dock-btn svg{width:14px;height:14px;flex:0 0 auto}
+
+/* ================= BOTTOM LEFT HINT ================= */
+.hint{
+  position:fixed;left:24px;bottom:22px;z-index:15;
+  font-family:'Figtree',sans-serif;
+  font-weight:600;font-size:11px;line-height:1.25;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:rgba(23,24,27,.72);pointer-events:none;
+}
+.hint u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.hint .h-close{display:none}
+.wall.is-close .hint .h-wide{display:none}
+.wall.is-close .hint .h-close{display:inline}
+
+/* ================= BOTTOM RIGHT NAV ARROWS ================= */
+.nav-arrows{
+  position:fixed;right:24px;bottom:20px;z-index:20;
+  display:flex;align-items:center;gap:9px;
+  opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:opacity .35s var(--ease), transform .35s var(--ease);
+}
+.wall.is-close .nav-arrows{opacity:1;pointer-events:auto;transform:translateY(0)}
+.nav-btn{
+  width:44px;height:44px;border-radius:50%;border:0;
+  background:rgba(24,26,30,.88);color:#f4f5f6;
+  display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+  transition:transform .25s var(--ease), background-color .2s ease, opacity .2s ease;
+}
+.nav-btn:hover:not(:disabled){background:#111214;transform:scale(1.06)}
+.nav-btn:active:not(:disabled){transform:scale(.95)}
+.nav-btn:disabled{opacity:.34;cursor:default}
+
+@media (max-width:960px){
+  .wall.is-close .hint{display:none}
+}
+@media (max-width:740px){
+  .top-left{top:12px;left:12px;gap:8px}
+  .brr-logo{width:82px;height:52px}
+  .back-v{font-size:9px;padding:5px 9px}
+  .sound-btn{top:14px;right:12px;width:36px;height:36px}
+  .emboss{top:10.5vh;width:92vw}
+  .wall.is-close .emboss{top:8.5vh}
+  .emboss h1{font-size:clamp(24px, 7.0vw, 36px)}
+  .emboss p{font-size:12px}
+  .wall.is-close .emboss h1{transform:scale(1.0)}
+  .tag{font-size:13.5px;padding:7px 12px 6px}
+  .hint{left:14px;bottom:16px;font-size:9.5px;max-width:72vw}
+  .inspect-dock{bottom:68px;padding:4px;gap:3px;max-width:94vw}
+  .dock-btn{font-size:10px;padding:7px 9px;gap:4px}
+  .dock-btn span.lbl-hide{display:none}
+  .nav-arrows{right:50%;transform:translate(50%, 8px);bottom:14px;gap:12px}
+  .wall.is-close .nav-arrows{transform:translate(50%, 0)}
+  .nav-btn{width:42px;height:42px}
+}
+</style>
+</head>
+<body>
+<main class="wall" id="wall" aria-label="The winter rail">
+  <canvas id="scene"></canvas>
+  <div class="vignette"></div>
+  <div class="grain" id="grain"></div>
+
+  <div class="emboss" id="emboss" aria-label="brrr outerwear">
+    <svg class="emboss-stars" viewBox="0 0 60 22" fill="currentColor" aria-hidden="true">
+      <path d="M12 11 L14.1 8.9 L15 6 L15.9 8.9 L18 11 L15.9 13.1 L15 16 L14.1 13.1 Z"/>
+      <path d="M24 11 L28.4 9.3 L30 3 L31.6 9.3 L36 11 L31.6 12.7 L30 19 L28.4 12.7 Z"/>
+      <path d="M42 11 L44.1 8.9 L45 6 L45.9 8.9 L48 11 L45.9 13.1 L45 16 L44.1 13.1 Z"/>
+    </svg>
+    <h1>BRRR OUTERWEAR</h1>
+    <p>Puffers, cables and big cosy coats,<br>made for the first frost.</p>
+  </div>
+
+  <div class="top-left">
+    <a class="brr-logo" id="brrLogo" href="#top" aria-label="Brrr Cold Club, start again">
+      <svg viewBox="0 0 132 84" fill="none">
+        <defs>
+          <path id="topArc" d="M 24 41 A 42 23 0 0 1 108 41"/>
+          <path id="botArc" d="M 20 44 A 46 27 0 0 0 112 44"/>
+        </defs>
+        <ellipse cx="66" cy="42" rx="62" ry="38" stroke="currentColor" stroke-width="2.1"/>
+        <text fill="currentColor" font-family="'Fredoka',sans-serif" font-weight="700" font-size="14" letter-spacing="1.6">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">BRRR</textPath>
+        </text>
+        <text fill="currentColor" font-family="'Fredoka',sans-serif" font-weight="600" font-size="11.2" letter-spacing="1.4">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">COLD CLUB</textPath>
+        </text>
+        <g transform="translate(66 43)">
+          <circle cx="0" cy="-14.5" r="4.2" fill="currentColor"/>
+          <path d="M -13.5 3 C -13.5 -7.5, -8 -12.5, 0 -12.5 C 8 -12.5, 13.5 -7.5, 13.5 3 Z" fill="currentColor"/>
+          <path d="M -11 -2 L -7 -5.5 L -3 -2 L 0 -5.5 L 3 -2 L 7 -5.5 L 11 -2" stroke="#959ca5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="-15" y="2.5" width="30" height="7.5" rx="3" fill="currentColor"/>
+          <path d="M -10 4 V 8.5 M -5 4 V 8.5 M 0 4 V 8.5 M 5 4 V 8.5 M 10 4 V 8.5" stroke="#959ca5" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </a>
+    <a class="back-v" href="vitrina.html">← Витрина</a>
+  </div>
+
+  <button type="button" class="sound-btn" id="soundBtn" aria-label="Turn sound on" aria-pressed="false">
+    <svg class="ico-mute" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M4 9.5v5h4l5 4.2V5.3L8 9.5H4z"/>
+      <path d="M16.5 9.2l4.3 4.3m0-4.3l-4.3 4.3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    </svg>
+    <svg class="ico-waves" width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M4 9.5v5h4l5 4.2V5.3L8 9.5H4z" fill="currentColor"/>
+      <path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a7.8 7.8 0 0 1 0 11.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <div class="tag-wrap" id="tagWrap" aria-live="polite">
+    <div class="tag" id="tag">CAMEL OVERCOAT</div>
+    <p class="meta" id="meta">
+      <span id="metaPrice">£260</span>
+      <span id="metaNum">06 / 12</span>
+      <span class="meta-angle" id="metaAngle">0°</span>
+    </p>
+  </div>
+
+  <div class="inspect-dock" id="inspectDock" role="toolbar" aria-label="3D Garment Inspection Controls">
+    <button type="button" class="dock-btn" id="btnSpin" aria-pressed="false" title="Toggle 360° turntable (Space)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+        <path d="M21 3v6h-6"/>
+      </svg>
+      <span>360°</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnFlip" aria-pressed="false" title="Flip Front / Back (180°)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 16l-4-4 4-4"/>
+        <path d="M17 8l4 4-4 4"/>
+        <path d="M3 12h18"/>
+      </svg>
+      <span id="flipLabel">Back 180°</span>
+    </button>
+    <button type="button" class="dock-btn" id="btnMacro" aria-pressed="false" title="Macro fabric close-up">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+      </svg>
+      <span>Macro</span>
+    </button>
+    <div class="dock-sep" aria-hidden="true"></div>
+    <button type="button" class="dock-btn" id="btnWide" title="Back to full rail (Esc)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"/>
+      </svg>
+      <span>Rail</span>
+    </button>
+  </div>
+
+  <p class="hint">
+    <span class="h-wide"><u>HOVER</u> OR <u>CLICK</u> A PIECE · <u>SCROLL</u> TO INSPECT 360°</span>
+    <span class="h-close"><u>DRAG PIECE</u> TO SPIN 360° &amp; TILT · <u>CLICK</u> TO FLIP · <u>DRAG WALL</u> TO SLIDE</span>
+  </p>
+
+  <div class="nav-arrows">
+    <button type="button" class="nav-btn" id="prev" aria-label="Previous piece">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="nav-btn" id="next" aria-label="Next piece">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+</main>
+
+<script type="module">
+import { createRack3D, createPhotoReliefGarment } from './engine/rack3d.js';
+import { makeFilmGrainDataURL } from './engine/pbr_materials.js';
+
+document.getElementById('grain').style.backgroundImage = `url(${makeFilmGrainDataURL(140)})`;
+
+const ASSET_DIR = './assets/brrr_nano';
+const manifest = await (await fetch(`${ASSET_DIR}/manifest.json`)).json();
+
+// 12 Volumetric 3D Winter Garments (Front + Back Studio + Distance-Field 3D Inflation + 4K Shadows)
+const SPECS = [
+  { id: '01_cloud_puffer',         name: 'Cloud Puffer',         price: '£180', badgeColor: '#1d3b6e', height: 1.18, relief: 0.20, rough: 0.60, sheen: 0.30, sheenCol: '#9ebbff' },
+  { id: '02_fisherman_cable',      name: 'Fisherman Cable',      price: '£120', badgeColor: '#3f4a2a', height: 1.22, relief: 0.14, rough: 0.92, sheen: 0.46, sheenCol: '#fff8ea' },
+  { id: '03_nordic_fair_isle',     name: 'Nordic Fair Isle',     price: '£135', badgeColor: '#1d3b6e', height: 1.22, relief: 0.14, rough: 0.92, sheen: 0.44, sheenCol: '#dce6f6' },
+  { id: '04_tundra_parka',         name: 'Tundra Parka',         price: '£240', badgeColor: '#3f4a2a', height: 1.44, relief: 0.19, rough: 0.88, sheen: 0.36, sheenCol: '#d6e2c8' },
+  { id: '05_sherpa_zip',           name: 'Sherpa Zip',           price: '£110', badgeColor: '#c8402f', height: 1.20, relief: 0.18, rough: 0.95, sheen: 0.54, sheenCol: '#fff9ee' },
+  { id: '06_camel_overcoat',       name: 'Camel Overcoat',       price: '£260', badgeColor: '#7a5230', height: 1.56, relief: 0.17, rough: 0.90, sheen: 0.46, sheenCol: '#f6e4cc' },
+  { id: '07_breton_rollneck',      name: 'Breton Rollneck',      price: '£95',  badgeColor: '#2b2e33', height: 1.24, relief: 0.14, rough: 0.92, sheen: 0.44, sheenCol: '#f4f6fc' },
+  { id: '08_varsity_wool',         name: 'Varsity Wool',         price: '£190', badgeColor: '#6e1f2b', height: 1.18, relief: 0.16, rough: 0.84, sheen: 0.38, sheenCol: '#e8c4c8' },
+  { id: '09_sage_gilet',           name: 'Sage Gilet',           price: '£120', badgeColor: '#3f4a2a', height: 1.18, relief: 0.19, rough: 0.66, sheen: 0.34, sheenCol: '#e6f4e2' },
+  { id: '10_marshmallow_cardigan', name: 'Marshmallow Cardigan', price: '£115', badgeColor: '#8c4a5e', height: 1.20, relief: 0.15, rough: 0.94, sheen: 0.56, sheenCol: '#ffedf2' },
+  { id: '11_slope_shell',          name: 'Slope Shell',          price: '£210', badgeColor: '#c8402f', height: 1.24, relief: 0.16, rough: 0.72, sheen: 0.28, sheenCol: '#ffd8d0' },
+  { id: '12_fog_hoodie',           name: 'Fog Hoodie',           price: '£85',  badgeColor: '#2b2e33', height: 1.26, relief: 0.16, rough: 0.94, sheen: 0.48, sheenCol: '#f2f5fa' }
+];
+
+const GARMENTS = SPECS.map(s => {
+  const m = manifest[s.id];
+  return {
+    id: s.id,
+    name: s.name,
+    price: s.price,
+    badgeColor: s.badgeColor,
+    garmentHeight: s.height,
+    stemLen: 0.0,
+    photoBuiltInHook: true,
+    buildGarment: ({ texLoader }) => createPhotoReliefGarment(texLoader, ASSET_DIR, {
+      frontPrefix: s.id,
+      hasBack: true,
+      height: s.height,
+      aspect: m.aspect,
+      hookU: m.hookU,
+      hookVFromTop: m.hookVFromTop,
+      reliefDepth: s.relief,
+      normalScale: 0.85,
+      roughness: s.rough,
+      sheen: s.sheen,
+      sheenColor: s.sheenCol
+    })
+  };
+});
+
+const wallEl = document.getElementById('wall');
+const embossEl = document.getElementById('emboss');
+const tagWrapEl = document.getElementById('tagWrap');
+const tagEl = document.getElementById('tag');
+const metaPriceEl = document.getElementById('metaPrice');
+const metaNumEl = document.getElementById('metaNum');
+const metaAngleEl = document.getElementById('metaAngle');
+const prevBtn = document.getElementById('prev');
+const nextBtn = document.getElementById('next');
+const soundBtn = document.getElementById('soundBtn');
+const logoEl = document.getElementById('brrLogo');
+const btnSpin = document.getElementById('btnSpin');
+const btnFlip = document.getElementById('btnFlip');
+const flipLabel = document.getElementById('flipLabel');
+const btnMacro = document.getElementById('btnMacro');
+const btnWide = document.getElementById('btnWide');
+
+function updateGarmentHUD(idx, item) {
+  tagEl.textContent = item.name.toUpperCase();
+  const numStr = String(idx + 1).padStart(2, '0');
+  const totStr = String(GARMENTS.length).padStart(2, '0');
+  metaPriceEl.textContent = item.price;
+  metaNumEl.textContent = `${numStr} / ${totStr}`;
+  document.documentElement.style.setProperty('--bfg', item.badgeColor || '#2b2e33');
+  prevBtn.disabled = idx <= 0;
+  nextBtn.disabled = idx >= GARMENTS.length - 1;
+}
+
+window.__brrrReady = false;
+
+const rack = await createRack3D({
+  canvas: document.getElementById('scene'),
+  items: GARMENTS,
+  texBasePath: './assets/brrr/tex',
+  initialFocus: 5, // 06 / 12 Camel Overcoat
+  onFocusChange(idx, item) {
+    updateGarmentHUD(idx, item);
+  },
+  onZoomChange(isClose, idx, item, hasInteracted) {
+    wallEl.classList.toggle('is-close', isClose);
+    tagWrapEl.classList.toggle('show', hasInteracted);
+    if (!isClose && !hasInteracted) {
+      document.documentElement.style.setProperty('--bfg', '#2b2e33');
+    } else {
+      updateGarmentHUD(idx, item);
+    }
+  },
+  onFrame({ isClose, hasInteracted, tagX, tagY, railNorm, isBackView, isMacro, autoSpin, spinDeg }) {
+    wallEl.classList.toggle('is-macro', isMacro);
+    tagWrapEl.classList.toggle('show', hasInteracted);
+    if (hasInteracted) {
+      const clampedX = Math.max(110, Math.min(window.innerWidth - 110, tagX));
+      const clampedY = Math.max(136, Math.min(window.innerHeight - (isClose ? 112 : 66), tagY));
+      tagWrapEl.style.left = `${clampedX.toFixed(1)}px`;
+      tagWrapEl.style.top = `${clampedY.toFixed(1)}px`;
+      metaAngleEl.style.display = isClose ? 'inline-block' : 'none';
+      metaAngleEl.textContent = `${spinDeg}°`;
+    }
+    btnSpin.setAttribute('aria-pressed', String(autoSpin));
+    btnFlip.setAttribute('aria-pressed', String(isBackView));
+    flipLabel.textContent = isBackView ? 'Front 0°' : 'Back 180°';
+    btnMacro.setAttribute('aria-pressed', String(isMacro));
+
+    const shiftVW = isClose ? (-railNorm * 12.5) : 0;
+    embossEl.style.transform = `translate(calc(-50% + ${shiftVW.toFixed(2)}vw), 0)`;
+  },
+  onReady() {
+    window.__brrrReady = true;
+  }
+});
+
+prevBtn.addEventListener('click', () => rack.prev());
+nextBtn.addEventListener('click', () => rack.next());
+btnSpin.addEventListener('click', () => rack.setAutoSpin(!rack.getState().autoSpin));
+btnFlip.addEventListener('click', () => rack.flipActive());
+btnMacro.addEventListener('click', () => rack.setMacro(!rack.getState().isMacro));
+btnWide.addEventListener('click', () => rack.setZoom(false));
+logoEl.addEventListener('click', e => { e.preventDefault(); rack.setZoom(false); });
+soundBtn.addEventListener('click', () => {
+  const next = soundBtn.getAttribute('aria-pressed') !== 'true';
+  soundBtn.setAttribute('aria-pressed', String(next));
+  soundBtn.setAttribute('aria-label', next ? 'Turn sound off' : 'Turn sound on');
+  rack.setSound(next);
+});
+
+window.__brrrRack = rack;
+</script>
+</body>
+</html>

@@ -674,4 +674,524 @@ export function createContactShadowMesh({ radiusX = 1.0, radiusZ = 1.0, opacity 
   return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
 }
 
+// =============================================================================
+// TEXTILES, KNITWEAR, FLEECE & SHOWROOM FLOOR (2K PBR FOR RACK3D / OUTERWEAR)
+// =============================================================================
+
+/**
+ * 2K Honey Oak Parquet Floor (staggered planks with wood grain, bevel joints & satin finish)
+ */
+export function createOakParquetMaterial({ seed = 411 } = {}) {
+  const W = 2048, H = 1024;
+  const colC = document.createElement('canvas');
+  colC.width = W; colC.height = H;
+  const ctx = colC.getContext('2d');
+
+  const bmpC = document.createElement('canvas');
+  bmpC.width = W; bmpC.height = H;
+  const bctx = bmpC.getContext('2d');
+
+  const rand = seededRand(seed);
+  const fbm = makeNoise2D(seed + 17);
+
+  ctx.fillStyle = '#c89e6c';
+  ctx.fillRect(0, 0, W, H);
+  bctx.fillStyle = '#c8c8c8';
+  bctx.fillRect(0, 0, W, H);
+
+  const cols = 14;
+  const plankW = W / cols;
+
+  for (let col = 0; col < cols; col++) {
+    const x0 = Math.round(col * plankW);
+    const pw = Math.round((col + 1) * plankW) - x0;
+    const rows = 3;
+    const offset = (col % 3) * (H / 3) * 0.42;
+
+    for (let r = -1; r <= rows; r++) {
+      const y0 = Math.round(r * (H / rows) + offset);
+      const ph = Math.round(H / rows);
+      const tone = (rand() - 0.5) * 26;
+      const baseR = Math.min(245, Math.max(150, Math.round(218 + tone)));
+      const baseG = Math.min(215, Math.max(118, Math.round(174 + tone * 0.85)));
+      const baseB = Math.min(165, Math.max(76, Math.round(118 + tone * 0.65)));
+
+      const grad = ctx.createLinearGradient(x0, y0, x0 + pw, y0);
+      grad.addColorStop(0, `rgb(${baseR - 10},${baseG - 9},${baseB - 7})`);
+      grad.addColorStop(0.5, `rgb(${baseR + 5},${baseG + 4},${baseB + 2})`);
+      grad.addColorStop(1, `rgb(${baseR - 12},${baseG - 10},${baseB - 8})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(x0, y0, pw, ph);
+
+      // Subtle vertical wood grain streaks
+      const grainLines = 22;
+      for (let g = 0; g < grainLines; g++) {
+        const gx = x0 + 4 + rand() * (pw - 8);
+        const alpha = 0.05 + rand() * 0.08;
+        ctx.strokeStyle = rand() > 0.4 ? `rgba(115,72,32,${alpha})` : `rgba(250,224,185,${alpha * 0.8})`;
+        ctx.lineWidth = 1 + rand() * 2.2;
+        ctx.beginPath();
+        ctx.moveTo(gx, y0);
+        const wobble = (fbm(col * 1.7 + g * 0.3, r * 2.1, 2) - 0.5) * 14;
+        ctx.bezierCurveTo(gx + wobble, y0 + ph * 0.33, gx - wobble, y0 + ph * 0.66, gx + wobble * 0.5, y0 + ph);
+        ctx.stroke();
+      }
+
+      // Plank seams (dark subtle groove + bump recess)
+      ctx.strokeStyle = 'rgba(84,52,24,0.42)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x0 + 1, y0 + 1, pw - 2, ph - 2);
+
+      bctx.strokeStyle = '#383838';
+      bctx.lineWidth = 4;
+      bctx.strokeRect(x0 + 1, y0 + 1, pw - 2, ph - 2);
+    }
+  }
+
+  const map = new THREE.CanvasTexture(colC);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(3.2, 3.6);
+  map.anisotropy = 16;
+
+  const bumpMap = new THREE.CanvasTexture(bmpC);
+  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+  bumpMap.repeat.set(3.2, 3.6);
+  bumpMap.anisotropy = 16;
+
+  return new THREE.MeshStandardMaterial({
+    map,
+    bumpMap,
+    bumpScale: 0.012,
+    roughness: 0.52,
+    metalness: 0.02,
+    envMapIntensity: 0.35
+  });
+}
+
+/**
+ * Procedural Glossy or Satin Technical Nylon (Puffer jackets, Gilets, Ski Shells)
+ */
+export function createNylonFabricMaterial({
+  color = '#3b68f0',
+  roughness = 0.28,
+  clearcoat = 0.48,
+  clearcoatRoughness = 0.22,
+  sheen = 0.35,
+  sheenColor = '#9cb8ff',
+  map = null,
+  bumpScale = 0.008,
+  seed = 601
+} = {}) {
+  const S = 512;
+  const c = document.createElement('canvas');
+  c.width = S; c.height = S;
+  const ctx = c.getContext('2d');
+  const rand = seededRand(seed);
+  ctx.fillStyle = '#808080';
+  ctx.fillRect(0, 0, S, S);
+  // Ultra-fine ripstop / micro-weave
+  for (let y = 0; y < S; y += 4) {
+    ctx.fillStyle = y % 8 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)';
+    ctx.fillRect(0, y, S, 1);
+  }
+  for (let x = 0; x < S; x += 4) {
+    ctx.fillStyle = x % 8 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)';
+    ctx.fillRect(x, 0, 1, S);
+  }
+  for (let i = 0; i < 3500; i++) {
+    const v = 115 + Math.floor(rand() * 26);
+    ctx.fillStyle = `rgb(${v},${v},${v})`;
+    ctx.fillRect(rand() * S, rand() * S, 2, 2);
+  }
+  const bumpMap = new THREE.CanvasTexture(c);
+  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+  bumpMap.repeat.set(6, 6);
+  bumpMap.anisotropy = 8;
+
+  const opts = {
+    roughness,
+    metalness: 0.04,
+    clearcoat,
+    clearcoatRoughness,
+    sheen,
+    sheenRoughness: 0.55,
+    sheenColor: new THREE.Color(sheenColor),
+    bumpMap,
+    bumpScale,
+    envMapIntensity: 0.85
+  };
+  if (map) {
+    opts.map = map;
+    opts.color = 0xffffff;
+  } else {
+    opts.color = new THREE.Color(color);
+  }
+  return new THREE.MeshPhysicalMaterial(opts);
+}
+
+/**
+ * 2K Sculpted Fisherman Cable Knit (raised diamond cables + knit stitches + rib hem)
+ */
+export function createCableKnitMaterial({
+  baseHex = '#ece8de',
+  shadowHex = '#d5cfc2',
+  highlightHex = '#f7f5ef',
+  columns = 7,
+  diamondRows = 6,
+  ribBottom = 0.09,
+  roughness = 0.92
+} = {}) {
+  const W = 1024, H = 1024;
+  const colC = document.createElement('canvas');
+  colC.width = W; colC.height = H;
+  const cctx = colC.getContext('2d');
+
+  const bmpC = document.createElement('canvas');
+  bmpC.width = W; bmpC.height = H;
+  const bctx = bmpC.getContext('2d');
+
+  cctx.fillStyle = baseHex;
+  cctx.fillRect(0, 0, W, H);
+  bctx.fillStyle = '#707070';
+  bctx.fillRect(0, 0, W, H);
+
+  const rand = seededRand(712);
+
+  // Fine knit background v-stitches
+  const stepX = 12, stepY = 12;
+  for (let y = 0; y < H; y += stepY) {
+    for (let x = 0; x < W; x += stepX) {
+      cctx.strokeStyle = 'rgba(130,122,108,0.13)';
+      cctx.lineWidth = 1.6;
+      cctx.beginPath();
+      cctx.moveTo(x + 2, y + 2);
+      cctx.lineTo(x + stepX * 0.5, y + stepY - 2);
+      cctx.lineTo(x + stepX - 2, y + 2);
+      cctx.stroke();
+
+      bctx.strokeStyle = 'rgba(210,210,210,0.42)';
+      bctx.lineWidth = 2.1;
+      bctx.beginPath();
+      bctx.moveTo(x + 2, y + 2);
+      bctx.lineTo(x + stepX * 0.5, y + stepY - 2);
+      bctx.lineTo(x + stepX - 2, y + 2);
+      bctx.stroke();
+    }
+  }
+
+  // Raised cable braids / diamond chains
+  const colW = W / columns;
+  const ribY = Math.round(H * (1 - ribBottom));
+  for (let col = 0; col < columns; col++) {
+    const cx = (col + 0.5) * colW;
+    // Vertical flanking rope ribs
+    [-colW * 0.34, colW * 0.34].forEach(dx => {
+      cctx.strokeStyle = shadowHex;
+      cctx.lineWidth = 8;
+      cctx.beginPath(); cctx.moveTo(cx + dx, 0); cctx.lineTo(cx + dx, ribY); cctx.stroke();
+      cctx.strokeStyle = highlightHex;
+      cctx.lineWidth = 4;
+      cctx.beginPath(); cctx.moveTo(cx + dx - 1.5, 0); cctx.lineTo(cx + dx - 1.5, ribY); cctx.stroke();
+
+      bctx.strokeStyle = '#cfcfcf';
+      bctx.lineWidth = 9;
+      bctx.beginPath(); bctx.moveTo(cx + dx, 0); bctx.lineTo(cx + dx, ribY); bctx.stroke();
+    });
+
+    // Interlocking diamond cable braids down the center
+    const segH = ribY / diamondRows;
+    for (let r = 0; r < diamondRows; r++) {
+      const yTop = r * segH;
+      const yMid = yTop + segH * 0.5;
+      const yBot = yTop + segH;
+      const amp = colW * 0.23;
+
+      [-1, 1].forEach(side => {
+        // Deeper shadow under cable braid for clear tactile relief
+        cctx.strokeStyle = 'rgba(92,84,70,0.44)';
+        cctx.lineWidth = 20;
+        cctx.lineCap = 'round';
+        cctx.beginPath();
+        cctx.moveTo(cx + 3, yTop + 4);
+        cctx.quadraticCurveTo(cx + side * amp + 3, yMid + 4, cx + 3, yBot + 4);
+        cctx.stroke();
+
+        // Cable yarn body
+        cctx.strokeStyle = highlightHex;
+        cctx.lineWidth = 14;
+        cctx.beginPath();
+        cctx.moveTo(cx, yTop);
+        cctx.quadraticCurveTo(cx + side * amp, yMid, cx, yBot);
+        cctx.stroke();
+
+        // Inner twist crease
+        cctx.strokeStyle = shadowHex;
+        cctx.lineWidth = 3;
+        cctx.beginPath();
+        cctx.moveTo(cx, yTop);
+        cctx.quadraticCurveTo(cx + side * amp * 0.85, yMid, cx, yBot);
+        cctx.stroke();
+
+        // High bump for cable ridge
+        bctx.strokeStyle = '#ffffff';
+        bctx.lineWidth = 18;
+        bctx.lineCap = 'round';
+        bctx.beginPath();
+        bctx.moveTo(cx, yTop);
+        bctx.quadraticCurveTo(cx + side * amp, yMid, cx, yBot);
+        bctx.stroke();
+      });
+    }
+  }
+
+  // Bottom ribbed waistband
+  for (let x = 0; x < W; x += 14) {
+    cctx.fillStyle = shadowHex;
+    cctx.fillRect(x, ribY, 5, H - ribY);
+    cctx.fillStyle = highlightHex;
+    cctx.fillRect(x + 5, ribY, 7, H - ribY);
+
+    bctx.fillStyle = '#404040';
+    bctx.fillRect(x, ribY, 5, H - ribY);
+    bctx.fillStyle = '#ececec';
+    bctx.fillRect(x + 5, ribY, 7, H - ribY);
+  }
+
+  // Soft wool fiber speckles
+  for (let i = 0; i < 6000; i++) {
+    cctx.fillStyle = rand() > 0.5 ? 'rgba(255,255,255,0.12)' : 'rgba(90,82,70,0.06)';
+    cctx.fillRect(rand() * W, rand() * H, 2, 2);
+  }
+
+  const map = new THREE.CanvasTexture(colC);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = THREE.RepeatWrapping;
+  map.wrapT = THREE.ClampToEdgeWrapping;
+  map.anisotropy = 16;
+
+  const bumpMap = new THREE.CanvasTexture(bmpC);
+  bumpMap.wrapS = THREE.RepeatWrapping;
+  bumpMap.wrapT = THREE.ClampToEdgeWrapping;
+  bumpMap.anisotropy = 16;
+
+  return new THREE.MeshPhysicalMaterial({
+    map,
+    bumpMap,
+    bumpScale: 0.115,
+    roughness,
+    metalness: 0.0,
+    sheen: 0.35,
+    sheenRoughness: 0.9,
+    sheenColor: new THREE.Color('#ffffff'),
+    envMapIntensity: 0.14
+  });
+}
+
+/**
+ * 2K Curly Sherpa Fleece / Plush Teddy Fabric (high-relief organic wool curls)
+ */
+export function createSherpaMaterial({
+  baseRGB = [238, 235, 226],
+  darkRGB = [176, 170, 158],
+  seed = 808,
+  bumpScale = 0.14,
+  roughness = 0.98
+} = {}) {
+  const S = 1024;
+  const colC = document.createElement('canvas');
+  colC.width = S; colC.height = S;
+  const cctx = colC.getContext('2d');
+
+  const bmpC = document.createElement('canvas');
+  bmpC.width = S; bmpC.height = S;
+  const bctx = bmpC.getContext('2d');
+
+  const fbm1 = makeNoise2D(seed);
+  const fbm2 = makeNoise2D(seed + 41);
+  const cImg = cctx.createImageData(S, S);
+  const bImg = bctx.createImageData(S, S);
+
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      // Chunky tactile sheepskin curls (clearly legible at showroom viewing distance)
+      const ax = (x / S) * Math.PI * 2;
+      const ay = (y / S) * Math.PI * 2;
+      const n1 = fbm1(Math.cos(ax) * 6.5 + 12, Math.sin(ax) * 6.5 + Math.cos(ay) * 6.5 + 12, 4);
+      const n2 = fbm2(x / 18.0, y / 18.0, 3);
+      const clump = Math.pow(Math.abs(Math.sin(n1 * 12.0 + n2 * 5.0)), 0.65);
+      const h = Math.max(0, Math.min(1, 0.14 + clump * 0.62 + n2 * 0.30));
+
+      const i = (y * S + x) * 4;
+      cImg.data[i] = Math.round(darkRGB[0] + (baseRGB[0] - darkRGB[0]) * h);
+      cImg.data[i + 1] = Math.round(darkRGB[1] + (baseRGB[1] - darkRGB[1]) * h);
+      cImg.data[i + 2] = Math.round(darkRGB[2] + (baseRGB[2] - darkRGB[2]) * h);
+      cImg.data[i + 3] = 255;
+
+      const bv = Math.round(h * 255);
+      bImg.data[i] = bv; bImg.data[i + 1] = bv; bImg.data[i + 2] = bv; bImg.data[i + 3] = 255;
+    }
+  }
+  cctx.putImageData(cImg, 0, 0);
+  bctx.putImageData(bImg, 0, 0);
+
+  const map = new THREE.CanvasTexture(colC);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(2.4, 2.4);
+  map.anisotropy = 16;
+
+  const bumpMap = new THREE.CanvasTexture(bmpC);
+  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+  bumpMap.repeat.set(2.4, 2.4);
+  bumpMap.anisotropy = 16;
+
+  return new THREE.MeshPhysicalMaterial({
+    map,
+    bumpMap,
+    bumpScale,
+    roughness,
+    metalness: 0.0,
+    sheen: 0.45,
+    sheenRoughness: 0.94,
+    sheenColor: new THREE.Color('#ffffff'),
+    envMapIntensity: 0.14
+  });
+}
+
+/**
+ * 2K Melton Wool / Brushed Coat & Parka Cloth (soft organic melange weave)
+ */
+export function createWoolClothMaterial({
+  baseRGB = [214, 186, 148],
+  speckRGB = [172, 142, 106],
+  seed = 905,
+  roughness = 0.89,
+  bumpScale = 0.018
+} = {}) {
+  const S = 1024;
+  const colC = document.createElement('canvas');
+  colC.width = S; colC.height = S;
+  const cctx = colC.getContext('2d');
+  const bmpC = document.createElement('canvas');
+  bmpC.width = S; bmpC.height = S;
+  const bctx = bmpC.getContext('2d');
+
+  const fbm = makeNoise2D(seed);
+  const rand = seededRand(seed + 7);
+  const cImg = cctx.createImageData(S, S);
+  const bImg = bctx.createImageData(S, S);
+
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      const m = fbm(x / 52, y / 52, 3);
+      const twill = ((x + y) % 6 < 3) ? 0.04 : -0.04;
+      const grain = (rand() - 0.5) * 0.14;
+      const t = Math.max(0, Math.min(1, 0.55 + (m - 0.5) * 0.5 + twill + grain));
+      const i = (y * S + x) * 4;
+      cImg.data[i] = Math.round(speckRGB[0] + (baseRGB[0] - speckRGB[0]) * t);
+      cImg.data[i + 1] = Math.round(speckRGB[1] + (baseRGB[1] - speckRGB[1]) * t);
+      cImg.data[i + 2] = Math.round(speckRGB[2] + (baseRGB[2] - speckRGB[2]) * t);
+      cImg.data[i + 3] = 255;
+
+      const bv = Math.round((0.45 + t * 0.55) * 255);
+      bImg.data[i] = bv; bImg.data[i + 1] = bv; bImg.data[i + 2] = bv; bImg.data[i + 3] = 255;
+    }
+  }
+  cctx.putImageData(cImg, 0, 0);
+  bctx.putImageData(bImg, 0, 0);
+
+  const map = new THREE.CanvasTexture(colC);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(2, 2);
+  map.anisotropy = 16;
+
+  const bumpMap = new THREE.CanvasTexture(bmpC);
+  bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+  bumpMap.repeat.set(2, 2);
+  bumpMap.anisotropy = 16;
+
+  return new THREE.MeshPhysicalMaterial({
+    map,
+    bumpMap,
+    bumpScale,
+    roughness,
+    metalness: 0.0,
+    sheen: 0.42,
+    sheenRoughness: 0.85,
+    sheenColor: new THREE.Color('#fff9f0'),
+    envMapIntensity: 0.3
+  });
+}
+
+/**
+ * 2K Custom Patterned Knit Material (Nordic Fair Isle, Breton Stripes, Pastel Chevron Cardigan)
+ * Pass a custom drawFn(cctx, bctx, W, H) to paint any knitwear motif cleanly on top of real stitch bump!
+ */
+export function createPatternKnitMaterial({
+  drawFn,
+  bumpScale = 0.032,
+  roughness = 0.91
+} = {}) {
+  const W = 1024, H = 1024;
+  const colC = document.createElement('canvas');
+  colC.width = W; colC.height = H;
+  const cctx = colC.getContext('2d');
+
+  const bmpC = document.createElement('canvas');
+  bmpC.width = W; bmpC.height = H;
+  const bctx = bmpC.getContext('2d');
+
+  bctx.fillStyle = '#808080';
+  bctx.fillRect(0, 0, W, H);
+
+  if (typeof drawFn === 'function') drawFn(cctx, bctx, W, H);
+
+  // Overlay crisp knit stitch micro-relief on bump & subtle shadow on albedo
+  const sx = 10, sy = 10;
+  for (let y = 0; y < H; y += sy) {
+    for (let x = 0; x < W; x += sx) {
+      cctx.strokeStyle = 'rgba(0,0,0,0.065)';
+      cctx.lineWidth = 1.2;
+      cctx.beginPath();
+      cctx.moveTo(x + 1.5, y + 1.5);
+      cctx.lineTo(x + sx * 0.5, y + sy - 1.5);
+      cctx.lineTo(x + sx - 1.5, y + 1.5);
+      cctx.stroke();
+
+      bctx.strokeStyle = 'rgba(235,235,235,0.45)';
+      bctx.lineWidth = 1.8;
+      bctx.beginPath();
+      bctx.moveTo(x + 1.5, y + 1.5);
+      bctx.lineTo(x + sx * 0.5, y + sy - 1.5);
+      bctx.lineTo(x + sx - 1.5, y + 1.5);
+      bctx.stroke();
+    }
+  }
+
+  const map = new THREE.CanvasTexture(colC);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = THREE.RepeatWrapping;
+  map.wrapT = THREE.ClampToEdgeWrapping;
+  map.anisotropy = 16;
+
+  const bumpMap = new THREE.CanvasTexture(bmpC);
+  bumpMap.wrapS = THREE.RepeatWrapping;
+  bumpMap.wrapT = THREE.ClampToEdgeWrapping;
+  bumpMap.anisotropy = 16;
+
+  return new THREE.MeshPhysicalMaterial({
+    map,
+    bumpMap,
+    bumpScale,
+    roughness,
+    metalness: 0.0,
+    sheen: 0.4,
+    sheenRoughness: 0.85,
+    sheenColor: new THREE.Color('#ffffff'),
+    envMapIntensity: 0.3
+  });
+}
+
 export { makeNoise2D };
