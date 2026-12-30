@@ -62,8 +62,14 @@ export function createSalon3D({
   camera.position.set(0, 0.36, 8.2);
   camera.lookAt(0, -0.1, 0);
 
-  // 4. Post-Processing Pipeline (RenderPass -> UnrealBloomPass -> OutputPass)
-  const composer = new EffectComposer(renderer);
+  // 4. Post-Processing Pipeline with 4x MSAA HalfFloat RenderTarget (eliminates jagged/blurry WebGL edges!)
+  const dpr = Math.min(window.devicePixelRatio, 2);
+  const rt = new THREE.WebGLRenderTarget(
+    Math.floor(window.innerWidth * dpr),
+    Math.floor(window.innerHeight * dpr),
+    { type: THREE.HalfFloatType, samples: 4 }
+  );
+  const composer = new EffectComposer(renderer, rt);
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
 
@@ -92,13 +98,13 @@ export function createSalon3D({
   accentGlint.position.set(2.2, -0.55, 1.1);
   scene.add(accentGlint);
 
-  // 6. Real Reflective Stage Floor (circular podium with dark abyss rim below, exact Olvere framing)
-  const floorGeo = new THREE.CircleGeometry(6.8, 72);
+  // 6. Real Reflective Stage Floor (Hi-Res Reflector)
+  const floorGeo = new THREE.CircleGeometry(6.8, 96);
   const reflector = new Reflector(floorGeo, {
     clipBias: 0.003,
-    textureWidth: Math.min(1024, Math.floor(window.innerWidth * window.devicePixelRatio)),
-    textureHeight: Math.min(1024, Math.floor(window.innerHeight * window.devicePixelRatio)),
-    color: 0x626262
+    textureWidth: Math.min(1536, Math.floor(window.innerWidth * dpr)),
+    textureHeight: Math.min(1536, Math.floor(window.innerHeight * dpr)),
+    color: 0x646464
   });
   reflector.rotation.x = -Math.PI / 2;
   reflector.position.set(0, -1.55, -2.1);
@@ -308,11 +314,19 @@ export function createSalon3D({
     }
   });
 
+  // Smoothly notify UI of continuous rotation angle so compass hand never jumps backwards on wrap-around
+  let onFrame = null;
+
+  function setOnFrame(fn) { onFrame = fn; }
+
   function onResize() {
     const w = window.innerWidth, h = window.innerHeight;
+    const pr = Math.min(window.devicePixelRatio, 2);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(pr);
     renderer.setSize(w, h, false);
+    composer.setPixelRatio(pr);
     composer.setSize(w, h);
     bloomPass.resolution.set(w, h);
   }
@@ -374,19 +388,21 @@ export function createSalon3D({
     exhibitYaw += (exhibitTargetYaw - exhibitYaw) * 0.1;
     exhibitPitch += (exhibitTargetPitch - exhibitPitch) * 0.1;
 
+    // Update ALL exhibit clock hands continuously (never reset to zero on room switch!)
     exhibitGroups.forEach((grp, idx) => {
+      if (exhibitUpdaters[idx]) exhibitUpdaters[idx](elapsed, dt);
       const isCur = idx === activeIdx;
       grp.visible = isCur;
       if (isCur) {
-        // Gentle scale dip while turning between rooms
-        const turnScale = exhibitScale * Math.max(0.55, 1.0 - frac * 0.85);
+        const turnScale = exhibitScale * Math.max(0.62, 1.0 - frac * 0.72);
         grp.scale.setScalar(turnScale);
-        grp.position.y = exhibitY + Math.sin(elapsed * 1.15) * 0.035;
-        grp.rotation.y = exhibitYaw + Math.sin(elapsed * 0.55) * 0.06 + pointerNX * 0.12;
-        grp.rotation.x = exhibitPitch + pointerNY * 0.05;
-        if (exhibitUpdaters[idx]) exhibitUpdaters[idx](elapsed, dt);
+        grp.position.y = exhibitY + Math.sin(elapsed * 1.15) * 0.032;
+        grp.rotation.y = exhibitYaw + Math.sin(elapsed * 0.55) * 0.055 + pointerNX * 0.11;
+        grp.rotation.x = exhibitPitch + pointerNY * 0.045;
       }
     });
+
+    if (onFrame) onFrame({ curRoomFloat, activeIdx });
 
     // Subtle pointer parallax on camera
     const targetCamX = pointerNX * 0.34;
@@ -404,6 +420,8 @@ export function createSalon3D({
   return {
     goToRoom,
     setSound,
+    setOnFrame,
+    resetExhibitView: () => { exhibitTargetYaw = 0; exhibitTargetPitch = 0; },
     getActiveIndex: () => activeIdx,
     getSalonRotation: () => curRoomFloat
   };

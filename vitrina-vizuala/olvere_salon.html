@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Olvère - Salon des Heures (4 зала, 3D-движок VSKA)</title>
+<title>Olvère - Salon des Heures (4 зала, 3D-движок VSKA 2K)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <script type="importmap">
@@ -27,11 +27,9 @@ html,body{width:100%;height:100%;overflow:hidden;background:#14110e;color:var(--
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab;z-index:1}
 #gl:active{cursor:grabbing}
 
-/* Subtle cinema grain & soft vignette overlays */
-.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.28;mix-blend-mode:overlay;background-repeat:repeat}
-.vignette{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 50% 48%, transparent 46%, rgba(8,6,4,.48) 84%, rgba(6,5,4,.78) 100%)}
+.grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background-repeat:repeat}
+.vignette{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 50% 48%, transparent 48%, rgba(8,6,4,.44) 84%, rgba(6,5,4,.76) 100%)}
 
-/* Top Navigation Bar (exact Olvere layout) */
 header.bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:22px 32px;pointer-events:none}
 header.bar > *{pointer-events:auto}
 .brand-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -42,7 +40,7 @@ header.bar > *{pointer-events:auto}
 .back-v:hover{color:#fff;border-color:rgba(240,236,228,.6)}
 
 .bar-r{display:flex;align-items:center;gap:18px}
-.clock strong{color:var(--ink);font-weight:500;margin-left:6px}
+.clock strong{color:var(--ink);font-weight:500;margin-left:6px;font-variant-numeric:tabular-nums}
 .sound{width:40px;height:40px;border-radius:50%;border:1px solid rgba(240,236,228,.32);background:rgba(16,14,12,.25);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:border-color .25s}
 .sound:hover{border-color:rgba(240,236,228,.75)}
 .sound i{width:2px;height:2px;border-radius:2px;background:var(--ink);display:block;transition:height .25s ease}
@@ -54,16 +52,15 @@ header.bar > *{pointer-events:auto}
 .sound[aria-pressed="true"] i:nth-child(5){animation-delay:.28s}
 @keyframes eq{0%{height:3px}100%{height:14px}}
 
-/* Bottom-Right Compass Room Switcher (exact watch dial SVG) */
+/* Bottom-Right Compass (continuous rotation, never jumps back to 0!) */
 .compass-wrap{position:fixed;right:28px;bottom:22px;z-index:10;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .compass{position:relative;width:118px;height:118px}
 .compass svg{width:100%;height:100%;display:block}
-.cmp-hand{transition:transform .8s cubic-bezier(.22,1,.36,1);transform-origin:0 0}
-.cmp-mark{position:absolute;left:50%;top:50%;background:none;border:0;color:rgba(240,236,228,.48);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:.04em;cursor:pointer;padding:4px 6px;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-56px) rotate(calc(var(--a) * -1));transition:color .25s, transform .25s}
+.cmp-hand{transform-origin:0 0}
+.cmp-mark{position:absolute;left:50%;top:50%;background:none;border:0;color:rgba(240,236,228,.48);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:.04em;cursor:pointer;padding:4px 6px;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-56px) rotate(calc(var(--a) * -1));transition:color .25s}
 .cmp-mark:hover,.cmp-mark.on{color:#fff;font-weight:600}
 .hint{font-size:9.5px;letter-spacing:.2em;color:rgba(240,236,228,.56);text-align:right;white-space:nowrap}
 
-/* Room subtitle pill bottom-left */
 .room-caption{position:fixed;left:32px;bottom:26px;z-index:10;display:flex;flex-direction:column;gap:4px;pointer-events:none}
 .rc-num{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--gold)}
 .rc-desc{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -127,21 +124,25 @@ header.bar > *{pointer-events:auto}
 
 <script type="module">
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createSalon3D } from './engine/salon3d.js';
 import {
   createMetalMaterial,
   createLeatherMaterial,
+  createLeatherLiningMaterial,
   createSapphireGlass,
+  createPlasterWallMaterial,
   createMarbleParchmentTexture,
   createAlabasterMaterial,
   createFlutedColumn,
-  makeFilmGrainDataURL
+  createCasebackTexture,
+  makeFilmGrainDataURL,
+  makeNoise2D
 } from './engine/pbr_materials.js';
 
-// Film grain overlay
 document.getElementById('grain').style.backgroundImage = `url(${makeFilmGrainDataURL(140)})`;
 
-// Populate 60 dial ticks on the SVG compass
+// 60 dial ticks on SVG compass
 const ticksG = document.getElementById('cmpTicks');
 for (let i = 0; i < 60; i++) {
   const ang = (i / 60) * Math.PI * 2;
@@ -158,133 +159,261 @@ for (let i = 0; i < 60; i++) {
   ticksG.appendChild(line);
 }
 
-// Live Paris Clock
-function updateClock() {
+// ================= UNIFIED LIVE PARIS TIME (SYNCED WITH HEADER + ALL 4 WATCHES) =================
+// Compute exact Paris UTC offset once per second so all 4 watches run smoothly at 60fps and NEVER reset!
+let parisOffsetMs = 0;
+function syncParisClock() {
+  const now = new Date();
   try {
-    const str = new Intl.DateTimeFormat('en-GB', {
+    const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/Paris',
       hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-    }).format(new Date());
-    document.getElementById('parisClock').textContent = str;
+    }).formatToParts(now);
+    const h = +parts.find(p => p.type === 'hour').value;
+    const m = +parts.find(p => p.type === 'minute').value;
+    const s = +parts.find(p => p.type === 'second').value;
+    document.getElementById('parisClock').textContent =
+      `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    const localSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    const parisSec = h * 3600 + m * 60 + s;
+    parisOffsetMs = (parisSec - localSec) * 1000;
   } catch {
-    document.getElementById('parisClock').textContent = new Date().toTimeString().slice(0, 8);
+    document.getElementById('parisClock').textContent = now.toTimeString().slice(0, 8);
   }
 }
-updateClock();
-setInterval(updateClock, 1000);
+syncParisClock();
+setInterval(syncParisClock, 500);
 
-// ================= WATCH BUILDER HELPERS =================
+function getParisTimeHMS() {
+  const now = new Date(Date.now() + parisOffsetMs);
+  const s = now.getSeconds() + now.getMilliseconds() / 1000;
+  const m = now.getMinutes() + s / 60;
+  const h = (now.getHours() % 12) + m / 60;
+  return { h, m, s };
+}
+
+// ================= PRECISION 360-DEGREE WATCH ANATOMY BUILDERS =================
 
 /**
- * Closed-loop 3D Leather Strap (extruded hollow rounded band in YZ plane, UV-mapped for leather & stitches)
+ * Helper: smooth wrist arc curve from TOP lug -> over back of wrist -> to BOTTOM lug
+ * NEVER passes through or intersects the watch caseback!
  */
-function buildClosedLeatherStrap({ rx = 1.02, ry = 1.44, width = 0.78, thickness = 0.09, material }) {
-  const pts = 72;
-  const outer = [];
-  const inner = [];
-  for (let i = 0; i <= pts; i++) {
-    const a = (i / pts) * Math.PI * 2;
-    outer.push(new THREE.Vector2(Math.cos(a) * rx, Math.sin(a) * ry));
-    inner.push(new THREE.Vector2(Math.cos(a) * (rx - thickness), Math.sin(a) * (ry - thickness)));
+function createWristArcCurve({ lugY = 0.88, lugZ = 0.34, topPeakY = 1.48, backZ = -1.28 }) {
+  return new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0,  lugY,          lugZ),
+    new THREE.Vector3(0,  topPeakY,      lugZ - 0.12),
+    new THREE.Vector3(0,  topPeakY * 0.9, backZ * 0.62),
+    new THREE.Vector3(0,  0.62,          backZ),
+    new THREE.Vector3(0,  0.0,           backZ - 0.08),
+    new THREE.Vector3(0, -0.62,          backZ),
+    new THREE.Vector3(0, -topPeakY * 0.9, backZ * 0.62),
+    new THREE.Vector3(0, -topPeakY,      lugZ - 0.12),
+    new THREE.Vector3(0, -lugY,          lugZ)
+  ], false, 'centripetal', 0.5);
+}
+
+/**
+ * Sculpted 4-lug set connecting watch case cleanly to strap/bracelet spring-bars
+ */
+function buildLugs({ xHalf = 0.36, yPos = 0.88, zPos = 0.36, material }) {
+  const g = new THREE.Group();
+  const lugGeo = new RoundedBoxGeometry(0.11, 0.28, 0.16, 3, 0.03);
+  const barGeo = new THREE.CylinderGeometry(0.028, 0.028, xHalf * 2, 12);
+  barGeo.rotateZ(Math.PI / 2);
+
+  [1, -1].forEach(sy => {
+    [-1, 1].forEach(sx => {
+      const l = new THREE.Mesh(lugGeo, material);
+      l.position.set(sx * (xHalf + 0.03), sy * yPos, zPos);
+      l.rotation.x = sy * 0.22;
+      g.add(l);
+    });
+    const bar = new THREE.Mesh(barGeo, material);
+    bar.position.set(0, sy * (yPos + 0.04), zPos - 0.02);
+    g.add(bar);
+  });
+  return g;
+}
+
+/**
+ * True 360-degree Cushioned Leather Strap with Arc-Length Uniform UVs,
+ * Inner Suede Lining, Burnished Edges, Metal Tang Buckle & Twin Leather Keepers!
+ */
+function buildPrecisionLeatherStrap({
+  lugY = 0.88, lugZ = 0.34, topPeakY = 1.46, backZ = -1.26,
+  width = 0.68, thickness = 0.085,
+  outerMat, liningMat, edgeMat, buckleMat
+}) {
+  const g = new THREE.Group();
+  const curve = createWristArcCurve({ lugY, lugZ, topPeakY, backZ });
+  const segs = 110;
+  // Use arc-length spaced points so every single stitch has 100% uniform length!
+  const pts = curve.getSpacedPoints(segs);
+  const tangents = [];
+  const normals = [];
+  for (let i = 0; i <= segs; i++) {
+    const t = i / segs;
+    const tan = curve.getTangentAt(t).normalize();
+    // Curve lies in YZ plane (x=0), so outward normal in YZ plane is cross(X, tan)
+    const outN = new THREE.Vector3(1, 0, 0).cross(tan).normalize();
+    // Ensure normal points outward away from wrist center (0, 0, -0.45)
+    const fromCenter = new THREE.Vector3(0, pts[i].y, pts[i].z + 0.45);
+    if (outN.dot(fromCenter) < 0) outN.negate();
+    tangents.push(tan);
+    normals.push(outN);
   }
-  // Build custom closed ribbon BufferGeometry with clean UVs along loop (u) and across width (v)
-  const positions = [];
-  const uvs = [];
-  const indices = [];
+
+  // Cross-section profile across width (slightly padded convex crown on outer leather!)
+  const wSteps = 12;
   const hw = width / 2;
 
-  // Outer surface
-  for (let i = 0; i <= pts; i++) {
-    const u = i / pts;
-    const p = outer[i];
-    // Left edge (x=-hw), Right edge (x=+hw) in watch frame -> z = p.x, y = p.y
-    positions.push(-hw, p.y, p.x - rx * 0.42);
-    uvs.push(u, 0);
-    positions.push(hw, p.y, p.x - rx * 0.42);
-    uvs.push(u, 1);
-  }
-  for (let i = 0; i < pts; i++) {
-    const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
-    indices.push(a, c, b, b, c, d);
-  }
-
-  // Inner surface
-  const baseIn = (pts + 1) * 2;
-  for (let i = 0; i <= pts; i++) {
-    const u = i / pts;
-    const p = inner[i];
-    positions.push(-hw, p.y, p.x - rx * 0.42);
-    uvs.push(u, 0);
-    positions.push(hw, p.y, p.x - rx * 0.42);
-    uvs.push(u, 1);
-  }
-  for (let i = 0; i < pts; i++) {
-    const a = baseIn + i * 2, b = a + 1, c = a + 2, d = a + 3;
-    indices.push(a, b, c, b, d, c);
-  }
-
-  // Side walls (left & right burnished edges)
-  const addSide = (xPos, flip) => {
-    const bIdx = positions.length / 3;
-    for (let i = 0; i <= pts; i++) {
-      const u = i / pts;
-      positions.push(xPos, outer[i].y, outer[i].x - rx * 0.42);
-      uvs.push(u, 0.02);
-      positions.push(xPos, inner[i].y, inner[i].x - rx * 0.42);
-      uvs.push(u, 0.02);
+  function buildStrip(isOuter) {
+    const pos = [], uvs = [], idx = [];
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const p = pts[i];
+      const n = normals[i];
+      for (let j = 0; j <= wSteps; j++) {
+        const v = j / wSteps; // 0..1 across width
+        const x = (v - 0.5) * width;
+        // Convex padded cushion profile on outer side, flat comfort curve on inner lining
+        const arch = isOuter
+          ? thickness * 0.55 + Math.sin(v * Math.PI) * thickness * 0.42
+          : -thickness * 0.35;
+        pos.push(x, p.y + n.y * arch, p.z + n.z * arch);
+        uvs.push(u, v);
+      }
     }
-    for (let i = 0; i < pts; i++) {
-      const a = bIdx + i * 2, b = a + 1, c = a + 2, d = a + 3;
-      if (flip) indices.push(a, b, c, b, d, c);
-      else indices.push(a, c, b, b, c, d);
+    const row = wSteps + 1;
+    for (let i = 0; i < segs; i++) {
+      for (let j = 0; j < wSteps; j++) {
+        const a = i * row + j;
+        const b = a + 1;
+        const c = a + row;
+        const d = c + 1;
+        // Correct outward/inward front-face winding along YZ curve
+        if (isOuter) idx.push(a, b, c, b, d, c);
+        else idx.push(a, c, b, b, c, d);
+      }
     }
-  };
-  addSide(-hw, true);
-  addSide(hw, false);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    return new THREE.Mesh(geo, isOuter ? outerMat : liningMat);
+  }
 
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  geo.setIndex(indices);
-  geo.computeVertexNormals();
-  return new THREE.Mesh(geo, material);
+  // Clean burnished leather side walls connecting outer & inner surfaces
+  function buildSideWall(sideSign) {
+    const x = sideSign * hw;
+    const pos = [], uvs = [], idx = [];
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const p = pts[i], n = normals[i];
+      const oOff = thickness * 0.55;
+      const iOff = -thickness * 0.35;
+      pos.push(x, p.y + n.y * oOff, p.z + n.z * oOff);
+      uvs.push(u, 0);
+      pos.push(x, p.y + n.y * iOff, p.z + n.z * iOff);
+      uvs.push(u, 1);
+    }
+    for (let i = 0; i < segs; i++) {
+      const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+      if (sideSign > 0) idx.push(a, c, b, b, c, d);
+      else idx.push(a, b, c, b, d, c);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    return new THREE.Mesh(geo, edgeMat);
+  }
+
+  g.add(buildStrip(true), buildStrip(false), buildSideWall(-1), buildSideWall(1));
+
+  // Rear polished metal pin-buckle + two leather keeper loops at the back of the strap (t = 0.5)
+  const midIdx = Math.floor(segs * 0.5);
+  const midP = pts[midIdx];
+  const midN = normals[midIdx];
+  const buckleGrp = new THREE.Group();
+  buckleGrp.position.copy(midP).addScaledVector(midN, thickness * 0.65);
+
+  const bFrameL = new THREE.Mesh(new RoundedBoxGeometry(0.06, 0.28, 0.055, 2, 0.015), buckleMat);
+  bFrameL.position.x = -hw - 0.025;
+  const bFrameR = bFrameL.clone();
+  bFrameR.position.x = hw + 0.025;
+  const bBarT = new THREE.Mesh(new RoundedBoxGeometry(width + 0.11, 0.055, 0.055, 2, 0.015), buckleMat);
+  bBarT.position.y = 0.12;
+  const bBarB = bBarT.clone();
+  bBarB.position.y = -0.12;
+  const bTongue = new THREE.Mesh(new RoundedBoxGeometry(0.045, 0.26, 0.035, 2, 0.01), buckleMat);
+  bTongue.position.z = -0.02;
+  buckleGrp.add(bFrameL, bFrameR, bBarT, bBarB, bTongue);
+  g.add(buckleGrp);
+
+  // Two stitched leather keepers just above buckle
+  [0.44, 0.40].forEach(frac => {
+    const kIdx = Math.floor(segs * frac);
+    const kp = pts[kIdx], kn = normals[kIdx], kt = tangents[kIdx];
+    const keeper = new THREE.Mesh(new RoundedBoxGeometry(width + 0.06, 0.12, thickness * 1.45, 3, 0.025), edgeMat);
+    keeper.position.copy(kp).addScaledVector(kn, thickness * 0.15);
+    const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), kt, kn);
+    keeper.quaternion.setFromRotationMatrix(m);
+    g.add(keeper);
+  });
+
+  return g;
 }
 
 /**
- * Articulated Metal Brick-Link Bracelet (Room II Tonneau & Room III Perle Ovale)
+ * Precision 360-degree Articulated Metal Bracelet (ZERO clipping through case, exact tangent alignment!)
  */
-function buildArticulatedBracelet({ rx = 0.96, ry = 1.42, width = 0.72, links = 34, material, pearlBeads = false }) {
+function buildPrecisionBracelet({
+  lugY = 0.90, lugZ = 0.34, topPeakY = 1.46, backZ = -1.24,
+  width = 0.68, linkCount = 26, material, pearlBeads = false
+}) {
   const g = new THREE.Group();
-  const linkGeo = new THREE.BoxGeometry(width, 0.145, 0.085);
-  const gapGeo = new THREE.BoxGeometry(width * 0.32, 0.135, 0.095);
-  const beadGeo = new THREE.SphereGeometry(0.052, 12, 10);
+  const curve = createWristArcCurve({ lugY, lugZ, topPeakY, backZ });
+  const totalLen = curve.getLength();
+  const linkH = (totalLen / linkCount) * 0.88;
 
-  for (let i = 0; i < links; i++) {
-    const a = (i / links) * Math.PI * 2;
-    const y = Math.sin(a) * ry;
-    const z = Math.cos(a) * rx - rx * 0.42;
-    const tx = -Math.sin(a) * rx;
-    const ty = Math.cos(a) * ry;
-    const pitch = Math.atan2(tx, ty);
+  const sideLinkGeo = new RoundedBoxGeometry(width * 0.31, linkH, 0.082, 3, 0.02);
+  const midLinkGeo = new RoundedBoxGeometry(width * 0.34, linkH * 0.96, 0.092, 3, 0.022);
+  const solidBarGeo = new RoundedBoxGeometry(width * 0.88, linkH, 0.078, 3, 0.02);
+  const beadGeo = new THREE.SphereGeometry(0.056, 16, 12);
+
+  for (let i = 0; i < linkCount; i++) {
+    const t = (i + 0.5) / linkCount;
+    const pos = curve.getPointAt(t);
+    const tan = curve.getTangentAt(t).normalize();
+    const outN = new THREE.Vector3(1, 0, 0).cross(tan).normalize();
+    const fromCenter = new THREE.Vector3(0, pos.y, pos.z + 0.45);
+    if (outN.dot(fromCenter) < 0) outN.negate();
 
     const link = new THREE.Group();
-    link.position.set(0, y, z);
-    link.rotation.x = pitch;
+    link.position.copy(pos);
+    // Align link local X=width, local Y=along strap tangent, local Z=outward normal
+    const basis = new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), tan, outN);
+    link.quaternion.setFromRotationMatrix(basis);
 
-    const bar = new THREE.Mesh(linkGeo, material);
-    link.add(bar);
-    if (!pearlBeads) {
-      // Three-row brick link divider lines
-      const center = new THREE.Mesh(gapGeo, material);
-      center.position.z = 0.008;
-      link.add(center);
+    if (i === Math.floor(linkCount / 2)) {
+      // Smooth hidden butterfly clasp plate at back center
+      const clasp = new THREE.Mesh(new RoundedBoxGeometry(width * 0.98, linkH * 2.1, 0.092, 3, 0.02), material);
+      link.add(clasp);
+    } else if (!pearlBeads) {
+      // 3-piece articulated oyster/brick steel links
+      const lL = new THREE.Mesh(sideLinkGeo, material); lL.position.x = -width * 0.34;
+      const lM = new THREE.Mesh(midLinkGeo, material); lM.position.z = 0.008;
+      const lR = new THREE.Mesh(sideLinkGeo, material); lR.position.x = width * 0.34;
+      link.add(lL, lM, lR);
     } else {
-      // Scalloped gold pearl beads on left and right edges (Perle Ovale signature!)
-      const bl = new THREE.Mesh(beadGeo, material);
-      bl.position.set(-width * 0.52, 0, 0.01);
-      const br = new THREE.Mesh(beadGeo, material);
-      br.position.set(width * 0.52, 0, 0.01);
-      link.add(bl, br);
+      // Perle Ovale gold flat center links with symmetrical spherical pearls on both edges
+      const bar = new THREE.Mesh(solidBarGeo, material);
+      const bL = new THREE.Mesh(beadGeo, material); bL.position.set(-width * 0.47, 0, 0.012);
+      const bR = new THREE.Mesh(beadGeo, material); bR.position.set(width * 0.47, 0, 0.012);
+      link.add(bar, bL, bR);
     }
     g.add(link);
   }
@@ -292,56 +421,71 @@ function buildArticulatedBracelet({ rx = 0.96, ry = 1.42, width = 0.72, links = 
 }
 
 /**
- * Watch Hands Rig with real-time Paris clock motion
+ * High-Contrast Faceted 3D Watch Hands with Subtle Drop Shadow + Synced Live Paris Time
+ * (Always clearly visible at every angle & on every dial, including Perle Ovale!)
  */
-function buildHands({
+function buildFacetedHands({
   hourLen = 0.46, minLen = 0.66, secLen = 0.72,
-  color = 0x2a2f3d, secColor = 0x2a2f3d,
-  hasSeconds = true, zBase = 0.25, smallSecY = null
+  mainColor = 0x1a2030, secColor = 0x262e42,
+  hasSeconds = true, zBase = 0.56, smallSecY = null
 }) {
   const g = new THREE.Group();
-  const hMat = new THREE.MeshStandardMaterial({ color, roughness: 0.25, metalness: 0.85 });
-  const sMat = new THREE.MeshStandardMaterial({ color: secColor, roughness: 0.2, metalness: 0.85 });
+  const hMat = new THREE.MeshStandardMaterial({ color: mainColor, roughness: 0.28, metalness: 0.72, envMapIntensity: 0.55 });
+  const sMat = new THREE.MeshStandardMaterial({ color: secColor, roughness: 0.25, metalness: 0.75, envMapIntensity: 0.6 });
+  const shMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false });
 
-  // Tapered lancet shapes
-  function makeHandMesh(len, w, mat) {
+  function makeDauphineHand(len, w, mat) {
     const sh = new THREE.Shape();
-    sh.moveTo(-w, -len * 0.14);
-    sh.lineTo(-w * 0.65, len * 0.78);
+    sh.moveTo(-w * 0.75, -len * 0.16);
+    sh.lineTo(-w, len * 0.08);
     sh.lineTo(0, len);
-    sh.lineTo(w * 0.65, len * 0.78);
-    sh.lineTo(w, -len * 0.14);
+    sh.lineTo(w, len * 0.08);
+    sh.lineTo(w * 0.75, -len * 0.16);
     sh.closePath();
-    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.012, bevelEnabled: false });
+    const geo = new THREE.ExtrudeGeometry(sh, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 2 });
     return new THREE.Mesh(geo, mat);
   }
 
-  const hHand = makeHandMesh(hourLen, 0.032, hMat);
+  // Contact shadows directly on dial plane for crisp 100% legibility
+  const hShadow = makeDauphineHand(hourLen, 0.04, shMat);
+  hShadow.position.set(0.014, -0.014, zBase - 0.012);
+  const mShadow = makeDauphineHand(minLen, 0.03, shMat);
+  mShadow.position.set(0.016, -0.016, zBase - 0.010);
+
+  const hHand = makeDauphineHand(hourLen, 0.042, hMat);
   hHand.position.z = zBase;
-  const mHand = makeHandMesh(minLen, 0.024, hMat);
-  mHand.position.z = zBase + 0.018;
-  g.add(hHand, mHand);
+  const mHand = makeDauphineHand(minLen, 0.032, hMat);
+  mHand.position.z = zBase + 0.022;
+  g.add(hShadow, mShadow, hHand, mHand);
 
   let sHand = null;
   if (hasSeconds) {
-    sHand = new THREE.Mesh(new THREE.BoxGeometry(0.012, smallSecY !== null ? 0.22 : secLen, 0.008), sMat);
-    sHand.geometry.translate(0, smallSecY !== null ? 0.08 : secLen * 0.34, 0);
-    sHand.position.set(0, smallSecY !== null ? smallSecY : 0, zBase + 0.034);
+    const sl = smallSecY !== null ? 0.15 : secLen;
+    sHand = new THREE.Mesh(new THREE.BoxGeometry(0.015, sl, 0.01), sMat);
+    sHand.geometry.translate(0, smallSecY !== null ? sl * 0.36 : sl * 0.34, 0);
+    sHand.position.set(0, smallSecY !== null ? smallSecY : 0, zBase + 0.042);
     g.add(sHand);
+    if (smallSecY !== null) {
+      const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.025, 14), sMat);
+      sp.rotation.x = Math.PI / 2;
+      sp.position.set(0, smallSecY, zBase + 0.044);
+      g.add(sp);
+    }
   }
 
-  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.05, 16), hMat);
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.046, 0.056, 20), hMat);
   pin.rotation.x = Math.PI / 2;
   pin.position.z = zBase + 0.024;
   g.add(pin);
 
   const update = () => {
-    const d = new Date();
-    const s = d.getSeconds() + d.getMilliseconds() / 1000;
-    const m = d.getMinutes() + s / 60;
-    const h = (d.getHours() % 12) + m / 60;
-    hHand.rotation.z = -(h / 12) * Math.PI * 2;
-    mHand.rotation.z = -(m / 60) * Math.PI * 2;
+    const { h, m, s } = getParisTimeHMS();
+    const hRot = -(h / 12) * Math.PI * 2;
+    const mRot = -(m / 60) * Math.PI * 2;
+    hHand.rotation.z = hRot;
+    hShadow.rotation.z = hRot;
+    mHand.rotation.z = mRot;
+    mShadow.rotation.z = mRot;
     if (sHand) sHand.rotation.z = -(s / 60) * Math.PI * 2;
   };
   update();
@@ -349,30 +493,37 @@ function buildHands({
 }
 
 /**
- * Helper to create minimalist wooden watchmaker workbench + glowing desk lamp (Rooms II & III)
+ * Walnut Watchmaker Workbench with Wood Grain + Soft Warm Lamp
  */
 function buildWorkbench() {
   const g = new THREE.Group();
-  const wood = new THREE.MeshStandardMaterial({ color: 0x5c4430, roughness: 0.72 });
-  const top = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.08, 0.72), wood);
+  const wc = document.createElement('canvas');
+  wc.width = 512; wc.height = 256;
+  const ctx = wc.getContext('2d');
+  ctx.fillStyle = '#5a402b';
+  ctx.fillRect(0, 0, 512, 256);
+  for (let y = 0; y < 256; y += 2) {
+    ctx.fillStyle = y % 4 === 0 ? 'rgba(30,16,8,0.16)' : 'rgba(130,96,64,0.1)';
+    ctx.fillRect(0, y, 512, 2);
+  }
+  const wTex = new THREE.CanvasTexture(wc);
+  wTex.colorSpace = THREE.SRGBColorSpace;
+  const wood = new THREE.MeshStandardMaterial({ map: wTex, roughness: 0.72 });
+  const top = new THREE.Mesh(new RoundedBoxGeometry(1.75, 0.085, 0.74, 2, 0.015), wood);
   top.position.y = 0.76;
   g.add(top);
-  [[-0.74, -0.28], [0.74, -0.28], [-0.74, 0.28], [0.74, 0.28]].forEach(([x, z]) => {
+  [[-0.75, -0.28], [0.75, -0.28], [-0.75, 0.28], [0.75, 0.28]].forEach(([x, z]) => {
     const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.76, 0.06), wood);
     leg.position.set(x, 0.38, z);
     g.add(leg);
   });
-  // Glowing tiny watchmaker lamp
-  const bulb = new THREE.Mesh(
-    new THREE.SphereGeometry(0.07, 12, 12),
-    new THREE.MeshBasicMaterial({ color: 0xfff8e6 })
-  );
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 14), new THREE.MeshBasicMaterial({ color: 0xfff8e6 }));
   bulb.position.set(0.45, 1.05, 0);
   g.add(bulb);
   return g;
 }
 
-// ================= 4 ROOMS DEFINITIONS =================
+// ================= 4 ROOMS DEFINITIONS (ALL 2K TEXTURES + 360° ANATOMY) =================
 
 // ---------- ROOM I: MONTRE DE SALON ----------
 const room1 = {
@@ -386,60 +537,56 @@ const room1 = {
   keyColor: '#fff1d6',
   keyIntensity: 1.05,
   rimColor: '#ffd48a',
-  rimIntensity: 15.0,
+  rimIntensity: 14.5,
   bloomStrength: 0.44,
 
   buildBackdrop() {
     const g = new THREE.Group();
-    const parchmentTex = createMarbleParchmentTexture({ base: '#e8d7bd', vein: '#c4a47d', seed: 12 });
-    const panelMat = new THREE.MeshStandardMaterial({ map: parchmentTex, roughness: 0.55, emissive: 0x3b2c1a, emissiveIntensity: 0.16 });
-    const frameMat = new THREE.MeshStandardMaterial({ color: 0x7b1b12, roughness: 0.42, metalness: 0.15 });
+    const parchmentTex = createMarbleParchmentTexture({ baseRGB: [234, 218, 194], veinRGB: [176, 142, 102], seed: 12 });
+    const panelMat = new THREE.MeshStandardMaterial({ map: parchmentTex, roughness: 0.58, emissive: 0x3b2c1a, emissiveIntensity: 0.14 });
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0x7b1b12, roughness: 0.36, metalness: 0.18 });
 
-    // Shoji-style asymmetric terracotta-framed parchment screens
     function makeScreen(w, h, cols, rows) {
       const sg = new THREE.Group();
-      const pane = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.04), panelMat);
-      sg.add(pane);
-      const t = 0.045;
-      // Outer border
-      const top = new THREE.Mesh(new THREE.BoxGeometry(w + t, t, 0.06), frameMat); top.position.y = h / 2;
-      const bot = new THREE.Mesh(new THREE.BoxGeometry(w + t, t, 0.06), frameMat); bot.position.y = -h / 2;
-      const lf = new THREE.Mesh(new THREE.BoxGeometry(t, h + t, 0.06), frameMat); lf.position.x = -w / 2;
-      const rt = new THREE.Mesh(new THREE.BoxGeometry(t, h + t, 0.06), frameMat); rt.position.x = w / 2;
+      sg.add(new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.045), panelMat));
+      const t = 0.048;
+      const top = new THREE.Mesh(new THREE.BoxGeometry(w + t, t, 0.065), frameMat); top.position.y = h / 2;
+      const bot = new THREE.Mesh(new THREE.BoxGeometry(w + t, t, 0.065), frameMat); bot.position.y = -h / 2;
+      const lf = new THREE.Mesh(new THREE.BoxGeometry(t, h + t, 0.065), frameMat); lf.position.x = -w / 2;
+      const rt = new THREE.Mesh(new THREE.BoxGeometry(t, h + t, 0.065), frameMat); rt.position.x = w / 2;
       sg.add(top, bot, lf, rt);
       for (let c = 1; c < cols; c++) {
-        const vx = -w / 2 + (w * c) / cols;
-        const bar = new THREE.Mesh(new THREE.BoxGeometry(t * 0.7, h, 0.055), frameMat);
-        bar.position.x = vx;
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(t * 0.68, h, 0.06), frameMat);
+        bar.position.x = -w / 2 + (w * c) / cols;
         sg.add(bar);
       }
       for (let r = 1; r < rows; r++) {
-        const hy = -h / 2 + (h * r) / rows;
-        const bar = new THREE.Mesh(new THREE.BoxGeometry(w, t * 0.7, 0.055), frameMat);
-        bar.position.y = hy;
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(w, t * 0.68, 0.06), frameMat);
+        bar.position.y = -h / 2 + (h * r) / rows;
         sg.add(bar);
       }
       return sg;
     }
 
-    const sLeft = makeScreen(1.55, 1.35, 2, 3); sLeft.position.set(-3.3, -0.88, -4.6);
-    const sMid = makeScreen(1.05, 1.18, 2, 3); sMid.position.set(1.45, -0.96, -5.0);
-    const sRight = makeScreen(1.9, 2.55, 3, 6); sRight.position.set(3.55, -0.28, -3.9);
+    const sLeft = makeScreen(1.55, 1.38, 2, 3); sLeft.position.set(-3.3, -0.86, -4.6);
+    const sMid = makeScreen(1.08, 1.22, 2, 3); sMid.position.set(1.48, -0.94, -5.0);
+    const sRight = makeScreen(1.9, 2.58, 3, 6); sRight.position.set(3.55, -0.26, -3.9);
     const sBack = makeScreen(0.95, 1.25, 2, 3); sBack.position.set(0.38, -0.58, -5.7);
     g.add(sLeft, sMid, sRight, sBack);
 
-    // Thin dark vertical suspension wires descending from ceiling
-    const wireMat = new THREE.MeshBasicMaterial({ color: 0x1e1915, transparent: true, opacity: 0.45 });
+    const wireMat = new THREE.MeshBasicMaterial({ color: 0x1e1915, transparent: true, opacity: 0.42 });
     [-0.95, -0.08, 0.12, 0.92].forEach(wx => {
-      const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 6.2, 6), wireMat);
+      const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 6.2, 6), wireMat);
       wire.position.set(wx, 1.8, -2.6);
       g.add(wire);
     });
 
-    // Subtle warm studio backdrop arc behind screens
+    // 2K Venetian plaster studio wall (no flat color!)
+    const plasterMat = createPlasterWallMaterial({ baseRGB: [118, 104, 88], seed: 105 });
+    plasterMat.side = THREE.BackSide;
     const wall = new THREE.Mesh(
       new THREE.CylinderGeometry(9.2, 9.2, 9.5, 48, 1, true, Math.PI * 0.72, Math.PI * 0.56),
-      new THREE.MeshStandardMaterial({ color: 0x6f6253, roughness: 0.92, side: THREE.BackSide })
+      plasterMat
     );
     wall.position.y = 1.6;
     g.add(wall);
@@ -449,91 +596,109 @@ const room1 = {
   buildExhibit() {
     const group = new THREE.Group();
     const goldMat = createMetalMaterial({ color: 0xd9b25e, roughness: 0.14, metalness: 0.96, envMapIntensity: 1.35, clearcoat: 0.35 });
-    const leatherMat = createLeatherMaterial({ baseHex: '#a5673e', darkHex: '#693c1e', stitchHex: '#f5ede0', seed: 11 });
+    const leatherOuter = createLeatherMaterial({ baseRGB: [164, 100, 60], darkRGB: [92, 50, 24], stitchHex: '#f6eee0', seed: 11, repeatU: 5 });
+    const leatherLine = createLeatherLiningMaterial({ baseHex: '#87573a' });
+    const leatherEdge = new THREE.MeshStandardMaterial({ color: 0x5c3319, roughness: 0.72 });
 
-    // Closed cognac leather strap
-    group.add(buildClosedLeatherStrap({ rx: 0.96, ry: 1.46, width: 0.64, thickness: 0.085, material: leatherMat }));
+    // Ergonomic 360-deg strap + 4 sculpted lugs (ZERO clipping through case!)
+    group.add(buildPrecisionLeatherStrap({
+      lugY: 0.96, lugZ: 0.34, topPeakY: 1.50, backZ: -1.24,
+      width: 0.62, thickness: 0.082,
+      outerMat: leatherOuter, liningMat: leatherLine, edgeMat: leatherEdge, buckleMat: goldMat
+    }));
+    group.add(buildLugs({ xHalf: 0.31, yPos: 0.92, zPos: 0.36, material: goldMat }));
 
-    // Round polished gold case with sculpted bezel profile
-    const caseRing = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.135, 32, 80), goldMat);
-    caseRing.scale.set(1, 1, 1.45);
+    // Sculpted polished gold round case + engraved caseback
+    const caseRing = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.135, 36, 96), goldMat);
+    caseRing.scale.set(1, 1, 1.48);
     caseRing.position.z = 0.42;
     group.add(caseRing);
 
-    const caseBack = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.93, 0.24, 64), goldMat);
-    caseBack.rotation.x = Math.PI / 2;
-    caseBack.position.z = 0.34;
-    group.add(caseBack);
+    const caseBody = new THREE.Mesh(new THREE.CylinderGeometry(0.96, 0.92, 0.28, 72), goldMat);
+    caseBody.rotation.x = Math.PI / 2;
+    caseBody.position.z = 0.36;
+    group.add(caseBody);
 
-    // Subtle lugs + cylindrical crown
-    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.14, 24), goldMat);
+    // 2K Engraved Gold Caseback facing -Z (looks awesome when rotated 180°!)
+    const cbTex = createCasebackTexture({ modelName: 'MONTRE DE SALON', edition: 'N° 01 / 25', caliber: 'CAL. OLV-01 · PARIS', metalHex: '#d4b064', inkHex: '#4f3b16' });
+    const cbMesh = new THREE.Mesh(
+      new THREE.CircleGeometry(0.89, 72),
+      new THREE.MeshStandardMaterial({ map: cbTex, roughness: 0.28, metalness: 0.88, envMapIntensity: 1.1 })
+    );
+    cbMesh.rotation.y = Math.PI;
+    cbMesh.position.z = 0.215;
+    group.add(cbMesh);
+
+    // Knurled cylindrical crown
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, 0.15, 28), goldMat);
     crown.rotation.z = Math.PI / 2;
-    crown.position.set(1.09, 0, 0.42);
+    crown.position.set(1.10, 0, 0.42);
     group.add(crown);
 
-    // 2K Ivory Dial with Arabic numerals 1..12 + small seconds subdial
+    // 2K Crisp Enamel Ivory Dial (2048x2048)
     const dc = document.createElement('canvas');
-    dc.width = 1024; dc.height = 1024;
+    dc.width = 2048; dc.height = 2048;
     const ctx = dc.getContext('2d');
-    const rg = ctx.createRadialGradient(512, 512, 40, 512, 512, 510);
+    const rg = ctx.createRadialGradient(1024, 1024, 80, 1024, 1024, 1020);
     rg.addColorStop(0, '#f4efe4');
     rg.addColorStop(1, '#dfd6c5');
     ctx.fillStyle = rg;
-    ctx.fillRect(0, 0, 1024, 1024);
+    ctx.fillRect(0, 0, 2048, 2048);
 
-    // Outer subtle minute ticks
-    ctx.strokeStyle = 'rgba(65,58,48,0.28)';
+    ctx.strokeStyle = 'rgba(65,58,48,0.34)';
     for (let i = 0; i < 60; i++) {
       const a = (i / 60) * Math.PI * 2;
-      ctx.lineWidth = i % 5 === 0 ? 3 : 1.5;
+      ctx.lineWidth = i % 5 === 0 ? 5.5 : 2.8;
       ctx.beginPath();
-      ctx.moveTo(512 + Math.sin(a) * 442, 512 - Math.cos(a) * 442);
-      ctx.lineTo(512 + Math.sin(a) * 462, 512 - Math.cos(a) * 462);
+      ctx.moveTo(1024 + Math.sin(a) * 886, 1024 - Math.cos(a) * 886);
+      ctx.lineTo(1024 + Math.sin(a) * 928, 1024 - Math.cos(a) * 928);
       ctx.stroke();
     }
-    // Arabic numerals 1..12
-    ctx.fillStyle = '#36322d';
-    ctx.font = '400 72px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#2d2924';
+    ctx.font = '400 144px "Cormorant Garamond", Georgia, serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     for (let n = 1; n <= 12; n++) {
       const a = (n / 12) * Math.PI * 2;
-      ctx.fillText(String(n), 512 + Math.sin(a) * 370, 512 - Math.cos(a) * 370);
+      ctx.fillText(String(n), 1024 + Math.sin(a) * 742, 1024 - Math.cos(a) * 742);
     }
-    // Brand signature
-    ctx.font = 'italic 500 54px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText('Olvère', 512, 345);
-    ctx.font = '400 20px "Jost", sans-serif';
-    ctx.fillStyle = '#6c6458';
-    ctx.fillText('M O N T R E   D E   S A L O N', 512, 392);
+    ctx.font = 'italic 500 108px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText('Olvère', 1024, 686);
+    ctx.font = '400 38px "Jost", sans-serif';
+    ctx.fillStyle = '#625a4e';
+    ctx.fillText('M O N T R E   D E   S A L O N', 1024, 780);
 
-    // Small seconds subdial at 6 o'clock
-    ctx.strokeStyle = 'rgba(70,62,52,0.35)';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(512, 706, 94, 0, Math.PI * 2); ctx.stroke();
+    // Recessed small seconds subdial at 6 o'clock (y = -0.32 in 3D space)
+    ctx.strokeStyle = 'rgba(65,58,48,0.42)';
+    ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.arc(1024, 1408, 190, 0, Math.PI * 2); ctx.stroke();
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2;
       ctx.beginPath();
-      ctx.moveTo(512 + Math.sin(a) * 80, 706 - Math.cos(a) * 80);
-      ctx.lineTo(512 + Math.sin(a) * 92, 706 - Math.cos(a) * 92);
+      ctx.moveTo(1024 + Math.sin(a) * 162, 1408 - Math.cos(a) * 162);
+      ctx.lineTo(1024 + Math.sin(a) * 186, 1408 - Math.cos(a) * 186);
       ctx.stroke();
     }
 
     const dialTex = new THREE.CanvasTexture(dc);
     dialTex.colorSpace = THREE.SRGBColorSpace;
-    dialTex.anisotropy = 8;
+    dialTex.anisotropy = 16;
     const dial = new THREE.Mesh(
-      new THREE.CircleGeometry(0.86, 64),
+      new THREE.CircleGeometry(0.86, 80),
       new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.14 })
     );
     dial.position.z = 0.51;
     group.add(dial);
 
-    // Hands + Sapphire Crystal
-    const hands = buildHands({ hourLen: 0.46, minLen: 0.64, secLen: 0.7, color: 0x3b3d4a, zBase: 0.53 });
+    // High-contrast blued-steel hands + live small seconds hand inside the 6 o'clock subdial!
+    const hands = buildFacetedHands({
+      hourLen: 0.45, minLen: 0.65,
+      mainColor: 0x1c2538, secColor: 0x22304c,
+      hasSeconds: true, smallSecY: -0.32, zBase: 0.53
+    });
     group.add(hands.group);
 
-    const glass = new THREE.Mesh(new THREE.CircleGeometry(0.87, 64), createSapphireGlass());
-    glass.position.z = 0.59;
+    const glass = new THREE.Mesh(new THREE.CircleGeometry(0.87, 80), createSapphireGlass());
+    glass.position.z = 0.60;
     group.add(glass);
 
     return { group, update: hands.update };
@@ -548,41 +713,71 @@ const room2 = {
   titleLines: ['TONNEAU', '1931'],
   bg: '#151310',
   floorTint: '#2b2822',
-  floorOpacity: 0.52,
+  floorOpacity: 0.50,
   keyColor: '#f5f8ff',
   keyIntensity: 1.12,
   rimColor: '#e2ebff',
-  rimIntensity: 16.5,
+  rimIntensity: 16.0,
   bloomStrength: 0.46,
 
   buildBackdrop() {
     const g = new THREE.Group();
-    // Wide curved panoramic landscape window (misty sage-green hills under ivory sky)
+    // 2K Painterly Misty Sage Hillside Panorama (multi-layered atmospheric hills + soft sky)
+    const W = 2048, H = 768;
     const lc = document.createElement('canvas');
-    lc.width = 1024; lc.height = 384;
+    lc.width = W; lc.height = H;
     const ctx = lc.getContext('2d');
-    const sky = ctx.createLinearGradient(0, 0, 0, 384);
-    sky.addColorStop(0, '#ebeae4');
-    sky.addColorStop(0.55, '#d9dcd4');
-    sky.addColorStop(1, '#b8bea8');
+    const fbm = makeNoise2D(209);
+
+    const sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#eeede7');
+    sky.addColorStop(0.52, '#dde0d7');
+    sky.addColorStop(1, '#bcc2ae');
     ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, 1024, 384);
-    // Soft painterly hills
-    ctx.fillStyle = '#9aa686';
-    ctx.beginPath(); ctx.moveTo(0, 384); ctx.lineTo(0, 260);
-    ctx.quadraticCurveTo(280, 195, 560, 240);
-    ctx.quadraticCurveTo(800, 285, 1024, 210);
-    ctx.lineTo(1024, 384); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#7d8a6d';
-    ctx.beginPath(); ctx.moveTo(0, 384); ctx.lineTo(0, 305);
-    ctx.quadraticCurveTo(360, 250, 740, 285);
-    ctx.quadraticCurveTo(900, 300, 1024, 270);
-    ctx.lineTo(1024, 384); ctx.closePath(); ctx.fill();
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle painterly clouds in upper sky
+    for (let i = 0; i < 16; i++) {
+      const cx = (i / 16) * W + 60, cy = 120 + (i % 3) * 75, r = 180 + (i % 4) * 65;
+      const cg = ctx.createRadialGradient(cx, cy, 10, cx, cy, r);
+      cg.addColorStop(0, 'rgba(255,255,252,0.34)');
+      cg.addColorStop(1, 'rgba(255,255,252,0)');
+      ctx.fillStyle = cg;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+    }
+
+    // 3 atmospheric hill ridges using smooth fBm profiles
+    const ridges = [
+      { baseY: 490, amp: 135, col: '#adb79c', freq: 0.0022, off: 0 },
+      { baseY: 560, amp: 105, col: '#8f9b7d', freq: 0.0031, off: 4.5 },
+      { baseY: 640, amp: 75,  col: '#6f7c60', freq: 0.0044, off: 9.2 }
+    ];
+    ridges.forEach(rd => {
+      ctx.fillStyle = rd.col;
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 8) {
+        const y = rd.baseY - fbm(x * rd.freq + rd.off, rd.off, 3) * rd.amp;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    // Soft valley mist band
+    const mist = ctx.createLinearGradient(0, 440, 0, H);
+    mist.addColorStop(0, 'rgba(235,238,230,0)');
+    mist.addColorStop(0.5, 'rgba(235,238,230,0.28)');
+    mist.addColorStop(1, 'rgba(210,214,200,0.12)');
+    ctx.fillStyle = mist;
+    ctx.fillRect(0, 440, W, H - 440);
 
     const landTex = new THREE.CanvasTexture(lc);
     landTex.colorSpace = THREE.SRGBColorSpace;
+    landTex.anisotropy = 16;
     const pano = new THREE.Mesh(
-      new THREE.CylinderGeometry(8.5, 8.5, 2.55, 48, 1, true, Math.PI * 0.74, Math.PI * 0.52),
+      new THREE.CylinderGeometry(8.5, 8.5, 2.58, 64, 1, true, Math.PI * 0.74, Math.PI * 0.52),
       new THREE.MeshBasicMaterial({ map: landTex, side: THREE.BackSide })
     );
     pano.position.y = 0.08;
@@ -596,7 +791,7 @@ const room2 = {
       g.add(rib);
     }
 
-    // Staggered clusters of brushed brass & silver cylindrical pedestals (high specular bloom!)
+    // Fine-brushed brass & steel cylindrical pedestals with top bevels
     const brassMat = createMetalMaterial({ color: 0xcfb178, roughness: 0.22, metalness: 0.92, envMapIntensity: 1.25, brushed: true });
     const steelMat = createMetalMaterial({ color: 0xd5dae0, roughness: 0.2, metalness: 0.94, envMapIntensity: 1.3, brushed: true });
     const cyls = [
@@ -606,99 +801,114 @@ const room2 = {
       [3.1, -5.1, 0.38, 1.55, steelMat], [3.8, -4.6, 0.36, 0.95, brassMat]
     ];
     cyls.forEach(([x, z, r, h, mat]) => {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 36), mat);
-      m.position.set(x, -1.62 + h / 2, z);
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 48), mat);
+      m.position.set(x, -1.55 + h / 2, z);
       g.add(m);
     });
 
-    // Two minimalist watchmaker workbenches left & right
-    const wbL = buildWorkbench(); wbL.position.set(-1.35, -1.62, -3.6);
-    const wbR = buildWorkbench(); wbR.position.set(1.45, -1.62, -3.6);
+    const wbL = buildWorkbench(); wbL.position.set(-1.35, -1.55, -3.6);
+    const wbR = buildWorkbench(); wbR.position.set(1.45, -1.55, -3.6);
     g.add(wbL, wbR);
     return g;
   },
 
   buildExhibit() {
     const group = new THREE.Group();
-    const steelMat = createMetalMaterial({ color: 0xdbe0e8, roughness: 0.14, metalness: 0.96, envMapIntensity: 1.4, clearcoat: 0.3 });
+    const steelMat = createMetalMaterial({ color: 0xdbe0e8, roughness: 0.14, metalness: 0.96, envMapIntensity: 1.4, clearcoat: 0.3, brushed: true });
 
-    // Integrated steel brick-link bracelet
-    group.add(buildArticulatedBracelet({ rx: 0.96, ry: 1.44, width: 0.72, links: 34, material: steelMat, pearlBeads: false }));
+    // Precision 360-deg articulated steel brick-link bracelet + lugs (zero caseback clipping!)
+    group.add(buildPrecisionBracelet({
+      lugY: 0.98, lugZ: 0.34, topPeakY: 1.50, backZ: -1.24,
+      width: 0.70, linkCount: 28, material: steelMat, pearlBeads: false
+    }));
+    group.add(buildLugs({ xHalf: 0.35, yPos: 0.95, zPos: 0.36, material: steelMat }));
 
-    // Tonneau/Cushion case via extruded barrel shape with smooth bevel
+    // Tonneau/Cushion steel case
     const sh = new THREE.Shape();
     sh.moveTo(-0.68, -0.96);
     sh.quadraticCurveTo(0, -1.08, 0.68, -0.96);
     sh.quadraticCurveTo(1.02, 0, 0.68, 0.96);
     sh.quadraticCurveTo(0, 1.08, -0.68, 0.96);
     sh.quadraticCurveTo(-1.02, 0, -0.68, -0.96);
-    const caseGeo = new THREE.ExtrudeGeometry(sh, { depth: 0.24, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.07, bevelSegments: 8 });
+    const caseGeo = new THREE.ExtrudeGeometry(sh, { depth: 0.24, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.07, bevelSegments: 10 });
     caseGeo.center();
     const caseMesh = new THREE.Mesh(caseGeo, steelMat);
     caseMesh.position.z = 0.42;
     group.add(caseMesh);
 
-    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.14, 20), steelMat);
+    // 2K Engraved Steel Caseback on rear (-Z)
+    const cbTex = createCasebackTexture({ modelName: 'TONNEAU 1931', edition: 'N° 08 / 31', caliber: 'CAL. OLV-31 · PARIS', metalHex: '#cdd3dc', inkHex: '#353c48' });
+    const cbGeo = new THREE.ShapeGeometry(sh, 36);
+    const cbPos = cbGeo.attributes.position;
+    const cbUv = new Float32Array(cbPos.count * 2);
+    for (let i = 0; i < cbPos.count; i++) {
+      cbUv[i * 2] = (cbPos.getX(i) + 1.02) / 2.04;
+      cbUv[i * 2 + 1] = (cbPos.getY(i) + 1.08) / 2.16;
+    }
+    cbGeo.setAttribute('uv', new THREE.BufferAttribute(cbUv, 2));
+    const cbMesh = new THREE.Mesh(cbGeo, new THREE.MeshStandardMaterial({ map: cbTex, roughness: 0.28, metalness: 0.9, envMapIntensity: 1.0 }));
+    cbMesh.rotation.y = Math.PI;
+    cbMesh.position.z = 0.215;
+    group.add(cbMesh);
+
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.14, 24), steelMat);
     crown.rotation.z = Math.PI / 2;
-    crown.position.set(0.99, 0, 0.42);
+    crown.position.set(1.00, 0, 0.42);
     group.add(crown);
 
-    // Silver-white tonneau dial with railway minute track & 12 / 3 / 6 / 9
+    // 2K Silver-White Tonneau Dial (2048x2400)
     const dc = document.createElement('canvas');
-    dc.width = 1024; dc.height = 1200;
+    dc.width = 2048; dc.height = 2400;
     const ctx = dc.getContext('2d');
-    const rg = ctx.createRadialGradient(512, 600, 60, 512, 600, 600);
+    const rg = ctx.createRadialGradient(1024, 1200, 120, 1024, 1200, 1200);
     rg.addColorStop(0, '#f4f6f8');
-    rg.addColorStop(1, '#d8dde4');
+    rg.addColorStop(1, '#d6dce4');
     ctx.fillStyle = rg;
-    ctx.fillRect(0, 0, 1024, 1200);
+    ctx.fillRect(0, 0, 2048, 2400);
 
-    // Inner railway track rounded border
-    ctx.strokeStyle = 'rgba(55,62,72,0.35)';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(45,52,64,0.42)';
+    ctx.lineWidth = 5;
     ctx.beginPath();
-    ctx.roundRect(115, 115, 794, 970, 220);
+    ctx.roundRect(230, 230, 1588, 1940, 440);
     ctx.stroke();
 
-    // Ticks + Cardinal numerals 12, 3, 6, 9
-    ctx.fillStyle = '#333842';
-    ctx.font = '400 94px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#242934';
+    ctx.font = '400 188px "Cormorant Garamond", Georgia, serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('12', 512, 240);
-    ctx.fillText('6', 512, 960);
-    ctx.fillText('3', 808, 600);
-    ctx.fillText('9', 216, 600);
+    ctx.fillText('12', 1024, 480);
+    ctx.fillText('6', 1024, 1920);
+    ctx.fillText('3', 1616, 1200);
+    ctx.fillText('9', 432, 1200);
 
-    // Minute/hour dashes on perimeter
     for (let i = 0; i < 60; i++) {
       if (i % 15 === 0) continue;
       const a = (i / 60) * Math.PI * 2;
-      const rx = 380, ry = 465;
+      const rx = 760, ry = 930;
       const rIn = i % 5 === 0 ? 0.91 : 0.96;
-      ctx.lineWidth = i % 5 === 0 ? 4 : 2;
+      ctx.lineWidth = i % 5 === 0 ? 7 : 3.5;
       ctx.beginPath();
-      ctx.moveTo(512 + Math.sin(a) * rx * rIn, 600 - Math.cos(a) * ry * rIn);
-      ctx.lineTo(512 + Math.sin(a) * rx, 600 - Math.cos(a) * ry);
+      ctx.moveTo(1024 + Math.sin(a) * rx * rIn, 1200 - Math.cos(a) * ry * rIn);
+      ctx.lineTo(1024 + Math.sin(a) * rx, 1200 - Math.cos(a) * ry);
       ctx.stroke();
     }
 
-    ctx.font = '400 32px "Jost", sans-serif';
-    ctx.fillStyle = '#626874';
-    ctx.fillText('O L V È R E', 512, 415);
-    ctx.font = '400 24px "Jost", sans-serif';
-    ctx.fillText('P A R I S', 512, 815);
+    ctx.font = '400 62px "Jost", sans-serif';
+    ctx.fillStyle = '#525866';
+    ctx.fillText('O L V È R E', 1024, 830);
+    ctx.font = '400 46px "Jost", sans-serif';
+    ctx.fillText('P A R I S', 1024, 1630);
 
     const dialTex = new THREE.CanvasTexture(dc);
     dialTex.colorSpace = THREE.SRGBColorSpace;
-    dialTex.anisotropy = 8;
+    dialTex.anisotropy = 16;
+
     const dialShape = new THREE.Shape();
     dialShape.moveTo(-0.58, -0.82);
     dialShape.quadraticCurveTo(0, -0.92, 0.58, -0.82);
     dialShape.quadraticCurveTo(0.86, 0, 0.58, 0.82);
     dialShape.quadraticCurveTo(0, 0.92, -0.58, 0.82);
     dialShape.quadraticCurveTo(-0.86, 0, -0.58, -0.82);
-    const dialGeo = new THREE.ShapeGeometry(dialShape, 36);
-    // Normalize UVs 0..1 across dialShape
+    const dialGeo = new THREE.ShapeGeometry(dialShape, 48);
     const pos = dialGeo.attributes.position;
     const uv = new Float32Array(pos.count * 2);
     for (let i = 0; i < pos.count; i++) {
@@ -707,15 +917,15 @@ const room2 = {
     }
     dialGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 
-    const dial = new THREE.Mesh(dialGeo, new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.9, metalness: 0.0, envMapIntensity: 0.15 }));
+    const dial = new THREE.Mesh(dialGeo, new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.90, metalness: 0.0, envMapIntensity: 0.14 }));
     dial.position.z = 0.625;
     group.add(dial);
 
-    const hands = buildHands({ hourLen: 0.42, minLen: 0.6, secLen: 0.64, color: 0x262a34, zBase: 0.64 });
+    const hands = buildFacetedHands({ hourLen: 0.43, minLen: 0.62, secLen: 0.66, mainColor: 0x181c26, secColor: 0x2c3446, zBase: 0.642 });
     group.add(hands.group);
 
     const glass = new THREE.Mesh(dialGeo, createSapphireGlass());
-    glass.position.z = 0.69;
+    glass.position.z = 0.70;
     group.add(glass);
 
     return { group, update: hands.update };
@@ -734,32 +944,39 @@ const room3 = {
   keyColor: '#fff6de',
   keyIntensity: 1.05,
   rimColor: '#ffe4a8',
-  rimIntensity: 15.0,
+  rimIntensity: 14.5,
   bloomStrength: 0.46,
 
   buildBackdrop() {
     const g = new THREE.Group();
-    // Bright sunlit sky portal window framed by dark charcoal side walls
+    // 2K Realistic fBm Cloud Sky Portal (zero hard ovals!)
+    const S = 1024;
     const sc = document.createElement('canvas');
-    sc.width = 1024; sc.height = 1024;
+    sc.width = S; sc.height = S;
     const ctx = sc.getContext('2d');
-    const sg = ctx.createLinearGradient(0, 0, 0, 1024);
-    sg.addColorStop(0, '#6aa0d2');
-    sg.addColorStop(0.55, '#a2c6e6');
-    sg.addColorStop(1, '#dce8f2');
-    ctx.fillStyle = sg;
-    ctx.fillRect(0, 0, 1024, 1024);
-    // Soft painterly radial-gradient clouds (zero hard ellipses!)
-    [[240, 270, 220], [740, 310, 250], [490, 460, 310], [180, 520, 200], [820, 540, 220]].forEach(([x, y, r]) => {
-      const cg = ctx.createRadialGradient(x, y, r * 0.1, x, y, r);
-      cg.addColorStop(0, 'rgba(255,255,255,0.42)');
-      cg.addColorStop(0.55, 'rgba(255,255,255,0.16)');
-      cg.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = cg;
-      ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    });
+    const fbm = makeNoise2D(331);
+    const img = ctx.createImageData(S, S);
+    for (let y = 0; y < S; y++) {
+      const ny = y / S;
+      // Clear daylight azure sky gradient top -> soft misty horizon bottom
+      const sr = 92 + ny * 124;
+      const sg = 148 + ny * 84;
+      const sb = 206 + ny * 38;
+      for (let x = 0; x < S; x++) {
+        const n = fbm(x / 210, y / 115, 5);
+        const cloud = Math.max(0, (n - 0.50) * 2.25) * (1 - ny * 0.45);
+        const cMix = Math.min(0.85, cloud * cloud);
+        const i = (y * S + x) * 4;
+        img.data[i] = Math.min(255, Math.round(sr * (1 - cMix) + 252 * cMix));
+        img.data[i + 1] = Math.min(255, Math.round(sg * (1 - cMix) + 252 * cMix));
+        img.data[i + 2] = Math.min(255, Math.round(sb * (1 - cMix) + 250 * cMix));
+        img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
     const skyTex = new THREE.CanvasTexture(sc);
     skyTex.colorSpace = THREE.SRGBColorSpace;
+    skyTex.anisotropy = 16;
 
     const skyPlane = new THREE.Mesh(
       new THREE.PlaneGeometry(6.8, 6.2),
@@ -768,42 +985,37 @@ const room3 = {
     skyPlane.position.set(0, 1.3, -6.2);
     g.add(skyPlane);
 
-    // Dark framing walls left & right of portal
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x201e1c, roughness: 0.88 });
+    const wallMat = createPlasterWallMaterial({ baseRGB: [36, 34, 31], seed: 309 });
     const wL = new THREE.Mesh(new THREE.BoxGeometry(4.5, 8, 0.4), wallMat); wL.position.set(-5.4, 1.6, -5.8);
     const wR = new THREE.Mesh(new THREE.BoxGeometry(4.5, 8, 0.4), wallMat); wR.position.set(5.4, 1.6, -5.8);
     g.add(wL, wR);
 
-    // Sculptural rough-hewn organic alabaster monolith mounds (smooth displaced ellipsoids, zero sharp facets)
-    const stoneMat = createAlabasterMaterial();
+    // 2K Sculptural Porous Alabaster / Travertine Monoliths with rich organic surface
+    const stoneMat = createAlabasterMaterial(303);
     function makeMonolith(rx, ry, seed) {
-      const geo = new THREE.SphereGeometry(1, 44, 34);
+      const geo = new THREE.SphereGeometry(1, 56, 42);
       const pos = geo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
         let vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
-        // Taper gently toward top like natural stone cairn/monolith, flatten bottom
-        const t = (vy + 1) * 0.5; // 0 bottom .. 1 top
-        const taper = 1.12 - 0.58 * Math.pow(t, 1.35);
-        const n1 = Math.sin(vx * 3.2 + seed) * Math.cos(vy * 2.8 - seed * 0.7) * Math.sin(vz * 3.4 + seed);
-        const n2 = Math.sin(vx * 6.5 - vy * 5.2 + seed) * 0.45;
-        const disp = 1.0 + 0.085 * n1 + 0.04 * n2;
+        const t = (vy + 1) * 0.5;
+        const taper = 1.12 - 0.56 * Math.pow(t, 1.32);
+        const n1 = Math.sin(vx * 3.4 + seed) * Math.cos(vy * 3.0 - seed * 0.7) * Math.sin(vz * 3.6 + seed);
+        const n2 = Math.sin(vx * 7.2 - vy * 5.8 + seed) * 0.45;
+        const disp = 1.0 + 0.095 * n1 + 0.045 * n2;
         const clampedY = vy < -0.78 ? -0.78 : vy;
         pos.setXYZ(i, vx * rx * taper * disp, clampedY * ry, vz * rx * taper * disp);
       }
       geo.computeVertexNormals();
       return new THREE.Mesh(geo, stoneMat);
     }
-    const mL = makeMonolith(0.88, 1.92, 1.4); mL.position.set(-2.05, -0.1, -4.7);
-    const mR = makeMonolith(0.92, 1.98, 4.9); mR.position.set(2.15, -0.05, -4.6);
-    const mGlow = new THREE.Mesh(
-      new THREE.SphereGeometry(0.58, 24, 18),
-      new THREE.MeshBasicMaterial({ color: 0xf7f7f5 })
-    );
+    const mL = makeMonolith(0.90, 1.94, 1.4); mL.position.set(-2.05, -0.1, -4.7);
+    const mR = makeMonolith(0.94, 2.00, 4.9); mR.position.set(2.15, -0.05, -4.6);
+    const mGlow = new THREE.Mesh(new THREE.SphereGeometry(0.56, 24, 18), new THREE.MeshBasicMaterial({ color: 0xf7f7f5 }));
     mGlow.position.set(0.95, -1.02, -4.9);
     g.add(mL, mR, mGlow);
 
-    const wbL = buildWorkbench(); wbL.position.set(-1.1, -1.62, -3.9);
-    const wbR = buildWorkbench(); wbR.position.set(1.3, -1.62, -3.9);
+    const wbL = buildWorkbench(); wbL.position.set(-1.1, -1.55, -3.9);
+    const wbR = buildWorkbench(); wbR.position.set(1.3, -1.55, -3.9);
     g.add(wbL, wbR);
     return g;
   },
@@ -812,61 +1024,80 @@ const room3 = {
     const group = new THREE.Group();
     const goldMat = createMetalMaterial({ color: 0xe6c36e, roughness: 0.14, metalness: 0.95, envMapIntensity: 1.4, clearcoat: 0.35 });
 
-    // Gold bracelet with scalloped pearl bead edges
-    group.add(buildArticulatedBracelet({ rx: 0.92, ry: 1.46, width: 0.58, links: 34, material: goldMat, pearlBeads: true }));
+    // Precision 360-deg gold scalloped-pearl bracelet + lugs (ZERO uneven clipping on the back!)
+    group.add(buildPrecisionBracelet({
+      lugY: 1.06, lugZ: 0.34, topPeakY: 1.54, backZ: -1.24,
+      width: 0.56, linkCount: 28, material: goldMat, pearlBeads: true
+    }));
+    group.add(buildLugs({ xHalf: 0.27, yPos: 1.02, zPos: 0.36, material: goldMat }));
 
-    // Vertical oval gold case
+    // Smooth solid oval gold case
     const sh = new THREE.Shape();
     sh.absellipse(0, 0, 0.82, 1.08, 0, Math.PI * 2, false, 0);
-    const caseGeo = new THREE.ExtrudeGeometry(sh, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 6 });
+    const caseGeo = new THREE.ExtrudeGeometry(sh, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 8 });
     caseGeo.center();
     const caseMesh = new THREE.Mesh(caseGeo, goldMat);
     caseMesh.position.z = 0.42;
     group.add(caseMesh);
 
-    // 44 raised spherical gold beads ("Perle") around the oval bezel!
-    const beadGeo = new THREE.SphereGeometry(0.068, 16, 14);
-    const beadCount = 42;
+    // 2K Engraved Oval Gold Caseback on rear (-Z) - perfectly flush and clean!
+    const cbTex = createCasebackTexture({ modelName: 'PERLE OVALE', edition: 'N° 03 / 18', caliber: 'CAL. OLV-18 · PARIS', metalHex: '#dfc076', inkHex: '#594218' });
+    const cbGeo = new THREE.CircleGeometry(1, 72);
+    cbGeo.scale(0.75, 1.00, 1);
+    const cbMesh = new THREE.Mesh(cbGeo, new THREE.MeshStandardMaterial({ map: cbTex, roughness: 0.28, metalness: 0.88, envMapIntensity: 1.1 }));
+    cbMesh.rotation.y = Math.PI;
+    cbMesh.position.z = 0.245;
+    group.add(cbMesh);
+
+    // 44 evenly spaced polished gold pearls around the front oval bezel
+    const beadGeo = new THREE.SphereGeometry(0.066, 20, 16);
+    const beadCount = 44;
     for (let i = 0; i < beadCount; i++) {
       const a = (i / beadCount) * Math.PI * 2;
       const b = new THREE.Mesh(beadGeo, goldMat);
-      b.position.set(Math.cos(a) * 0.81, Math.sin(a) * 1.07, 0.56);
+      b.position.set(Math.cos(a) * 0.805, Math.sin(a) * 1.065, 0.56);
       group.add(b);
     }
 
-    // Cabochon pearl crown
-    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.1, 18, 16), goldMat);
-    crown.position.set(0.94, 0, 0.44);
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.10, 22, 18), goldMat);
+    crown.position.set(0.95, 0, 0.44);
     group.add(crown);
 
-    // Minimalist ivory oval dial (ONLY italic Olvere, no numbers, 2 hands!)
+    // 2K Warm Cream Oval Dial (1536x2048) with subtle gold inner oval fillet
     const dc = document.createElement('canvas');
-    dc.width = 768; dc.height = 1024;
+    dc.width = 1536; dc.height = 2048;
     const ctx = dc.getContext('2d');
-    const rg = ctx.createRadialGradient(384, 512, 40, 384, 512, 520);
+    const rg = ctx.createRadialGradient(768, 1024, 80, 768, 1024, 1040);
     rg.addColorStop(0, '#f7f1e3');
-    rg.addColorStop(1, '#e6dac4');
+    rg.addColorStop(1, '#e4d8c0');
     ctx.fillStyle = rg;
-    ctx.fillRect(0, 0, 768, 1024);
-    ctx.fillStyle = '#9c8a66';
-    ctx.font = 'italic 500 58px "Cormorant Garamond", Georgia, serif';
+    ctx.fillRect(0, 0, 1536, 2048);
+
+    ctx.fillStyle = '#7e6a42';
+    ctx.font = 'italic 500 120px "Cormorant Garamond", Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Olvère', 384, 320);
+    ctx.fillText('Olvère', 768, 630);
 
     const dialTex = new THREE.CanvasTexture(dc);
     dialTex.colorSpace = THREE.SRGBColorSpace;
-    const dialGeo = new THREE.CircleGeometry(1, 64);
+    dialTex.anisotropy = 16;
+
+    const dialGeo = new THREE.CircleGeometry(1, 80);
     dialGeo.scale(0.71, 0.96, 1);
     const dial = new THREE.Mesh(dialGeo, new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.92, metalness: 0.0, envMapIntensity: 0.12 }));
     dial.position.z = 0.615;
     group.add(dial);
 
-    // Strictly 2 gold hands (no seconds hand!)
-    const hands = buildHands({ hourLen: 0.42, minLen: 0.62, color: 0x8b7650, hasSeconds: false, zBase: 0.63 });
+    // HIGH-CONTRAST dark-bronze faceted Hour + Minute hands with drop shadow (100% legible at all times!)
+    const hands = buildFacetedHands({
+      hourLen: 0.44, minLen: 0.66,
+      mainColor: 0x3b2d18,
+      hasSeconds: false, zBase: 0.635
+    });
     group.add(hands.group);
 
     const glass = new THREE.Mesh(dialGeo, createSapphireGlass());
-    glass.position.z = 0.675;
+    glass.position.z = 0.685;
     group.add(glass);
 
     return { group, update: hands.update };
@@ -883,53 +1114,77 @@ const room4 = {
   floorTint: '#162038',
   floorOpacity: 0.34,
   keyColor: '#f5e9d4',
-  keyIntensity: 1.05,
+  keyIntensity: 1.08,
   rimColor: '#dce6ff',
   rimIntensity: 14.5,
   bloomStrength: 0.45,
 
   buildBackdrop() {
     const g = new THREE.Group();
-    // Crisp star-studded midnight night sky dome
+    // Crisp multi-magnitude starfield
     const starPts = [];
-    for (let i = 0; i < 420; i++) {
-      const th = (Math.random() - 0.5) * Math.PI * 0.9;
-      const ph = Math.random() * 0.55 + 0.05;
+    const starCols = [];
+    for (let i = 0; i < 480; i++) {
+      const th = (Math.random() - 0.5) * Math.PI * 0.92;
+      const ph = Math.random() * 0.56 + 0.04;
       const r = 14;
       starPts.push(Math.sin(th) * r, ph * r - 0.5, -Math.cos(th) * r);
+      const tint = Math.random();
+      if (tint > 0.8) starCols.push(0.82, 0.88, 1.0);
+      else if (tint > 0.6) starCols.push(1.0, 0.94, 0.82);
+      else starCols.push(0.95, 0.96, 1.0);
     }
     const sGeo = new THREE.BufferGeometry();
     sGeo.setAttribute('position', new THREE.Float32BufferAttribute(starPts, 3));
-    const stars = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.11, sizeAttenuation: true }));
+    sGeo.setAttribute('color', new THREE.Float32BufferAttribute(starCols, 3));
+    const stars = new THREE.Points(sGeo, new THREE.PointsMaterial({ vertexColors: true, size: 0.10, sizeAttenuation: true }));
     g.add(stars);
 
-    // Luminous full moon behind right columns + powdery indigo atmospheric halo
+    // 2K Detailed Full Moon Surface (real lunar maria + powdery indigo atmospheric halo!)
+    const S = 1024;
     const hc = document.createElement('canvas');
-    hc.width = 512; hc.height = 512;
+    hc.width = S; hc.height = S;
     const hctx = hc.getContext('2d');
-    const hg = hctx.createRadialGradient(256, 256, 36, 256, 256, 256);
-    hg.addColorStop(0, 'rgba(255,255,255,1)');
-    hg.addColorStop(0.22, 'rgba(235,240,255,0.92)');
-    hg.addColorStop(0.45, 'rgba(118,136,192,0.48)');
-    hg.addColorStop(0.75, 'rgba(54,68,120,0.16)');
+    const hg = hctx.createRadialGradient(512, 512, 95, 512, 512, 512);
+    hg.addColorStop(0, 'rgba(255,254,248,1)');
+    hg.addColorStop(0.20, 'rgba(232,238,255,0.92)');
+    hg.addColorStop(0.45, 'rgba(116,134,192,0.46)');
+    hg.addColorStop(0.75, 'rgba(50,64,116,0.16)');
     hg.addColorStop(1, 'rgba(10,14,32,0)');
     hctx.fillStyle = hg;
-    hctx.fillRect(0, 0, 512, 512);
+    hctx.fillRect(0, 0, S, S);
+
+    // Lunar maria detail inside the moon disc
+    const mFbm = makeNoise2D(404);
+    hctx.save();
+    hctx.beginPath(); hctx.arc(512, 512, 108, 0, Math.PI * 2); hctx.clip();
+    for (let y = 400; y < 624; y += 3) {
+      for (let x = 400; x < 624; x += 3) {
+        const v = mFbm(x / 52, y / 52, 4);
+        if (v < 0.48) {
+          hctx.fillStyle = `rgba(130,142,168,${(0.48 - v) * 0.65})`;
+          hctx.fillRect(x, y, 3, 3);
+        }
+      }
+    }
+    hctx.restore();
+
     const haloTex = new THREE.CanvasTexture(hc);
+    haloTex.colorSpace = THREE.SRGBColorSpace;
     const moonHalo = new THREE.Sprite(
       new THREE.SpriteMaterial({ map: haloTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
     );
-    moonHalo.scale.set(5.4, 5.4, 1);
+    moonHalo.scale.set(5.6, 5.6, 1);
     moonHalo.position.set(1.25, 1.5, -6.2);
     g.add(moonHalo);
 
-    // Semicircular colonnade of 8 classical fluted light-stone columns (exact ref!)
+    // 8 Classical Columns with REAL 3D Carved Flutes + 2K Limestone Texture
     const colAngles = [-0.88, -0.62, -0.38, -0.14, 0.14, 0.38, 0.62, 0.88];
     const colHeights = [3.15, 3.65, 3.55, 3.95, 3.95, 3.55, 3.65, 3.15];
     colAngles.forEach((ang, i) => {
-      const col = createFlutedColumn({ height: colHeights[i], radius: 0.2, flutes: 16, color: 0xe3dfd6 });
+      const col = createFlutedColumn({ height: colHeights[i], radius: 0.2, flutes: 16 });
       const R = 4.65;
-      col.position.set(Math.sin(ang) * R, -1.62, -Math.cos(ang) * R - 0.5);
+      col.position.set(Math.sin(ang) * R, -1.55, -Math.cos(ang) * R - 0.5);
       g.add(col);
     });
     return g;
@@ -938,10 +1193,17 @@ const room4 = {
   buildExhibit() {
     const group = new THREE.Group();
     const bronzeMat = createMetalMaterial({ color: 0x5c4f45, roughness: 0.15, metalness: 0.94, envMapIntensity: 1.45, clearcoat: 0.4 });
-    const darkLeather = createLeatherMaterial({ baseHex: '#4b4642', darkHex: '#2c2825', stitchHex: '#b9a88e', seed: 44, roughness: 0.78 });
+    const darkLeather = createLeatherMaterial({ baseRGB: [72, 66, 62], darkRGB: [38, 34, 31], stitchHex: '#cab89a', seed: 44, roughness: 0.74, repeatU: 5 });
+    const darkLining = createLeatherLiningMaterial({ baseHex: '#3c3632' });
+    const darkEdge = new THREE.MeshStandardMaterial({ color: 0x26221f, roughness: 0.72 });
 
-    // Closed charcoal-brown matte leather loop with tan saddle-stitching
-    group.add(buildClosedLeatherStrap({ rx: 0.98, ry: 1.46, width: 0.74, thickness: 0.088, material: darkLeather }));
+    // Ergonomic 360-deg charcoal leather strap + buckle + 4 lugs (ZERO caseback clipping!)
+    group.add(buildPrecisionLeatherStrap({
+      lugY: 0.96, lugZ: 0.34, topPeakY: 1.50, backZ: -1.24,
+      width: 0.72, thickness: 0.084,
+      outerMat: darkLeather, liningMat: darkLining, edgeMat: darkEdge, buckleMat: bronzeMat
+    }));
+    group.add(buildLugs({ xHalf: 0.36, yPos: 0.94, zPos: 0.36, material: bronzeMat }));
 
     // Rounded-square cushion bronze/gunmetal case
     const r = 0.24, s = 0.92;
@@ -950,77 +1212,89 @@ const room4 = {
     sh.lineTo(s, s - r); sh.quadraticCurveTo(s, s, s - r, s);
     sh.lineTo(-s + r, s); sh.quadraticCurveTo(-s, s, -s, s - r);
     sh.lineTo(-s, -s + r); sh.quadraticCurveTo(-s, -s, -s + r, -s);
-    const caseGeo = new THREE.ExtrudeGeometry(sh, { depth: 0.24, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.075, bevelSegments: 8 });
+    const caseGeo = new THREE.ExtrudeGeometry(sh, { depth: 0.24, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.075, bevelSegments: 10 });
     caseGeo.center();
     const caseMesh = new THREE.Mesh(caseGeo, bronzeMat);
     caseMesh.position.z = 0.42;
     group.add(caseMesh);
 
-    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.16, 20), bronzeMat);
+    // 2K Engraved Bronze Caseback on rear (-Z)
+    const cbTex = createCasebackTexture({ modelName: 'LUNE CARRÉE', edition: 'N° 04 / 20', caliber: 'CAL. OLV-LN · PARIS', metalHex: '#6e5f54', inkHex: '#cbb896' });
+    const cbGeo = new THREE.ShapeGeometry(sh, 32);
+    const cbp = cbGeo.attributes.position;
+    const cbuv = new Float32Array(cbp.count * 2);
+    for (let i = 0; i < cbp.count; i++) {
+      cbuv[i * 2] = (cbp.getX(i) + s) / (s * 2);
+      cbuv[i * 2 + 1] = (cbp.getY(i) + s) / (s * 2);
+    }
+    cbGeo.setAttribute('uv', new THREE.BufferAttribute(cbuv, 2));
+    const cbMesh = new THREE.Mesh(cbGeo, new THREE.MeshStandardMaterial({ map: cbTex, roughness: 0.30, metalness: 0.88, envMapIntensity: 1.0 }));
+    cbMesh.rotation.y = Math.PI;
+    cbMesh.position.z = 0.215;
+    group.add(cbMesh);
+
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.16, 24), bronzeMat);
     crown.rotation.z = Math.PI / 2;
     crown.position.set(1.06, 0, 0.42);
     group.add(crown);
 
-    // Matte slate-blue square dial + 12 gold baton markers + semicircular moonphase aperture!
+    // 2K Matte Slate-Blue Square Dial (2048x2048) + Moonphase Aperture
     const dc = document.createElement('canvas');
-    dc.width = 1024; dc.height = 1024;
+    dc.width = 2048; dc.height = 2048;
     const ctx = dc.getContext('2d');
-    const bg = ctx.createRadialGradient(512, 512, 60, 512, 512, 640);
-    bg.addColorStop(0, '#5a6582');
-    bg.addColorStop(1, '#3d4761');
+    const bg = ctx.createRadialGradient(1024, 1024, 120, 1024, 1024, 1280);
+    bg.addColorStop(0, '#5a6684');
+    bg.addColorStop(1, '#3c4660');
     ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1024, 1024);
+    ctx.fillRect(0, 0, 2048, 2048);
 
-    // 12 pale-gold baton indices
-    ctx.fillStyle = '#efe2bf';
+    // 12 crisp pale-gold baton markers
+    ctx.fillStyle = '#f3e5c0';
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2;
       ctx.save();
-      ctx.translate(512 + Math.sin(a) * 412, 512 - Math.cos(a) * 412);
+      ctx.translate(1024 + Math.sin(a) * 826, 1024 - Math.cos(a) * 826);
       ctx.rotate(a);
-      ctx.fillRect(-6, -34, 12, 68);
+      ctx.fillRect(-11, -68, 22, 136);
       ctx.restore();
     }
 
-    // Brand signature
-    ctx.fillStyle = '#f2ead9';
-    ctx.font = 'italic 500 58px "Cormorant Garamond", Georgia, serif';
+    ctx.fillStyle = '#f5ede0';
+    ctx.font = 'italic 500 116px "Cormorant Garamond", Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Olvère', 512, 316);
-    ctx.font = '400 22px "Jost", sans-serif';
-    ctx.fillStyle = '#d9cfb8';
-    ctx.fillText('L U N E   C A R R É E', 512, 360);
+    ctx.fillText('Olvère', 1024, 632);
+    ctx.font = '400 44px "Jost", sans-serif';
+    ctx.fillStyle = '#dfd5be';
+    ctx.fillText('L U N E   C A R R É E', 1024, 720);
 
-    // Semicircular Moonphase aperture above 6 o'clock
+    // Moonphase aperture above 6 o'clock
     ctx.save();
     ctx.beginPath();
-    ctx.arc(512, 692, 146, Math.PI, 0, false);
-    ctx.quadraticCurveTo(585, 648, 512, 692);
-    ctx.quadraticCurveTo(439, 648, 366, 692);
+    ctx.arc(1024, 1384, 292, Math.PI, 0, false);
+    ctx.quadraticCurveTo(1170, 1296, 1024, 1384);
+    ctx.quadraticCurveTo(878, 1296, 732, 1384);
     ctx.closePath();
-    ctx.fillStyle = '#2d3752';
+    ctx.fillStyle = '#242e47';
     ctx.fill();
-    ctx.strokeStyle = '#dfca96';
-    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#e4cf98';
+    ctx.lineWidth = 8;
     ctx.stroke();
     ctx.clip();
-    // Glowing gold moon disc inside aperture
-    const mg = ctx.createRadialGradient(545, 616, 6, 545, 616, 56);
-    mg.addColorStop(0, '#fffce6');
+    const mg = ctx.createRadialGradient(1090, 1232, 12, 1090, 1232, 112);
+    mg.addColorStop(0, '#fffce8');
     mg.addColorStop(0.65, '#f2d998');
     mg.addColorStop(1, 'rgba(242,217,152,0)');
     ctx.fillStyle = mg;
-    ctx.beginPath(); ctx.arc(545, 616, 56, 0, Math.PI * 2); ctx.fill();
-    // Tiny gold stars inside moonphase
-    ctx.fillStyle = '#f4e3b2';
-    [[430, 610], [462, 582], [488, 635], [408, 650], [608, 622], [588, 586]].forEach(([sx, sy]) => {
-      ctx.beginPath(); ctx.arc(sx, sy, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(1090, 1232, 112, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f5e4b4';
+    [[860, 1220], [924, 1164], [976, 1270], [816, 1300], [1216, 1244], [1176, 1172]].forEach(([sx, sy]) => {
+      ctx.beginPath(); ctx.arc(sx, sy, 6.5, 0, Math.PI * 2); ctx.fill();
     });
     ctx.restore();
 
     const dialTex = new THREE.CanvasTexture(dc);
     dialTex.colorSpace = THREE.SRGBColorSpace;
-    dialTex.anisotropy = 8;
+    dialTex.anisotropy = 16;
 
     const ds = 0.78, dr = 0.18;
     const dsh = new THREE.Shape();
@@ -1028,7 +1302,7 @@ const room4 = {
     dsh.lineTo(ds, ds - dr); dsh.quadraticCurveTo(ds, ds, ds - dr, ds);
     dsh.lineTo(-ds + dr, ds); dsh.quadraticCurveTo(-ds, ds, -ds, ds - dr);
     dsh.lineTo(-ds, -ds + dr); dsh.quadraticCurveTo(-ds, -ds, -ds + dr, -ds);
-    const dialGeo = new THREE.ShapeGeometry(dsh, 24);
+    const dialGeo = new THREE.ShapeGeometry(dsh, 36);
     const pos = dialGeo.attributes.position;
     const uv = new Float32Array(pos.count * 2);
     for (let i = 0; i < pos.count; i++) {
@@ -1041,11 +1315,16 @@ const room4 = {
     dial.position.z = 0.625;
     group.add(dial);
 
-    const hands = buildHands({ hourLen: 0.42, minLen: 0.62, secLen: 0.66, color: 0x524c44, secColor: 0xdfca96, zBase: 0.64 });
+    // High-contrast champagne-gold hands + slim seconds hand over deep slate-blue dial
+    const hands = buildFacetedHands({
+      hourLen: 0.43, minLen: 0.63, secLen: 0.67,
+      mainColor: 0xf2dfb2, secColor: 0xf7ebd0,
+      hasSeconds: true, zBase: 0.642
+    });
     group.add(hands.group);
 
     const glass = new THREE.Mesh(dialGeo, createSapphireGlass());
-    glass.position.z = 0.685;
+    glass.position.z = 0.695;
     group.add(glass);
 
     return { group, update: hands.update };
@@ -1063,13 +1342,19 @@ const salon = createSalon3D({
   rooms,
   onRoomChange(idx, room) {
     document.querySelectorAll('.cmp-mark').forEach(b => b.classList.toggle('on', +b.dataset.room === idx));
-    cmpHand.style.transform = `rotate(${idx * 90}deg)`;
     rcNum.textContent = `Room ${room.roman}`;
     rcDesc.textContent = room.subtitle;
   }
 });
 
-// Wire compass buttons + home brand + sound toggle
+// Continuous compass needle rotation (ZERO backwards snap to 0 when turning Room IV -> Room I!)
+salon.setOnFrame(({ curRoomFloat }) => {
+  cmpHand.style.transform = `rotate(${(curRoomFloat * 90).toFixed(2)}deg)`;
+});
+
+// Double-click canvas resets rotated watch cleanly to front view
+document.getElementById('gl').addEventListener('dblclick', () => salon.resetExhibitView());
+
 document.querySelectorAll('.cmp-mark').forEach(btn => {
   btn.addEventListener('click', () => salon.goToRoom(+btn.dataset.room));
 });
@@ -1084,7 +1369,6 @@ soundBtn.addEventListener('click', () => {
   salon.setSound(next);
 });
 
-// Expose helper for QA automation
 window.__salon = salon;
 </script>
 </body>
